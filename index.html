@@ -519,6 +519,10 @@ body.th-rose .card{border-color:rgba(251,182,206,.45)}
 .own-top-l{margin:0;padding:0 22px 0 0;font-size:16px}
 .own-top-l li{display:flex;display:-webkit-flex;justify-content:space-between;-webkit-justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dotted rgba(255,255,255,.15)}
 .own-top-l li b{color:#ffc83d;font-size:14px}
+.own-save{position:-webkit-sticky;position:sticky;top:0;z-index:30;display:flex;display:-webkit-flex;flex-wrap:wrap;-webkit-flex-wrap:wrap;align-items:center;-webkit-align-items:center;justify-content:space-between;-webkit-justify-content:space-between;gap:8px;background:#1d0f44;border:2px solid rgba(141,255,184,.5);border-radius:16px;padding:8px 12px;margin:0 0 12px}
+.own-save.on{border-color:#ffc83d;box-shadow:0 0 0 3px rgba(255,200,61,.25)}
+.own-save-i{font-size:16px;font-weight:bold}.own-save-m{flex-basis:100%;font-size:15px;text-align:right}
+.own-tgst{font-size:13px;font-weight:bold}.own-tgst.wait{color:#ffc83d}.own-tgst.ok{color:#8dffb8}
 /* ===== [إضافة v23] صفحة مدير الموقع ===== */
 .own-top{display:flex;display:-webkit-flex;justify-content:space-between;-webkit-justify-content:space-between;align-items:center;-webkit-align-items:center;gap:8px;margin:0 0 10px;color:#d9c9ff;font-size:16px}
 .own-note{text-align:right;margin-bottom:10px}
@@ -9239,9 +9243,33 @@ var OWN = (function(){
       settings = s; save("qz_ss", s); applySettings();
     })["catch"](function(){});
   }
+  function why(e){
+    var m = (e && e.message) || "";
+    if(/permission denied|42501/i.test(m)) return "الخادم رفض الحفظ: شغّل ملف supabase-fix.sql في Supabase مرة واحدة.";
+    if(/does not exist|42P01|PGRST205/i.test(m)) return "جداول المدير غير موجودة: شغّل ملف supabase-owner.sql في Supabase.";
+    if(/Failed to fetch|NetworkError/i.test(m)) return "لا يوجد اتصال بالإنترنت.";
+    return m;
+  }
   function putSetting(k, v){
-    settings[k] = v; save("qz_ss", settings); applySettings();
-    return req("POST", "/rest/v1/site_settings", {site:SITE, key:k, value:v, updated_at:new Date().toISOString()}, true, {"Prefer":"resolution=merge-duplicates"});
+    return req("POST", "/rest/v1/site_settings?on_conflict=site,key", {site:SITE, key:k, value:v, updated_at:new Date().toISOString()}, true, {"Prefer":"resolution=merge-duplicates,return=minimal"})
+      .then(function(){ settings[k] = v; save("qz_ss", settings); applySettings(); })
+      ["catch"](function(e){ throw new Error(why(e)); });
+  }
+  /* حفظ عدة إعدادات معاً ثم إعادة قراءتها من الخادم للتأكد */
+  function putSettings(obj){
+    var rows = [], k, now = new Date().toISOString();
+    for(k in obj) if(obj.hasOwnProperty(k)) rows.push({site:SITE, key:k, value:obj[k], updated_at:now});
+    if(!rows.length) return Promise.resolve(true);
+    return req("POST", "/rest/v1/site_settings?on_conflict=site,key", rows, true, {"Prefer":"resolution=merge-duplicates,return=minimal"})
+      .then(function(){ return req("GET", "/rest/v1/site_settings?site=eq." + SITE + "&select=key,value"); })
+      .then(function(list){
+        var srv = {}, i, bad = [];
+        for(i = 0; i < (list || []).length; i++) srv[list[i].key] = list[i].value;
+        for(k in obj) if(obj.hasOwnProperty(k) && JSON.stringify(srv[k]) !== JSON.stringify(obj[k])) bad.push(k);
+        settings = srv; save("qz_ss", srv); applySettings();
+        if(bad.length) throw new Error("لم يُحفظ بعضها في الخادم");
+        return true;
+      })["catch"](function(e){ throw new Error(why(e)); });
   }
   function navBtn(scr){ var n = $("mainNav"); return n ? n.querySelector('[data-scr="' + scr + '"]') : null; }
   function applySettings(){
@@ -9421,12 +9449,45 @@ var OWN = (function(){
   function card(title){ var c = el("div", "card own-card"); c.appendChild(el("h2", null, title)); root.appendChild(c); return c; }
   function note(c, t){ var m = el("div", "meta own-note", t); c.appendChild(m); return m; }
   function msg(c){ var m = el("div", "msg"); c.appendChild(m); return function(t, bad){ m.style.color = bad ? "#ff9b8f" : "#8dffb8"; setText(m, t); }; }
+  /* المفاتيح لا تُحفظ فور الضغط: تُجمع التعديلات ويحفظها زر «حفظ التعديلات» ويتأكد منها */
+  var pending = {}, toggles = [], saveBar = null;
   function toggle(c, label, key, cb){
     var w = el("label", "own-tg"), i = document.createElement("input"); i.type = "checkbox"; i.checked = !!setting(key, false);
-    w.appendChild(i); w.appendChild(document.createTextNode(" " + label)); c.appendChild(w);
-    var m = msg(c);
-    i.onchange = function(){ putSetting(key, i.checked).then(function(){ m("تم الحفظ ✔"); if(cb) cb(); }, function(e){ i.checked = !i.checked; m("تعذّر الحفظ: " + e.message, true); }); };
+    var st = el("span", "own-tgst");
+    w.appendChild(i); w.appendChild(document.createTextNode(" " + label + " ")); w.appendChild(st); c.appendChild(w);
+    var t = {key:key, inp:i, st:st, cb:cb};
+    function mark(){
+      var saved = !!setting(key, false);
+      if(i.checked !== saved){ pending[key] = i.checked; st.className = "own-tgst wait"; setText(st, "• لم يُحفظ"); }
+      else { delete pending[key]; st.className = "own-tgst"; setText(st, ""); }
+      updBar();
+    }
+    t.mark = mark; i.onchange = mark; toggles.push(t);
     return i;
+  }
+  function updBar(){
+    if(!saveBar) return;
+    var n = 0, k; for(k in pending) if(pending.hasOwnProperty(k)) n++;
+    saveBar.box.className = "own-save" + (n ? " on" : "");
+    setText(saveBar.info, n ? ("لديك " + n + " تعديل لم يُحفظ") : "كل الإعدادات محفوظة ✔");
+    saveBar.btn.disabled = !n;
+  }
+  function makeSaveBar(){
+    var box = el("div", "own-save"), info = el("span", "own-save-i"), b = btn("💾 حفظ التعديلات", "small", doSave), m = el("div", "own-save-m");
+    box.appendChild(info); box.appendChild(b); box.appendChild(m);
+    saveBar = {box:box, info:info, btn:b, m:m}; root.appendChild(box); updBar();
+  }
+  function doSave(){
+    var obj = {}, k; for(k in pending) if(pending.hasOwnProperty(k)) obj[k] = pending[k];
+    saveBar.btn.disabled = true; setText(saveBar.m, "جارٍ الحفظ والتأكد…"); saveBar.m.style.color = "#fff";
+    putSettings(obj).then(function(){
+      pending = {};
+      for(var i = 0; i < toggles.length; i++){ var t = toggles[i]; t.inp.checked = !!setting(t.key, false); t.mark();
+        if(obj.hasOwnProperty(t.key)){ t.st.className = "own-tgst ok"; setText(t.st, "✔ محفوظ"); if(t.cb) t.cb(); } }
+      saveBar.m.style.color = "#8dffb8"; setText(saveBar.m, "تم الحفظ في الخادم وتأكدنا منه ✔ يظهر التغيير لكل الزوار.");
+    }, function(e){
+      saveBar.m.style.color = "#ff9b8f"; setText(saveBar.m, "لم يتم الحفظ: " + e.message); updBar();
+    });
   }
 
   /* ---------- صفحة الدخول ---------- */
@@ -9457,11 +9518,19 @@ var OWN = (function(){
 
   /* ---------- لوحة المدير ---------- */
   function renderPanel(){
-    clearKids(root);
+    clearKids(root); pending = {}; toggles = []; saveBar = null;
     var top = el("div", "own-top");
     top.appendChild(el("span", null, "👤 " + ((sess.user && sess.user.email) || "مدير الموقع")));
     top.appendChild(btn("تسجيل الخروج", "small alt", function(){ saveSess(null); renderLogin(); }));
     root.appendChild(top);
+    makeSaveBar();
+    /* إعادة قراءة الإعدادات من الخادم حتى تعكس المفاتيح الحالة الحقيقية */
+    req("GET", "/rest/v1/site_settings?site=eq." + SITE + "&select=key,value").then(function(list){
+      var srv = {}; for(var i = 0; i < (list || []).length; i++) srv[list[i].key] = list[i].value;
+      settings = srv; save("qz_ss", srv); applySettings();
+      for(i = 0; i < toggles.length; i++){ toggles[i].inp.checked = !!setting(toggles[i].key, false); toggles[i].mark(); }
+      setText(saveBar.m, "");
+    }, function(e){ saveBar.m.style.color = "#ff9b8f"; setText(saveBar.m, "تنبيه: " + why(e)); });
 
     /* 1) عداد الزوار */
     var c1 = card("📊 عداد الزوار");
