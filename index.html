@@ -14,7 +14,11 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="author" content="الأستاذ طارق الشمري">
 <title>مسابقة الثقافة الكبرى - تصميم الأستاذ طارق الشمري</title>
-<!-- تصميم وإعداد: الأستاذ طارق الشمري - جميع الحقوق محفوظة -->
+<!-- مسابقة الثقافة الكبرى
+     فكرة الموقع وتصميمه وإعداده ومحتواه: الأستاذ طارق الشمري (T2646@hotmail.com)
+     جميع الحقوق محفوظة © 2026. يُمنع نسخ الموقع أو أجزاء منه أو إعادة نشره دون إذن خطي من المالك.
+     يُستثنى ما ذُكر مصدره المفتوح داخل الموقع (أصوات GCompris - رخصة GPL). -->
+<meta name="copyright" content="© 2026 الأستاذ طارق الشمري - جميع الحقوق محفوظة">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;min-height:100%}
@@ -508,6 +512,23 @@ body.th-rose .card{border-color:rgba(251,182,206,.45)}
 @-webkit-keyframes lrGlow{0%,100%{opacity:1}50%{opacity:.45}}
 .lr-pal .lr-swc{width:58px;height:58px}.lr-pal .lr-swt{font-size:15px}.lr-pal{gap:8px}
 @media (max-width:600px){ .lr-swc{width:70px;height:70px}.lr-blob{width:150px;height:150px}.lr-thing{font-size:90px}.lr-mix .lr-swc{width:52px;height:52px}.lr-pal .lr-swc{width:48px;height:48px} }
+
+/* ===== [إضافة v23] صفحة مدير الموقع ===== */
+.own-top{display:flex;display:-webkit-flex;justify-content:space-between;-webkit-justify-content:space-between;align-items:center;-webkit-align-items:center;gap:8px;margin:0 0 10px;color:#d9c9ff;font-size:16px}
+.own-note{text-align:right;margin-bottom:10px}
+.own-stats{display:flex;display:-webkit-flex;flex-wrap:wrap;-webkit-flex-wrap:wrap;gap:10px;justify-content:center;-webkit-justify-content:center}
+.own-stat{flex:1 1 110px;background:rgba(255,255,255,.08);border-radius:14px;padding:10px 6px;text-align:center}
+.own-stat b{display:block;font-size:28px;color:#ffc83d}.own-stat span{font-size:14px;color:#d9c9ff}
+.own-chart{display:flex;display:-webkit-flex;align-items:flex-end;-webkit-align-items:flex-end;gap:4px;height:96px;margin:14px 0 4px;padding:0 4px;border-bottom:1px solid rgba(255,255,255,.25);direction:ltr}
+.own-bar{flex:1;background:linear-gradient(#ffc83d,#ff9800);border-radius:5px 5px 0 0;min-width:6px}
+.own-tg{display:block;text-align:right;font-size:18px;margin:10px 0 2px;cursor:pointer}
+.own-tg input{width:22px;height:22px;vertical-align:middle;margin-left:6px}
+.own-ta{width:100%;font-family:inherit;font-size:17px;border-radius:12px;padding:10px;border:2px solid #ffc83d;resize:vertical}
+.own-row{display:flex;display:-webkit-flex;flex-wrap:wrap;-webkit-flex-wrap:wrap;align-items:center;-webkit-align-items:center;gap:6px;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.2)}
+.own-nm{flex:1 1 180px;text-align:right;font-size:17px;font-weight:bold}
+.own-ann{background:linear-gradient(135deg,#ffc83d,#ff9800);color:#2a1060;font-weight:bold;font-size:18px;border-radius:16px;padding:12px 16px;margin:10px 0;text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.ft-visits{margin-top:6px;font-size:14px;color:#ffc83d}
+#screen-owner input[type=email],#screen-owner input[type=password]{direction:ltr;text-align:right}
 </style>
 </head>
 <body>
@@ -519,7 +540,7 @@ body.th-rose .card{border-color:rgba(251,182,206,.45)}
 <div id="screen-start" class="screen">
   <h1>مسابقة الثقافة الكبرى</h1>
   <div class="sub">إسلامي &middot; ثقافي &middot; عام &middot; تاريخي &middot; علمي &middot; لغوي &middot; أعلام وسيرة</div>
-  <div class="ribbon">تصميم وإعداد: الأستاذ طارق الشمري</div>
+  <div class="ribbon">فكرة وتصميم وإعداد: الأستاذ طارق الشمري</div>
   <div class="card">
     <h2>سجّل اسمك وابدأ التحدي</h2>
     <input type="text" id="playerName" maxlength="25" placeholder="اكتب اسمك هنا (اختياري)">
@@ -737,9 +758,9 @@ body.th-rose .card{border-color:rgba(251,182,206,.45)}
 <div class="footer">
   <div id="ftTeacher" class="ft-line hidden"></div>
   <div id="ftSubject" class="ft-line hidden"></div>
-  <div class="ft-design">تصميم وإعداد: الأستاذ طارق الشمري والذكاء الاصطناعي AI</div>
+  <div class="ft-design">فكرة وتصميم وإعداد: الأستاذ طارق الشمري</div>
   <span class="ft-mail">E-mail: <a href="mailto:T2646@hotmail.com">T2646@hotmail.com</a></span>
-  <span>جميع الحقوق محفوظة &copy;</span>
+  <span>جميع الحقوق محفوظة &copy; 2026 — فكرة الموقع وتصميمه ومحتواه ملك للأستاذ طارق الشمري، ويُمنع نسخه أو إعادة نشره دون إذن.</span>
 </div>
 
 </div>
@@ -1364,9 +1385,12 @@ function playAgain(){
 function openAdmin(){
   var p = window.prompt("أدخل كلمة مرور المشرف:");
   if(p === null) return;
-  if(p !== ADMIN_PASS){ window.alert("كلمة المرور غير صحيحة"); return; }
-  refreshAdmin();
-  show("screen-admin");
+  OWN.checkPanel(p).then(function(ok){
+    if(ok === null){ window.alert("تعذّر التحقق: تحتاج اتصالاً بالإنترنت لفتح لوحة المشرف"); return; }
+    if(!ok){ window.alert("كلمة المرور غير صحيحة"); return; }
+    refreshAdmin();
+    show("screen-admin");
+  });
 }
 
 function refreshAdmin(){
@@ -9148,6 +9172,401 @@ function openLearn(){ LRN.home(); show("screen-learn"); }
   apply(okT ? saved : "");
   var _show = show;
   show = function(id){ cur = id; _show(id); };
+})();
+
+/* =====================================================================
+   [إضافة v23] صفحة مدير الموقع + عداد الزوار + الملفات الخاصة
+   فكرة الموقع وتصميمه ومحتواه: الأستاذ طارق الشمري — جميع الحقوق محفوظة
+   الاتصال بـ Supabase (نفس مشروع موقع مراجعة التفسير). المفتاح هنا «عام» وآمن للنشر،
+   والحماية الحقيقية في قواعد قاعدة البيانات (supabase-owner.sql): لا يعدّل ولا يرى
+   الملفات الخاصة إلا الحساب المسجّل «admin» في جدول staff.
+   ===================================================================== */
+var OWN = (function(){
+  var SB = "https://nizbasjavffwffdynghh.supabase.co", KEY = "sb_publishable_nDkF0Bh6pflb1O8hjvDU9Q_hPoBc-qa";
+  var SITE = "quiz", BUCKET = "owner-files", sess = null, settings = load("qz_ss", {}), root = null;
+  try{ sess = JSON.parse(sessionStorage.getItem("qz_own") || "null"); }catch(e){ sess = null; }
+
+  /* ---------- اتصال ---------- */
+  function hdr(json, auth){
+    var h = {"apikey": KEY};
+    h["Authorization"] = "Bearer " + (auth && sess ? sess.access_token : KEY);
+    if(json) h["Content-Type"] = "application/json";
+    return h;
+  }
+  function req(method, path, body, auth, extra){
+    var h = hdr(body !== undefined && !(body instanceof Blob), auth), k;
+    if(extra) for(k in extra) h[k] = extra[k];
+    return ensure(auth).then(function(){
+      if(auth && sess) h["Authorization"] = "Bearer " + sess.access_token;
+      return fetch(SB + path, {method:method, headers:h, body:body === undefined ? undefined : (body instanceof Blob ? body : JSON.stringify(body))});
+    }).then(function(r){
+      return r.text().then(function(t){
+        var d = null; try{ d = t ? JSON.parse(t) : null; }catch(e){ d = t; }
+        if(!r.ok){ var m = d && (d.message || d.msg || d.error_description || d.error) || ("HTTP " + r.status); throw new Error(m); }
+        return d;
+      });
+    });
+  }
+  function rpc(name, args, auth){ return req("POST", "/rest/v1/rpc/" + name, args || {}, auth); }
+  function saveSess(s){ sess = s; try{ if(s) sessionStorage.setItem("qz_own", JSON.stringify(s)); else sessionStorage.removeItem("qz_own"); }catch(e){} }
+  function ensure(auth){
+    if(!auth || !sess || !sess.expires_at || sess.expires_at * 1000 > Date.now() + 60000) return Promise.resolve();
+    return fetch(SB + "/auth/v1/token?grant_type=refresh_token", {method:"POST", headers:hdr(true), body:JSON.stringify({refresh_token:sess.refresh_token})})
+      .then(function(r){ return r.json(); }).then(function(d){ if(d && d.access_token) saveSess(d); else saveSess(null); });
+  }
+  function login(email, pass){
+    return fetch(SB + "/auth/v1/token?grant_type=password", {method:"POST", headers:hdr(true), body:JSON.stringify({email:email, password:pass})})
+      .then(function(r){ return r.json(); }).then(function(d){
+        if(!d || !d.access_token) throw new Error("البريد أو كلمة المرور غير صحيحة");
+        saveSess(d); return rpc("my_role", {}, true);
+      }).then(function(role){
+        if(role !== "admin"){ saveSess(null); throw new Error("هذا الحساب ليس حساب مدير الموقع"); }
+        return true;
+      });
+  }
+
+  /* ---------- إعدادات عامة تُطبَّق على كل الزوار ---------- */
+  function setting(k, d){ return settings.hasOwnProperty(k) ? settings[k] : d; }
+  function loadSettings(){
+    return req("GET", "/rest/v1/site_settings?site=eq." + SITE + "&select=key,value").then(function(rows){
+      var s = {}; for(var i = 0; i < (rows || []).length; i++) s[rows[i].key] = rows[i].value;
+      settings = s; save("qz_ss", s); applySettings();
+    })["catch"](function(){});
+  }
+  function putSetting(k, v){
+    settings[k] = v; save("qz_ss", settings); applySettings();
+    return req("POST", "/rest/v1/site_settings", {site:SITE, key:k, value:v, updated_at:new Date().toISOString()}, true, {"Prefer":"resolution=merge-duplicates"});
+  }
+  function navBtn(scr){ var n = $("mainNav"); return n ? n.querySelector('[data-scr="' + scr + '"]') : null; }
+  function applySettings(){
+    var g = !!setting("hide_games", false), l = !!setting("hide_learn", false), b;
+    if((b = navBtn("screen-games"))) b.style.display = g ? "none" : "";
+    if((b = navBtn("screen-learn"))) b.style.display = l ? "none" : "";
+    if($("btnGames")) $("btnGames").style.display = g ? "none" : "";
+    var an = setting("announce", null), box = $("ownAnnounce");
+    if(box){ var on = an && an.on && an.text; box.style.display = on ? "" : "none"; if(on) setText("ownAnnounceTx", an.text); }
+    showCounter();
+    loadShared();
+  }
+
+  /* ---------- عداد الزوار ---------- */
+  var stats = null;
+  function today(){ var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+  function countVisit(){
+    if(load("qz_vday", "") === today()) return Promise.resolve();
+    return rpc("count_visit", {p_site:SITE}).then(function(){ save("qz_vday", today()); })["catch"](function(){});
+  }
+  function getStats(){ return rpc("visit_stats", {p_site:SITE}).then(function(s){ stats = s; return s; }); }
+  function fmt(n){ return Number(n || 0).toLocaleString("ar-SA"); }
+  function showCounter(){
+    var el = $("ftVisits"); if(!el) return;
+    if(!setting("show_counter", false)){ el.style.display = "none"; return; }
+    el.style.display = "";
+    var paint = function(){ if(stats) setText(el, "👁️ زوار اليوم: " + fmt(stats.today) + "  ·  إجمالي الزيارات: " + fmt(stats.total)); };
+    if(stats) paint(); else getStats().then(paint)["catch"](function(){ el.style.display = "none"; });
+  }
+
+  /* ---------- كلمة مرور لوحة المشرف ---------- */
+  function checkPanel(p){
+    return rpc("check_panel_pass", {p_site:SITE, p_pass:p}).then(function(ok){
+      if(ok === null || ok === undefined){ save("qz_pp_remote", false); return p === ADMIN_PASS; }
+      save("qz_pp_remote", true); return !!ok;
+    }, function(){
+      /* بلا إنترنت: إن كانت كلمة المرور قد نُقلت للخادم فلا نقبل الكلمة الافتراضية */
+      return load("qz_pp_remote", false) ? null : p === ADMIN_PASS;
+    });
+  }
+
+  /* ---------- ZIP (بدون ضغط) لتنزيل مجلد كامل ---------- */
+  var CRC = null;
+  function crc32(u){
+    if(!CRC){ CRC = []; for(var n = 0; n < 256; n++){ var c = n; for(var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; CRC[n] = c >>> 0; } }
+    var x = 0xFFFFFFFF; for(var i = 0; i < u.length; i++) x = CRC[(x ^ u[i]) & 255] ^ (x >>> 8);
+    return (x ^ 0xFFFFFFFF) >>> 0;
+  }
+  function utf8(s){ return new TextEncoder().encode(s); }
+  function makeZip(files){
+    var parts = [], cen = [], off = 0, i;
+    function le(n, b){ var a = []; for(var j = 0; j < b; j++) a.push((n >>> (8 * j)) & 255); return a; }
+    for(i = 0; i < files.length; i++){
+      var nm = utf8(files[i].name), d = files[i].data, c = crc32(d);
+      var lh = [].concat([0x50,0x4b,0x03,0x04], le(20,2), le(0x0800,2), le(0,2), le(0,2), le(0x21,2), le(c,4), le(d.length,4), le(d.length,4), le(nm.length,2), le(0,2));
+      parts.push(new Uint8Array(lh), nm, d);
+      cen.push(new Uint8Array([].concat([0x50,0x4b,0x01,0x02], le(20,2), le(20,2), le(0x0800,2), le(0,2), le(0,2), le(0x21,2), le(c,4), le(d.length,4), le(d.length,4), le(nm.length,2), le(0,2), le(0,2), le(0,2), le(0,2), le(0,4), le(off,4))), nm);
+      off += lh.length + nm.length + d.length;
+    }
+    var cs = 0; for(i = 0; i < cen.length; i++) cs += cen[i].length;
+    var end = new Uint8Array([].concat([0x50,0x4b,0x05,0x06], le(0,2), le(0,2), le(files.length,2), le(files.length,2), le(cs,4), le(off,4), le(0,2)));
+    return new Blob(parts.concat(cen, [end]), {type:"application/zip"});
+  }
+  function saveBlob(blob, name){
+    var a = document.createElement("a"), u = URL.createObjectURL(blob);
+    a.href = u; a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(u); if(a.parentNode) a.parentNode.removeChild(a); }, 4000);
+  }
+  function fetchAll(list, onProg){ /* list: [{name,url}] → [{name,data}] */
+    var out = [], i = 0;
+    function next(){
+      if(i >= list.length) return Promise.resolve(out);
+      var it = list[i++];
+      return fetch(it.url).then(function(r){ if(!r.ok) throw new Error("تعذّر تنزيل " + it.name); return r.arrayBuffer(); })
+        .then(function(b){ out.push({name:it.name, data:new Uint8Array(b)}); if(onProg) onProg(i, list.length); return next(); });
+    }
+    return next();
+  }
+
+  /* ---------- الحزم الخاصة (مجلدات) ---------- */
+  function rid(){ var s = "", h = "0123456789abcdef"; for(var i = 0; i < 32; i++) s += h.charAt(Math.floor(Math.random() * 16)); return s.substr(0,8) + "-" + s.substr(8,4) + "-4" + s.substr(13,3) + "-a" + s.substr(17,3) + "-" + s.substr(20,12); }
+  function listPkgs(auth){ return req("GET", "/rest/v1/owner_pkgs?site=eq." + SITE + "&select=*&order=created_at.desc", undefined, auth); }
+  function pkgFiles(id, auth){ return req("GET", "/rest/v1/owner_files?pkg=eq." + id + "&select=id,path,size&order=path", undefined, auth); }
+  function downloadPkg(p, auth, onProg){
+    return pkgFiles(p.id, auth).then(function(fs){
+      if(!fs || !fs.length) throw new Error("الحزمة فارغة");
+      var paths = fs.map(function(f){ return p.id + "/" + f.id; });
+      return req("POST", "/storage/v1/object/sign/" + BUCKET, {expiresIn:900, paths:paths}, auth).then(function(sg){
+        var list = [];
+        for(var i = 0; i < fs.length; i++){
+          var s = sg[i]; if(!s || !s.signedURL) throw new Error("لا تملك صلاحية تنزيل هذه الحزمة");
+          list.push({name:fs[i].path, url:SB + "/storage/v1" + s.signedURL});
+        }
+        return fetchAll(list, onProg);
+      });
+    }).then(function(files){ saveBlob(makeZip(files), p.name + ".zip"); });
+  }
+  function uploadPkg(name, files, onProg){
+    var pid = rid(), i = 0, rows = [];
+    return req("POST", "/rest/v1/owner_pkgs", {id:pid, site:SITE, name:name, shared:false}, true, {"Prefer":"return=minimal"}).then(function(){
+      function next(){
+        if(i >= files.length) return Promise.resolve();
+        var f = files[i++], fid = rid(), path = f.webkitRelativePath || f.name;
+        if(f.webkitRelativePath && path.indexOf("/") > 0) path = path.substr(path.indexOf("/") + 1);
+        return req("POST", "/storage/v1/object/" + BUCKET + "/" + pid + "/" + fid, f, true,
+                   {"Content-Type":"application/octet-stream", "x-upsert":"true"})
+          .then(function(){ rows.push({id:fid, pkg:pid, path:path, size:f.size}); if(onProg) onProg(i, files.length); return next(); });
+      }
+      return next();
+    }).then(function(){ return req("POST", "/rest/v1/owner_files", rows, true, {"Prefer":"return=minimal"}); })
+      ["catch"](function(e){ req("DELETE", "/rest/v1/owner_pkgs?id=eq." + pid, undefined, true)["catch"](function(){}); throw e; });
+  }
+  function deletePkg(p){
+    return pkgFiles(p.id, true).then(function(fs){
+      var keys = (fs || []).map(function(f){ return p.id + "/" + f.id; });
+      return keys.length ? req("DELETE", "/storage/v1/object/" + BUCKET, {prefixes:keys}, true) : null;
+    }).then(function(){ return req("DELETE", "/rest/v1/owner_pkgs?id=eq." + p.id, undefined, true); });
+  }
+
+  /* ---------- قسم التحميلات للزوار (يظهر فقط إن شارك المدير حزمة) ---------- */
+  var sharedLoaded = false;
+  function loadShared(){
+    var box = $("ownShared"); if(!box || sharedLoaded) return; sharedLoaded = true;
+    listPkgs(false).then(function(ps){
+      ps = (ps || []).filter(function(p){ return p.shared; });
+      var lst = $("ownSharedList"); clearKids(lst);
+      box.style.display = ps.length ? "" : "none";
+      for(var i = 0; i < ps.length; i++) (function(p){
+        var row = el("div", "own-row"), b = el("button", "btn small", "⬇️ تنزيل");
+        row.appendChild(el("span", "own-nm", "📦 " + p.name + (p.note ? " — " + p.note : "")));
+        b.onclick = function(){ b.disabled = true; setText(b, "جارٍ التحضير…");
+          downloadPkg(p, false, function(a, n){ setText(b, a + " / " + n); })
+            .then(function(){ setText(b, "✔ تم"); }, function(e){ setText(b, "تعذّر"); window.alert(e.message); })
+            .then(function(){ setTimeout(function(){ b.disabled = false; setText(b, "⬇️ تنزيل"); }, 2500); }); };
+        row.appendChild(b); lst.appendChild(row);
+      })(ps[i]);
+    })["catch"](function(){ box.style.display = "none"; });
+  }
+
+  /* ---------- أدوات بناء الواجهة ---------- */
+  function el(tag, cls, txt){ var e = document.createElement(tag); if(cls) e.className = cls; if(txt !== undefined) e.appendChild(document.createTextNode(txt)); return e; }
+  function btn(txt, cls, fn){ var b = el("button", "btn " + (cls || ""), txt); b.type = "button"; b.onclick = fn; return b; }
+  function card(title){ var c = el("div", "card own-card"); c.appendChild(el("h2", null, title)); root.appendChild(c); return c; }
+  function note(c, t){ var m = el("div", "meta own-note", t); c.appendChild(m); return m; }
+  function msg(c){ var m = el("div", "msg"); c.appendChild(m); return function(t, bad){ m.style.color = bad ? "#ff9b8f" : "#8dffb8"; setText(m, t); }; }
+  function toggle(c, label, key, cb){
+    var w = el("label", "own-tg"), i = document.createElement("input"); i.type = "checkbox"; i.checked = !!setting(key, false);
+    w.appendChild(i); w.appendChild(document.createTextNode(" " + label)); c.appendChild(w);
+    var m = msg(c);
+    i.onchange = function(){ putSetting(key, i.checked).then(function(){ m("تم الحفظ ✔"); if(cb) cb(); }, function(e){ i.checked = !i.checked; m("تعذّر الحفظ: " + e.message, true); }); };
+    return i;
+  }
+
+  /* ---------- صفحة الدخول ---------- */
+  function open(){ show("screen-owner"); render(); }
+  function render(){
+    root = $("ownRoot"); clearKids(root);
+    if(!sess){ renderLogin(); return; }
+    rpc("my_role", {}, true).then(function(r){ if(r === "admin") renderPanel(); else { saveSess(null); renderLogin(); } },
+      function(){ saveSess(null); renderLogin(); });
+  }
+  function renderLogin(){
+    clearKids(root);
+    var c = card("🔐 دخول مدير الموقع");
+    note(c, "هذه الصفحة خاصة بمدير الموقع فقط. استخدم بريد وكلمة مرور حساب المدير (نفس حساب المدير في موقع مراجعة التفسير).");
+    c.appendChild(el("label", null, "البريد الإلكتروني"));
+    var em = document.createElement("input"); em.type = "email"; em.autocomplete = "username"; em.dir = "ltr"; c.appendChild(em);
+    c.appendChild(el("label", null, "كلمة المرور"));
+    var pw = document.createElement("input"); pw.type = "password"; pw.autocomplete = "current-password"; pw.dir = "ltr"; c.appendChild(pw);
+    var m = msg(c), row = el("div", "center"); c.appendChild(row);
+    var go = btn("دخول", "", function(){
+      if(!em.value || !pw.value){ m("اكتب البريد وكلمة المرور", true); return; }
+      go.disabled = true; m("جارٍ التحقق…");
+      login(em.value.trim(), pw.value).then(function(){ pw.value = ""; renderPanel(); }, function(e){ go.disabled = false; m(e.message === "Failed to fetch" ? "لا يوجد اتصال بالإنترنت" : e.message, true); });
+    });
+    pw.onkeydown = function(e){ if((e || window.event).keyCode === 13) go.click(); };
+    row.appendChild(go); row.appendChild(btn("رجوع", "alt", function(){ goHome(); }));
+  }
+
+  /* ---------- لوحة المدير ---------- */
+  function renderPanel(){
+    clearKids(root);
+    var top = el("div", "own-top");
+    top.appendChild(el("span", null, "👤 " + ((sess.user && sess.user.email) || "مدير الموقع")));
+    top.appendChild(btn("تسجيل الخروج", "small alt", function(){ saveSess(null); renderLogin(); }));
+    root.appendChild(top);
+
+    /* 1) عداد الزوار */
+    var c1 = card("📊 عداد الزوار");
+    var st = el("div", "own-stats", "جارٍ التحميل…"), chBox = el("div"); c1.appendChild(st); c1.appendChild(chBox);
+    getStats().then(function(s){
+      clearKids(st);
+      var items = [["اليوم", s.today], ["آخر 7 أيام", s.week], ["آخر 30 يوماً", s.month], ["الإجمالي", s.total]];
+      for(var i = 0; i < items.length; i++){ var b = el("div", "own-stat"); b.appendChild(el("b", null, fmt(items[i][1]))); b.appendChild(el("span", null, items[i][0])); st.appendChild(b); }
+      var mx = 1, d = s.days || []; for(i = 0; i < d.length; i++) mx = Math.max(mx, d[i].n);
+      if(d.length){ var ch = el("div", "own-chart"); for(i = 0; i < d.length; i++){ var bar = el("div", "own-bar"); bar.style.height = Math.max(4, Math.round(d[i].n / mx * 90)) + "px"; bar.title = d[i].d + ": " + d[i].n; ch.appendChild(bar); } chBox.appendChild(ch); note(chBox, "الأعمدة: زيارات آخر 14 يوماً (زيارة واحدة لكل جهاز في اليوم)."); }
+    }, function(e){ setText(st, "تعذّر جلب الأرقام: " + e.message); });
+    toggle(c1, "إظهار عداد الزوار أسفل الصفحة لجميع الزوار", "show_counter");
+
+    /* 2) رسالة للزوار */
+    var c2 = card("📢 رسالة للزوار");
+    note(c2, "تظهر في أعلى الصفحة الرئيسية لكل الزوار، مثل: إعلان مسابقة، أو تهنئة، أو تنبيه.");
+    var an = setting("announce", {on:false, text:""}) || {on:false, text:""};
+    var ta = document.createElement("textarea"); ta.rows = 3; ta.maxLength = 300; ta.value = an.text || ""; ta.className = "own-ta"; c2.appendChild(ta);
+    var m2 = msg(c2), r2 = el("div", "center"); c2.appendChild(r2);
+    r2.appendChild(btn("نشر الرسالة", "", function(){ if(!ta.value.trim()){ m2("اكتب الرسالة أولاً", true); return; } putSetting("announce", {on:true, text:ta.value.trim()}).then(function(){ m2("نُشرت الرسالة ✔"); }, function(e){ m2(e.message, true); }); }));
+    r2.appendChild(btn("إخفاء الرسالة", "alt", function(){ putSetting("announce", {on:false, text:ta.value.trim()}).then(function(){ m2("أُخفيت الرسالة ✔"); }, function(e){ m2(e.message, true); }); }));
+
+    /* 3) أقسام الموقع */
+    var c3 = card("🧩 أقسام الموقع");
+    note(c3, "إخفاء قسم مؤقتاً عن جميع الزوار (مثلاً وقت الاختبارات أو أثناء التطوير).");
+    toggle(c3, "إخفاء قسم «الألعاب»", "hide_games");
+    toggle(c3, "إخفاء قسم «تعلّم»", "hide_learn");
+
+    /* 4) كلمة مرور لوحة المشرف */
+    var c4 = card("🔑 كلمة مرور لوحة المشرف");
+    note(c4, "تُحفظ مشفّرة في الخادم، ولا تظهر في كود الموقع. بعد تعيينها تتوقف كلمة المرور الافتراضية عن العمل.");
+    var np = document.createElement("input"); np.type = "password"; np.placeholder = "كلمة المرور الجديدة (4 أحرف على الأقل)"; np.autocomplete = "new-password"; c4.appendChild(np);
+    var m4 = msg(c4), r4 = el("div", "center"); c4.appendChild(r4);
+    r4.appendChild(btn("حفظ كلمة المرور", "", function(){
+      if(np.value.length < 4){ m4("كلمة المرور قصيرة", true); return; }
+      rpc("set_panel_pass", {p_site:SITE, p_pass:np.value}, true).then(function(){ np.value = ""; save("qz_pp_remote", true); m4("تم تغيير كلمة مرور لوحة المشرف ✔"); }, function(e){ m4(e.message, true); });
+    }));
+
+    /* 5) الملفات الخاصة */
+    var c5 = card("📦 ملفاتي الخاصة");
+    note(c5, "ارفع مجلداً كاملاً (مثل «منصة المهارات الرقمية») ليُحفظ في مخزن خاص. لا يراه الزوار إلا إذا فعّلت «مشاركة مع الزوار». الحد الأقصى للملف الواحد 50 ميغابايت تقريباً.");
+    c5.appendChild(el("label", null, "اسم الحزمة"));
+    var pn = document.createElement("input"); pn.type = "text"; pn.maxLength = 80; pn.placeholder = "مثال: منصة المهارات الرقمية"; c5.appendChild(pn);
+    var fd = document.createElement("input"); fd.type = "file"; fd.multiple = true; fd.setAttribute("webkitdirectory", ""); fd.style.display = "none";
+    var ff = document.createElement("input"); ff.type = "file"; ff.multiple = true; ff.style.display = "none";
+    c5.appendChild(fd); c5.appendChild(ff);
+    var m5 = msg(c5), r5 = el("div", "center"); c5.appendChild(r5);
+    function doUp(inp){
+      var fs = Array.prototype.slice.call(inp.files || []); inp.value = "";
+      if(!fs.length) return;
+      var name = pn.value.trim() || (fs[0].webkitRelativePath ? fs[0].webkitRelativePath.split("/")[0] : "حزمة " + new Date().toLocaleDateString("ar-SA"));
+      var big = fs.filter(function(f){ return f.size > 50 * 1024 * 1024; });
+      if(big.length){ m5("هذا الملف أكبر من 50 ميغابايت: " + big[0].name, true); return; }
+      m5("جارٍ الرفع… 0 / " + fs.length);
+      uploadPkg(name, fs, function(a, n){ m5("جارٍ الرفع… " + a + " / " + n); })
+        .then(function(){ pn.value = ""; m5("تم رفع «" + name + "» ✔"); drawPkgs(); }, function(e){ m5("تعذّر الرفع: " + e.message, true); });
+    }
+    fd.onchange = function(){ doUp(fd); }; ff.onchange = function(){ doUp(ff); };
+    r5.appendChild(btn("📁 رفع مجلد", "", function(){ fd.click(); }));
+    r5.appendChild(btn("📄 رفع ملفات", "alt", function(){ ff.click(); }));
+    var pl = el("div", "own-pkgs"); c5.appendChild(pl);
+    function drawPkgs(){
+      clearKids(pl); pl.appendChild(el("div", "meta", "جارٍ التحميل…"));
+      listPkgs(true).then(function(ps){
+        clearKids(pl);
+        if(!ps || !ps.length){ pl.appendChild(el("div", "meta", "لا توجد ملفات مرفوعة بعد.")); return; }
+        for(var i = 0; i < ps.length; i++) (function(p){
+          var row = el("div", "own-row");
+          row.appendChild(el("span", "own-nm", (p.shared ? "🌐 " : "🔒 ") + p.name));
+          var dl = btn("⬇️ تنزيل", "small", function(){ dl.disabled = true; setText(dl, "…");
+            downloadPkg(p, true, function(a, n){ setText(dl, a + "/" + n); }).then(function(){ setText(dl, "✔"); }, function(e){ window.alert(e.message); setText(dl, "تعذّر"); })
+              .then(function(){ setTimeout(function(){ dl.disabled = false; setText(dl, "⬇️ تنزيل"); }, 2000); }); });
+          var sh = btn(p.shared ? "إيقاف المشاركة" : "مشاركة مع الزوار", "small alt", function(){
+            req("PATCH", "/rest/v1/owner_pkgs?id=eq." + p.id, {shared:!p.shared}, true, {"Prefer":"return=minimal"}).then(function(){ sharedLoaded = false; drawPkgs(); }, function(e){ window.alert(e.message); }); });
+          var dx = btn("حذف", "small red", function(){
+            if(!window.confirm("حذف «" + p.name + "» نهائياً من المخزن؟ لا يمكن التراجع.")) return;
+            deletePkg(p).then(drawPkgs, function(e){ window.alert(e.message); }); });
+          row.appendChild(dl); row.appendChild(sh); row.appendChild(dx); pl.appendChild(row);
+        })(ps[i]);
+      }, function(e){ clearKids(pl); pl.appendChild(el("div", "meta", "تعذّر جلب الملفات: " + e.message)); });
+    }
+    drawPkgs();
+
+    /* 6) تنزيل نسخة الموقع */
+    var c6 = card("💾 تنزيل نسخة الموقع");
+    note(c6, "ينزّل نسخة كاملة من موقع المسابقة (الصفحة والأيقونات والأصوات) في ملف ZIP، تفتحها على جهازك أو ترفعها لأي استضافة.");
+    var m6 = msg(c6), r6 = el("div", "center"); c6.appendChild(r6);
+    var sb6 = btn("⬇️ تنزيل الموقع (ZIP)", "", function(){
+      sb6.disabled = true; m6("جارٍ التجميع…");
+      siteFiles().then(function(list){ return fetchAll(list, function(a, n){ m6("جارٍ التجميع… " + a + " / " + n); }); })
+        .then(function(files){ saveBlob(makeZip(files), "quiz-site-" + new Date().toISOString().slice(0,10) + ".zip"); m6("تم ✔"); }, function(e){ m6(e.message, true); })
+        .then(function(){ sb6.disabled = false; });
+    });
+    r6.appendChild(sb6);
+    r6.appendChild(btn("⬇️ الصفحة فقط (HTML)", "alt", function(){
+      fetch("index.html", {cache:"no-store"}).then(function(r){ return r.blob(); }).then(function(b){ saveBlob(b, "index.html"); }, function(e){ m6(e.message, true); });
+    }));
+
+    root.appendChild(el("div", "center", "")).appendChild(btn("رجوع للرئيسية", "alt", function(){ goHome(); }));
+  }
+  function siteFiles(){
+    var base = ["index.html", "sw.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "sounds/LICENSE.txt"];
+    return fetch("sw.js", {cache:"no-store"}).then(function(r){ return r.text(); }).then(function(t){
+      var m = t.match(/SOUND_FILES\s*=\s*(\[[\s\S]*?\]);/), snd = [];
+      try{ snd = JSON.parse(m[1]); }catch(e){}
+      var all = base.concat(snd.map(function(s){ return s.replace(/^\.\//, ""); }));
+      return all.map(function(n){ return {name:n, url:n}; });
+    });
+  }
+
+  /* ---------- بدء التشغيل ---------- */
+  function init(){
+    applySettings();
+    loadSettings();
+    countVisit().then(function(){ stats = null; showCounter(); });
+  }
+  return {open:open, init:init, checkPanel:checkPanel, makeZip:makeZip};
+})();
+
+(function(){
+  /* شاشة المدير */
+  var adm = $("screen-admin"), s = document.createElement("div");
+  s.id = "screen-owner"; s.className = "screen hidden";
+  s.innerHTML = '<h1>صفحة مدير الموقع</h1><div class="sub">صلاحيات خاصة بمالك الموقع</div><div id="ownRoot"></div>';
+  adm.parentNode.insertBefore(s, adm.nextSibling);
+  screens.push("screen-owner");
+  /* زر في لوحة المشرف */
+  var c = document.createElement("div"); c.className = "card";
+  c.innerHTML = '<h2>👤 صفحة مدير الموقع</h2><div class="meta" style="text-align:right">عداد الزوار، ورسالة للزوار، وإخفاء الأقسام، وكلمة مرور اللوحة، والملفات الخاصة، وتنزيل نسخة الموقع. تحتاج حساب المدير.</div>';
+  var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.appendChild(document.createTextNode("فتح صفحة المدير"));
+  b.onclick = function(){ OWN.open(); };
+  var w = document.createElement("div"); w.className = "center"; w.style.marginTop = "10px"; w.appendChild(b); c.appendChild(w);
+  adm.insertBefore(c, adm.children[1]);
+  /* رسالة للزوار + تحميلات مشاركة في الصفحة الرئيسية */
+  var st = $("screen-start");
+  var an = document.createElement("div"); an.id = "ownAnnounce"; an.className = "own-ann"; an.style.display = "none";
+  an.innerHTML = '<span>📢</span> <span id="ownAnnounceTx"></span>';
+  st.insertBefore(an, st.children[3] || null);
+  var sh = document.createElement("div"); sh.id = "ownShared"; sh.className = "card"; sh.style.display = "none";
+  sh.innerHTML = '<h2>📦 تحميلات</h2><div id="ownSharedList"></div>';
+  var lb = st.querySelector(".card + .card"); st.insertBefore(sh, lb ? lb.nextSibling : null);
+  /* عداد الزوار في التذييل */
+  var ft = document.querySelector(".footer");
+  if(ft){ var v = document.createElement("div"); v.id = "ftVisits"; v.className = "ft-visits"; v.style.display = "none"; ft.appendChild(v); }
+  OWN.init();
 })();
 /* [إضافة v15 - صفحة تعلّم] نهاية */
 </script>

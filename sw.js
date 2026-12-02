@@ -1,6 +1,6 @@
 /* عامل الخدمة: يحفظ ملفات التطبيق في الجهاز ليعمل بلا إنترنت بعد أول فتح.
    عند تعديل أي ملف في التطبيق غيّر رقم الإصدار هنا ليحصل الطلاب على النسخة الجديدة. */
-var VERSION = "qz-app-v22";
+var VERSION = "qz-app-v23";
 /* الأصوات البشرية (GCompris): مخزن مستقل لا يُحذف عند تغيير الإصدار،
    غيّر رقمه فقط إذا استبدلت ملفات الأصوات نفسها. */
 var SOUNDS = "qz-sounds-v1";
@@ -151,6 +151,7 @@ self.addEventListener("activate", function(e){
 self.addEventListener("fetch", function(e){
   if(e.request.method !== "GET") return;
   var url = new URL(e.request.url), same = url.origin === self.location.origin;
+  if(!same) return;   /* طلبات المواقع الأخرى (مثل Supabase) تمر مباشرة بدون تخزين */
   var isPage = e.request.mode === "navigate" || /\/$|\.html$/.test(url.pathname);
   if(isPage){
     e.respondWith(caches.open(VERSION).then(function(c){
