@@ -534,6 +534,11 @@ body.th-rose .card{border-color:rgba(251,182,206,.45)}
 input.own-code{width:150px!important;display:inline-block;font-family:monospace,Tahoma;letter-spacing:2px;text-transform:uppercase;margin:0}
 .own-code-add select{width:auto;display:inline-block;margin:0}
 input.own-code::placeholder{letter-spacing:0;text-transform:none;font-family:inherit}
+.card.acc .acc-h{cursor:pointer;display:flex;display:-webkit-flex;justify-content:space-between;-webkit-justify-content:space-between;align-items:center;-webkit-align-items:center;margin:0;user-select:none;-webkit-user-select:none}
+.card.acc .acc-ar{display:inline-block;width:34px;height:34px;line-height:34px;text-align:center;border-radius:50%;background:rgba(255,200,61,.18);color:#ffc83d;font-size:20px;transition:transform .2s}
+.card.acc .acc-b{display:none;margin-top:12px}
+.card.acc.open .acc-b{display:block}
+.card.acc.open .acc-ar{transform:rotate(180deg)}
 /* ===== [إضافة v23] صفحة مدير الموقع ===== */
 .own-top{display:flex;display:-webkit-flex;justify-content:space-between;-webkit-justify-content:space-between;align-items:center;-webkit-align-items:center;gap:8px;margin:0 0 10px;color:#d9c9ff;font-size:16px}
 .own-note{text-align:right;margin-bottom:10px}
@@ -9805,6 +9810,19 @@ var OWN = (function(){
   b.onclick = function(){ OWN.open(); };
   var w = document.createElement("div"); w.className = "center"; w.style.marginTop = "10px"; w.appendChild(b); c.appendChild(w);
   adm.insertBefore(c, adm.children[1]);
+  /* «إضافة سؤال جديد» و«استيراد أسئلة» كقوائم منسدلة (مطوية افتراضياً) */
+  var hs = adm.querySelectorAll(".card > h2");
+  for(var hi = 0; hi < hs.length; hi++) (function(h){
+    var t = h.textContent;
+    if(t.indexOf("إضافة سؤال جديد") < 0 && t.indexOf("استيراد أسئلة كثيرة") < 0) return;
+    var cd = h.parentNode, body = document.createElement("div"); body.className = "acc-b";
+    while(h.nextSibling) body.appendChild(h.nextSibling);
+    cd.appendChild(body); cd.className += " acc";
+    h.className = "acc-h"; h.setAttribute("role", "button"); h.setAttribute("tabindex", "0"); h.setAttribute("aria-expanded", "false");
+    var ar = document.createElement("span"); ar.className = "acc-ar"; ar.appendChild(document.createTextNode("▾")); h.appendChild(ar);
+    function tg(){ var open = cd.className.indexOf(" open") < 0; cd.className = open ? cd.className + " open" : cd.className.replace(" open", ""); h.setAttribute("aria-expanded", open ? "true" : "false"); try{ beep(600, 30); }catch(e){} }
+    h.onclick = tg; h.onkeydown = function(e){ e = e || window.event; if(e.keyCode === 13 || e.keyCode === 32){ tg(); if(e.preventDefault) e.preventDefault(); } };
+  })(hs[hi]);
   var dc = document.createElement("div"); dc.id = "ownDlCard"; dc.className = "card"; dc.style.display = "none";
   dc.innerHTML = '<h2>📥 تنزيل الحزم</h2><div class="meta" style="text-align:right">مثل «منصة المهارات الرقمية». التنزيل يحتاج كوداً خاصاً تحصل عليه من مدير الموقع.</div><div id="ownDlList"></div>';
   adm.insertBefore(dc, c.nextSibling);
