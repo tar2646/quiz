@@ -539,6 +539,21 @@ input.own-code::placeholder{letter-spacing:0;text-transform:none;font-family:inh
 .card.acc .acc-b{display:none;margin-top:12px}
 .card.acc.open .acc-b{display:block}
 .card.acc.open .acc-ar{transform:rotate(180deg)}
+/* ===== [إضافة v30] الساعة والعد التنازلي ===== */
+.qzclock{display:flex;display:-webkit-flex;flex-direction:column;-webkit-flex-direction:column;align-items:center;-webkit-align-items:center;padding:4px 16px 5px;border-radius:18px;
+  background:linear-gradient(180deg,rgba(255,200,61,.18),rgba(255,200,61,.06));border:2px solid rgba(255,200,61,.55);box-shadow:0 3px 0 rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.15);min-width:150px}
+.qc-time{font-size:24px;font-weight:bold;color:#ffc83d;direction:ltr;line-height:1.15;letter-spacing:1px;text-shadow:0 2px 0 rgba(0,0,0,.3);font-variant-numeric:tabular-nums}
+.qc-time small{font-size:14px;color:#fff3c4;letter-spacing:0}
+.qc-date{font-size:12.5px;color:#e8e0ff;line-height:1.3}
+.qc-cd{margin-top:3px;font-size:13px;color:#fff;background:rgba(0,0,0,.25);border-radius:10px;padding:2px 10px;white-space:nowrap}
+.qc-cd b{color:#8dffb8;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.qc-cd.soon b{color:#ff9b8f;animation:lrGlow 1s infinite;-webkit-animation:lrGlow 1s infinite}
+.qc-cd.live b{color:#ffc83d}
+@media (max-width:600px){
+  #topBar{flex-wrap:wrap;-webkit-flex-wrap:wrap}
+  #topBar .qzclock{-webkit-order:3;order:3;flex-basis:100%;-webkit-flex-basis:100%;margin-top:6px;padding:3px 10px}
+  .qc-time{font-size:21px}
+}
 /* ===== [إضافة v23] صفحة مدير الموقع ===== */
 .own-top{display:flex;display:-webkit-flex;justify-content:space-between;-webkit-justify-content:space-between;align-items:center;-webkit-align-items:center;gap:8px;margin:0 0 10px;color:#d9c9ff;font-size:16px}
 .own-note{text-align:right;margin-bottom:10px}
@@ -9304,6 +9319,8 @@ var OWN = (function(){
     loadShared();
     showTop();
     drawAdminDl();
+    window.QZ_CD = setting("countdown", null);
+    if(window.QZ_TICK) window.QZ_TICK();
   }
 
   /* ---------- «الأكثر زيارة» ---------- */
@@ -9660,6 +9677,30 @@ var OWN = (function(){
     r2.appendChild(btn("نشر الرسالة", "", function(){ if(!ta.value.trim()){ m2("اكتب الرسالة أولاً", true); return; } putSetting("announce", {on:true, text:ta.value.trim()}).then(function(){ m2("نُشرت الرسالة ✔"); }, function(e){ m2(e.message, true); }); }));
     r2.appendChild(btn("إخفاء الرسالة", "alt", function(){ putSetting("announce", {on:false, text:ta.value.trim()}).then(function(){ m2("أُخفيت الرسالة ✔"); }, function(e){ m2(e.message, true); }); }));
 
+    /* 2-ب) العد التنازلي */
+    var cc = card("⏳ العد التنازلي");
+    note(cc, "يظهر بجانب الساعة في أعلى الموقع لكل الزوار، مثل: «متبقٍ على مسابقة الأسبوع». الوقت بتوقيت السعودية.");
+    var cdv = setting("countdown", null) || {};
+    cc.appendChild(el("label", null, "عنوان العد"));
+    var cl = document.createElement("input"); cl.type = "text"; cl.maxLength = 40; cl.placeholder = "مثال: مسابقة الأسبوع"; cl.value = cdv.label || ""; cc.appendChild(cl);
+    cc.appendChild(el("label", null, "الموعد (بتوقيت السعودية)"));
+    var cw = document.createElement("input"); cw.type = "datetime-local"; cw.dir = "ltr"; cc.appendChild(cw);
+    if(cdv.at){ var dd = new Date(new Date(cdv.at).getTime() + 3 * 3600000); cw.value = dd.toISOString().slice(0, 16); }
+    var pr = el("div", "own-code-add"); cc.appendChild(pr);
+    [["بعد ساعة", 1], ["غداً", 24], ["بعد أسبوع", 168]].forEach(function(q){
+      pr.appendChild(btn(q[0], "small alt", function(){ var d = new Date(Date.now() + q[1] * 3600000 + 3 * 3600000); d.setUTCSeconds(0, 0); cw.value = d.toISOString().slice(0, 16); }));
+    });
+    var mc = msg(cc), rc = el("div", "center"); cc.appendChild(rc);
+    rc.appendChild(btn("نشر العد التنازلي", "", function(){
+      if(!cl.value.trim() || !cw.value){ mc("اكتب العنوان واختر الموعد", true); return; }
+      var at = new Date(cw.value + ":00+03:00");
+      if(isNaN(at.getTime()) || at.getTime() <= Date.now()){ mc("اختر موعداً في المستقبل", true); return; }
+      putSetting("countdown", {on:true, label:cl.value.trim(), at:at.toISOString()}).then(function(){ mc("نُشر العد التنازلي ✔"); }, function(e){ mc(e.message, true); });
+    }));
+    rc.appendChild(btn("إيقاف العد", "alt", function(){
+      putSetting("countdown", {on:false, label:cl.value.trim(), at:cdv.at || null}).then(function(){ mc("أُوقف العد التنازلي ✔"); }, function(e){ mc(e.message, true); });
+    }));
+
     /* 3) أقسام الموقع */
     var c3 = card("🧩 أقسام الموقع");
     note(c3, "إخفاء قسم مؤقتاً عن جميع الزوار (مثلاً وقت الاختبارات أو أثناء التطوير).");
@@ -9857,6 +9898,51 @@ var OWN = (function(){
   var ft = document.querySelector(".footer");
   if(ft){ var v = document.createElement("div"); v.id = "ftVisits"; v.className = "ft-visits"; v.style.display = "none"; ft.appendChild(v); }
   OWN.init();
+})();
+
+/* ---------- [إضافة v30] ساعة السعودية + عد تنازلي في أعلى الوسط ---------- */
+(function(){
+  var bar = $("topBar"); if(!bar) return;
+  var box = document.createElement("div"); box.id = "qzClock"; box.className = "qzclock";
+  box.innerHTML = '<div class="qc-time"><span id="qcT"></span><small id="qcAp"></small></div><div class="qc-date" id="qcD"></div>' +
+                  '<div class="qc-cd" id="qcCd" style="display:none"><span id="qcCdL"></span><b id="qcCdV"></b></div>';
+  bar.insertBefore(box, bar.children[1] || null);
+  var fT = null, fD = null, fG = null;
+  try{
+    fT = new Intl.DateTimeFormat("ar-SA-u-nu-latn", {timeZone:"Asia/Riyadh", hour:"numeric", minute:"2-digit", second:"2-digit", hour12:true});
+    fD = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura", {timeZone:"Asia/Riyadh", weekday:"long", day:"numeric", month:"long"});
+    fG = new Intl.DateTimeFormat("ar-SA-u-ca-gregory", {timeZone:"Asia/Riyadh", day:"numeric", month:"long"});
+  }catch(e){}
+  function two(n){ return (n < 10 ? "0" : "") + n; }
+  function tick(){
+    var now = new Date(), t, ap = "";
+    if(fT && fT.formatToParts){
+      var ps = fT.formatToParts(now), h = "", m = "", s2 = "";
+      for(var i = 0; i < ps.length; i++){ if(ps[i].type === "hour") h = ps[i].value; else if(ps[i].type === "minute") m = ps[i].value; else if(ps[i].type === "second") s2 = ps[i].value; else if(ps[i].type === "dayPeriod") ap = ps[i].value; }
+      t = h + ":" + m + ":" + s2;
+    }else{
+      var r = new Date(now.getTime() + (now.getTimezoneOffset() + 180) * 60000), hh = r.getHours();
+      ap = hh < 12 ? "ص" : "م"; hh = hh % 12 || 12; t = hh + ":" + two(r.getMinutes()) + ":" + two(r.getSeconds());
+    }
+    setText("qcT", t); setText("qcAp", " " + ap);
+    if(fD){ try{ setText("qcD", fD.format(now).replace(/\s*هـ$/, "") + (fG ? "  ·  " + fG.format(now) : "")); }catch(e){} }
+    /* العد التنازلي (يضبطه مدير الموقع) */
+    var cd = window.QZ_CD, el = $("qcCd");
+    if(cd && cd.on && cd.at){
+      var left = new Date(cd.at).getTime() - now.getTime();
+      if(left > 0){
+        var sec = Math.floor(left / 1000), d = Math.floor(sec / 86400), hh2 = Math.floor(sec % 86400 / 3600), mm = Math.floor(sec % 3600 / 60), ss = sec % 60;
+        setText("qcCdL", "⏳ " + cd.label + ": " + (d ? d + (d === 1 ? " يوم و " : d === 2 ? " يومان و " : d <= 10 ? " أيام و " : " يوماً و ") : ""));
+        setText("qcCdV", two(hh2) + ":" + two(mm) + ":" + two(ss));
+        el.className = "qc-cd" + (left < 3600000 ? " soon" : ""); el.style.display = "";
+      }else if(left > -6 * 3600000){
+        setText("qcCdL", "🎉 " + cd.label + ": "); setText("qcCdV", "بدأ الآن!"); el.className = "qc-cd live"; el.style.display = "";
+      }else el.style.display = "none";
+    }else el.style.display = "none";
+  }
+  window.QZ_TICK = tick;
+  tick();
+  setTimeout(function(){ tick(); setInterval(tick, 1000); }, 1000 - (Date.now() % 1000));
 })();
 /* [إضافة v15 - صفحة تعلّم] نهاية */
 </script>
