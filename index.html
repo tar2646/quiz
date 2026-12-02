@@ -513,6 +513,12 @@ body.th-rose .card{border-color:rgba(251,182,206,.45)}
 .lr-pal .lr-swc{width:58px;height:58px}.lr-pal .lr-swt{font-size:15px}.lr-pal{gap:8px}
 @media (max-width:600px){ .lr-swc{width:70px;height:70px}.lr-blob{width:150px;height:150px}.lr-thing{font-size:90px}.lr-mix .lr-swc{width:52px;height:52px}.lr-pal .lr-swc{width:48px;height:48px} }
 
+.own-top-grid{display:flex;display:-webkit-flex;flex-wrap:wrap;-webkit-flex-wrap:wrap;gap:12px}
+.own-top-s{flex:1 1 230px;background:rgba(255,255,255,.07);border-radius:14px;padding:10px 12px}
+.own-top-s h3{margin:0 0 6px;font-size:17px;color:#ffc83d}
+.own-top-l{margin:0;padding:0 22px 0 0;font-size:16px}
+.own-top-l li{display:flex;display:-webkit-flex;justify-content:space-between;-webkit-justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dotted rgba(255,255,255,.15)}
+.own-top-l li b{color:#ffc83d;font-size:14px}
 /* ===== [إضافة v23] صفحة مدير الموقع ===== */
 .own-top{display:flex;display:-webkit-flex;justify-content:space-between;-webkit-justify-content:space-between;align-items:center;-webkit-align-items:center;gap:8px;margin:0 0 10px;color:#d9c9ff;font-size:16px}
 .own-note{text-align:right;margin-bottom:10px}
@@ -9247,6 +9253,40 @@ var OWN = (function(){
     if(box){ var on = an && an.on && an.text; box.style.display = on ? "" : "none"; if(on) setText("ownAnnounceTx", an.text); }
     showCounter();
     loadShared();
+    showTop();
+  }
+
+  /* ---------- «الأكثر زيارة» ---------- */
+  var TOPK = [["page", "📄 الصفحات الأكثر دخولاً", "top_page"], ["game", "🎮 الألعاب الأكثر لعباً", "top_game"],
+              ["cat", "🏆 مجالات المسابقة الأكثر اختياراً", "top_cat"], ["learn", "🎓 دروس «تعلّم» الأكثر زيارة", "top_learn"]];
+  var tops = null;
+  function getTop(lim){ return rpc("top_hits", {p_site:SITE, p_limit:lim || 5}); }
+  function hit(kind, name){
+    if(!name) return;
+    var k = "qz_hit_" + kind + "_" + name;
+    try{ if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); }catch(e){}
+    rpc("count_hit", {p_site:SITE, p_kind:kind, p_name:String(name).slice(0, 80)})["catch"](function(){});
+  }
+  function topList(items, n){
+    var ol = el("ol", "own-top-l");
+    for(var i = 0; i < Math.min(n, (items || []).length); i++){
+      var li = el("li"); li.appendChild(el("span", null, items[i].name)); li.appendChild(el("b", null, fmt(items[i].n))); ol.appendChild(li);
+    }
+    return ol;
+  }
+  function showTop(){
+    var box = $("ownTop"); if(!box) return;
+    var want = TOPK.filter(function(t){ return !!setting(t[2], false); });
+    if(!want.length){ box.style.display = "none"; return; }
+    var paint = function(){
+      var body = $("ownTopBody"); clearKids(body); var any = false;
+      for(var i = 0; i < want.length; i++){
+        var it = tops && tops[want[i][0]]; if(!it || !it.length) continue; any = true;
+        var sec = el("div", "own-top-s"); sec.appendChild(el("h3", null, want[i][1])); sec.appendChild(topList(it, 3)); body.appendChild(sec);
+      }
+      box.style.display = any ? "" : "none";
+    };
+    if(tops) paint(); else getTop(5).then(function(t){ tops = t || {}; paint(); })["catch"](function(){ box.style.display = "none"; });
   }
 
   /* ---------- عداد الزوار ---------- */
@@ -9435,6 +9475,29 @@ var OWN = (function(){
     }, function(e){ setText(st, "تعذّر جلب الأرقام: " + e.message); });
     toggle(c1, "إظهار عداد الزوار أسفل الصفحة لجميع الزوار", "show_counter");
 
+    /* 1-ب) الأكثر زيارة */
+    var c1b = card("🔥 الأكثر زيارة");
+    note(c1b, "ما يختاره الزوار أكثر من غيره. فعّل ما تريد إظهاره للزوار في قسم «🔥 الأكثر زيارة» بالصفحة الرئيسية (تظهر لهم أعلى 3 فقط).");
+    var tb = el("div", "own-top-grid", "جارٍ التحميل…"); c1b.appendChild(tb);
+    function drawTop(){
+      getTop(10).then(function(t){
+        t = t || {}; tops = null; clearKids(tb);
+        for(var i = 0; i < TOPK.length; i++) (function(K){
+          var sec = el("div", "own-top-s"); sec.appendChild(el("h3", null, K[1]));
+          if(t[K[0]] && t[K[0]].length) sec.appendChild(topList(t[K[0]], 10)); else sec.appendChild(el("div", "meta", "لا توجد بيانات بعد"));
+          toggle(sec, "إظهار للزوار", K[2], function(){ tops = null; showTop(); });
+          tb.appendChild(sec);
+        })(TOPK[i]);
+      }, function(e){ setText(tb, "تعذّر جلب البيانات: " + e.message); });
+    }
+    drawTop();
+    var r1b = el("div", "center"); c1b.appendChild(r1b);
+    r1b.appendChild(btn("تحديث", "small alt", drawTop));
+    r1b.appendChild(btn("تصفير الإحصاءات", "small red", function(){
+      if(!window.confirm("تصفير كل إحصاءات «الأكثر زيارة»؟ لا يمكن التراجع.")) return;
+      rpc("reset_hits", {p_site:SITE}, true).then(drawTop, function(e){ window.alert(e.message); });
+    }));
+
     /* 2) رسالة للزوار */
     var c2 = card("📢 رسالة للزوار");
     note(c2, "تظهر في أعلى الصفحة الرئيسية لكل الزوار، مثل: إعلان مسابقة، أو تهنئة، أو تنبيه.");
@@ -9538,7 +9601,7 @@ var OWN = (function(){
     loadSettings();
     countVisit().then(function(){ stats = null; showCounter(); });
   }
-  return {open:open, init:init, checkPanel:checkPanel, makeZip:makeZip};
+  return {open:open, init:init, checkPanel:checkPanel, makeZip:makeZip, hit:hit};
 })();
 
 (function(){
@@ -9563,6 +9626,25 @@ var OWN = (function(){
   var sh = document.createElement("div"); sh.id = "ownShared"; sh.className = "card"; sh.style.display = "none";
   sh.innerHTML = '<h2>📦 تحميلات</h2><div id="ownSharedList"></div>';
   var lb = st.querySelector(".card + .card"); st.insertBefore(sh, lb ? lb.nextSibling : null);
+  /* «الأكثر زيارة» للزوار */
+  var tp = document.createElement("div"); tp.id = "ownTop"; tp.className = "card"; tp.style.display = "none";
+  tp.innerHTML = '<h2>🔥 الأكثر زيارة</h2><div id="ownTopBody" class="own-top-grid"></div>';
+  st.insertBefore(tp, sh.nextSibling);
+  /* تسجيل ما يختاره الزائر (مرة واحدة لكل عنصر في الجلسة، بلا بيانات شخصية) */
+  var PAGES = {"screen-start":"تحدي الثقافة", "screen-games":"الألعاب", "screen-learn":"تعلّم"};
+  var _sh = show;
+  show = function(id){
+    _sh(id);
+    if(PAGES[id]) OWN.hit("page", PAGES[id]);
+    if(id === "screen-game") OWN.hit("cat", (state && state.cat) || "الكل");
+    if(id === "screen-play") setTimeout(function(){ var t = $("playTitle"); if(t && t.textContent) OWN.hit("game", t.textContent); }, 0);
+  };
+  var lr = $("lrRoot");
+  if(lr) lr.addEventListener("click", function(e){
+    var n = e.target; while(n && n !== lr && !(n.className && String(n.className).indexOf("lr-track") >= 0)) n = n.parentNode;
+    if(n && n !== lr){ var nm = n.querySelector(".lr-tname"); if(nm) OWN.hit("learn", nm.textContent); }
+  }, true);
+  OWN.hit("page", "تحدي الثقافة");
   /* عداد الزوار في التذييل */
   var ft = document.querySelector(".footer");
   if(ft){ var v = document.createElement("div"); v.id = "ftVisits"; v.className = "ft-visits"; v.style.display = "none"; ft.appendChild(v); }
