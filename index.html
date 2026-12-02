@@ -994,8 +994,10 @@ function beep(freq, dur, type){
     var o = audioCtx.createOscillator(), g = audioCtx.createGain();
     o.type = type || "sine"; o.frequency.value = freq; g.gain.value = 0.08;
     o.connect(g); g.connect(audioCtx.destination);
-    o.start(0);
-    setTimeout(function(){ try{ o.stop(0); }catch(e){} }, dur);
+    /* الإيقاف بساعة الصوت نفسها: لا يتأخر حتى لو ظهرت نافذة (كلمة المرور أو تنبيه) تجمّد الصفحة */
+    var t0 = audioCtx.currentTime, t1 = t0 + Math.max(0.02, (dur || 100) / 1000);
+    g.gain.setValueAtTime(0.08, t0); g.gain.linearRampToValueAtTime(0.0001, t1);
+    o.start(t0); o.stop(t1 + 0.01);
   }catch(e){}
 }
 
@@ -9187,7 +9189,7 @@ function openLearn(){ LRN.home(); show("screen-learn"); }
   /* زر لوحة المشرف ⚙️ بجانب زر الرئيسية */
   var rg = document.createElement("div"); rg.className = "tright";
   var ab = document.createElement("button"); ab.type = "button"; ab.id = "btnAdmin"; ab.className = "thome tadmin";
-  ab.onclick = function(){ try{ beep(520, 40); }catch(e){} openAdmin(); }; ab.title = "لوحة المشرف"; ab.setAttribute("aria-label", "لوحة المشرف"); ab.appendChild(document.createTextNode("⚙️"));
+  ab.onclick = function(){ try{ beep(520, 40); }catch(e){} setTimeout(openAdmin, 60); }; ab.title = "لوحة المشرف"; ab.setAttribute("aria-label", "لوحة المشرف"); ab.appendChild(document.createTextNode("⚙️"));
   rg.appendChild(hb); rg.appendChild(ab);
   bar.appendChild(rg); bar.appendChild(tb);
   w.insertBefore(bar, w.firstChild);
