@@ -523,6 +523,15 @@ body.th-rose .card{border-color:rgba(251,182,206,.45)}
 .own-save.on{border-color:#ffc83d;box-shadow:0 0 0 3px rgba(255,200,61,.25)}
 .own-save-i{font-size:16px;font-weight:bold}.own-save-m{flex-basis:100%;font-size:15px;text-align:right}
 .own-tgst{font-size:13px;font-weight:bold}.own-tgst.wait{color:#ffc83d}.own-tgst.ok{color:#8dffb8}
+.own-codes{flex-basis:100%;background:rgba(0,0,0,.18);border-radius:12px;padding:8px 10px;margin-top:4px}
+.own-codes:empty{display:none}
+.own-codes-t{font-size:15px;font-weight:bold;color:#ffc83d;margin-bottom:4px;text-align:right}
+.own-code-r{display:flex;display:-webkit-flex;flex-wrap:wrap;-webkit-flex-wrap:wrap;align-items:center;-webkit-align-items:center;gap:8px;padding:4px 0}
+.own-code-v{font-family:monospace,Tahoma;font-size:19px;letter-spacing:2px;color:#fff;direction:ltr}
+.own-code-add{display:flex;display:-webkit-flex;flex-wrap:wrap;-webkit-flex-wrap:wrap;gap:6px;align-items:center;-webkit-align-items:center;margin-top:6px}
+input.own-code{width:150px!important;display:inline-block;font-family:monospace,Tahoma;letter-spacing:2px;text-transform:uppercase;margin:0}
+.own-code-add select{width:auto;display:inline-block;margin:0}
+input.own-code::placeholder{letter-spacing:0;text-transform:none;font-family:inherit}
 /* ===== [إضافة v23] صفحة مدير الموقع ===== */
 .own-top{display:flex;display:-webkit-flex;justify-content:space-between;-webkit-justify-content:space-between;align-items:center;-webkit-align-items:center;gap:8px;margin:0 0 10px;color:#d9c9ff;font-size:16px}
 .own-note{text-align:right;margin-bottom:10px}
@@ -1400,6 +1409,7 @@ function openAdmin(){
     if(!ok){ window.alert("كلمة المرور غير صحيحة"); return; }
     refreshAdmin();
     show("screen-admin");
+    OWN.refreshAdminDl();
   });
 }
 
@@ -9282,6 +9292,7 @@ var OWN = (function(){
     showCounter();
     loadShared();
     showTop();
+    drawAdminDl();
   }
 
   /* ---------- «الأكثر زيارة» ---------- */
@@ -9417,10 +9428,72 @@ var OWN = (function(){
       ["catch"](function(e){ req("DELETE", "/rest/v1/owner_pkgs?id=eq." + pid, undefined, true)["catch"](function(){}); throw e; });
   }
   function deletePkg(p){
-    return pkgFiles(p.id, true).then(function(fs){
+    return getDrop(p.id).then(function(d){ return d ? disableDrop(p, d) : null; }).then(function(){ return pkgFiles(p.id, true); }).then(function(fs){
       var keys = (fs || []).map(function(f){ return p.id + "/" + f.id; });
       return keys.length ? req("DELETE", "/storage/v1/object/" + BUCKET, {prefixes:keys}, true) : null;
     }).then(function(){ return req("DELETE", "/rest/v1/owner_pkgs?id=eq." + p.id, undefined, true); });
+  }
+
+  /* ---------- إتاحة حزمة للمشرفين بكود (مخزن owner-drop) ---------- */
+  var DROP = "owner-drop";
+  function secret(){ var a = new Uint8Array(20), s = "", i; (window.crypto || window.msCrypto).getRandomValues(a); for(i = 0; i < a.length; i++) s += ("0" + a[i].toString(16)).slice(-2); return s; }
+  function getDrop(pid){ return req("GET", "/rest/v1/pkg_drops?pkg=eq." + pid + "&select=dkey", undefined, true).then(function(r){ return r && r[0] ? r[0].dkey : null; }); }
+  function enableDrop(p, onProg){
+    var k = secret(), i = 0, fs = [];
+    return pkgFiles(p.id, true).then(function(list){
+      fs = list || []; if(!fs.length) throw new Error("الحزمة فارغة");
+      function next(){
+        if(i >= fs.length) return Promise.resolve();
+        var f = fs[i++], src = p.id + "/" + f.id, dst = k + "/" + f.id;
+        return req("POST", "/storage/v1/object/copy", {bucketId:BUCKET, sourceKey:src, destinationBucket:DROP, destinationKey:dst}, true)
+          ["catch"](function(){   /* إن لم يدعم الخادم النسخ المباشر: تنزيل ثم رفع */
+            return req("POST", "/storage/v1/object/sign/" + BUCKET + "/" + src, {expiresIn:600}, true).then(function(sg){
+              return fetch(SB + "/storage/v1" + sg.signedURL).then(function(r){ return r.blob(); });
+            }).then(function(b){ return req("POST", "/storage/v1/object/" + DROP + "/" + dst, b, true, {"Content-Type":"application/octet-stream", "x-upsert":"true"}); });
+          }).then(function(){ if(onProg) onProg(i, fs.length); return next(); });
+      }
+      return next();
+    }).then(function(){ return req("POST", "/rest/v1/pkg_drops", {pkg:p.id, dkey:k}, true, {"Prefer":"resolution=merge-duplicates,return=minimal"}); });
+  }
+  function disableDrop(p, k){
+    return pkgFiles(p.id, true).then(function(fs){
+      var keys = (fs || []).map(function(f){ return k + "/" + f.id; });
+      return req("DELETE", "/rest/v1/pkg_drops?pkg=eq." + p.id, undefined, true).then(function(){
+        return keys.length ? req("DELETE", "/storage/v1/object/" + DROP, {prefixes:keys}, true) : null;
+      });
+    });
+  }
+  function codeGen(){ var A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", a = new Uint8Array(8), s = "", i; (window.crypto || window.msCrypto).getRandomValues(a); for(i = 0; i < 8; i++) s += A.charAt(a[i] % A.length); return s; }
+  /* تنزيل المشرف بالكود */
+  function redeem(pkg, code, onProg){
+    return rpc("redeem_dl", {p_pkg:pkg.id, p_code:code}).then(function(r){
+      if(!r || !r.key) throw new Error("الكود غير صحيح أو انتهت صلاحيته");
+      var list = (r.files || []).map(function(f){ return {name:f.path, url:SB + "/storage/v1/object/public/" + DROP + "/" + r.key + "/" + f.id}; });
+      return fetchAll(list, onProg);
+    }).then(function(files){ saveBlob(makeZip(files), pkg.name + ".zip"); });
+  }
+  function drawAdminDl(){
+    var cd = $("ownDlCard"); if(!cd) return;
+    var on = !!setting("show_dl_admin", false); cd.style.display = on ? "" : "none";
+    if(!on) return;
+    var lst = $("ownDlList"); clearKids(lst); lst.appendChild(el("div", "meta", "جارٍ التحميل…"));
+    rpc("list_dl_pkgs", {p_site:SITE}).then(function(ps){
+      clearKids(lst);
+      if(!ps || !ps.length){ lst.appendChild(el("div", "meta", "لا توجد حزم متاحة حالياً.")); return; }
+      for(var i = 0; i < ps.length; i++) (function(p){
+        var row = el("div", "own-row"), inp = document.createElement("input"), m = el("div", "own-save-m");
+        row.appendChild(el("span", "own-nm", "📦 " + p.name));
+        inp.type = "text"; inp.placeholder = "الكود"; inp.maxLength = 20; inp.className = "own-code"; inp.autocomplete = "off"; inp.dir = "ltr";
+        var b = btn("⬇️ تنزيل", "small", function(){
+          if(!inp.value.trim()){ m.style.color = "#ff9b8f"; setText(m, "اكتب الكود الذي أعطاك إياه مدير الموقع"); return; }
+          b.disabled = true; m.style.color = "#fff"; setText(m, "جارٍ التحقق…");
+          redeem(p, inp.value, function(a, n){ setText(m, "جارٍ التنزيل… " + a + " / " + n); })
+            .then(function(){ inp.value = ""; m.style.color = "#8dffb8"; setText(m, "تم التنزيل ✔"); }, function(e){ m.style.color = "#ff9b8f"; setText(m, why(e)); })
+            .then(function(){ b.disabled = false; });
+        });
+        row.appendChild(inp); row.appendChild(b); row.appendChild(m); lst.appendChild(row);
+      })(ps[i]);
+    }, function(e){ clearKids(lst); lst.appendChild(el("div", "meta", "تعذّر جلب الحزم: " + why(e))); });
   }
 
   /* ---------- قسم التحميلات للزوار (يظهر فقط إن شارك المدير حزمة) ---------- */
@@ -9595,6 +9668,7 @@ var OWN = (function(){
     /* 5) الملفات الخاصة */
     var c5 = card("📦 ملفاتي الخاصة");
     note(c5, "ارفع مجلداً كاملاً (مثل «منصة المهارات الرقمية») ليُحفظ في مخزن خاص. لا يراه الزوار إلا إذا فعّلت «مشاركة مع الزوار». الحد الأقصى للملف الواحد 50 ميغابايت تقريباً.");
+    toggle(c5, "إظهار قسم «📥 تنزيل الحزم» في لوحة المشرف (التنزيل بكود فقط)", "show_dl_admin");
     c5.appendChild(el("label", null, "اسم الحزمة"));
     var pn = document.createElement("input"); pn.type = "text"; pn.maxLength = 80; pn.placeholder = "مثال: منصة المهارات الرقمية"; c5.appendChild(pn);
     var fd = document.createElement("input"); fd.type = "file"; fd.multiple = true; fd.setAttribute("webkitdirectory", ""); fd.style.display = "none";
@@ -9631,11 +9705,49 @@ var OWN = (function(){
           var dx = btn("حذف", "small red", function(){
             if(!window.confirm("حذف «" + p.name + "» نهائياً من المخزن؟ لا يمكن التراجع.")) return;
             deletePkg(p).then(drawPkgs, function(e){ window.alert(e.message); }); });
-          row.appendChild(dl); row.appendChild(sh); row.appendChild(dx); pl.appendChild(row);
+          var dr = btn("…", "small alt"), codesBox = el("div", "own-codes"); dr.disabled = true;
+          getDrop(p.id).then(function(k){
+            dr.disabled = false; setText(dr, k ? "🔑 للمشرفين: مفعّل" : "🔑 إتاحة للمشرفين بكود");
+            dr.onclick = function(){
+              dr.disabled = true;
+              if(k){ if(!window.confirm("إيقاف إتاحة «" + p.name + "» للمشرفين؟ ستتوقف كل أكوادها.")){ dr.disabled = false; return; }
+                disableDrop(p, k).then(drawPkgs, function(e){ window.alert(why(e)); dr.disabled = false; }); }
+              else { setText(dr, "جارٍ التجهيز…");
+                enableDrop(p, function(a, n){ setText(dr, a + " / " + n); }).then(drawPkgs, function(e){ window.alert(why(e)); drawPkgs(); }); }
+            };
+            if(k) drawCodes(p, codesBox);
+          }, function(e){ setText(dr, "🔑 غير متاح"); dr.title = why(e); });
+          row.appendChild(dl); row.appendChild(sh); row.appendChild(dr); row.appendChild(dx); row.appendChild(codesBox); pl.appendChild(row);
         })(ps[i]);
       }, function(e){ clearKids(pl); pl.appendChild(el("div", "meta", "تعذّر جلب الملفات: " + e.message)); });
     }
     drawPkgs();
+    function drawCodes(p, box){
+      clearKids(box);
+      box.appendChild(el("div", "own-codes-t", "أكواد تنزيل «" + p.name + "» للمشرفين:"));
+      var lst = el("div"); box.appendChild(lst);
+      req("GET", "/rest/v1/dl_codes?pkg=eq." + p.id + "&select=id,code,uses_left,used&order=created_at", undefined, true).then(function(cs){
+        if(!cs || !cs.length) lst.appendChild(el("div", "meta", "لا توجد أكواد بعد. أنشئ كوداً وأعطه للمشرف."));
+        for(var i = 0; i < (cs || []).length; i++) (function(c){
+          var r = el("div", "own-code-r");
+          r.appendChild(el("b", "own-code-v", c.code));
+          r.appendChild(el("span", "meta", (c.uses_left === null ? "غير محدود" : ("متبقٍ " + c.uses_left)) + " · استُخدم " + c.used));
+          r.appendChild(btn("نسخ", "small alt", function(){ try{ navigator.clipboard.writeText(c.code); }catch(e){} }));
+          r.appendChild(btn("حذف", "small red", function(){ req("DELETE", "/rest/v1/dl_codes?id=eq." + c.id, undefined, true).then(function(){ drawCodes(p, box); }, function(e){ window.alert(why(e)); }); }));
+          lst.appendChild(r);
+        })(cs[i]);
+      }, function(e){ lst.appendChild(el("div", "meta", "تعذّر جلب الأكواد: " + why(e))); });
+      var add = el("div", "own-code-add"), ci = document.createElement("input"), ui = document.createElement("select");
+      ci.type = "text"; ci.maxLength = 20; ci.dir = "ltr"; ci.className = "own-code"; ci.value = codeGen();
+      [["1", "مرة واحدة"], ["3", "3 مرات"], ["10", "10 مرات"], ["", "غير محدود"]].forEach(function(o){ var op = document.createElement("option"); op.value = o[0]; op.text = o[1]; ui.appendChild(op); });
+      add.appendChild(ci); add.appendChild(ui);
+      add.appendChild(btn("➕ إضافة كود", "small", function(){
+        var code = ci.value.trim().toUpperCase(); if(code.length < 4){ window.alert("الكود قصير (4 أحرف على الأقل)"); return; }
+        req("POST", "/rest/v1/dl_codes", {pkg:p.id, code:code, uses_left:ui.value === "" ? null : parseInt(ui.value, 10)}, true, {"Prefer":"return=minimal"})
+          .then(function(){ drawCodes(p, box); }, function(e){ window.alert(/duplicate|23505/.test(e.message) ? "هذا الكود موجود مسبقاً" : why(e)); });
+      }));
+      box.appendChild(add);
+    }
 
     /* 6) تنزيل نسخة الموقع */
     var c6 = card("💾 تنزيل نسخة الموقع");
@@ -9670,7 +9782,7 @@ var OWN = (function(){
     loadSettings();
     countVisit().then(function(){ stats = null; showCounter(); });
   }
-  return {open:open, init:init, checkPanel:checkPanel, makeZip:makeZip, hit:hit};
+  return {open:open, init:init, checkPanel:checkPanel, makeZip:makeZip, hit:hit, refreshAdminDl:function(){ loadSettings(); drawAdminDl(); }};
 })();
 
 (function(){
@@ -9687,6 +9799,9 @@ var OWN = (function(){
   b.onclick = function(){ OWN.open(); };
   var w = document.createElement("div"); w.className = "center"; w.style.marginTop = "10px"; w.appendChild(b); c.appendChild(w);
   adm.insertBefore(c, adm.children[1]);
+  var dc = document.createElement("div"); dc.id = "ownDlCard"; dc.className = "card"; dc.style.display = "none";
+  dc.innerHTML = '<h2>📥 تنزيل الحزم</h2><div class="meta" style="text-align:right">مثل «منصة المهارات الرقمية». التنزيل يحتاج كوداً خاصاً تحصل عليه من مدير الموقع.</div><div id="ownDlList"></div>';
+  adm.insertBefore(dc, c.nextSibling);
   /* رسالة للزوار + تحميلات مشاركة في الصفحة الرئيسية */
   var st = $("screen-start");
   var an = document.createElement("div"); an.id = "ownAnnounce"; an.className = "own-ann"; an.style.display = "none";
