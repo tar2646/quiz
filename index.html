@@ -163,6 +163,13 @@ label{display:block;margin:10px 0 4px;font-size:18px}
 .gico{display:block;margin:0 auto 4px;height:56px}
 .gtag{display:inline-block;font-size:13px;border-radius:10px;padding:1px 12px;margin-top:8px;background:rgba(255,200,61,.25);color:#ffe08a}
 .pick.gpick.sel .gtag,.pick.gpick:hover .gtag{color:#fff}
+/* [v35] بطاقات ألعاب بأبعاد موحدة */
+.pick.gpick{display:inline-flex;display:-webkit-inline-flex;flex-direction:column;-webkit-flex-direction:column;align-items:center;-webkit-align-items:center;justify-content:flex-start;-webkit-justify-content:flex-start;height:172px;padding:12px 8px 10px;overflow:hidden;vertical-align:top}
+.pick.gpick .gico{display:flex;display:-webkit-flex;align-items:center;-webkit-align-items:center;justify-content:center;-webkit-justify-content:center;flex:none;width:66px;height:66px;margin:0 auto 8px;border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 4px 10px rgba(0,0,0,.2)}
+.pick.gpick .gico svg{width:48px;height:48px;display:block}
+@media (max-width:560px){.pick.gpick{width:47%;margin:1.5%;height:196px}.pick.gpick .pname{font-size:18px}.pick.gpick .pdesc{-webkit-line-clamp:3;max-height:4.05em}}
+.pick.gpick .pname{font-size:20px;line-height:1.3;width:100%;max-height:2.6em;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;flex:none}
+.pick.gpick .pdesc{font-size:13px;line-height:1.35;margin-top:4px;width:100%;max-height:2.7em;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 .playwrap{max-width:900px;margin:0 auto}
 .playbar{display:flex;display:-webkit-flex;justify-content:space-between;-webkit-justify-content:space-between;align-items:center;-webkit-align-items:center;flex-wrap:wrap;-webkit-flex-wrap:wrap;margin-bottom:8px}
 .ptitle{font-size:28px;font-weight:bold;color:#ffc83d}
@@ -7000,7 +7007,7 @@ function sortStart(o){
   G.finishFn = function(){ endGame(score, "أنهيت " + solvedN + " مراحل ووصلت إلى المرحلة " + level); };
   build(false);
 }
-labReg({id:"sort", name:"فرز الألوان", tag:"تفكير", sd:"رتّب الكرات حتى يصير كل أنبوب بلون واحد", start:sortStart,
+labReg({id:"sort", name:"فرز الألوان", tag:"تفكير", sd:"رتّب الكرات: كل أنبوب بلون واحد", start:sortStart,
   icon:'<path d="M10 10V50Q10 58 17 58Q24 58 24 50V10" fill="none" stroke="#fff" stroke-width="3"/><path d="M40 10V50Q40 58 47 58Q54 58 54 50V10" fill="none" stroke="#fff" stroke-width="3"/><circle cx="17" cy="50" r="5" fill="#e74c3c"/><circle cx="17" cy="39" r="5" fill="#3498db"/><circle cx="17" cy="28" r="5" fill="#e74c3c"/><circle cx="47" cy="50" r="5" fill="#3498db"/><circle cx="47" cy="39" r="5" fill="#f1c40f"/>',
   desc:"كرات ملونة مختلطة في الأنابيب: انقلها حتى يحتوي كل أنبوب على لون واحد فقط.",
   instr:["اضغط على أنبوب لترفع كرته العليا، ثم اضغط على أنبوب آخر لتضعها فيه.",
