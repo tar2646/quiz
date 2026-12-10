@@ -203,7 +203,7 @@ label{display:block;margin:10px 0 4px;font-size:18px}
 .gl-dh:after{content:"▾";position:absolute;left:13px;top:50%;-webkit-transform:translateY(-50%);transform:translateY(-50%);color:#ffc83d;font-size:19px}
 .gl-dd.open .gl-dh{border-color:#ffc83d;box-shadow:0 0 0 3px rgba(255,200,61,.25),0 6px 18px rgba(0,0,0,.25)}
 .gl-dd.open .gl-dh:after{content:"▴"}
-.gl-menu{position:absolute;top:100%;margin-top:6px;right:0;left:0;min-width:190px;z-index:30;max-height:320px;overflow:auto;border-radius:16px;padding:6px;background:rgba(42,16,96,.93);border:1px solid rgba(255,200,61,.45);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.gl-menu{position:absolute;top:100%;margin-top:6px;right:0;left:0;min-width:190px;z-index:30;max-height:320px;overflow:auto;border-radius:16px;padding:6px;background:var(--menu-bg,rgba(42,16,96,.93));border:1px solid rgba(255,200,61,.45);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 14px 30px rgba(0,0,0,.45)}
 .gl-grid .gl-dd:nth-child(2n) .gl-menu{right:auto}
 .gl-it{display:block;width:100%;text-align:right;padding:9px 12px;border:0;border-radius:11px;background:transparent;color:#fff;font-family:inherit;font-size:18px;cursor:pointer}
 @media (hover:hover){.gl-it:hover{background:rgba(255,255,255,.1)}}
@@ -225,7 +225,7 @@ label{display:block;margin:10px 0 4px;font-size:18px}
 .qz-grid .gl-dd.wide .gl-menu{display:grid;grid-template-columns:1fr 1fr;grid-gap:2px}
 .qz-grid .gl-dd.wide{grid-column:1 / -1}
 .qz-grid .gl-dd .gl-menu,.qz-grid .gl-dd:nth-child(2n) .gl-menu{right:0;left:0;min-width:0}
-.gl-it em.gl-sub{display:block;font-style:normal;font-size:13px;color:#b8a6e8;font-weight:normal;line-height:1.3}
+.gl-it em.gl-sub{display:block;font-style:normal;font-size:13px;color:rgba(255,255,255,.68);font-weight:normal;line-height:1.3}
 .gl-it.on em.gl-sub{color:#ffe08a}
 .gl-it.on:before{float:right;margin-left:4px}
 .qz-pv{font-size:15px;color:#d9c9ff;text-align:center;margin:6px 0 0}
@@ -530,6 +530,14 @@ body.th-rose{background:#5b0e3e;background:linear-gradient(135deg,#1f0a24 0%,#5b
 body.th-ocean .card{border-color:rgba(94,234,212,.4)}
 body.th-forest .card{border-color:rgba(163,230,53,.4)}
 body.th-rose .card{border-color:rgba(251,182,206,.45)}
+body{--menu-bg:rgba(42,16,96,.94)}
+body.th-ocean{--menu-bg:rgba(5,58,84,.95)}
+body.th-sky{--menu-bg:rgba(23,52,140,.95)}
+body.th-forest{--menu-bg:rgba(16,64,34,.95)}
+body.th-desert{--menu-bg:rgba(84,52,16,.95)}
+body.th-sunset{--menu-bg:rgba(102,34,16,.95)}
+body.th-rose{--menu-bg:rgba(84,14,58,.95)}
+body.th-night{--menu-bg:rgba(17,24,39,.96)}
 body.th-desert{background:#6b4318;background:linear-gradient(135deg,#2a1a08 0%,#6b4318 55%,#a16207 100%)}
 body.th-sunset{background:#7c2d12;background:linear-gradient(135deg,#2b0f1a 0%,#7c2d12 55%,#c2410c 100%)}
 body.th-night{background:#111827;background:linear-gradient(135deg,#000000 0%,#111827 55%,#1e293b 100%)}
@@ -542,7 +550,7 @@ body.th-sky .card{border-color:rgba(125,211,252,.45)}
 #topBar .tpick{display:flex;display:-webkit-flex;align-items:center;-webkit-align-items:center;gap:6px;height:44px;padding:0 10px 0 6px;border-radius:24px;cursor:pointer;font-family:inherit;color:#fff;font-size:16px;background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 4px 12px rgba(0,0,0,.25);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 #topBar .tpick .tsw{width:30px;height:30px;pointer-events:none}
 #topBar .tpick i{font-style:normal;color:#ffc83d;font-size:14px}
-#topBar .tmenu{position:absolute;top:100%;margin-top:6px;left:0;z-index:60;min-width:190px;padding:6px;border-radius:16px;background:rgba(20,14,50,.94);border:1px solid rgba(255,200,61,.45);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 14px 30px rgba(0,0,0,.5)}
+#topBar .tmenu{position:absolute;top:100%;margin-top:6px;left:0;z-index:60;min-width:190px;padding:6px;border-radius:16px;background:var(--menu-bg,rgba(42,16,96,.93));border:1px solid rgba(255,200,61,.45);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 14px 30px rgba(0,0,0,.5)}
 #topBar .tmenu.hidden{display:none}
 #topBar .titem{display:flex;display:-webkit-flex;align-items:center;-webkit-align-items:center;gap:10px;width:100%;padding:7px 10px;border:0;border-radius:11px;background:transparent;color:#fff;font-family:inherit;font-size:17px;cursor:pointer;text-align:right}
 #topBar .titem .tsw{width:28px;height:28px;flex:none}
