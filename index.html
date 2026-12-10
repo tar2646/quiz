@@ -218,6 +218,23 @@ label{display:block;margin:10px 0 4px;font-size:18px}
 .gl-acc.open .gl-ah i{-webkit-transform:rotate(180deg);transform:rotate(180deg)}
 .gl-ab{padding:0 14px 12px}
 
+/* المسابقة: قوائم زجاجية في الصفحة الرئيسية */
+.qz-grid{margin:12px 0 2px;position:relative}
+.qz-grid .gl-dd{position:static}
+.qz-grid .gl-dd.wide{position:relative}
+.qz-grid .gl-dd.wide .gl-menu{display:grid;grid-template-columns:1fr 1fr;grid-gap:2px}
+.qz-grid .gl-dd.wide{grid-column:1 / -1}
+.qz-grid .gl-dd .gl-menu,.qz-grid .gl-dd:nth-child(2n) .gl-menu{right:0;left:0;min-width:0}
+.gl-it em.gl-sub{display:block;font-style:normal;font-size:13px;color:#b8a6e8;font-weight:normal;line-height:1.3}
+.gl-it.on em.gl-sub{color:#ffe08a}
+.gl-it.on:before{float:right;margin-left:4px}
+.qz-pv{font-size:15px;color:#d9c9ff;text-align:center;margin:6px 0 0}
+#screen-start #btnNext{margin-top:10px}
+#screen-start #nameErr{display:none}
+@media (max-height:720px){#screen-start > .sub{display:none}}
+#screen-start .card:first-of-type h2{margin-top:0}
+@media (max-width:520px){#screen-start h1{font-size:36px;margin:4px 0 2px}#screen-start .sub{font-size:16px;margin-bottom:8px}#screen-start > .card{padding:16px}#screen-start input[type=text]{font-size:20px;padding:9px 14px}}
+
 /* إكس أو */
 .xostatus{text-align:center;font-size:24px;font-weight:bold;min-height:38px;color:#ffe08a}
 .xoboard{width:350px;margin:6px auto;font-size:0;text-align:center}
@@ -625,16 +642,16 @@ input.own-code::placeholder{letter-spacing:0;text-transform:none;font-family:inh
 <div id="screen-start" class="screen">
   <h1>مسابقة الثقافة الكبرى</h1>
   <div class="sub">إسلامي &middot; ثقافي &middot; عام &middot; تاريخي &middot; علمي &middot; لغوي &middot; أعلام وسيرة</div>
-  <div class="ribbon">فكرة وتصميم وإعداد: الأستاذ طارق الشمري</div>
   <div class="card">
     <h2>سجّل اسمك وابدأ التحدي</h2>
     <input type="text" id="playerName" maxlength="25" placeholder="اكتب اسمك هنا (اختياري)">
     <div class="err" id="nameErr">من فضلك اكتب اسمك أولاً</div>
-    <div class="center">
-      <button type="button" class="btn" id="btnNext">التالي: اختر التحدي</button>
-      <button type="button" class="btn alt" id="btnGames">قسم الألعاب</button>
-    </div>
+    <div class="gl-grid qz-grid" id="qzSel"></div>
+    <div class="qz-pv" id="qzPv"></div>
+    <button type="button" class="gl-start" id="btnNext">▶ ابدأ التحدي</button>
+    <button type="button" class="btn alt hidden" id="btnGames">قسم الألعاب</button>
   </div>
+  <div class="ribbon">فكرة وتصميم وإعداد: الأستاذ طارق الشمري</div>
   <div class="card">
     <h2>لوحة الأبطال</h2>
     <div class="tabs" id="tabsStart"></div>
@@ -1143,7 +1160,7 @@ function updateBoard(name, level, score, correct, timeIdx){
 /* =====================================================================
    شاشة الاختيار (الصعوبة + الوقت)
    ===================================================================== */
-var sel = {level:0, time:-1, cat:"الكل"};
+var sel = {level:2, time:1, cat:"الكل"};
 var playerName = "";
 
 /* [إضافة v16] اسم تلقائي: مستخدم1، مستخدم2 ... وإمكانية تغيير الاسم بعد المسابقة */
@@ -1276,11 +1293,65 @@ function toSetup(){
   if(!name) name = nextGuestName();
   $("nameErr").style.visibility = "hidden";
   playerName = name;
-  sel.level = 0; sel.time = -1;
-  setText("hello", "أهلاً بالبطل " + name + "، جهّز نفسك!");
-  renderSetup();
-  show("screen-setup");
+  QZ_DD = null; renderQzSel();
+  startGame();
 }
+
+/* [إضافة v33] اختيارات المسابقة كقوائم زجاجية منسدلة في الصفحة الرئيسية */
+var QZ_DD = null;
+(function(){
+  var sv = load("qz_sel", null);
+  if(sv && LEVELS[sv.level] && TIMES[sv.time]){ sel.level = sv.level; sel.time = sv.time; }
+  if(sv && sv.cat && (sv.cat === "الكل" || CATS.indexOf(sv.cat) >= 0)) sel.cat = sv.cat;
+})();
+function renderQzSel(){
+  var box = $("qzSel"); if(!box) return; clearKids(box);
+  function el(t, c, x){ var e = document.createElement(t); if(c) e.className = c; if(x !== undefined) e.appendChild(document.createTextNode(x)); return e; }
+  function dd(key, label, cur, items, wide){
+    var open = QZ_DD === key;
+    var d = el("div", "gl-dd" + (open ? " open" : "") + (wide ? " wide" : ""));
+    var h = el("button", "gl-dh"); h.type = "button"; h.setAttribute("aria-expanded", open ? "true" : "false");
+    h.appendChild(el("small", null, label)); h.appendChild(el("b", null, cur));
+    h.onclick = function(ev){ ev.stopPropagation(); try{ beep(600, 30); }catch(e){} QZ_DD = open ? null : key; renderQzSel(); };
+    d.appendChild(h);
+    if(open){
+      var m = el("div", "gl-menu"), k;
+      for(k = 0; k < items.length; k++){
+        (function(it){
+          var b = el("button", "gl-it" + (it.on ? " on" : "")); b.type = "button";
+          b.appendChild(el("span", null, it.t));
+          if(it.d) b.appendChild(el("em", "gl-sub", it.d));
+          b.onclick = function(ev){ ev.stopPropagation(); try{ beep(700, 30); }catch(e){} it.fn(); QZ_DD = null; save("qz_sel", sel); renderQzSel(); };
+          m.appendChild(b);
+        })(items[k]);
+      }
+      d.appendChild(m);
+    }
+    box.appendChild(d);
+  }
+  var cats = ["الكل"].concat(CATS), ci = [], k;
+  for(k = 0; k < cats.length; k++){
+    (function(cn){
+      var n = 0, lv; for(lv = 1; lv <= 3; lv++) n += poolFor(lv, cn).length;
+      ci.push({t:CAT_ICONS[cn] + " " + cn, d:n + " سؤال", on:sel.cat === cn, fn:function(){ sel.cat = cn; }});
+    })(cats[k]);
+  }
+  dd("cat", "المجال", CAT_ICONS[sel.cat] + " " + sel.cat, ci, true);
+  var li = [];
+  for(k = 1; k <= 3; k++) (function(lv){ li.push({t:LEVELS[lv].name, d:LEVELS[lv].desc, on:sel.level === lv, fn:function(){ sel.level = lv; }}); })(k);
+  dd("lvl", "المستوى", LEVELS[sel.level].name, li);
+  var ti = [];
+  for(k = 0; k < TIMES.length; k++) (function(i){ ti.push({t:TIMES[i].name, d:TIMES[i].desc + " • نقاط \u2066×" + TIMES[i].mult + "\u2069", on:sel.time === i, fn:function(){ sel.time = i; }}); })(k);
+  dd("time", "الوقت", TIMES[sel.time].name, ti);
+  var pv = $("qzPv");
+  if(pv) setText(pv, pointsPer(sel.level, sel.time) + " نقطة لكل إجابة صحيحة • " + poolFor(sel.level, sel.cat).length + " سؤالاً");
+}
+document.addEventListener("click", function(ev){
+  if(QZ_DD === null) return;
+  var t = ev.target;
+  while(t && t !== document){ if(t.id === "qzSel") return; t = t.parentNode; }
+  QZ_DD = null; renderQzSel();
+});
 
 /* =====================================================================
    سير اللعبة
@@ -1458,10 +1529,8 @@ function goHome(){
 }
 
 function playAgain(){
-  sel.level = 0; sel.time = -1;
-  setText("hello", "أهلاً بالبطل " + playerName + "، جهّز نفسك!");
-  renderSetup();
-  show("screen-setup");
+  $("playerName").value = playerName;
+  goHome();
 }
 
 /* =====================================================================
@@ -1703,6 +1772,7 @@ function clearBoard(){
 $("btnNext").onclick = toSetup;
 $("playerName").onkeydown = function(e){ e = e || window.event; if(e.keyCode === 13) toSetup(); };
 $("btnGo").onclick = startGame;
+renderQzSel();
 $("btnSetupBack").onclick = goHome;
 $("btnQuit").onclick = quitGame;
 $("btnAgain").onclick = playAgain;
@@ -9403,7 +9473,7 @@ var OWN = (function(){
     var g = !!setting("hide_games", false), l = !!setting("hide_learn", false), b;
     if((b = navBtn("screen-games"))) b.style.display = g ? "none" : "";
     if((b = navBtn("screen-learn"))) b.style.display = l ? "none" : "";
-    if($("btnGames")) $("btnGames").style.display = g ? "none" : "";
+    if($("btnGames")) $("btnGames").style.display = "none";
     var an = setting("announce", null), box = $("ownAnnounce");
     if(box){ var on = an && an.on && an.text; box.style.display = on ? "" : "none"; if(on) setText("ownAnnounceTx", an.text); }
     showCounter();
