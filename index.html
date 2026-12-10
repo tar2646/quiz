@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
-<meta name="theme-color" content="#2a1060">
+<meta name="theme-color" content="#0a4d68">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -513,6 +513,25 @@ body.th-rose{background:#5b0e3e;background:linear-gradient(135deg,#1f0a24 0%,#5b
 body.th-ocean .card{border-color:rgba(94,234,212,.4)}
 body.th-forest .card{border-color:rgba(163,230,53,.4)}
 body.th-rose .card{border-color:rgba(251,182,206,.45)}
+body.th-desert{background:#6b4318;background:linear-gradient(135deg,#2a1a08 0%,#6b4318 55%,#a16207 100%)}
+body.th-sunset{background:#7c2d12;background:linear-gradient(135deg,#2b0f1a 0%,#7c2d12 55%,#c2410c 100%)}
+body.th-night{background:#111827;background:linear-gradient(135deg,#000000 0%,#111827 55%,#1e293b 100%)}
+body.th-sky{background:#1e40af;background:linear-gradient(135deg,#0c1a4a 0%,#1e40af 55%,#0284c7 100%)}
+body.th-desert .card{border-color:rgba(253,224,71,.45)}
+body.th-sunset .card{border-color:rgba(253,186,116,.45)}
+body.th-night .card{border-color:rgba(148,163,184,.4)}
+body.th-sky .card{border-color:rgba(125,211,252,.45)}
+#topBar .tthemes{position:relative}
+#topBar .tpick{display:flex;display:-webkit-flex;align-items:center;-webkit-align-items:center;gap:6px;height:44px;padding:0 10px 0 6px;border-radius:24px;cursor:pointer;font-family:inherit;color:#fff;font-size:16px;background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 4px 12px rgba(0,0,0,.25);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#topBar .tpick .tsw{width:30px;height:30px;pointer-events:none}
+#topBar .tpick i{font-style:normal;color:#ffc83d;font-size:14px}
+#topBar .tmenu{position:absolute;top:100%;margin-top:6px;left:0;z-index:60;min-width:190px;padding:6px;border-radius:16px;background:rgba(20,14,50,.94);border:1px solid rgba(255,200,61,.45);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 14px 30px rgba(0,0,0,.5)}
+#topBar .tmenu.hidden{display:none}
+#topBar .titem{display:flex;display:-webkit-flex;align-items:center;-webkit-align-items:center;gap:10px;width:100%;padding:7px 10px;border:0;border-radius:11px;background:transparent;color:#fff;font-family:inherit;font-size:17px;cursor:pointer;text-align:right}
+#topBar .titem .tsw{width:28px;height:28px;flex:none}
+@media (hover:hover){#topBar .titem:hover{background:rgba(255,255,255,.1)}}
+#topBar .titem.on{background:rgba(255,200,61,.2);color:#ffc83d;font-weight:bold}
+#topBar .titem.on:after{content:"✓";margin-right:auto}
 
 /* ===== [إضافة v22] الألوان ===== */
 .lr-sws{display:flex;display:-webkit-flex;justify-content:center;-webkit-justify-content:center;flex-wrap:wrap;-webkit-flex-wrap:wrap;gap:14px;margin:12px 0}
@@ -597,7 +616,7 @@ input.own-code::placeholder{letter-spacing:0;text-transform:none;font-family:inh
 #screen-owner input[type=email],#screen-owner input[type=password]{direction:ltr;text-align:right}
 </style>
 </head>
-<body>
+<body class="th-ocean">
 <div id="appScroll">
 <div id="zoomOuter"><div id="zoomInner">
 <div class="wrap">
@@ -9243,26 +9262,40 @@ function openLearn(){ LRN.home(); show("screen-learn"); }
     if(cur === "screen-game" && !state.finished){ quitGame(); return; }
     goHome();
   };
-  var THEMES = [["", "بنفسجي", "#2a1060", "linear-gradient(135deg,#0b1437,#5b1a7a)"],
-                ["th-ocean", "المحيط", "#0a4d68", "linear-gradient(135deg,#031d33,#0e7490)"],
+  var THEMES = [["th-ocean", "المحيط", "#0a4d68", "linear-gradient(135deg,#031d33,#0e7490)"],
+                ["", "بنفسجي", "#2a1060", "linear-gradient(135deg,#0b1437,#5b1a7a)"],
+                ["th-sky", "السماء", "#1e40af", "linear-gradient(135deg,#0c1a4a,#0284c7)"],
                 ["th-forest", "الغابة", "#14532d", "linear-gradient(135deg,#06210f,#3f6212)"],
-                ["th-rose", "الورد", "#5b0e3e", "linear-gradient(135deg,#1f0a24,#9d174d)"]];
+                ["th-desert", "الصحراء", "#6b4318", "linear-gradient(135deg,#2a1a08,#a16207)"],
+                ["th-sunset", "الغروب", "#7c2d12", "linear-gradient(135deg,#2b0f1a,#c2410c)"],
+                ["th-rose", "الورد", "#5b0e3e", "linear-gradient(135deg,#1f0a24,#9d174d)"],
+                ["th-night", "الليل", "#111827", "linear-gradient(135deg,#000000,#1e293b)"]];
+  var DEF_THEME = "th-ocean";
   var tb = document.createElement("div"); tb.className = "tthemes";
-  var lbl = document.createElement("span"); lbl.className = "tlbl"; lbl.appendChild(document.createTextNode("🎨")); tb.appendChild(lbl);
-  var sws = [];
+  var pick = document.createElement("button"); pick.type = "button"; pick.className = "tpick";
+  pick.title = "اختر الثيم"; pick.setAttribute("aria-label", "اختر الثيم"); pick.setAttribute("aria-expanded", "false");
+  var pSw = document.createElement("span"); pSw.className = "tsw on";
+  var pIc = document.createElement("i"); pIc.appendChild(document.createTextNode("🎨 ▾"));
+  pick.appendChild(pSw); pick.appendChild(pIc); tb.appendChild(pick);
+  var menu = document.createElement("div"); menu.className = "tmenu hidden"; tb.appendChild(menu);
+  var items = [];
+  function setOpen(o){ menu.className = "tmenu" + (o ? "" : " hidden"); pick.setAttribute("aria-expanded", o ? "true" : "false"); }
+  pick.onclick = function(ev){ ev.stopPropagation(); try{ beep(620, 30); }catch(e){} setOpen(menu.className.indexOf("hidden") >= 0); };
+  document.addEventListener("click", function(ev){ if(!tb.contains(ev.target)) setOpen(false); });
   function apply(cls){
     var b = document.body, k;
-    for(k = 1; k < THEMES.length; k++) b.className = b.className.replace(new RegExp("(^|\\s)" + THEMES[k][0] + "(?=\\s|$)", "g"), " ").replace(/\s+/g, " ").replace(/^\s|\s$/g, "");
+    for(k = 0; k < THEMES.length; k++) if(THEMES[k][0]) b.className = b.className.replace(new RegExp("(^|\\s)" + THEMES[k][0] + "(?=\\s|$)", "g"), " ").replace(/\s+/g, " ").replace(/^\s|\s$/g, "");
     if(cls) b.className += (b.className ? " " : "") + cls;
     var col = THEMES[0][2];
-    for(k = 0; k < THEMES.length; k++){ var on = THEMES[k][0] === cls; sws[k].className = "tsw" + (on ? " on" : ""); if(on) col = THEMES[k][2]; }
+    for(k = 0; k < THEMES.length; k++){ var on = THEMES[k][0] === cls; items[k].className = "titem" + (on ? " on" : ""); if(on){ col = THEMES[k][2]; pSw.style.background = THEMES[k][3]; pick.title = "الثيم: " + THEMES[k][1]; } }
     var m = document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute("content", col);
   }
   for(var i = 0; i < THEMES.length; i++) (function(t){
-    var b = document.createElement("button"); b.type = "button"; b.className = "tsw"; b.title = "ثيم " + t[1];
-    b.setAttribute("aria-label", "ثيم " + t[1]); b.style.background = t[3];
-    b.onclick = function(){ try{ beep(660, 40); }catch(e){} apply(t[0]); save("qz_theme", t[0]); };
-    sws.push(b); tb.appendChild(b);
+    var b = document.createElement("button"); b.type = "button"; b.className = "titem";
+    var sw = document.createElement("span"); sw.className = "tsw"; sw.style.background = t[3];
+    b.appendChild(sw); b.appendChild(document.createTextNode(t[1]));
+    b.onclick = function(ev){ ev.stopPropagation(); try{ beep(660, 40); }catch(e){} apply(t[0]); save("qz_theme2", t[0]); setOpen(false); };
+    items.push(b); menu.appendChild(b);
   })(THEMES[i]);
   /* زر لوحة المشرف ⚙️ بجانب زر الرئيسية */
   var rg = document.createElement("div"); rg.className = "tright";
@@ -9271,9 +9304,9 @@ function openLearn(){ LRN.home(); show("screen-learn"); }
   rg.appendChild(hb); rg.appendChild(ab);
   bar.appendChild(rg); bar.appendChild(tb);
   w.insertBefore(bar, w.firstChild);
-  var saved = load("qz_theme", ""), okT = false;
+  var saved = load("qz_theme2", DEF_THEME), okT = false;
   for(var j = 0; j < THEMES.length; j++) if(THEMES[j][0] === saved) okT = true;
-  apply(okT ? saved : "");
+  apply(okT ? saved : DEF_THEME);
   var _show = show;
   show = function(id){ cur = id; _show(id); };
 })();
