@@ -193,6 +193,31 @@ label{display:block;margin:10px 0 4px;font-size:18px}
 .seg{display:inline-block;margin:4px;padding:8px 20px;border-radius:20px;border:2px solid #ffc83d;background:transparent;color:#ffc83d;font-family:inherit;font-size:18px;cursor:pointer}
 .seg.sel{background:#ffc83d;color:#2a1060;font-weight:bold}
 
+/* صفحة اللعبة: قوائم زجاجية */
+.gl-grid{display:grid;grid-template-columns:1fr 1fr;grid-gap:10px;margin:12px 0 4px}
+.gl-grid.one{grid-template-columns:1fr}
+.gl-dd{position:relative}
+.gl-dh{display:block;width:100%;position:relative;text-align:right;padding:8px 14px 8px 36px;border-radius:16px;font-family:inherit;color:#fff;cursor:pointer;background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 18px rgba(0,0,0,.25);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.gl-dh small{display:block;font-size:14px;color:#cfc2f5;line-height:1.3}
+.gl-dh b{display:block;font-size:19px;line-height:1.45}
+.gl-dh:after{content:"▾";position:absolute;left:13px;top:50%;-webkit-transform:translateY(-50%);transform:translateY(-50%);color:#ffc83d;font-size:19px}
+.gl-dd.open .gl-dh{border-color:#ffc83d;box-shadow:0 0 0 3px rgba(255,200,61,.25),0 6px 18px rgba(0,0,0,.25)}
+.gl-dd.open .gl-dh:after{content:"▴"}
+.gl-menu{position:absolute;top:100%;margin-top:6px;right:0;left:0;min-width:190px;z-index:30;max-height:320px;overflow:auto;border-radius:16px;padding:6px;background:rgba(42,16,96,.93);border:1px solid rgba(255,200,61,.45);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.gl-grid .gl-dd:nth-child(2n) .gl-menu{right:auto}
+.gl-it{display:block;width:100%;text-align:right;padding:9px 12px;border:0;border-radius:11px;background:transparent;color:#fff;font-family:inherit;font-size:18px;cursor:pointer}
+@media (hover:hover){.gl-it:hover{background:rgba(255,255,255,.1)}}
+.gl-it.on{background:rgba(255,200,61,.22);color:#ffc83d;font-weight:bold}
+.gl-it.on:before{content:"✓ "}
+.gl-start{display:block;width:100%;margin:14px 0 6px;padding:14px;border:0;border-radius:18px;background:linear-gradient(180deg,#ffd970,#ffb300);color:#2a1060;font-family:inherit;font-size:25px;font-weight:bold;cursor:pointer;box-shadow:0 5px 0 #c98a00,0 10px 22px rgba(0,0,0,.3)}
+.gl-start:active{-webkit-transform:translateY(3px);transform:translateY(3px);box-shadow:0 2px 0 #c98a00}
+.gl-acc{margin-top:10px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18)}
+.gl-acc.open{border-color:rgba(255,200,61,.45)}
+.gl-ah{display:flex;display:-webkit-flex;justify-content:space-between;-webkit-justify-content:space-between;align-items:center;width:100%;padding:11px 16px;border:0;background:transparent;color:#ffe08a;font-family:inherit;font-size:20px;cursor:pointer;text-align:right}
+.gl-ah i{font-style:normal;color:#ffc83d;-webkit-transition:transform .2s;transition:transform .2s}
+.gl-acc.open .gl-ah i{-webkit-transform:rotate(180deg);transform:rotate(180deg)}
+.gl-ab{padding:0 14px 12px}
+
 /* إكس أو */
 .xostatus{text-align:center;font-size:24px;font-weight:bold;min-height:38px;color:#ffe08a}
 .xoboard{width:350px;margin:6px auto;font-size:0;text-align:center}
@@ -2004,7 +2029,7 @@ function openGame(id){
   readName();
   gClean(); G.active = false;
   var g = gameById(id), i;
-  G.game = g; G.opts = {};
+  G.game = g; G.opts = {}; IN_UI.dd = null; IN_UI.how = false; IN_UI.top = false;
   if(g.options){
     for(i = 0; i < g.options.length; i++){
       var o = g.options[i];
@@ -2024,36 +2049,69 @@ function touchText(s){
   if(s.indexOf("بإصبعك") >= 0 || s.indexOf("باللمس") >= 0) return s;
   return s.replace(/بالماوس/g, "بالماوس أو باللمس");
 }
+var IN_UI = {dd:null, how:false, top:false};
 function renderIntro(){
   var g = G.game, box = $("gIntro"), i; clearKids(box);
   box.appendChild(el("h2", null, g.name));
   box.appendChild(el("div", "gdesc", touchText(g.desc)));
-  box.appendChild(el("h3", null, "كيف تلعب؟"));
-  var ol = el("ol", "ginstr");
-  for(i = 0; i < g.instr.length; i++) ol.appendChild(el("li", null, touchText(g.instr[i])));
-  box.appendChild(ol);
-  if(g.options){
+  /* الخيارات: قوائم زجاجية منسدلة */
+  if(g.options && g.options.length){
+    var grid = el("div", "gl-grid" + (g.options.length === 1 ? " one" : ""));
     for(i = 0; i < g.options.length; i++){
       (function(o){
-        box.appendChild(el("div", "optlabel", o.label));
-        var row = el("div", "center"), k;
-        for(k = 0; k < o.choices.length; k++){
-          (function(ch){
-            row.appendChild(mkbtn(ch[0], "seg" + (G.opts[o.key] === ch[1] ? " sel" : ""), function(){ G.opts[o.key] = ch[1]; renderIntro(); }));
-          })(o.choices[k]);
+        var cur = o.choices[0][0], k;
+        for(k = 0; k < o.choices.length; k++) if(G.opts[o.key] === o.choices[k][1]) cur = o.choices[k][0];
+        var open = IN_UI.dd === o.key;
+        var dd = el("div", "gl-dd" + (open ? " open" : ""));
+        var hb = el("button", "gl-dh"); hb.type = "button";
+        hb.setAttribute("aria-expanded", open ? "true" : "false");
+        hb.appendChild(el("small", null, String(o.label).replace(/[:：]\s*$/, "")));
+        hb.appendChild(el("b", null, cur));
+        hb.onclick = function(ev){ ev.stopPropagation(); IN_UI.dd = open ? null : o.key; renderIntro(); };
+        dd.appendChild(hb);
+        if(open){
+          var m = el("div", "gl-menu");
+          for(k = 0; k < o.choices.length; k++){
+            (function(ch){
+              var it = el("button", "gl-it" + (G.opts[o.key] === ch[1] ? " on" : ""), ch[0]); it.type = "button";
+              it.onclick = function(ev){ ev.stopPropagation(); G.opts[o.key] = ch[1]; IN_UI.dd = null; renderIntro(); };
+              m.appendChild(it);
+            })(o.choices[k]);
+          }
+          dd.appendChild(m);
         }
-        box.appendChild(row);
+        grid.appendChild(dd);
       })(g.options[i]);
     }
+    box.appendChild(grid);
   }
-  if(!isToolRun()){
-    box.appendChild(el("h3", null, "أعلى النقاط"));
-    var sb = el("div"); renderScoreList(sb, g.id, gName, 5); box.appendChild(sb);
+  var sb0 = el("button", "gl-start", "▶ " + (isToolRun() ? "تشغيل" : "ابدأ اللعب")); sb0.type = "button";
+  sb0.onclick = function(){ IN_UI.dd = null; startPlay(); };
+  box.appendChild(sb0);
+  /* الشرح وأعلى النقاط: قوائم مطوية */
+  function acc(key, title, fill){
+    var a = el("div", "gl-acc" + (IN_UI[key] ? " open" : ""));
+    var h = el("button", "gl-ah"); h.type = "button";
+    h.setAttribute("aria-expanded", IN_UI[key] ? "true" : "false");
+    h.appendChild(el("span", null, title)); h.appendChild(el("i", null, "▾"));
+    h.onclick = function(){ IN_UI[key] = !IN_UI[key]; IN_UI.dd = null; renderIntro(); };
+    a.appendChild(h);
+    if(IN_UI[key]){ var bd = el("div", "gl-ab"); fill(bd); a.appendChild(bd); }
+    box.appendChild(a);
   }
-  var c = el("div", "center");
-  c.appendChild(mkbtn(isToolRun() ? "تشغيل" : "ابدأ اللعب", "btn", startPlay));
-  box.appendChild(c);
+  acc("how", "📖 كيف تلعب؟", function(bd){
+    var ol = el("ol", "ginstr");
+    for(i = 0; i < g.instr.length; i++) ol.appendChild(el("li", null, touchText(g.instr[i])));
+    bd.appendChild(ol);
+  });
+  if(!isToolRun()) acc("top", "🏆 أعلى النقاط", function(bd){ renderScoreList(bd, g.id, gName, 5); });
 }
+document.addEventListener("click", function(ev){
+  if(IN_UI.dd === null) return;
+  var t = ev.target;
+  while(t && t !== document){ if(t.className && String(t.className).indexOf("gl-dd") === 0) return; t = t.parentNode; }
+  IN_UI.dd = null; if(G.game) renderIntro();
+});
 
 function startPlay(){
   gClean(); G.active = true; G.canvas = null; G.ctx = null; G.hudLast = null; G.finishFn = null;
