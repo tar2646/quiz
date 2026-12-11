@@ -131,6 +131,21 @@ textarea{height:110px;direction:ltr;text-align:left;font-size:14px}
 .lvl{display:inline-block;font-size:13px;color:#2a1060;border-radius:10px;padding:2px 10px;margin:0 8px;font-weight:bold}
 .rscore{font-weight:bold;color:#ffc83d}
 .empty{text-align:center;color:#d9c9ff;padding:10px}
+.nm-h{margin:18px 0 6px;text-align:center;color:#ffe08a}
+#nmList{max-height:420px;overflow:auto;margin-top:8px;border-radius:12px}
+.nm-bar{display:flex;display:-webkit-flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.nm-bar button{border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:6px 14px;background:rgba(255,255,255,.1);color:#fff;font:bold 14px Tahoma,Arial,sans-serif;cursor:pointer}
+.nm-bar span{font-size:14px;opacity:.85}
+table.nm-t{width:100%;border-collapse:collapse;font-size:16px}
+.nm-t th{position:sticky;top:0;background:var(--menu-bg,rgba(5,58,84,.97));color:#ffe08a;padding:8px 6px;font-size:15px;text-align:center}
+.nm-t td{padding:7px 6px;border-top:1px solid rgba(255,255,255,.12);text-align:center;vertical-align:middle}
+.nm-t td.nm-n{text-align:right;font-weight:bold;word-break:break-word}
+.nm-t tr.off td.nm-n,.nm-t tr.off td.nm-s{opacity:.45}
+.nm-t .nm-s{font-size:14px}
+.nm-sw{position:relative;display:inline-block;width:50px;height:28px;border-radius:14px;border:0;background:rgba(255,255,255,.25);cursor:pointer;vertical-align:middle;transition:background .2s}
+.nm-sw:after{content:"";position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:right .2s}
+.nm-sw.on{background:#16a34a}.nm-sw.on:after{right:25px}
+.nm-del{border:0;border-radius:10px;padding:6px 11px;background:#dc2626;color:#fff;font:bold 14px Tahoma,Arial,sans-serif;cursor:pointer;white-space:nowrap}
 
 /* النتيجة */
 .big{font-size:70px;font-weight:bold;color:#ffc83d;text-align:center;text-shadow:0 0 20px rgba(255,200,61,.8)}
@@ -669,7 +684,7 @@ input.own-code::placeholder{letter-spacing:0;text-transform:none;font-family:inh
     <button type="button" class="btn alt hidden" id="btnGames">قسم الألعاب</button>
   </div>
   <div class="ribbon">فكرة وتصميم وإعداد: الأستاذ طارق الشمري</div>
-  <div class="card">
+  <div class="card" id="boardCardStart">
     <h2>لوحة الأبطال</h2>
     <div class="tabs" id="tabsStart"></div>
     <div id="boardStart"></div>
@@ -738,7 +753,7 @@ input.own-code::placeholder{letter-spacing:0;text-transform:none;font-family:inh
     <div class="meta" id="resMeta"></div>
     <div class="meta" id="resRank"></div>
   </div>
-  <div class="card">
+  <div class="card" id="boardCardRes">
     <h2 id="boardResTitle">لوحة الأبطال</h2>
     <div id="boardResult"></div>
   </div>
@@ -823,6 +838,11 @@ input.own-code::placeholder{letter-spacing:0;text-transform:none;font-family:inh
     <h2>لوحة الأبطال</h2>
     <div class="center"><button type="button" class="btn red small" id="btnClearBoard">تصفير لوحة الأبطال</button>
     <button type="button" class="btn red small" id="btnClearGames">تصفير نتائج الألعاب</button></div>
+    <h3 class="nm-h">👥 أسماء المتسابقين</h3>
+    <div class="meta" style="text-align:center;font-size:15px;line-height:1.6">«ظاهر» يعرض الاسم في لوحة الأبطال و«أعلى النقاط»، وإيقافه يخفيه دون حذف نتائجه. «حذف» يمسح الاسم ونتائجه نهائياً من هذا الجهاز.</div>
+    <div class="nm-bar"><button type="button" id="nmShowAll">إظهار الكل</button><button type="button" id="nmHideAll">إخفاء الكل</button><span id="nmCount"></span></div>
+    <input type="text" id="nmSearch" maxlength="25" placeholder="🔎 ابحث عن اسم">
+    <div id="nmList"></div>
   </div>
   <div class="center"><button type="button" class="btn alt" id="btnBack">رجوع</button></div>
 </div>
@@ -1106,9 +1126,10 @@ function beep(freq, dur, type){
 /* =====================================================================
    لوحة الأبطال (أفضل نتيجة لكل اسم في كل مستوى)
    ===================================================================== */
+function nmHidden(n){ var h = load("qz2_hidden", []); return h.indexOf(String(n).toLowerCase()) >= 0; }
 function boardFor(level){
   var board = load("qz2_board", []), out = [], i;
-  for(i = 0; i < board.length; i++){ if(!level || board[i].l === level) out.push(board[i]); }
+  for(i = 0; i < board.length; i++){ if((!level || board[i].l === level) && !nmHidden(board[i].n)) out.push(board[i]); }
   out.sort(function(a, b){ return b.s - a.s; });
   return out;
 }
@@ -1242,7 +1263,7 @@ function renamePlayer(){
   setText("resName", nn);
   var list = boardFor(state.level), rank = 0;
   for(i = 0; i < list.length; i++){ if(list[i].n.toLowerCase() === nn.toLowerCase()){ rank = i + 1; break; } }
-  setText("resRank", rank ? "ترتيبك في مستوى " + LEVELS[state.level].name + ": " + rank : "");
+  setText("resRank", rank && !window.QZ_HIDE_BOARD ? "ترتيبك في مستوى " + LEVELS[state.level].name + ": " + rank : "");
   renderBoard("boardResult", state.level, nn, 10);
   msg.style.color = "#8ff0a4"; setText(msg, "تم تغيير اسمك إلى: " + nn);
 }
@@ -1536,7 +1557,7 @@ function finish(){
   var meta = "أجبت عن " + state.answered + " سؤالاً، الصحيح منها: " + state.correct;
   if(TIMES[state.timeIdx].sec && state.i >= state.list.length) meta += "  (أنهيت كل الأسئلة قبل انتهاء الوقت!)";
   setText("resMeta", meta);
-  setText("resRank", rank ? "ترتيبك في مستوى " + LEVELS[state.level].name + ": " + rank : "");
+  setText("resRank", rank && !window.QZ_HIDE_BOARD ? "ترتيبك في مستوى " + LEVELS[state.level].name + ": " + rank : "");
   setText("boardResTitle", "لوحة الأبطال - مستوى " + LEVELS[state.level].name);
   renderBoard("boardResult", state.level, playerName, 10);
   show("screen-result");
@@ -1569,7 +1590,79 @@ function openAdmin(){
   });
 }
 
+/* إدارة أسماء المتسابقين: حذف اسم من لوحة الأبطال ونتائج الألعاب */
+function nmCollect(){
+  var map = {}, order = [], board = load("qz2_board", []), gs = load("qz2_gscores", {}), i, k, key, gname = {};
+  try{ var GL = window.QZ_GAMES || []; for(i = 0; i < GL.length; i++) gname[GL[i].id] = GL[i].name; }catch(e){}
+  function add(n){ key = String(n).toLowerCase(); if(!map[key]){ map[key] = {n:n, best:0, q:0, g:[]}; order.push(key); } return map[key]; }
+  for(i = 0; i < board.length; i++){ var r = add(board[i].n); r.q++; if(board[i].s > r.best) r.best = board[i].s; }
+  for(k in gs) if(gs.hasOwnProperty(k)) for(i = 0; i < gs[k].length; i++){ var e = add(gs[k][i].n); e.g.push(gname[k] || k); }
+  var out = []; for(i = 0; i < order.length; i++) out.push(map[order[i]]);
+  out.sort(function(a, b){ return a.n.localeCompare(b.n, "ar"); });
+  return out;
+}
+function nmDelete(name){
+  var low = String(name).toLowerCase(), board = load("qz2_board", []), gs = load("qz2_gscores", {}), k, out = [], i;
+  for(i = 0; i < board.length; i++) if(String(board[i].n).toLowerCase() !== low) out.push(board[i]);
+  save("qz2_board", out);
+  for(k in gs) if(gs.hasOwnProperty(k)){
+    var l2 = []; for(i = 0; i < gs[k].length; i++) if(String(gs[k][i].n).toLowerCase() !== low) l2.push(gs[k][i]);
+    gs[k] = l2;
+  }
+  save("qz2_gscores", gs);
+  try{ renderTabs(); renderBoard("boardStart", boardTab, "", 10); }catch(e){}
+}
+function nmSetHidden(names, hide){
+  var h = load("qz2_hidden", []), i, k;
+  for(i = 0; i < names.length; i++){
+    k = String(names[i]).toLowerCase(); var at = h.indexOf(k);
+    if(hide && at < 0) h.push(k); if(!hide && at >= 0) h.splice(at, 1);
+  }
+  save("qz2_hidden", h);
+  try{ renderTabs(); renderBoard("boardStart", boardTab, "", 10); }catch(e){}
+}
+function nmFiltered(){
+  var f = trim($("nmSearch").value || "").toLowerCase(), list = nmCollect(), out = [], i;
+  for(i = 0; i < list.length; i++) if(!f || list[i].n.toLowerCase().indexOf(f) >= 0) out.push(list[i]);
+  return out;
+}
+function drawNameMgr(){
+  var box = $("nmList"); if(!box) return; clearKids(box);
+  var all = nmCollect(), list = nmFiltered(), hid = 0, i;
+  for(i = 0; i < all.length; i++) if(nmHidden(all[i].n)) hid++;
+  setText("nmCount", all.length ? all.length + " اسم • الظاهر " + (all.length - hid) + " • المخفي " + hid : "");
+  if(!list.length){ var e = document.createElement("div"); e.className = "empty"; setText(e, all.length ? "لا يوجد اسم مطابق" : "لا توجد أسماء مسجّلة على هذا الجهاز"); box.appendChild(e); return; }
+  var t = document.createElement("table"); t.className = "nm-t";
+  var hr = document.createElement("tr"), heads = ["#", "الاسم", "النتائج", "ظاهر", ""];
+  for(i = 0; i < heads.length; i++){ var th = document.createElement("th"); setText(th, heads[i]); hr.appendChild(th); }
+  var thead = document.createElement("thead"); thead.appendChild(hr); t.appendChild(thead);
+  var tb = document.createElement("tbody"); t.appendChild(tb);
+  for(i = 0; i < list.length; i++) (function(r, idx){
+    var off = nmHidden(r.n), tr = document.createElement("tr"); tr.className = off ? "off" : "";
+    function td(cls, txt){ var c = document.createElement("td"); if(cls) c.className = cls; if(txt != null) setText(c, txt); tr.appendChild(c); return c; }
+    td("", String(idx + 1));
+    td("nm-n", r.n);
+    var parts = [];
+    if(r.q) parts.push("🏆 " + r.best + " نقطة");
+    if(r.g.length) parts.push("🎮 " + (r.g.length <= 2 ? r.g.join("، ") : r.g.length + " ألعاب"));
+    td("nm-s", parts.join(" • "));
+    var sw = document.createElement("button"); sw.type = "button"; sw.className = "nm-sw" + (off ? "" : " on");
+    sw.title = off ? "مخفي — اضغط للإظهار" : "ظاهر — اضغط للإخفاء"; sw.setAttribute("aria-label", sw.title);
+    sw.onclick = function(){ nmSetHidden([r.n], !off); drawNameMgr(); };
+    td("").appendChild(sw);
+    var b = document.createElement("button"); b.type = "button"; b.className = "nm-del"; setText(b, "حذف");
+    b.onclick = function(){
+      if(!window.confirm("حذف «" + r.n + "» ونتائجه نهائياً من لوحة الأبطال ومن الألعاب؟")) return;
+      nmDelete(r.n); nmSetHidden([r.n], false); drawNameMgr(); setText("aMsg", "تم حذف «" + r.n + "»");
+    };
+    td("").appendChild(b);
+    tb.appendChild(tr);
+  })(list[i], i);
+  box.appendChild(t);
+}
+
 function refreshAdmin(){
+  try{ $("nmSearch").value = ""; drawNameMgr(); }catch(e){}
   var custom = load("qz_custom", []);
   setText("qCount", "إجمالي الأسئلة: " + allQuestions().length + "  (سهل: " + poolFor(1).length +
           " | متوسط: " + poolFor(2).length + " | صعب: " + poolFor(3).length + ")  -  المضافة من هنا: " + custom.length);
@@ -1784,13 +1877,16 @@ function clearCustom(){
   if(window.confirm("حذف جميع الأسئلة المضافة من لوحة المشرف؟")){ save("qz_custom", []); refreshAdmin(); showImp("تم حذف الأسئلة المضافة.", true); }
 }
 function clearBoard(){
-  if(window.confirm("تصفير لوحة الأبطال بالكامل؟")){ save("qz2_board", []); setText("aMsg", "تم التصفير"); }
+  if(window.confirm("تصفير لوحة الأبطال بالكامل؟")){ save("qz2_board", []); setText("aMsg", "تم التصفير"); try{ drawNameMgr(); }catch(e){} }
 }
 
 /* =====================================================================
    ربط الأزرار
    ===================================================================== */
 $("btnNext").onclick = toSetup;
+$("nmSearch").oninput = drawNameMgr;
+$("nmShowAll").onclick = function(){ nmSetHidden(nmFiltered().map(function(r){ return r.n; }), false); drawNameMgr(); };
+$("nmHideAll").onclick = function(){ nmSetHidden(nmFiltered().map(function(r){ return r.n; }), true); drawNameMgr(); };
 $("playerName").onkeydown = function(e){ e = e || window.event; if(e.keyCode === 13) toSetup(); };
 $("btnGo").onclick = startGame;
 renderQzSel();
@@ -2058,7 +2154,7 @@ function addGScore(id, name, score){
   return 0;
 }
 function renderScoreList(box, id, hl, limit){
-  var list = gScores(id), i, n;
+  var list = gScores(id).filter(function(x){ return !nmHidden(x.n); }), i, n;
   if(!list.length){ box.appendChild(el("div", "empty", "لا توجد نتائج بعد... كن أول الأبطال!")); return; }
   n = Math.min(limit, list.length);
   for(i = 0; i < n; i++){
@@ -2214,7 +2310,7 @@ function renderIntro(){
     for(i = 0; i < g.instr.length; i++) ol.appendChild(el("li", null, touchText(g.instr[i])));
     bd.appendChild(ol);
   });
-  if(!isToolRun()) acc("top", "🏆 أعلى النقاط", function(bd){ renderScoreList(bd, g.id, gName, 5); });
+  if(!isToolRun() && !window.QZ_HIDE_GTOP) acc("top", "🏆 أعلى النقاط", function(bd){ renderScoreList(bd, g.id, gName, 5); });
 }
 document.addEventListener("click", function(ev){
   if(IN_UI.dd === null) return;
@@ -2246,9 +2342,9 @@ function endGame(score, info, nosave){
   box.appendChild(el("div", "title", gName));
   if(!nosave) box.appendChild(el("div", "big", String(score)));
   box.appendChild(el("div", "meta", info || ""));
-  if(rank) box.appendChild(el("div", "meta", "ترتيبك في هذه اللعبة: " + rank));
+  if(rank && !window.QZ_HIDE_GTOP) box.appendChild(el("div", "meta", "ترتيبك في هذه اللعبة: " + rank));
   if(nosave) box.appendChild(el("div", "meta", "لعب لاعبين: لا تُسجَّل نقاطه في لوحة الأبطال"));
-  else{
+  else if(!window.QZ_HIDE_GTOP){
     box.appendChild(el("h3", null, "أعلى النقاط"));
     var sb = el("div"); renderScoreList(sb, G.game.id, gName, 5); box.appendChild(sb);
   }
@@ -2305,7 +2401,7 @@ $("btnFsExit").onclick = exitFs;
 $("btnGMenu").onclick = backToMenu;
 $("btnGEnd").onclick = function(){ if(G.active && G.finishFn) G.finishFn(); };
 $("btnClearGames").onclick = function(){
-  if(window.confirm("تصفير نتائج جميع الألعاب؟")){ save("qz2_gscores", {}); setText("aMsg", "تم تصفير نتائج الألعاب"); $("aMsg").style.color = "#8dffb8"; }
+  if(window.confirm("تصفير نتائج جميع الألعاب؟")){ save("qz2_gscores", {}); setText("aMsg", "تم تصفير نتائج الألعاب"); try{ drawNameMgr(); }catch(e){} $("aMsg").style.color = "#8dffb8"; }
 };
 
 
@@ -3244,6 +3340,7 @@ var GAMES = [
          "نقاطك = عدد حروف الجمل المكتملة × 2 مع خصم نقطة عن كل ضغطة خاطئة. وتُعرض سرعتك (كلمة/دقيقة) ودقتك."],
   options:[{key:"lv", label:"مستوى الصعوبة (طول الجمل)", choices:[["سهل - جمل قصيرة",1],["متوسط",2],["صعب - جمل طويلة",3]]}]}
 ];
+window.QZ_GAMES = GAMES;
 
 /* =====================================================================
    [إضافة v4 - ألعاب جديدة] بداية
@@ -9509,6 +9606,9 @@ var OWN = (function(){
   function navBtn(scr){ var n = $("mainNav"); return n ? n.querySelector('[data-scr="' + scr + '"]') : null; }
   function applySettings(){
     var g = !!setting("hide_games", false), l = !!setting("hide_learn", false), b;
+    window.QZ_HIDE_BOARD = !!setting("hide_board", false); window.QZ_HIDE_GTOP = !!setting("hide_gtop", false);
+    if($("boardCardStart")) $("boardCardStart").style.display = window.QZ_HIDE_BOARD ? "none" : "";
+    if($("boardCardRes")) $("boardCardRes").style.display = window.QZ_HIDE_BOARD ? "none" : "";
     if((b = navBtn("screen-games"))) b.style.display = g ? "none" : "";
     if((b = navBtn("screen-learn"))) b.style.display = l ? "none" : "";
     if($("btnGames")) $("btnGames").style.display = "none";
@@ -9905,6 +10005,8 @@ var OWN = (function(){
     note(c3, "إخفاء قسم مؤقتاً عن جميع الزوار (مثلاً وقت الاختبارات أو أثناء التطوير).");
     toggle(c3, "إخفاء قسم «الألعاب»", "hide_games");
     toggle(c3, "إخفاء قسم «تعلّم»", "hide_learn");
+    toggle(c3, "إخفاء «لوحة الأبطال» في تحدي الثقافة", "hide_board");
+    toggle(c3, "إخفاء «أعلى النقاط» في الألعاب", "hide_gtop");
 
     /* 4) كلمة مرور لوحة المشرف */
     var c4 = card("🔑 كلمة مرور لوحة المشرف");
