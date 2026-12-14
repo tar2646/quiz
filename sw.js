@@ -1,9 +1,11 @@
 /* عامل الخدمة: يحفظ ملفات التطبيق في الجهاز ليعمل بلا إنترنت بعد أول فتح.
    عند تعديل أي ملف في التطبيق غيّر رقم الإصدار هنا ليحصل الطلاب على النسخة الجديدة. */
-var VERSION = "qz-app-v39";
+var VERSION = "qz-app-v40";
 /* الأصوات البشرية (GCompris): مخزن مستقل لا يُحذف عند تغيير الإصدار،
    غيّر رقمه فقط إذا استبدلت ملفات الأصوات نفسها. */
 var SOUNDS = "qz-sounds-v1";
+/* مكتبات عارض الكتب (pdf.js) ومحرر بايثون (Skulpt): مخزن مستقل يُملأ عند أول استخدام أو عند «تثبيت على الجهاز». */
+var LIBS = "qz-libs-v1";
 var SOUND_FILES = [
   "./sounds/ar/0.mp3",
   "./sounds/ar/1.mp3",
@@ -143,7 +145,7 @@ self.addEventListener("install", function(e){
 
 self.addEventListener("activate", function(e){
   e.waitUntil(caches.keys().then(function(keys){
-    return Promise.all(keys.filter(function(k){ return k !== VERSION && k !== SOUNDS; }).map(function(k){ return caches.delete(k); }));
+    return Promise.all(keys.filter(function(k){ return k !== VERSION && k !== SOUNDS && k !== LIBS; }).map(function(k){ return caches.delete(k); }));
   }).then(function(){ return self.clients.claim(); }));
 });
 
@@ -161,6 +163,14 @@ self.addEventListener("fetch", function(e){
         return res;
       }).catch(function(){
         return c.match(e.request, {ignoreSearch:true}).then(function(hit){ return hit || c.match("./index.html"); });
+      });
+    }));
+    return;
+  }
+  if(url.pathname.indexOf("/lib/") >= 0){
+    e.respondWith(caches.open(LIBS).then(function(lc){
+      return lc.match(e.request, {ignoreSearch:true}).then(function(hit){
+        return hit || fetch(e.request).then(function(res){ if(res && res.ok) lc.put(e.request, res.clone()); return res; });
       });
     }));
     return;
