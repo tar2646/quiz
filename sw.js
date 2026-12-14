@@ -1,6 +1,6 @@
 /* عامل الخدمة: يحفظ ملفات التطبيق في الجهاز ليعمل بلا إنترنت بعد أول فتح.
    عند تعديل أي ملف في التطبيق غيّر رقم الإصدار هنا ليحصل الطلاب على النسخة الجديدة. */
-var VERSION = "qz-app-v40";
+var VERSION = "qz-app-v41";
 /* الأصوات البشرية (GCompris): مخزن مستقل لا يُحذف عند تغيير الإصدار،
    غيّر رقمه فقط إذا استبدلت ملفات الأصوات نفسها. */
 var SOUNDS = "qz-sounds-v1";
@@ -167,6 +167,7 @@ self.addEventListener("fetch", function(e){
     }));
     return;
   }
+  if(url.pathname.indexOf("/books/") >= 0) return;   /* الكتب تُحفظ في قاعدة بيانات الجهاز، فلا تُكرر في المخزن */
   if(url.pathname.indexOf("/lib/") >= 0){
     e.respondWith(caches.open(LIBS).then(function(lc){
       return lc.match(e.request, {ignoreSearch:true}).then(function(hit){
