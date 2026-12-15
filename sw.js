@@ -1,6 +1,6 @@
 /* عامل الخدمة: يحفظ ملفات التطبيق في الجهاز ليعمل بلا إنترنت بعد أول فتح.
    عند تعديل أي ملف في التطبيق غيّر رقم الإصدار هنا ليحصل الطلاب على النسخة الجديدة. */
-var VERSION = "qz-app-v50";
+var VERSION = "qz-app-v51";
 /* الأصوات البشرية (GCompris): مخزن مستقل لا يُحذف عند تغيير الإصدار،
    غيّر رقمه فقط إذا استبدلت ملفات الأصوات نفسها. */
 var SOUNDS = "qz-sounds-v1";
@@ -124,7 +124,11 @@ var SOUND_FILES = [
 var FILES = [
   "./",
   "./index.html",
+  "./qb-data.js",
   "./teams.html",
+  "./covers/g1.jpg",
+  "./covers/g2.jpg",
+  "./covers/g3.jpg",
   "./manifest.webmanifest",
   "./icon-192.png",
   "./icon-512.png",
