@@ -51,6 +51,13 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 #zoomCtl button:active{background:#ffe08a}
 #zoomCtl #zoomLbl{width:auto;min-width:62px;border-radius:22px;background:transparent;color:#ffe08a;font-size:16px;padding:0 6px}
 #zoomCtl.hidden{display:none}
+/* زر التكبير مطوي: أيقونة زجاجية صغيرة تفتح عند الضغط */
+#zoomCtl{background:rgba(4,32,52,.45)!important;border:1px solid rgba(255,255,255,.25)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 6px 18px rgba(0,0,0,.3)!important;padding:3px!important;border-radius:28px!important}
+#zoomCtl #zoomTog{background:transparent;color:#fff;font-size:20px;width:42px;height:42px;line-height:42px}
+#zoomCtl:not([data-open]) #zoomOut,#zoomCtl:not([data-open]) #zoomIn,#zoomCtl:not([data-open]) #zoomLbl{display:none}
+#zoomCtl:not([data-open]){opacity:.75}
+#zoomCtl:not([data-open]):hover{opacity:1}
+#zoomCtl[data-open] #zoomTog{font-size:16px}
 @media (hover:none){ textarea,select{font-size:16px} }
 h1{font-size:46px;margin:10px 0 4px;text-align:center;color:#ffc83d;
   text-shadow:0 0 14px rgba(255,200,61,.7),0 3px 0 #8a5a00;
@@ -720,19 +727,30 @@ select.st-in option{background:#0b3347;color:#fff}
 .bv-idx .ih{display:flex;display:-webkit-flex;align-items:center;justify-content:space-between;font-weight:bold;color:#ffd166;margin-bottom:4px}
 .bv-idx .in{font-size:12px;color:#9fc3d4;margin-bottom:6px}
 .bv-it{display:flex;display:-webkit-flex;justify-content:space-between;gap:8px;width:100%;text-align:right;padding:8px 10px;border-radius:10px;border:0;background:transparent;color:#fff;font:15px Tahoma,Arial,sans-serif;cursor:pointer}
-.bv-it.l1{padding-right:24px;font-size:14px;color:#d6ebf3}
-.bv-it.l2{padding-right:38px;font-size:13px;color:#c9e3ef}
-.bv-it.l0{font-weight:bold}
+.bv-it{margin:2px 0;align-items:center}
+.bv-it.l0{font-weight:bold;font-size:15px;margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.bv-it.l1{width:calc(100% - 12px);margin-right:12px;font-size:14px;font-weight:bold;color:#e3f1f7;padding:7px 10px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}
+.bv-it.l2{width:calc(100% - 26px);margin-right:26px;font-size:13px;color:#c9e3ef;padding:5px 10px;border-radius:8px;background:rgba(255,255,255,.025)}
+.bv-it .tt{flex:1}
+.bv-it.on{background:rgba(255,200,61,.25)!important;border-color:rgba(255,200,61,.6)!important;color:#ffd166!important}
 .bv-it.on{background:rgba(255,200,61,.2);color:#ffd166}
 .bv-it:hover{background:rgba(255,255,255,.1)}
 .bv-it .pn{opacity:.75;flex:0 0 auto}
 .bv-it .x{flex:0 0 auto;color:#ffb4ab;padding:0 4px}
-.bv-stage{flex:1;min-width:0;display:flex;display:-webkit-flex;justify-content:center;align-items:flex-start;padding:10px;border-radius:14px;background:rgba(0,0,0,.25);overflow:auto;max-height:80vh;touch-action:pan-y pinch-zoom}
-.bv-stage canvas{direction:ltr;display:block;background:#fff;border-radius:4px;box-shadow:0 6px 24px rgba(0,0,0,.4);max-width:none}
+.bv-stage{flex:1;min-width:0;display:block;padding:10px;border-radius:14px;background:rgba(0,0,0,.25);overflow:auto;height:78vh;box-sizing:border-box;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
+.bv-list{display:flex;display:-webkit-flex;flex-direction:column;align-items:center;gap:12px;direction:ltr}
+.bv-slot{flex:0 0 auto;background:#fff;border-radius:4px;box-shadow:0 6px 24px rgba(0,0,0,.4);overflow:hidden}
+.bv-slot canvas{direction:ltr;display:block}
+.bv-vw{position:relative}
+.bv-pop{position:absolute;top:52px;left:0;z-index:40;width:250px;padding:10px;border-radius:16px;background:var(--menu-bg,rgba(5,58,84,.97));border:1px solid rgba(255,200,61,.45);box-shadow:0 14px 34px rgba(0,0,0,.45);display:flex;display:-webkit-flex;flex-direction:column;gap:8px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.bv-pop.hidden{display:none}
+.bv-pr{display:flex;display:-webkit-flex;gap:6px}.bv-pr .st-btn{flex:1;justify-content:center;padding:0 6px;font-size:14px}
+.bv-zl{flex:1.3 !important}
 .bv-load{padding:40px;color:#d6ebf3;font-weight:bold}
 .bv.fs{position:fixed;left:0;top:0;right:0;bottom:0;z-index:250;margin:0;width:auto;max-width:none;padding:8px;box-sizing:border-box;background:#04263b;display:flex;display:-webkit-flex;flex-direction:column}
 .bv.fs .bv-body{flex:1;min-height:0}
 .bv.fs .bv-stage,.bv.fs .bv-idx{max-height:none;height:100%}
+.bv-idx{max-height:78vh}
 @media (max-width:760px){
   .bv-idx{position:absolute;top:0;right:0;z-index:20;width:84%;max-width:300px;max-height:75vh;background:var(--menu-bg,rgba(5,58,84,.98));box-shadow:-10px 0 30px rgba(0,0,0,.5)}
   .bv-title{display:none}
@@ -743,6 +761,11 @@ select.st-in option{background:#0b3347;color:#fff}
 .gd-nav{flex:1 1 220px;max-width:280px;display:flex;display:-webkit-flex;flex-direction:column;gap:4px;padding:10px;border-radius:16px;background:rgba(3,29,51,.5);border:1px solid rgba(255,255,255,.15)}
 .gd-nav button{text-align:right;min-height:44px;padding:8px 14px;border-radius:12px;border:0;background:transparent;color:#fff;font:bold 16px Tahoma,Arial,sans-serif;cursor:pointer}
 .gd-nav button.on{background:rgba(255,200,61,.2);color:#ffd166}
+.gd-nav .gd-nh{display:flex;display:-webkit-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#ffd166}
+.gd-nav .gd-nh .k{white-space:nowrap}.gd-nav .gd-nh .v{flex:1;color:#fff;font-weight:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gd-nav .gd-nh .ar{opacity:.8}
+.gd-nav{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+@media (max-width:760px){.gd-nav{max-width:none;flex-basis:100%}}
 .gd-art{flex:999 1 460px;min-width:0;padding:18px 20px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);text-align:right}
 .gd-art h3{margin:0 0 6px;font-size:26px;color:#ffd166}
 .gd-art .gi{margin:0 0 14px;font-size:17px;line-height:1.9;color:#e3f1f7}
@@ -810,7 +833,14 @@ select.st-in option{background:#0b3347;color:#fff}
 #pyTurtle.on{display:block}
 .py-side{flex:1 1 250px;max-width:320px;display:flex;display:-webkit-flex;flex-direction:column;gap:12px}
 .py-box{padding:12px;border-radius:16px;background:rgba(3,29,51,.5);border:1px solid rgba(255,255,255,.15);text-align:right}
-.py-box .bh{display:flex;display:-webkit-flex;justify-content:space-between;align-items:center;font-weight:bold;color:#ffd166;margin-bottom:6px}
+.py-box .bh{display:flex;display:-webkit-flex;justify-content:space-between;align-items:center;width:100%;min-height:40px;padding:0;border:0;background:transparent;font:bold 16px Tahoma,Arial,sans-serif;color:#ffd166;cursor:pointer;text-align:right}
+.py-box .bh .ar{font-size:14px;opacity:.8}
+.py-box .bb{display:none;margin-top:6px}.py-box.open .bb{display:block}
+.py-side.nar{flex-direction:row;flex-wrap:wrap;max-width:none;gap:8px;flex-basis:100%}
+.py-side.nar .py-box{flex:1 1 auto;padding:4px 12px;border-radius:24px}
+.py-side.nar .py-box .bh{font-size:14px;gap:6px;justify-content:center}
+.py-side.nar .py-box.open{flex-basis:100%;order:9;border-radius:16px;padding:10px 12px}
+.py-nmrow{display:flex;display:-webkit-flex;align-items:center;gap:6px;direction:ltr}.py-nmrow .st-in{flex:1;direction:ltr;text-align:left}.py-ext{font:bold 16px Consolas,monospace;color:#9fc3d4}
 .py-box .bn{font-size:12px;color:#9fc3d4;margin-bottom:6px;line-height:1.6}
 .py-it{display:flex;display:-webkit-flex;align-items:center;gap:6px;width:100%;margin:3px 0}
 .py-it button.o{flex:1;text-align:left;direction:ltr;min-height:40px;padding:4px 10px;border-radius:10px;border:0;background:rgba(255,255,255,.06);color:#fff;font:14px Consolas,monospace;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1097,6 +1127,7 @@ select.st-in option{background:#0b3347;color:#fff}
 
 <!-- أزرار تكبير الشاشة وتصغيرها (التكبير باللمس مقفل) -->
 <div id="zoomCtl">
+  <button type="button" id="zoomTog" title="تكبير الشاشة وتصغيرها" aria-label="تكبير الشاشة وتصغيرها" aria-expanded="false">🔍</button>
   <button type="button" id="zoomOut" title="تصغير الشاشة" aria-label="تصغير الشاشة">−</button>
   <button type="button" id="zoomLbl" title="الحجم الطبيعي" aria-label="الحجم الطبيعي">100%</button>
   <button type="button" id="zoomIn" title="تكبير الشاشة" aria-label="تكبير الشاشة">+</button>
@@ -8438,6 +8469,11 @@ labReg({id:"drift", name:"الانجراف", tag:"مهارة", sd:"المس لت
   $("zoomIn").onclick = function(){ setIdx(idx + 1); };
   $("zoomOut").onclick = function(){ setIdx(idx - 1); };
   $("zoomLbl").onclick = function(){ setIdx(4); };
+  var zt = null;
+  function zopen(o){ if(o) ctl.setAttribute("data-open", "1"); else ctl.removeAttribute("data-open"); $("zoomTog").setAttribute("aria-expanded", o ? "true" : "false"); setText("zoomTog", o ? "✕" : (idx === 4 ? "🔍" : Math.round(STEPS[idx] * 100) + "%")); clearTimeout(zt); if(o) zt = setTimeout(function(){ zopen(false); }, 6000); }
+  $("zoomTog").onclick = function(){ zopen(!ctl.hasAttribute("data-open")); };
+  ctl.addEventListener("click", function(e){ if(e.target !== $("zoomTog") && ctl.hasAttribute("data-open")) zopen(true); });
+  zopen(false);
 
   if(window.ResizeObserver){ new ResizeObserver(syncHeight).observe(inner); }
   setInterval(syncHeight, 500);
@@ -9968,8 +10004,9 @@ var ST = (function(){
   }
   function buildViewer(){
     var w = V.wrap, b = V.book; kids(w);
+    V.mode = load("qz_bk_mode", "c");
     var top = E("div", "bv-top");
-    V.bIdx = B("☰ الفهرس", "st-btn gl" + (V.idxOpen ? " on" : ""), function(){ V.idxOpen = !V.idxOpen; save("qz_bk_idx", V.idxOpen); drawIdx(); V.bIdx.className = "st-btn gl" + (V.idxOpen ? " on" : ""); setTimeout(render, 30); }, "إظهار أو إخفاء الفهرس");
+    V.bIdx = B("☰ الفهرس", "st-btn gl" + (V.idxOpen ? " on" : ""), function(){ V.idxOpen = !V.idxOpen; save("qz_bk_idx", V.idxOpen); drawIdx(); V.bIdx.className = "st-btn gl" + (V.idxOpen ? " on" : ""); setTimeout(relayout, 30); }, "إظهار أو إخفاء الفهرس");
     top.appendChild(V.bIdx);
     top.appendChild(E("span", "bv-title", b.title + " · " + GR[b.grade] + " · " + TR[b.term]));
     if(b.lib) V.srcLine = E("div", "st-src", LIB_SRC);
@@ -9979,38 +10016,67 @@ var ST = (function(){
     V.inp.onchange = function(){ go((parseInt(V.inp.value, 10) || 1) - V.off); };
     pg.appendChild(V.inp); pg.appendChild(E("span", null, "/ " + (V.n + V.off))); top.appendChild(pg);
     top.appendChild(B("◀", "st-btn bv-ar", function(){ go(V.page + 1); }, "الصفحة التالية"));
-    V.bFit = B(V.fit === "p" ? "↕ الصفحة" : "↔ العرض", "st-btn", function(){ V.fit = V.fit === "p" ? "w" : "p"; save("qz_bk_fit", V.fit); V.bFit.textContent = V.fit === "p" ? "↕ الصفحة" : "↔ العرض"; render(); }, "ملاءمة عرض الصفحة أو الصفحة كاملة");
-    top.appendChild(V.bFit);
-    top.appendChild(B("−", "st-btn", function(){ V.zoom = Math.max(0.5, V.zoom - 0.25); render(); }, "تصغير"));
-    top.appendChild(B("+", "st-btn", function(){ V.zoom = Math.min(4, V.zoom + 0.25); render(); }, "تكبير"));
+    /* قائمة «العرض» الزجاجية: التكبير والملاءمة وطريقة التصفح */
+    var vw = E("span", "bv-vw"), pop = E("div", "bv-pop hidden");
+    var bv = B("🔍 العرض ▾", "st-btn", function(ev){ ev.stopPropagation(); pop.className = pop.className.indexOf("hidden") >= 0 ? "bv-pop" : "bv-pop hidden"; drawPop(); }, "التكبير وطريقة العرض");
+    vw.appendChild(bv); vw.appendChild(pop); top.appendChild(vw);
+    function drawPop(){
+      kids(pop);
+      var r1 = E("div", "bv-pr");
+      r1.appendChild(B("−", "st-btn", function(){ V.zoom = Math.max(0.5, Math.round((V.zoom - 0.25) * 100) / 100); relayout(); drawPop(); }, "تصغير الصفحة"));
+      r1.appendChild(B(Math.round(V.zoom * 100) + "%", "st-btn bv-zl", function(){ V.zoom = 1; relayout(); drawPop(); }, "الحجم الأصلي"));
+      r1.appendChild(B("+", "st-btn", function(){ V.zoom = Math.min(4, Math.round((V.zoom + 0.25) * 100) / 100); relayout(); drawPop(); }, "تكبير الصفحة"));
+      pop.appendChild(r1);
+      var r2 = E("div", "bv-pr");
+      r2.appendChild(B("↔ ملء العرض", "st-btn" + (V.fit !== "p" ? " on" : ""), function(){ V.fit = "w"; save("qz_bk_fit", "w"); relayout(); drawPop(); }));
+      r2.appendChild(B("↕ الصفحة كاملة", "st-btn" + (V.fit === "p" ? " on" : ""), function(){ V.fit = "p"; save("qz_bk_fit", "p"); relayout(); drawPop(); }));
+      pop.appendChild(r2);
+      var r3 = E("div", "bv-pr");
+      r3.appendChild(B("📜 تمرير متصل", "st-btn" + (V.mode === "c" ? " on" : ""), function(){ setMode("c"); drawPop(); }, "تنتقل الصفحات بالتمرير بالعجلة أو بالإصبع"));
+      r3.appendChild(B("📄 صفحة صفحة", "st-btn" + (V.mode === "s" ? " on" : ""), function(){ setMode("s"); drawPop(); }, "صفحة واحدة تقلبها بالأسهم أو بالسحب"));
+      pop.appendChild(r3);
+    }
+    document.addEventListener("click", function(ev){ if(!pop.contains(ev.target) && ev.target !== bv) pop.className = "bv-pop hidden"; });
     top.appendChild(B("⛶", "st-btn", function(){ toggleFs(); }, "ملء الشاشة"));
     top.appendChild(B("✕", "st-btn gl", function(){ closeViewer(); }, "إغلاق الكتاب"));
     w.appendChild(top);
-    var body = E("div", "bv-body"); V.idx = E("div", "bv-idx"); V.stage = E("div", "bv-stage");
-    V.cv = E("canvas"); V.stage.appendChild(V.cv);
+    var body = E("div", "bv-body"); V.idx = E("div", "bv-idx"); V.stage = E("div", "bv-stage"); V.list = E("div", "bv-list");
+    V.stage.appendChild(V.list);
     body.appendChild(V.idx); body.appendChild(V.stage); w.appendChild(body);
     if(V.srcLine) w.appendChild(V.srcLine);
-    /* السحب باللمس: يمين = التالية (اتجاه الكتب العربية) */
+    var raf = 0;
+    V.stage.addEventListener("scroll", function(){ if(V.mode !== "c" || raf) return; raf = requestAnimationFrame(function(){ raf = 0; vis(); }); }, {passive:true});
+    /* السحب باللمس في وضع «صفحة صفحة»: يمين = التالية (اتجاه الكتب العربية) */
     var sx = null, sy = 0;
     V.stage.addEventListener("touchstart", function(e){ if(e.touches.length === 1){ sx = e.touches[0].clientX; sy = e.touches[0].clientY; } else sx = null; }, {passive:true});
     V.stage.addEventListener("touchend", function(e){
-      if(sx === null || V.zoom > 1) return; var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; sx = null;
+      if(sx === null || V.mode !== "s" || V.zoom > 1) return; var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; sx = null;
       if(Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(V.page + (dx > 0 ? 1 : -1));
     }, {passive:true});
-    drawIdx(); go(V.page);
+    /* في وضع «صفحة صفحة»: العجلة عند نهاية الصفحة تنقل للصفحة التالية أو السابقة */
+    var wl = 0;
+    V.stage.addEventListener("wheel", function(e){
+      if(V.mode !== "s") return; var st = V.stage, now = Date.now();
+      if(now - wl < 450) return;
+      if(e.deltaY > 0 && st.scrollTop + st.clientHeight >= st.scrollHeight - 2){ wl = now; go(V.page + 1); }
+      else if(e.deltaY < 0 && st.scrollTop <= 0){ wl = now; go(V.page - 1, true); }
+    }, {passive:true});
+    drawIdx();
+    V.pdf.getPage(1).then(function(p1){ V.vp1 = p1.getViewport({scale:1}); relayout(); go(V.page); });
   }
+  function setMode(m){ V.mode = m; save("qz_bk_mode", m); relayout(); go(V.page); }
   function drawIdx(){
-    var x = V.idx; kids(x); x.className = "bv-idx" + (V.idxOpen ? "" : " hidden");
+    var x = V.idx; kids(x); x.className = "bv-idx" + (V.idxOpen ? "" : " hidden"); V.idxBtns = [];
     var h = E("div", "ih"); h.appendChild(E("span", null, "الفهرس"));
     var hb = E("span");
     hb.appendChild(B(V.edit ? "✔ تم" : "✏️", "st-btn", function(){ V.edit = !V.edit; drawIdx(); }, "تعديل الفهرس"));
-    hb.appendChild(B("✕", "st-btn", function(){ V.idxOpen = false; save("qz_bk_idx", false); drawIdx(); V.bIdx.className = "st-btn gl"; setTimeout(render, 30); }, "إخفاء الفهرس"));
+    hb.appendChild(B("✕", "st-btn", function(){ V.idxOpen = false; save("qz_bk_idx", false); drawIdx(); V.bIdx.className = "st-btn gl"; setTimeout(relayout, 30); }, "إخفاء الفهرس"));
     h.appendChild(hb); x.appendChild(h);
     var idx = V.book.idx || [];
-    x.appendChild(E("div", "in", idx.length ? "مُستخرج تلقائياً من ملف الكتاب" : "لا يوجد فهرس. اضغط ✏️ لإضافة عناوين."));
+    x.appendChild(E("div", "in", idx.length ? "اضغط عنواناً للانتقال إلى صفحته" : "لا يوجد فهرس. اضغط ✏️ لإضافة عناوين."));
     if(V.edit){
       var r = E("div"); var t = E("input", "st-in"); t.placeholder = "عنوان للصفحة " + (V.page + V.off); t.maxLength = 90;
-      var lv = E("select", "st-in"); [["وحدة", 0], ["درس", 1]].forEach(function(a){ var o = E("option", null, a[0]); o.value = a[1]; lv.appendChild(o); });
+      var lv = E("select", "st-in"); [["وحدة", 0], ["درس", 1], ["موضوع", 2]].forEach(function(a){ var o = E("option", null, a[0]); o.value = a[1]; lv.appendChild(o); });
       r.appendChild(t); r.appendChild(lv);
       r.appendChild(B("➕ إضافة للصفحة الحالية", "st-btn gold", function(){
         var tt = trim(t.value); if(!tt) return;
@@ -10019,42 +10085,81 @@ var ST = (function(){
       }));
       r.style.display = "grid"; r.style.gap = "6px"; r.style.marginBottom = "8px"; x.appendChild(r);
     }
-    var curI = -1;
-    for(var i = 0; i < idx.length; i++) if(idx[i].p <= V.page) curI = i;
-    for(i = 0; i < idx.length; i++) (function(it, i){
-      var bt = B("", "bv-it l" + Math.min(2, it.l | 0) + (i === curI ? " on" : ""), function(){ go(it.p); if(window.innerWidth <= 760){ V.idxOpen = false; drawIdx(); } });
-      bt.appendChild(E("span", null, it.t)); bt.appendChild(E("span", "pn", it.p + V.off));
+    for(var i = 0; i < idx.length; i++) (function(it, i){
+      var bt = B("", "bv-it l" + Math.min(2, it.l | 0), function(){ go(it.p); if(window.innerWidth <= 760){ V.idxOpen = false; drawIdx(); } });
+      bt.appendChild(E("span", "tt", it.t)); bt.appendChild(E("span", "pn", it.p + V.off));
       if(V.edit){
         var del = E("span", "x", "🗑"); del.onclick = function(ev){ ev.stopPropagation(); idx.splice(i, 1); V.book.idxEdited = true; V.book.idx = idx; bookPut(V.book); drawIdx(); };
         bt.appendChild(del);
       }
-      x.appendChild(bt);
+      V.idxBtns.push([it.p, bt]); x.appendChild(bt);
     })(idx[i], i);
+    markIdx(false);
   }
-  var rTask = null, saveT = null;
-  function go(p){
-    if(!V || !V.pdf) return;
-    V.page = Math.max(1, Math.min(V.n, p | 0)); V.inp.value = V.page + V.off;
-    render(); if(V.idxOpen) drawIdx();
+  function markIdx(scroll){
+    var cur = null, i;
+    for(i = 0; i < V.idxBtns.length; i++) if(V.idxBtns[i][0] <= V.page) cur = V.idxBtns[i][1];
+    for(i = 0; i < V.idxBtns.length; i++){ var b = V.idxBtns[i][1], on = b === cur; if((b.className.indexOf(" on") >= 0) !== on) b.className = on ? b.className + " on" : b.className.replace(" on", ""); }
+    if(scroll && cur && V.idxOpen && window.innerWidth > 760){ var x = V.idx; if(cur.offsetTop < x.scrollTop || cur.offsetTop > x.scrollTop + x.clientHeight - 40) x.scrollTop = cur.offsetTop - 60; }
+  }
+  var GAP = 12, saveT = null;
+  function setCur(p){
+    if(p === V.page) return;
+    V.page = p; V.inp.value = p + V.off; markIdx(true);
     clearTimeout(saveT); saveT = setTimeout(function(){ if(V && V.book){ V.book.last = V.page; bookPut(V.book); } }, 800);
   }
-  function render(){
-    if(!V || !V.pdf) return;
-    var want = V.page;
-    V.pdf.getPage(want).then(function(pg){
-      if(!V || V.page !== want) return;
-      var vp1 = pg.getViewport({scale:1});
-      var avail = Math.max(200, V.stage.clientWidth - 24);
-      var availH = Math.max(200, (V.wrap.className.indexOf(" fs") >= 0 ? V.stage.clientHeight : Math.min(V.stage.clientHeight || 9999, window.innerHeight * 0.8)) - 24);
-      var sc = avail / vp1.width; if(V.fit === "p") sc = Math.min(sc, availH / vp1.height);
-      sc *= V.zoom;
+  /* حساب المقاس وإعادة بناء الصفحات */
+  function relayout(){
+    if(!V || !V.pdf || !V.vp1) return;
+    var vp1 = V.vp1, avail = Math.max(200, V.stage.clientWidth - 24);
+    var availH = Math.max(200, V.stage.clientHeight - 24);
+    var sc = avail / vp1.width; if(V.fit === "p") sc = Math.min(sc, availH / vp1.height);
+    V.sc = sc * V.zoom; V.W = Math.floor(vp1.width * V.sc); V.H = Math.floor(vp1.height * V.sc);
+    var keep = V.page; kids(V.list); V.slots = []; V.done = {};
+    var n = V.mode === "c" ? V.n : 1, i;
+    for(i = 0; i < n; i++){ var s = E("div", "bv-slot"); s.style.width = V.W + "px"; s.style.height = V.H + "px"; V.list.appendChild(s); V.slots.push(s); }
+    V.list.className = "bv-list" + (V.mode === "c" ? " c" : "");
+    if(V.mode === "c") V.stage.scrollTop = (keep - 1) * (V.H + GAP);
+    vis(true);
+  }
+  function slotOf(p){ return V.mode === "c" ? V.slots[p - 1] : V.slots[0]; }
+  function renderPage(p){
+    var slot = slotOf(p); if(!slot) return;
+    var key = V.mode === "c" ? p : "s" + p;
+    if(V.done[key] === V.sc) return; V.done[key] = V.sc;
+    var sc = V.sc;
+    V.pdf.getPage(p).then(function(pg){
+      if(!V || V.sc !== sc || slotOf(p) !== slot) return;
+      if(V.mode === "s" && V.page !== p) return;
       var dpr = Math.min(window.devicePixelRatio || 1, 2.5), vp = pg.getViewport({scale:sc * dpr});
-      if(rTask){ try{ rTask.cancel(); }catch(e){} }
-      var c = V.cv; c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
+      var c = slot.firstChild; if(!c){ c = E("canvas"); slot.appendChild(c); }
+      if(slot._task){ try{ slot._task.cancel(); }catch(e){} }
+      c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
       c.style.width = Math.floor(vp.width / dpr) + "px"; c.style.height = Math.floor(vp.height / dpr) + "px";
-      rTask = pg.render({canvasContext:c.getContext("2d"), viewport:vp});
-      rTask.promise["catch"](function(){});
+      slot.style.width = c.style.width; slot.style.height = c.style.height;
+      slot._task = pg.render({canvasContext:c.getContext("2d"), viewport:vp});
+      slot._task.promise["catch"](function(){});
     });
+  }
+  function vis(){
+    if(!V || !V.slots) return;
+    if(V.mode !== "c"){ renderPage(V.page); return; }
+    var st = V.stage, step = V.H + GAP, top = st.scrollTop;
+    var first = Math.max(1, Math.floor(top / step) + 1), last = Math.min(V.n, Math.floor((top + st.clientHeight) / step) + 1), i;
+    for(i = Math.max(1, first - 1); i <= Math.min(V.n, last + 1); i++) renderPage(i);
+    for(var k in V.done) if(V.done.hasOwnProperty(k)){ var q = +k; if(q < first - 6 || q > last + 6){ var s = V.slots[q - 1]; if(s && s.firstChild){ if(s._task){ try{ s._task.cancel(); }catch(e){} } s.removeChild(s.firstChild); } delete V.done[k]; } }
+    setCur(Math.min(V.n, Math.max(1, Math.floor((top + st.clientHeight * 0.35) / step) + 1)));
+  }
+  function go(p, toEnd){
+    if(!V || !V.pdf) return;
+    p = Math.max(1, Math.min(V.n, p | 0)); V.inp.value = p + V.off;
+    if(V.mode === "c"){
+      if(!V.slots) { V.page = p; return; }
+      V.stage.scrollTop = (p - 1) * (V.H + GAP); setCur(p); vis();
+    } else {
+      V.page = -1; setCur(p);
+      if(V.slots){ V.done = {}; renderPage(p); V.stage.scrollTop = toEnd ? V.stage.scrollHeight : 0; }
+    }
   }
   function fsEl(){ return document.fullscreenElement || document.webkitFullscreenElement || null; }
   function toggleFs(){
@@ -10064,9 +10169,9 @@ var ST = (function(){
       if(on){ var rq = w.requestFullscreen || w.webkitRequestFullscreen; if(rq) rq.call(w); }
       else if(fsEl()){ (document.exitFullscreen || document.webkitExitFullscreen).call(document); }
     }catch(e){}
-    setTimeout(render, 120); setTimeout(render, 500);
+    setTimeout(relayout, 150); setTimeout(relayout, 600);
   }
-  function fsSync(){ if(V && V.wrap && !fsEl() && V.wrap.className.indexOf(" fs") >= 0){ V.wrap.className = "bv"; setTimeout(render, 120); } }
+  function fsSync(){ if(V && V.wrap && !fsEl() && V.wrap.className.indexOf(" fs") >= 0){ V.wrap.className = "bv"; setTimeout(relayout, 150); } }
   document.addEventListener("fullscreenchange", fsSync); document.addEventListener("webkitfullscreenchange", fsSync);
   function closeViewer(){ if(V && V.pdf){ try{ V.pdf.destroy(); }catch(e){} } V = null; BK.view = null; booksHome(); }
   document.addEventListener("keydown", function(e){
@@ -10076,7 +10181,7 @@ var ST = (function(){
     else if(e.key === "ArrowRight" || e.key === "PageUp"){ e.preventDefault(); go(V.page - 1); }
     else if(e.key === "Escape" && V.wrap.className.indexOf(" fs") >= 0) toggleFs();
   });
-  window.addEventListener("resize", function(){ if(V && V.pdf) { clearTimeout(V._rt); V._rt = setTimeout(render, 150); } });
+  window.addEventListener("resize", function(){ if(V && V.pdf) { clearTimeout(V._rt); V._rt = setTimeout(relayout, 200); } });
 
   /* =================================================================
      دليل الحاسب
@@ -10225,15 +10330,22 @@ var ST = (function(){
     el.appendChild(top); el.appendChild(stage); el.appendChild(cap); document.body.appendChild(el);
     show2();
   }
-  var gdSel = load("qz_gd_sel", 0);
+  var gdSel = load("qz_gd_sel", 0), gdOpen = null;
   function guideHome(){
     var root = $("gdRoot"); kids(root);
     head(root, "🖥️", "دليل الحاسب", "شرح مبسّط، مربوط بدروس كتبك المضافة في «الكتب الدراسية»");
     if(gdSel >= GD.length) gdSel = 0;
     var wrap = E("div", "gd"), nav = E("nav", "gd-nav"), art = E("article", "gd-art");
     nav.setAttribute("aria-label", "موضوعات الدليل");
-    for(var i = 0; i < GD.length; i++) (function(i){
-      nav.appendChild(B(GD[i].n, i === gdSel ? "on" : "", function(){ gdSel = i; save("qz_gd_sel", i); guideHome(); }));
+    var narrow = window.innerWidth < 760; if(gdOpen === null) gdOpen = !narrow;
+    nav.className = "gd-nav" + (gdOpen ? " open" : "");
+    var nh = B("", "gd-nh", function(){ gdOpen = !gdOpen; guideHome(); }, "إظهار أو إخفاء قائمة الموضوعات");
+    nh.setAttribute("aria-expanded", gdOpen ? "true" : "false");
+    nh.appendChild(E("span", "k", "📑 الموضوعات"));
+    nh.appendChild(E("span", "v", gdOpen ? "" : GD[gdSel].n)); nh.appendChild(E("span", "ar", gdOpen ? "▾" : "◂"));
+    nav.appendChild(nh);
+    if(gdOpen) for(var i = 0; i < GD.length; i++) (function(i){
+      nav.appendChild(B(GD[i].n, i === gdSel ? "on" : "", function(){ gdSel = i; save("qz_gd_sel", i); if(window.innerWidth < 760) gdOpen = false; guideHome(); }));
     })(i);
     var T = GD[gdSel];
     art.appendChild(E("h3", null, T.n)); art.appendChild(E("p", "gi", T.i));
@@ -10292,8 +10404,7 @@ var ST = (function(){
     var stop = B("■ إيقاف", "st-btn red", function(){ PY.stop = true; }, "إيقاف البرنامج"); stop.disabled = true;
     tb.appendChild(run); tb.appendChild(stop);
     tb.appendChild(B("📄 جديد", "st-btn", newFile));
-    tb.appendChild(B("💾 حفظ", "st-btn gl", saveNow, "حفظ (Ctrl+S)"));
-    tb.appendChild(B("📥 حفظ في الجهاز…", "st-btn", saveAs, "حفظ نسخة ملف ‎.py في جهازك"));
+    tb.appendChild(B("💾 حفظ", "st-btn gl", saveDlg, "حفظ المشروع (Ctrl+S)"));
     tb.appendChild(B("📂 فتح ملف…", "st-btn", function(){ fi.click(); }, "فتح ملف ‎.py أو ‎.txt من جهازك"));
     tb.appendChild(E("span", "st-sp"));
     tb.appendChild(B("⛶", "st-btn", function(){ main.className = main.className.indexOf(" fs") >= 0 ? "py-main" : "py-main fs"; ta.focus(); }, "ملء الشاشة"));
@@ -10342,7 +10453,8 @@ var ST = (function(){
     split.addEventListener("touchstart", function(e){ drag = 1; split.className = "py-split on"; }, {passive:true});
     window.addEventListener("mousemove", dmove); window.addEventListener("touchmove", dmove, {passive:false});
     window.addEventListener("mouseup", dend); window.addEventListener("touchend", dend);
-    window.addEventListener("resize", applyLay);
+    window.addEventListener("resize", function(){ applyLay(); var nr = window.innerWidth < 760; if(nr !== PY._nar){ PY._nar = nr; refreshSide(); } });
+    PY._nar = window.innerWidth < 760;
     applyLay();
     ta.oninput = function(){ markDirty(true); lines(); draft(); };
     ta.onscroll = function(){ ln.scrollTop = ta.scrollTop; };
@@ -10363,7 +10475,7 @@ var ST = (function(){
   }
   function keys(e){
     var ta = PY.ui.ta, v = ta.value, s = ta.selectionStart, en = ta.selectionEnd;
-    if((e.ctrlKey || e.metaKey) && (e.key === "s" || e.key === "S")){ e.preventDefault(); saveNow(); return; }
+    if((e.ctrlKey || e.metaKey) && (e.key === "s" || e.key === "S")){ e.preventDefault(); if(projAll()[PY.name]) saveNow(); else saveDlg(); return; }
     if((e.ctrlKey || e.metaKey) && e.key === "Enter"){ e.preventDefault(); runCode(); return; }
     if(e.key === "Tab"){
       e.preventDefault();
@@ -10393,6 +10505,29 @@ var ST = (function(){
       if(!h){ toast("تم الحفظ في «مشاريعي» على هذا الجهاز ✓"); return; }
       return writeTo(h, code).then(function(){ PY.handle = h; toast("تم الحفظ في «مشاريعي» وفي الملف " + name + " ✓"); listDir(); });
     })["catch"](function(){ toast("تم الحفظ في «مشاريعي». تعذر الكتابة في الملف على الجهاز."); });
+  }
+  /* نافذة الحفظ الزجاجية: يكتب الطالب اسم مشروعه ثم يحفظ */
+  function saveDlg(){
+    var m = E("div", "st-modal"), d = E("div", "st-dlg"); m.appendChild(d);
+    function close(){ if(m.parentNode) m.parentNode.removeChild(m); PY.ui.ta.focus(); }
+    m.onclick = function(ev){ if(ev.target === m) close(); };
+    d.appendChild(E("h3", null, "💾 حفظ المشروع"));
+    d.appendChild(E("label", null, "اسم المشروع"));
+    var row = E("div", "py-nmrow"), inp = E("input", "st-in"); inp.type = "text"; inp.maxLength = 60; inp.dir = "auto";
+    inp.value = PY.name.replace(/\.(py|txt)$/i, ""); row.appendChild(inp); row.appendChild(E("span", "py-ext", ".py")); d.appendChild(row);
+    var note = E("div", "st-d"); note.style.marginTop = "8px"; d.appendChild(note);
+    function upd(){
+      var n = cleanName(inp.value), ex = projAll()[n];
+      setText(note, ex && n !== PY.name ? "⚠️ يوجد مشروع بهذا الاسم، وسيُستبدل بهذا المشروع." : "يُحفظ في «مشاريعي» على هذا الجهاز" + (PY.dir ? " وفي مجلد «" + PY.dir.name + "»" : "") + "، وتكمله لاحقاً.");
+    }
+    inp.oninput = upd; upd();
+    var bar = E("div", "st-bar"); bar.style.margin = "16px 0 0";
+    var ok = B("💾 حفظ", "st-btn gold", function(){ apply(); close(); saveNow(); });
+    var dev = B("📥 حفظ نسخة في الجهاز", "st-btn", function(){ apply(); close(); saveAs(); }, "حفظ ملف ‎.py في مجلد تختاره أو في التنزيلات");
+    bar.appendChild(ok); bar.appendChild(dev); bar.appendChild(B("إلغاء", "st-btn", close)); d.appendChild(bar);
+    function apply(){ var n = cleanName(inp.value); if(n !== PY.name){ PY.handle = null; } PY.name = n; PY.ui.nm.value = n; }
+    inp.onkeydown = function(e){ if(e.key === "Enter"){ e.preventDefault(); ok.click(); } else if(e.key === "Escape") close(); };
+    document.body.appendChild(m); setTimeout(function(){ inp.focus(); inp.select(); }, 30);
   }
   function writeTo(h, code){ return h.createWritable().then(function(w){ return w.write(code).then(function(){ return w.close(); }); }); }
   function saveAs(){
@@ -10436,9 +10571,20 @@ var ST = (function(){
   }
   function refreshSide(){
     var s = PY.ui && PY.ui.side; if(!s) return; kids(s);
+    var narrow = window.innerWidth < 760, OP = load(narrow ? "qz_py_open_m" : "qz_py_open", narrow ? {} : {p:1, d:1, e:1});
+    s.className = "py-side" + (narrow ? " nar" : "");
+    function box(key, title){
+      var bx = E("div", "py-box" + (OP[key] ? " open" : "")), hb = B("", "bh", function(){
+        if(narrow){ var o2 = {}; o2[key] = OP[key] ? 0 : 1; OP = o2; } else OP[key] = OP[key] ? 0 : 1;
+        save(narrow ? "qz_py_open_m" : "qz_py_open", OP); refreshSide();
+      }, title);
+      hb.setAttribute("aria-expanded", OP[key] ? "true" : "false");
+      hb.appendChild(E("span", null, title)); hb.appendChild(E("span", "ar", OP[key] ? "▾" : "◂"));
+      bx.appendChild(hb); var body = E("div", "bb"); bx.appendChild(body); s.appendChild(bx); return body;
+    }
     /* مشاريعي */
-    var b1 = E("div", "py-box"), h1 = E("div", "bh"); h1.appendChild(E("span", null, "💾 مشاريعي")); b1.appendChild(h1);
-    b1.appendChild(E("div", "bn", "محفوظة في هذا الجهاز وهذا المتصفح. للنقل إلى جهاز آخر استخدم «حفظ في الجهاز…»."));
+    var b1 = box("p", "💾 مشاريعي");
+    b1.appendChild(E("div", "bn", "محفوظة في هذا الجهاز وهذا المتصفح. للنقل إلى جهاز آخر اختر «حفظ نسخة في الجهاز» من نافذة الحفظ."));
     var a = projAll(), ks = Object.keys(a).sort(function(x, y){ return a[y].t - a[x].t; });
     if(!ks.length) b1.appendChild(E("div", "bn", "لا توجد مشاريع بعد. اضغط «💾 حفظ»."));
     ks.forEach(function(k){
@@ -10451,11 +10597,9 @@ var ST = (function(){
       d.onclick = function(){ confirm2(d, "؟", function(){ var all = projAll(); delete all[k]; save("qz_py_proj", all); refreshSide(); }); };
       r.appendChild(o); r.appendChild(d); b1.appendChild(r);
     });
-    s.appendChild(b1);
     /* مجلد المشاريع في الكمبيوتر */
     if(window.showDirectoryPicker){
-      var b2 = E("div", "py-box"), h2 = E("div", "bh"); h2.appendChild(E("span", null, "📁 مجلد المشاريع في الكمبيوتر"));
-      b2.appendChild(h2);
+      var b2 = box("d", "📁 مجلد المشاريع");
       if(!PY.dir){
         b2.appendChild(E("div", "bn", "اختر مجلداً في جهازك تُحفظ فيه مشاريعك بأسمائها، وتظهر هنا كل ملفات ‎.py و‎.txt التي فيه."));
         b2.appendChild(B("اختيار مجلد…", "st-btn gl", pickDir));
@@ -10476,15 +10620,14 @@ var ST = (function(){
         rr.appendChild(B("🔄 تحديث", "st-btn", listDir)); rr.appendChild(B("تغيير المجلد", "st-btn", pickDir));
         b2.appendChild(rr);
       }
-      s.appendChild(b2);
     }
     /* أمثلة */
-    var b3 = E("div", "py-box"); b3.appendChild(E("div", "bh", "📘 أمثلة جاهزة"));
+    var b3 = box("e", "📘 أمثلة جاهزة");
     EX.forEach(function(x, i){ b3.appendChild(B((i + 1) + ". " + x[0], "py-ex", function(){
       if(PY.dirty) projSave(PY.name, PY.ui.ta.value);
       setCode(x[1], "مثال" + (i + 1) + ".py", null); kids(PY.ui.pre); turtleOff();
+      if(narrow){ OP = {}; save("qz_py_open_m", OP); refreshSide(); }
     })); });
-    s.appendChild(b3);
   }
   /* التشغيل */
   function outText(t, cls){ var pre = PY.ui.pre, s = E("span", cls || null, t); pre.appendChild(s); pre.scrollTop = pre.scrollHeight; }
