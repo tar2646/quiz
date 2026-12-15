@@ -762,6 +762,13 @@ select.st-in option{background:#0b3347;color:#fff}
 .dr-sl input{width:110px;accent-color:#ffc83d}.dr-sl b{min-width:38px;color:#ffd166}
 .dr-pv{width:60px;height:24px;background:#fff;border-radius:6px}
 .dr-hint{font-size:13px;color:#d6ebf3}
+.bv-magic{transition:opacity .6s ease}
+.bv-magic.fade{opacity:0}
+.bv-mtip{animation:mgTip .8s ease-in-out infinite alternate}
+@keyframes mgTip{from{opacity:.4}to{opacity:1}}
+.dr-pvm{background:#0b2233}
+.dr-tool[title="سحري"]{background:linear-gradient(135deg,rgba(255,43,214,.35),rgba(34,211,238,.35));border-color:rgba(255,255,255,.45)}
+.dr-tool[title="سحري"].on{box-shadow:0 0 12px rgba(255,43,214,.7),0 0 4px rgba(34,211,238,.8);border-color:#ffd166}
 .dr-list{max-height:50vh;overflow-y:auto}
 .bv-slot{flex:0 0 auto;background:#fff;border-radius:4px;box-shadow:0 6px 24px rgba(0,0,0,.4);overflow:hidden}
 .bv-slot canvas{direction:ltr;display:block;touch-action:pan-x pan-y pinch-zoom}
@@ -10151,9 +10158,30 @@ var ST = (function(){
   var SVGNS = "http://www.w3.org/2000/svg";
   var PEN_COLORS = ["#111827", "#dc2626", "#2563eb", "#7c3aed", "#ea580c", "#0891b2", "#db2777", "#ffffff"];
   var HL_COLORS = ["#fde047", "#a3e635", "#f472b6", "#fb923c", "#67e8f9", "#c4b5fd"];
-  var DT = {tool:"pen", pen:{c:"#dc2626", o:1, w:3, f:0}, hl:{c:"#fde047", o:0.4, w:14}};
-  try{ var dsv = load("qz_bk_draw", null); if(dsv && dsv.pen && dsv.hl){ DT.pen = dsv.pen; DT.hl = dsv.hl; } }catch(e){}
-  function dtSave(){ save("qz_bk_draw", {pen:DT.pen, hl:DT.hl}); }
+  var MG_COLORS = ["#ffd60a", "#ff2bd6", "#22d3ee", "#a3e635", "#ff5a36", "#ffffff"];
+  var DT = {tool:"pen", pen:{c:"#dc2626", o:1, w:3, f:0}, hl:{c:"#fde047", o:0.4, w:14}, mg:{c:"#ff2bd6", w:5, s:3}};
+  try{ var dsv = load("qz_bk_draw", null); if(dsv && dsv.pen && dsv.hl){ DT.pen = dsv.pen; DT.hl = dsv.hl; if(dsv.mg) DT.mg = dsv.mg; } }catch(e){}
+  function dtSave(){ save("qz_bk_draw", {pen:DT.pen, hl:DT.hl, mg:DT.mg}); }
+  /* القلم السحري: خط مضيء يختفي بعد ثوانٍ من آخر حركة، ولا يُحفظ */
+  function magicNode(s){
+    var pts = []; for(var i = 0; i < s.p.length; i += 2) pts.push(s.p[i] + "," + s.p[i + 1]);
+    if(pts.length === 1) pts.push((s.p[0] + 0.5) + "," + s.p[1]);
+    var P = pts.join(" "), g = svgEl("g", {"class":"bv-magic"}), base = {points:P, fill:"none", "stroke-linecap":"round", "stroke-linejoin":"round"};
+    g.appendChild(svgEl("polyline", extend(base, {stroke:s.c, "stroke-opacity":0.22, "stroke-width":s.w * 3.2})));
+    g.appendChild(svgEl("polyline", extend(base, {stroke:s.c, "stroke-opacity":0.45, "stroke-width":s.w * 1.8})));
+    g.appendChild(svgEl("polyline", extend(base, {stroke:s.c, "stroke-width":s.w})));
+    g.appendChild(svgEl("polyline", extend(base, {stroke:"#ffffff", "stroke-opacity":0.85, "stroke-width":Math.max(0.8, s.w * 0.35)})));
+    var n = s.p.length; g.appendChild(svgEl("circle", {cx:s.p[n - 2], cy:s.p[n - 1], r:s.w * 1.1, fill:"#ffffff", "fill-opacity":0.9, "class":"bv-mtip"}));
+    return g;
+  }
+  var MG = {nodes:[], t:null};
+  function magicFade(){
+    clearTimeout(MG.t);
+    MG.t = setTimeout(function(){
+      var ns = MG.nodes; MG.nodes = [];
+      ns.forEach(function(n){ n.setAttribute("class", "bv-magic fade"); setTimeout(function(){ if(n.parentNode) n.parentNode.removeChild(n); }, 700); });
+    }, Math.max(0.5, DT.mg.s) * 1000);
+  }
   function svgEl(tag, at){ var e = document.createElementNS(SVGNS, tag); for(var k in at) if(at.hasOwnProperty(k)) e.setAttribute(k, at[k]); return e; }
   function annLoad(){
     V.ann = {}; V.hist = []; V.fut = [];
@@ -10257,6 +10285,14 @@ var ST = (function(){
         pid = e.pointerId; cur = {erase:true}; try{ ov.setPointerCapture(e.pointerId); }catch(er){} e.preventDefault(); return;
       }
       if(t === "note"){ e.preventDefault(); noteDlg(p, null, xy); return; }
+      if(t === "magic"){
+        clearTimeout(MG.t);
+        var ms = {t:"magic", c:DT.mg.c, w:Math.round(DT.mg.w * 12) / 10, p:[xy[0], xy[1]]};
+        cur = {s:ms, p:ov._p, magic:true}; pid = e.pointerId;
+        try{ ov.setPointerCapture(e.pointerId); }catch(er){}
+        cur.n = magicNode(ms); ov._svg.appendChild(cur.n); MG.nodes.push(cur.n);
+        e.preventDefault(); return;
+      }
       var stl = t === "hl" ? DT.hl : DT.pen;
       var s = {t:t, c:stl.c, o:stl.o, w:Math.round(stl.w * 12) / 10};
       if(t === "pen" || t === "hl") s.p = [xy[0], xy[1]]; else { s.x1 = s.x2 = xy[0]; s.y1 = s.y2 = xy[1]; if(t === "rect" || t === "ell") s.f = DT.pen.f || 0; }
@@ -10275,12 +10311,15 @@ var ST = (function(){
       var xy = pt(e), s = cur.s;
       if(s.p){ var n = s.p.length; if(Math.abs(s.p[n - 2] - xy[0]) + Math.abs(s.p[n - 1] - xy[1]) < 1.5) return; s.p.push(xy[0], xy[1]); }
       else { s.x2 = xy[0]; s.y2 = xy[1]; }
-      var nn = shapeNode(s); ov._svg.replaceChild(nn, cur.n); cur.n = nn;
+      var nn = cur.magic ? magicNode(s) : shapeNode(s); ov._svg.replaceChild(nn, cur.n);
+      if(cur.magic){ var mi = MG.nodes.indexOf(cur.n); if(mi >= 0) MG.nodes[mi] = nn; }
+      cur.n = nn;
       e.preventDefault();
     });
     function up(e){
       if(e.pointerId !== pid) return; pid = null;
       var c = cur; cur = null; if(!c || c.erase) return;
+      if(c.magic){ magicFade(); return; }
       var s = c.s;
       if(!s.p && Math.abs(s.x2 - s.x1) + Math.abs(s.y2 - s.y1) < 4){ if(c.n.parentNode) c.n.parentNode.removeChild(c.n); return; }
       if(c.n.parentNode) c.n.parentNode.removeChild(c.n);
@@ -10317,7 +10356,7 @@ var ST = (function(){
   function drawBar(){
     var bar = V.dbar; kids(bar); bar.className = "dr-bar" + (V.draw ? "" : " hidden");
     if(!V.draw) return;
-    var tools = [["pen", "✏️", "قلم"], ["hl", "🖍️", "تمييز"], ["line", "╱", "خط"], ["arrow", "↗", "سهم"], ["rect", "▭", "مستطيل"], ["ell", "◯", "دائرة"], ["note", "📝", "ملاحظة"], ["eraser", "🧽", "ممحاة"]];
+    var tools = [["magic", "🪄", "سحري"], ["pen", "✏️", "قلم"], ["hl", "🖍️", "تمييز"], ["line", "╱", "خط"], ["arrow", "↗", "سهم"], ["rect", "▭", "مستطيل"], ["ell", "◯", "دائرة"], ["note", "📝", "ملاحظة"], ["eraser", "🧽", "ممحاة"]];
     var r1 = E("div", "dr-row");
     tools.forEach(function(t){
       var b = B("", "dr-tool" + (DT.tool === t[0] ? " on" : ""), function(){ DT.tool = t[0]; drawBar(); }, t[2]);
@@ -10333,6 +10372,26 @@ var ST = (function(){
     r1.appendChild(B("✕", "dr-tool dr-x", function(){ setDraw(false); }, "إنهاء الرسم"));
     bar.appendChild(r1);
     var t = DT.tool; if(t === "note" || t === "eraser"){ bar.appendChild(E("div", "dr-hint", t === "note" ? "اضغط على الصفحة في المكان الذي تريد وضع الملاحظة فيه." : "اضغط على الرسم أو اسحب فوقه لمسحه، أو اضغط على أيقونة الملاحظة.")); return; }
+    if(t === "magic"){
+      var rm = E("div", "dr-row dr-st"), sm = E("div", "dr-sw");
+      MG_COLORS.forEach(function(c){ var b = B("", "dr-dot" + (DT.mg.c === c ? " on" : ""), function(){ DT.mg.c = c; dtSave(); drawBar(); }, "لون القلم السحري"); b.style.background = c; b.style.boxShadow = "0 0 10px " + c; sm.appendChild(b); });
+      var cm = E("input"); cm.type = "color"; cm.value = DT.mg.c; cm.className = "dr-ci"; cm.title = "لون آخر";
+      cm.oninput = function(){ DT.mg.c = cm.value; dtSave(); }; cm.onchange = function(){ drawBar(); };
+      sm.appendChild(cm); rm.appendChild(sm);
+      var mk = function(lbl, min, max, step, val, fmt, fn){
+        var w = E("label", "dr-sl"), v = E("b", null, fmt(val)), r = E("input"); r.type = "range"; r.min = min; r.max = max; r.step = step; r.value = val;
+        r.oninput = function(){ v.textContent = fmt(+r.value); fn(+r.value); dtSave(); };
+        w.appendChild(E("span", null, lbl)); w.appendChild(r); w.appendChild(v); return w;
+      };
+      rm.appendChild(mk("⏱ يختفي بعد", 1, 15, 0.5, DT.mg.s, function(x){ return x + " ث"; }, function(x){ DT.mg.s = x; }));
+      rm.appendChild(mk("السُّمك", 2, 14, 1, DT.mg.w, function(x){ return x; }, function(x){ DT.mg.w = x; }));
+      var mp = svgEl("svg", {viewBox:"0 0 60 24", "class":"dr-pv dr-pvm"});
+      mp.appendChild(magicNode({c:DT.mg.c, w:Math.min(5, DT.mg.w), p:[8, 16, 20, 8, 32, 16, 44, 8, 52, 12]}));
+      rm.appendChild(mp);
+      bar.appendChild(rm);
+      bar.appendChild(E("div", "dr-hint", "🪄 للشرح أمام الطلاب: اكتب أو ارسم، ويختفي الرسم وحده بعد " + DT.mg.s + " ثوانٍ من آخر حركة، ولا يُحفظ."));
+      return;
+    }
     var isHl = t === "hl", stl = isHl ? DT.hl : DT.pen, r2 = E("div", "dr-row dr-st");
     var sw = E("div", "dr-sw");
     (isHl ? HL_COLORS : PEN_COLORS).forEach(function(c){
