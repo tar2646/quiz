@@ -737,8 +737,9 @@ select.st-in option{background:#0b3347;color:#fff}
 .bv-it:hover{background:rgba(255,255,255,.1)}
 .bv-it .pn{opacity:.75;flex:0 0 auto}
 .bv-it .x{flex:0 0 auto;color:#ffb4ab;padding:0 4px}
-.bv-stage{flex:1;min-width:0;display:block;padding:10px;border-radius:14px;background:rgba(0,0,0,.25);overflow:auto;height:78vh;box-sizing:border-box;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
-.bv-list{display:flex;display:-webkit-flex;flex-direction:column;align-items:center;gap:12px;direction:ltr}
+.bv-stage{direction:ltr;flex:1;min-width:0;display:block;padding:10px;border-radius:14px;background:rgba(0,0,0,.25);overflow:auto;height:78vh;box-sizing:border-box;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
+.bv-list{display:flex;display:-webkit-flex;flex-direction:column;align-items:flex-start;gap:12px;direction:ltr;min-width:100%;width:-webkit-max-content;width:max-content;transform-origin:0 0}
+.bv-slot{margin:0 auto}
 .bv-slot{flex:0 0 auto;background:#fff;border-radius:4px;box-shadow:0 6px 24px rgba(0,0,0,.4);overflow:hidden}
 .bv-slot canvas{direction:ltr;display:block;touch-action:pan-x pan-y pinch-zoom}
 .bv-slot{touch-action:pan-x pan-y}
@@ -10033,9 +10034,9 @@ var ST = (function(){
     function drawPop(){
       kids(pop);
       var r1 = E("div", "bv-pr");
-      r1.appendChild(B("−", "st-btn", function(){ V.zoom = Math.max(0.5, Math.round((V.zoom - 0.25) * 100) / 100); relayout(); drawPop(); }, "تصغير الصفحة"));
+      r1.appendChild(B("−", "st-btn", function(){ zoomBtn(-0.25); drawPop(); }, "تصغير الصفحة"));
       r1.appendChild(B(Math.round(V.zoom * 100) + "%", "st-btn bv-zl", function(){ V.zoom = 1; relayout(); drawPop(); }, "الحجم الأصلي"));
-      r1.appendChild(B("+", "st-btn", function(){ V.zoom = Math.min(4, Math.round((V.zoom + 0.25) * 100) / 100); relayout(); drawPop(); }, "تكبير الصفحة"));
+      r1.appendChild(B("+", "st-btn", function(){ zoomBtn(0.25); drawPop(); }, "تكبير الصفحة"));
       pop.appendChild(r1);
       var r2 = E("div", "bv-pr");
       r2.appendChild(B("↔ ملء العرض", "st-btn" + (V.fit !== "p" ? " on" : ""), function(){ V.fit = "w"; save("qz_bk_fit", "w"); relayout(); drawPop(); }));
@@ -10047,6 +10048,7 @@ var ST = (function(){
       pop.appendChild(r3);
     }
     document.addEventListener("click", function(ev){ if(!pop.contains(ev.target) && ev.target !== bv) pop.className = "bv-pop hidden"; });
+    function zoomBtn(d){ var st = V.stage; zoomTo(Math.max(0.5, Math.min(4, Math.round((V.zoom + d) * 100) / 100)), st.clientWidth / 2, st.clientHeight / 3); }
     top.appendChild(B("⛶", "st-btn", function(){ toggleFs(); }, "ملء الشاشة"));
     top.appendChild(B("✕", "st-btn gl", function(){ closeViewer(); }, "إغلاق الكتاب"));
     w.appendChild(top);
@@ -10058,11 +10060,47 @@ var ST = (function(){
     V.stage.addEventListener("scroll", function(){ if(!V || V.mode !== "c" || raf) return; raf = setTimeout(function(){ raf = 0; vis(); }, 60); }, {passive:true});
     /* السحب باللمس في وضع «صفحة صفحة»: يمين = التالية (اتجاه الكتب العربية) */
     var sx = null, sy = 0;
-    V.stage.addEventListener("touchstart", function(e){ if(e.touches.length === 1){ sx = e.touches[0].clientX; sy = e.touches[0].clientY; } else sx = null; }, {passive:true});
+    V.stage.addEventListener("touchstart", function(e){ if(e.touches.length === 1 && !pz){ sx = e.touches[0].clientX; sy = e.touches[0].clientY; } else sx = null; }, {passive:true});
     V.stage.addEventListener("touchend", function(e){
       if(sx === null || V.mode !== "s" || V.zoom > 1) return; var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; sx = null;
       if(Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(V.page + (dx > 0 ? 1 : -1));
     }, {passive:true});
+    /* التكبير بإصبعين (والتكبير بلوحة اللمس أو Ctrl + العجلة في الكمبيوتر) */
+    var pz = null;
+    function zoomTo(nz, cx, cy){
+      var st = V.stage, k = nz / V.zoom, cxs = st.scrollLeft + cx, cys = st.scrollTop + cy;
+      V.zoom = nz; relayout(true);
+      st.scrollLeft = cxs * k - cx; st.scrollTop = cys * k - cy; vis();
+    }
+    function tdist(t){ var dx = t[0].clientX - t[1].clientX, dy = t[0].clientY - t[1].clientY; return Math.sqrt(dx * dx + dy * dy); }
+    V.stage.addEventListener("touchstart", function(e){
+      if(e.touches.length !== 2) return;
+      var r = V.stage.getBoundingClientRect();
+      pz = {d0:tdist(e.touches), z0:V.zoom, k:1, cx:(e.touches[0].clientX + e.touches[1].clientX) / 2 - r.left, cy:(e.touches[0].clientY + e.touches[1].clientY) / 2 - r.top};
+      V.list.style.transformOrigin = (V.stage.scrollLeft + pz.cx) + "px " + (V.stage.scrollTop + pz.cy) + "px";
+    }, {passive:true});
+    V.stage.addEventListener("touchmove", function(e){
+      if(!pz || e.touches.length !== 2) return;
+      if(e.cancelable) e.preventDefault();
+      pz.k = Math.max(0.5 / pz.z0, Math.min(4 / pz.z0, tdist(e.touches) / pz.d0));
+      V.list.style.transform = "scale(" + pz.k + ")";
+    }, {passive:false});
+    function pzEnd(e){
+      if(!pz || (e.touches && e.touches.length >= 2)) return;
+      var p = pz; pz = null; V.list.style.transform = ""; V.list.style.transformOrigin = "";
+      if(Math.abs(p.k - 1) > 0.03) zoomTo(Math.round(p.z0 * p.k * 100) / 100, p.cx, p.cy);
+    }
+    V.stage.addEventListener("touchend", pzEnd); V.stage.addEventListener("touchcancel", pzEnd);
+    var wz = null;
+    V.stage.addEventListener("wheel", function(e){
+      if(!e.ctrlKey) return;
+      if(e.cancelable) e.preventDefault();
+      var r = V.stage.getBoundingClientRect();
+      if(!wz){ wz = {z0:V.zoom, k:1, cx:e.clientX - r.left, cy:e.clientY - r.top}; V.list.style.transformOrigin = (V.stage.scrollLeft + wz.cx) + "px " + (V.stage.scrollTop + wz.cy) + "px"; }
+      var dz = Math.max(-50, Math.min(50, e.deltaY * (e.deltaMode === 1 ? 33 : 1))); wz.k = Math.max(0.5 / wz.z0, Math.min(4 / wz.z0, wz.k * Math.exp(-dz * 0.006)));
+      V.list.style.transform = "scale(" + wz.k + ")";
+      clearTimeout(wz.t); wz.t = setTimeout(function(){ var w = wz; wz = null; V.list.style.transform = ""; V.list.style.transformOrigin = ""; zoomTo(Math.round(w.z0 * w.k * 100) / 100, w.cx, w.cy); }, 180);
+    }, {passive:false});
     /* في وضع «صفحة صفحة»: العجلة عند نهاية الصفحة تنقل للصفحة التالية أو السابقة */
     var wl = 0;
     V.stage.addEventListener("wheel", function(e){
@@ -10124,17 +10162,17 @@ var ST = (function(){
     clearTimeout(saveT); saveT = setTimeout(function(){ if(V && V.book){ V.book.last = V.page; bookPut(V.book); } }, 800);
   }
   /* حساب المقاس وإعادة بناء الصفحات */
-  function relayout(){
+  function relayout(keep){
     if(!V || !V.pdf || !V.vp1) return;
     var vp1 = V.vp1, avail = Math.max(200, V.stage.clientWidth - 24);
     var availH = Math.max(200, V.stage.clientHeight - 24);
     var sc = avail / vp1.width; if(V.fit === "p") sc = Math.min(sc, availH / vp1.height);
     V.sc = sc * V.zoom; V.W = Math.floor(vp1.width * V.sc); V.H = Math.floor(vp1.height * V.sc);
-    var keep = V.page; kids(V.list); V.slots = []; V.done = {};
+    kids(V.list); V.slots = []; V.done = {};
     var n = V.mode === "c" ? V.n : 1, i;
     for(i = 0; i < n; i++){ var s = E("div", "bv-slot"); s.style.width = V.W + "px"; s.style.height = V.H + "px"; V.list.appendChild(s); V.slots.push(s); }
     V.list.className = "bv-list" + (V.mode === "c" ? " c" : "");
-    if(V.mode === "c") V.stage.scrollTop = (keep - 1) * (V.H + GAP);
+    if(V.mode === "c" && keep !== true) V.stage.scrollTop = (V.page - 1) * (V.H + GAP);
     vis(true);
   }
   function slotOf(p){ return V.mode === "c" ? V.slots[p - 1] : V.slots[0]; }
