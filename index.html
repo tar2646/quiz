@@ -739,7 +739,30 @@ select.st-in option{background:#0b3347;color:#fff}
 .bv-it .x{flex:0 0 auto;color:#ffb4ab;padding:0 4px}
 .bv-stage{direction:ltr;flex:1;min-width:0;display:block;padding:10px;border-radius:14px;background:rgba(0,0,0,.25);overflow:auto;height:78vh;box-sizing:border-box;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
 .bv-list{display:flex;display:-webkit-flex;flex-direction:column;align-items:flex-start;gap:12px;direction:ltr;min-width:100%;width:-webkit-max-content;width:max-content;transform-origin:0 0}
-.bv-slot{margin:0 auto}
+.bv-slot{margin:0 auto;position:relative}
+.bv-ov{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none}
+.bv-svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.bv-list.drawing .bv-ov{pointer-events:auto;touch-action:none;cursor:crosshair}
+.bv-list.drawing .bv-svg *{pointer-events:visiblePainted}
+.bv-note{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50% 50% 50% 4px;border:2px solid rgba(0,0,0,.35);font-size:15px;line-height:24px;padding:0;cursor:pointer;pointer-events:auto;box-shadow:0 3px 10px rgba(0,0,0,.35);z-index:2}
+.dr-bar{position:-webkit-sticky;position:sticky;top:0;z-index:30;margin:0 0 10px;padding:8px;border-radius:14px;background:rgba(4,32,52,.82);border:1px solid rgba(255,200,61,.4);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:flex;display:-webkit-flex;flex-direction:column;gap:8px}
+.dr-bar.hidden{display:none}
+.dr-row{display:flex;display:-webkit-flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dr-tool{display:inline-flex;display:-webkit-inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:48px;min-height:46px;padding:2px 6px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:#fff;cursor:pointer;font:bold 18px Tahoma,Arial,sans-serif}
+.dr-tool .l{font-size:11px;font-weight:normal;opacity:.9}
+.dr-tool.on{background:rgba(255,200,61,.25);border-color:#ffc83d;color:#ffd166}
+.dr-tool.dr-x{border-color:rgba(255,200,61,.6);color:#ffd166}
+.dr-sep{width:1px;align-self:stretch;background:rgba(255,255,255,.2);margin:0 2px}
+.dr-st{gap:10px 14px}
+.dr-sw{display:flex;display:-webkit-flex;gap:6px;align-items:center;flex-wrap:wrap}
+.dr-dot{width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.5);cursor:pointer;padding:0}
+.dr-dot.on{border:3px solid #ffc83d;box-shadow:0 0 0 2px rgba(255,200,61,.35)}
+.dr-ci{width:34px;height:32px;padding:0;border:0;background:transparent;cursor:pointer}
+.dr-sl{display:inline-flex;display:-webkit-inline-flex;align-items:center;gap:6px;font-size:13px;color:#d6ebf3}
+.dr-sl input{width:110px;accent-color:#ffc83d}.dr-sl b{min-width:38px;color:#ffd166}
+.dr-pv{width:60px;height:24px;background:#fff;border-radius:6px}
+.dr-hint{font-size:13px;color:#d6ebf3}
+.dr-list{max-height:50vh;overflow-y:auto}
 .bv-slot{flex:0 0 auto;background:#fff;border-radius:4px;box-shadow:0 6px 24px rgba(0,0,0,.4);overflow:hidden}
 .bv-slot canvas{direction:ltr;display:block;touch-action:pan-x pan-y pinch-zoom}
 .bv-slot{touch-action:pan-x pan-y}
@@ -10049,9 +10072,12 @@ var ST = (function(){
     }
     document.addEventListener("click", function(ev){ if(!pop.contains(ev.target) && ev.target !== bv) pop.className = "bv-pop hidden"; });
     function zoomBtn(d){ var st = V.stage; zoomTo(Math.max(0.5, Math.min(4, Math.round((V.zoom + d) * 100) / 100)), st.clientWidth / 2, st.clientHeight / 3); }
+    V.bDraw = B("✏️ رسم", "st-btn gl", function(){ setDraw(!V.draw); }, "أدوات الرسم والتعليق على الكتاب");
+    top.appendChild(V.bDraw);
     top.appendChild(B("⛶", "st-btn", function(){ toggleFs(); }, "ملء الشاشة"));
     top.appendChild(B("✕", "st-btn gl", function(){ closeViewer(); }, "إغلاق الكتاب"));
     w.appendChild(top);
+    V.dbar = E("div", "dr-bar hidden"); w.appendChild(V.dbar);
     var body = E("div", "bv-body"); V.idx = E("div", "bv-idx"); V.stage = E("div", "bv-stage"); V.list = E("div", "bv-list");
     V.stage.appendChild(V.list);
     body.appendChild(V.idx); body.appendChild(V.stage); w.appendChild(body);
@@ -10115,7 +10141,270 @@ var ST = (function(){
       else if(e.deltaY < 0 && st.scrollTop <= 0){ wl = now; go(V.page - 1, true); }
     }, {passive:false});
     drawIdx();
-    V.pdf.getPage(1).then(function(p1){ V.vp1 = p1.getViewport({scale:1}); relayout(); go(V.page); });
+    annLoad().then(function(){ return V.pdf.getPage(1); }).then(function(p1){ V.vp1 = p1.getViewport({scale:1}); relayout(); go(V.page); });
+  }
+
+  /* =================================================================
+     أدوات الرسم والتعليق على الكتاب — تُحفظ في جهاز الطالب (kv: "ann:" + رقم الكتاب)
+     الإحداثيات نسبية: عرض الصفحة = 1000 وحدة، فيبقى الرسم في مكانه مع أي تكبير.
+     ================================================================= */
+  var SVGNS = "http://www.w3.org/2000/svg";
+  var PEN_COLORS = ["#111827", "#dc2626", "#2563eb", "#7c3aed", "#ea580c", "#0891b2", "#db2777", "#ffffff"];
+  var HL_COLORS = ["#fde047", "#a3e635", "#f472b6", "#fb923c", "#67e8f9", "#c4b5fd"];
+  var DT = {tool:"pen", pen:{c:"#dc2626", o:1, w:3, f:0}, hl:{c:"#fde047", o:0.4, w:14}};
+  try{ var dsv = load("qz_bk_draw", null); if(dsv && dsv.pen && dsv.hl){ DT.pen = dsv.pen; DT.hl = dsv.hl; } }catch(e){}
+  function dtSave(){ save("qz_bk_draw", {pen:DT.pen, hl:DT.hl}); }
+  function svgEl(tag, at){ var e = document.createElementNS(SVGNS, tag); for(var k in at) if(at.hasOwnProperty(k)) e.setAttribute(k, at[k]); return e; }
+  function annLoad(){
+    V.ann = {}; V.hist = []; V.fut = [];
+    return kvGet("ann:" + V.id).then(function(a){ if(V && a && typeof a === "object") V.ann = a; })["catch"](function(){});
+  }
+  var annT = null;
+  function annSave(){
+    clearTimeout(annT); var id = V.id, a = V.ann;
+    annT = setTimeout(function(){ kvSet("ann:" + id, a)["catch"](function(){ toast("تعذر حفظ الملاحظات في الجهاز"); }); }, 350);
+  }
+  function pageList(p){ return V.ann[p] || (V.ann[p] = []); }
+  /* رسم عنصر واحد */
+  function shapeNode(s){
+    var g;
+    var st = {stroke:s.c, "stroke-width":s.w, "stroke-opacity":s.o, fill:"none", "stroke-linecap":"round", "stroke-linejoin":"round"};
+    if(s.t === "pen" || s.t === "hl"){
+      var pts = []; for(var i = 0; i < s.p.length; i += 2) pts.push(s.p[i] + "," + s.p[i + 1]);
+      if(pts.length === 1) pts.push((s.p[0] + 0.5) + "," + s.p[1]);
+      g = svgEl("polyline", st); g.setAttribute("points", pts.join(" "));
+      if(s.t === "hl"){ g.setAttribute("stroke-linecap", "butt"); g.style.mixBlendMode = "multiply"; }
+    } else if(s.t === "line" || s.t === "arrow"){
+      g = svgEl("g", {});
+      g.appendChild(svgEl("line", extend(st, {x1:s.x1, y1:s.y1, x2:s.x2, y2:s.y2})));
+      if(s.t === "arrow"){
+        var a = Math.atan2(s.y2 - s.y1, s.x2 - s.x1), L = Math.max(14, s.w * 4), sp = 0.45;
+        var p1 = (s.x2 - L * Math.cos(a - sp)) + "," + (s.y2 - L * Math.sin(a - sp)), p2 = (s.x2 - L * Math.cos(a + sp)) + "," + (s.y2 - L * Math.sin(a + sp));
+        g.appendChild(svgEl("polygon", {points:s.x2 + "," + s.y2 + " " + p1 + " " + p2, fill:s.c, "fill-opacity":s.o, stroke:s.c, "stroke-opacity":s.o, "stroke-width":Math.max(1, s.w / 2), "stroke-linejoin":"round"}));
+      }
+    } else if(s.t === "rect" || s.t === "ell"){
+      var x = Math.min(s.x1, s.x2), y = Math.min(s.y1, s.y2), w = Math.abs(s.x2 - s.x1), h = Math.abs(s.y2 - s.y1);
+      var fa = extend(st, {fill:s.f > 0 ? s.c : "none", "fill-opacity":s.f || 0});
+      g = s.t === "rect" ? svgEl("rect", extend(fa, {x:x, y:y, width:w, height:h, rx:Math.min(6, w / 4)}))
+                         : svgEl("ellipse", extend(fa, {cx:x + w / 2, cy:y + h / 2, rx:w / 2, ry:h / 2}));
+    }
+    return g;
+  }
+  function extend(a, b){ var o = {}, k; for(k in a) o[k] = a[k]; for(k in b) o[k] = b[k]; return o; }
+  /* طبقة الرسم فوق صفحة مرسومة */
+  function drawAnn(slot, p){
+    var ov = slot._ov;
+    if(!ov){
+      ov = E("div", "bv-ov"); slot._ov = ov; slot.appendChild(ov);
+      var svg = svgEl("svg", {"class":"bv-svg", preserveAspectRatio:"none"}); ov.appendChild(svg); ov._svg = svg;
+      bindDraw(ov, slot);
+    } else if(ov.parentNode !== slot) slot.appendChild(ov);
+    ov._p = p;
+    var R = Math.round(1000 * (slot.offsetHeight || 1) / (slot.offsetWidth || 1)); ov._R = R;
+    var svg2 = ov._svg; svg2.setAttribute("viewBox", "0 0 1000 " + R);
+    while(svg2.firstChild) svg2.removeChild(svg2.firstChild);
+    var notes = ov.querySelectorAll(".bv-note"), i; for(i = 0; i < notes.length; i++) ov.removeChild(notes[i]);
+    var L = V.ann[p] || [];
+    for(i = 0; i < L.length; i++){
+      var s = L[i];
+      if(s.t === "note"){ ov.appendChild(noteNode(s, p, R)); continue; }
+      var n = shapeNode(s); if(n){ n.setAttribute("data-i", i); svg2.appendChild(n); }
+    }
+  }
+  function noteNode(s, p, R){
+    var b = B("📝", "bv-note", function(ev){ ev.stopPropagation(); if(V.draw && DT.tool === "eraser"){ removeShape(p, s); return; } noteDlg(p, s); }, "ملاحظة: " + s.txt);
+    b.style.left = (s.x / 10) + "%"; b.style.top = (s.y / (R || 1414) * 100) + "%";
+    b.style.background = s.c || "#ffc83d";
+    return b;
+  }
+  function redrawPage(p){ var sl = slotOf(p); if(sl && sl._ov && sl._ov._p === p) drawAnn(sl, p); }
+  function addShape(p, s){ pageList(p).push(s); V.hist.push({p:p, s:s, op:"add"}); V.fut = []; annSave(); redrawPage(p); }
+  function removeShape(p, s){
+    var L = pageList(p), i = L.indexOf(s); if(i < 0) return;
+    L.splice(i, 1); if(!L.length) delete V.ann[p];
+    V.hist.push({p:p, s:s, op:"del", i:i}); V.fut = []; annSave(); redrawPage(p);
+  }
+  function undo(){
+    var h = V.hist.pop(); if(!h){ toast("لا يوجد ما يُتراجع عنه"); return; }
+    var L = pageList(h.p);
+    if(h.op === "add"){ var i = L.indexOf(h.s); if(i >= 0) L.splice(i, 1); }
+    else if(h.op === "del") L.splice(Math.min(h.i, L.length), 0, h.s);
+    else if(h.op === "clr"){ V.ann[h.p] = h.list.slice(); }
+    if(V.ann[h.p] && !V.ann[h.p].length) delete V.ann[h.p];
+    V.fut.push(h); annSave(); go2(h.p);
+  }
+  function redo(){
+    var h = V.fut.pop(); if(!h) return;
+    var L = pageList(h.p);
+    if(h.op === "add") L.push(h.s);
+    else if(h.op === "del"){ var i = L.indexOf(h.s); if(i >= 0) L.splice(i, 1); }
+    else if(h.op === "clr") delete V.ann[h.p];
+    if(V.ann[h.p] && !V.ann[h.p].length) delete V.ann[h.p];
+    V.hist.push(h); annSave(); go2(h.p);
+  }
+  function go2(p){ redrawPage(p); if(p !== V.page) go(p); }
+  /* الإدخال بالقلم والإصبع والفأرة */
+  function bindDraw(ov, slot){
+    var cur = null, pid = null;
+    function pt(e){ var r = ov.getBoundingClientRect(); return [Math.round((e.clientX - r.left) / r.width * 10000) / 10, Math.round((e.clientY - r.top) / r.height * ov._R * 10) / 10]; }
+    ov.addEventListener("pointerdown", function(e){
+      if(!V || !V.draw) return;
+      if(pid !== null){ if(cur && cur.n && cur.n.parentNode) cur.n.parentNode.removeChild(cur.n); cur = null; pid = null; return; }   /* إصبع ثانٍ: إلغاء */
+      var p = ov._p, xy = pt(e), t = DT.tool;
+      if(t === "eraser"){
+        var tg = e.target, i = tg && tg.getAttribute && (tg.getAttribute("data-i") || (tg.parentNode && tg.parentNode.getAttribute && tg.parentNode.getAttribute("data-i")));
+        if(i !== null && i !== undefined && i !== ""){ removeShape(p, pageList(p)[+i]); }
+        pid = e.pointerId; cur = {erase:true}; try{ ov.setPointerCapture(e.pointerId); }catch(er){} e.preventDefault(); return;
+      }
+      if(t === "note"){ e.preventDefault(); noteDlg(p, null, xy); return; }
+      var stl = t === "hl" ? DT.hl : DT.pen;
+      var s = {t:t, c:stl.c, o:stl.o, w:Math.round(stl.w * 12) / 10};
+      if(t === "pen" || t === "hl") s.p = [xy[0], xy[1]]; else { s.x1 = s.x2 = xy[0]; s.y1 = s.y2 = xy[1]; if(t === "rect" || t === "ell") s.f = DT.pen.f || 0; }
+      cur = {s:s, p:p}; pid = e.pointerId;
+      try{ ov.setPointerCapture(e.pointerId); }catch(er){}
+      cur.n = shapeNode(s); ov._svg.appendChild(cur.n);
+      e.preventDefault();
+    });
+    ov.addEventListener("pointermove", function(e){
+      if(!V || !V.draw || e.pointerId !== pid || !cur) return;
+      if(cur.erase){
+        var el = document.elementFromPoint(e.clientX, e.clientY), i = el && el.getAttribute && (el.getAttribute("data-i") || (el.parentNode && el.parentNode.getAttribute && el.parentNode.getAttribute("data-i")));
+        if(i !== null && i !== undefined && i !== "" && ov.contains(el)) removeShape(ov._p, pageList(ov._p)[+i]);
+        return;
+      }
+      var xy = pt(e), s = cur.s;
+      if(s.p){ var n = s.p.length; if(Math.abs(s.p[n - 2] - xy[0]) + Math.abs(s.p[n - 1] - xy[1]) < 1.5) return; s.p.push(xy[0], xy[1]); }
+      else { s.x2 = xy[0]; s.y2 = xy[1]; }
+      var nn = shapeNode(s); ov._svg.replaceChild(nn, cur.n); cur.n = nn;
+      e.preventDefault();
+    });
+    function up(e){
+      if(e.pointerId !== pid) return; pid = null;
+      var c = cur; cur = null; if(!c || c.erase) return;
+      var s = c.s;
+      if(!s.p && Math.abs(s.x2 - s.x1) + Math.abs(s.y2 - s.y1) < 4){ if(c.n.parentNode) c.n.parentNode.removeChild(c.n); return; }
+      if(c.n.parentNode) c.n.parentNode.removeChild(c.n);
+      addShape(c.p, s);
+    }
+    ov.addEventListener("pointerup", up); ov.addEventListener("pointercancel", up);
+  }
+  /* نافذة الملاحظة النصية */
+  function noteDlg(p, s, xy){
+    var m = E("div", "st-modal"), d = E("div", "st-dlg"); m.appendChild(d);
+    function close(){ if(m.parentNode) m.parentNode.removeChild(m); }
+    m.onclick = function(ev){ if(ev.target === m) close(); };
+    d.appendChild(E("h3", null, s ? "📝 ملاحظة — صفحة " + (p + V.off) : "📝 ملاحظة جديدة — صفحة " + (p + V.off)));
+    var ta = E("textarea", "st-in"); ta.rows = 5; ta.maxLength = 1000; ta.value = s ? s.txt : ""; ta.placeholder = "اكتب ملاحظتك هنا"; ta.style.resize = "vertical";
+    d.appendChild(ta);
+    var cs = E("div", "dr-sw"), col = s ? s.c : "#ffc83d";
+    ["#ffc83d", "#fb923c", "#f472b6", "#67e8f9", "#a3e635", "#c4b5fd"].forEach(function(c){
+      var b = B("", "dr-dot" + (c === col ? " on" : ""), function(){ col = c; var all = cs.querySelectorAll(".dr-dot"); for(var i = 0; i < all.length; i++) all[i].className = "dr-dot"; b.className = "dr-dot on"; }, "لون الملاحظة");
+      b.style.background = c; cs.appendChild(b);
+    });
+    cs.style.marginTop = "10px"; d.appendChild(cs);
+    var bar = E("div", "st-bar"); bar.style.margin = "14px 0 0";
+    bar.appendChild(B("💾 حفظ", "st-btn gold", function(){
+      var t = trim(ta.value); if(!t){ close(); return; }
+      if(s){ s.txt = t; s.c = col; annSave(); redrawPage(p); }
+      else addShape(p, {t:"note", x:xy[0], y:xy[1], txt:t, c:col});
+      close();
+    }));
+    if(s) bar.appendChild(B("🗑 حذف", "st-btn red", function(){ removeShape(p, s); close(); }));
+    bar.appendChild(B("إغلاق", "st-btn", close));
+    d.appendChild(bar); document.body.appendChild(m); setTimeout(function(){ ta.focus(); }, 30);
+  }
+  /* شريط أدوات الرسم */
+  function drawBar(){
+    var bar = V.dbar; kids(bar); bar.className = "dr-bar" + (V.draw ? "" : " hidden");
+    if(!V.draw) return;
+    var tools = [["pen", "✏️", "قلم"], ["hl", "🖍️", "تمييز"], ["line", "╱", "خط"], ["arrow", "↗", "سهم"], ["rect", "▭", "مستطيل"], ["ell", "◯", "دائرة"], ["note", "📝", "ملاحظة"], ["eraser", "🧽", "ممحاة"]];
+    var r1 = E("div", "dr-row");
+    tools.forEach(function(t){
+      var b = B("", "dr-tool" + (DT.tool === t[0] ? " on" : ""), function(){ DT.tool = t[0]; drawBar(); }, t[2]);
+      b.appendChild(E("span", "i", t[1])); b.appendChild(E("span", "l", t[2])); r1.appendChild(b);
+    });
+    r1.appendChild(E("span", "dr-sep"));
+    r1.appendChild(B("↩", "dr-tool", undo, "تراجع"));
+    r1.appendChild(B("↪", "dr-tool", redo, "إعادة"));
+    var clr = B("🗑", "dr-tool", null, "مسح رسم هذه الصفحة");
+    clr.onclick = function(){ confirm2(clr, "مسح؟", function(){ var L = V.ann[V.page]; if(!L || !L.length) return; V.hist.push({p:V.page, op:"clr", list:L.slice()}); V.fut = []; delete V.ann[V.page]; annSave(); redrawPage(V.page); }); };
+    r1.appendChild(clr);
+    r1.appendChild(B("📋", "dr-tool", notesDlg, "ملاحظاتي: القائمة والتصدير والاستيراد"));
+    r1.appendChild(B("✕", "dr-tool dr-x", function(){ setDraw(false); }, "إنهاء الرسم"));
+    bar.appendChild(r1);
+    var t = DT.tool; if(t === "note" || t === "eraser"){ bar.appendChild(E("div", "dr-hint", t === "note" ? "اضغط على الصفحة في المكان الذي تريد وضع الملاحظة فيه." : "اضغط على الرسم أو اسحب فوقه لمسحه، أو اضغط على أيقونة الملاحظة.")); return; }
+    var isHl = t === "hl", stl = isHl ? DT.hl : DT.pen, r2 = E("div", "dr-row dr-st");
+    var sw = E("div", "dr-sw");
+    (isHl ? HL_COLORS : PEN_COLORS).forEach(function(c){
+      var b = B("", "dr-dot" + (stl.c === c ? " on" : ""), function(){ stl.c = c; dtSave(); drawBar(); }, "اللون"); b.style.background = c; sw.appendChild(b);
+    });
+    var ci = E("input"); ci.type = "color"; ci.value = /^#[0-9a-f]{6}$/i.test(stl.c) ? stl.c : "#dc2626"; ci.title = "لون آخر"; ci.className = "dr-ci";
+    ci.oninput = function(){ stl.c = ci.value; dtSave(); }; ci.onchange = function(){ drawBar(); };
+    sw.appendChild(ci); r2.appendChild(sw);
+    function slider(lbl, min, max, step, val, fmt, fn){
+      var w = E("label", "dr-sl"), v = E("b", null, fmt(val)), r = E("input"); r.type = "range"; r.min = min; r.max = max; r.step = step; r.value = val;
+      r.oninput = function(){ v.textContent = fmt(+r.value); fn(+r.value); dtSave(); };
+      w.appendChild(E("span", null, lbl)); w.appendChild(r); w.appendChild(v); return w;
+    }
+    var pc = function(x){ return Math.round(x * 100) + "%"; };
+    r2.appendChild(slider("الشفافية", 0.1, 1, 0.05, stl.o, pc, function(x){ stl.o = x; }));
+    r2.appendChild(slider("السُّمك", 1, isHl ? 40 : 20, 1, stl.w, function(x){ return x; }, function(x){ stl.w = x; }));
+    if(t === "rect" || t === "ell") r2.appendChild(slider("التعبئة", 0, 1, 0.05, DT.pen.f || 0, pc, function(x){ DT.pen.f = x; }));
+    var pv = svgEl("svg", {viewBox:"0 0 60 24", "class":"dr-pv"});
+    pv.appendChild(svgEl("line", {x1:6, y1:12, x2:54, y2:12, stroke:stl.c, "stroke-opacity":stl.o, "stroke-width":Math.min(18, stl.w * (isHl ? 0.6 : 1)), "stroke-linecap":isHl ? "butt" : "round"}));
+    r2.appendChild(pv);
+    bar.appendChild(r2);
+  }
+  function setDraw(on){
+    V.draw = on; V.list.className = V.list.className.replace(/\s*drawing/g, "") + (on ? " drawing" : "");
+    V.bDraw.className = "st-btn gl" + (on ? " on" : ""); drawBar();
+    if(on) toast("وضع الرسم: إصبع واحد يرسم. لتمرير الكتاب أنهِ الرسم ✕ أو استخدم الأسهم.", 3500);
+  }
+  /* ملاحظاتي: قائمة الصفحات + تصدير واستيراد */
+  function notesDlg(){
+    var m = E("div", "st-modal"), d = E("div", "st-dlg"); m.appendChild(d);
+    function close(){ if(m.parentNode) m.parentNode.removeChild(m); }
+    m.onclick = function(ev){ if(ev.target === m) close(); };
+    d.appendChild(E("h3", null, "📋 ملاحظاتي على هذا الكتاب"));
+    var ps = Object.keys(V.ann).map(Number).filter(function(p){ return V.ann[p] && V.ann[p].length; }).sort(function(a, b){ return a - b; });
+    if(!ps.length) d.appendChild(E("div", "st-d", "لا توجد رسوم أو ملاحظات بعد."));
+    var lst = E("div", "dr-list");
+    ps.forEach(function(p){
+      var L = V.ann[p], nN = L.filter(function(s){ return s.t === "note"; }), first = nN.length ? nN[0].txt : "";
+      var b = B("", "gd-ln", function(){ close(); go(p); });
+      var a = E("span", "a", "صفحة " + (p + V.off)); a.appendChild(E("small", null, (L.length - nN.length) + " رسم · " + nN.length + " ملاحظة" + (first ? " — " + first.slice(0, 60) : "")));
+      b.appendChild(a); b.appendChild(E("span", "g", "انتقال ‹")); lst.appendChild(b);
+    });
+    d.appendChild(lst);
+    var bar = E("div", "st-bar"); bar.style.margin = "14px 0 0";
+    bar.appendChild(B("⬇ تصدير الملاحظات", "st-btn gold", function(){
+      var data = JSON.stringify({app:"qz-notes", v:1, book:V.id, title:V.book.title, grade:V.book.grade, term:V.book.term, at:new Date().toISOString(), ann:V.ann});
+      var nm = "ملاحظات-" + V.book.title + "-" + GR[V.book.grade] + "-" + TR[V.book.term] + ".json";
+      try{
+        var a2 = document.createElement("a"), u = URL.createObjectURL(new Blob([data], {type:"application/json"}));
+        a2.href = u; a2.download = nm.replace(/\s+/g, "-"); document.body.appendChild(a2); a2.click();
+        setTimeout(function(){ URL.revokeObjectURL(u); if(a2.parentNode) a2.parentNode.removeChild(a2); }, 1500);
+        toast("تم تنزيل ملف الملاحظات");
+      }catch(e){ toast("تعذر التصدير في هذا المتصفح"); }
+    }));
+    var fi = E("input"); fi.type = "file"; fi.accept = ".json,application/json"; fi.style.display = "none";
+    fi.onchange = function(){
+      var f = fi.files && fi.files[0]; if(!f) return; var r = new FileReader();
+      r.onload = function(){
+        try{
+          var o = JSON.parse(String(r.result)); if(!o || o.app !== "qz-notes" || !o.ann) throw 0;
+          if(o.book !== V.id && !window.confirm("هذا الملف لكتاب آخر (" + (o.title || "") + "). هل تريد إضافته لهذا الكتاب؟")) return;
+          var n = 0, k;
+          for(k in o.ann) if(o.ann.hasOwnProperty(k) && o.ann[k] && o.ann[k].length){ var L = pageList(+k); o.ann[k].forEach(function(s){ L.push(s); n++; }); }
+          annSave(); close(); relayout(true); toast("تم استيراد " + n + " عنصراً");
+        }catch(e){ toast("الملف غير صالح"); }
+      };
+      r.readAsText(f);
+    };
+    d.appendChild(fi);
+    bar.appendChild(B("⬆ استيراد ملف ملاحظات", "st-btn", function(){ fi.click(); }));
+    bar.appendChild(B("إغلاق", "st-btn", close));
+    d.appendChild(bar); document.body.appendChild(m);
   }
   function setMode(m){ V.mode = m; save("qz_bk_mode", m); relayout(); go(V.page); }
   function drawIdx(){
@@ -10185,13 +10474,14 @@ var ST = (function(){
       if(!V || V.sc !== sc || slotOf(p) !== slot) return;
       if(V.mode === "s" && V.page !== p) return;
       var dpr = Math.min(window.devicePixelRatio || 1, 2.5), vp = pg.getViewport({scale:sc * dpr});
-      var c = slot.firstChild; if(!c){ c = E("canvas"); slot.appendChild(c); }
+      var c = slot._cv; if(!c){ c = E("canvas"); slot._cv = c; slot.insertBefore(c, slot.firstChild); }
       if(slot._task){ try{ slot._task.cancel(); }catch(e){} }
       c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
       c.style.width = Math.floor(vp.width / dpr) + "px"; c.style.height = Math.floor(vp.height / dpr) + "px";
       slot.style.width = c.style.width; slot.style.height = c.style.height;
       slot._task = pg.render({canvasContext:c.getContext("2d"), viewport:vp});
       slot._task.promise["catch"](function(){});
+      drawAnn(slot, p);
     });
   }
   function vis(){
@@ -10200,7 +10490,7 @@ var ST = (function(){
     var st = V.stage, step = V.H + GAP, top = st.scrollTop;
     var first = Math.max(1, Math.floor(top / step) + 1), last = Math.min(V.n, Math.floor((top + st.clientHeight) / step) + 1), i;
     for(i = Math.max(1, first - 1); i <= Math.min(V.n, last + 1); i++) renderPage(i);
-    for(var k in V.done) if(V.done.hasOwnProperty(k)){ var q = +k; if(q < first - 6 || q > last + 6){ var s = V.slots[q - 1]; if(s && s.firstChild){ if(s._task){ try{ s._task.cancel(); }catch(e){} } s.removeChild(s.firstChild); } delete V.done[k]; } }
+    for(var k in V.done) if(V.done.hasOwnProperty(k)){ var q = +k; if(q < first - 6 || q > last + 6){ var s = V.slots[q - 1]; if(s && s._cv){ if(s._task){ try{ s._task.cancel(); }catch(e){} } kids(s); s._cv = null; s._ov = null; } delete V.done[k]; } }
     setCur(Math.min(V.n, Math.max(1, Math.floor((top + st.clientHeight * 0.35) / step) + 1)));
   }
   function go(p, toEnd){
