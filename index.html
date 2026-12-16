@@ -949,6 +949,31 @@ select.st-in option{background:#0b3347;color:#fff}
 .py-pre input{min-width:160px;min-height:32px;border-radius:6px;border:1px solid #ffc83d;background:#102b3d;color:#fff;font:15px Consolas,monospace}
 #pyTurtle{display:none;background:#fff;border-radius:8px;margin-top:8px;overflow:auto}
 #pyTurtle.on{display:block}
+.col-root{position:relative}
+.col-chips .st-chip{min-height:40px}
+.col-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin:10px 0 16px}
+.col-h{grid-column:1/-1;margin:8px 0 0;color:#ffd166;font-size:19px}
+.col-card{position:relative;background:#fff;border-radius:14px;padding:6px 6px 4px;cursor:pointer;border:2px solid transparent;text-align:center;color:#1f2937;font:bold 15px Tahoma,Arial,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .15s}
+.col-card:hover{transform:translateY(-3px);border-color:#ffc83d}
+.col-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:8px}
+.col-card span{display:block;padding:4px 2px}
+.col-del{position:absolute;top:6px;left:6px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(220,38,38,.9);color:#fff;cursor:pointer}
+.col-name{font-weight:bold;color:#ffd166;align-self:center}
+.col-stage{display:flex;justify-content:center;margin:8px 0 14px}
+.col-cv{display:block;max-width:100%;max-height:78vh;width:auto;height:auto;background:#fff;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.35);touch-action:none;cursor:crosshair}
+.col-root.col-fs{position:fixed;left:0;top:0;right:0;bottom:0;z-index:250;margin:0;padding:0;background:#04263b;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.col-root.col-fs>.st-head,.col-root.col-fs>.bd-top{display:none}
+.col-root.col-fs .col-stage{margin:0}
+.col-root.col-fs .col-cv{max-width:none;max-height:none;border-radius:0}
+.col-root .bv-fsb{display:none}
+.col-root.col-fs .bv-fsb{display:flex;display:-webkit-flex;align-items:center;gap:6px;position:absolute;left:0;right:0;margin:0 auto;width:fit-content;bottom:calc(12px + env(safe-area-inset-bottom));z-index:45;padding:6px;border-radius:30px;background:rgba(4,32,52,.5);border:1px solid rgba(255,255,255,.25);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.col-root.col-fs .bv-fsb.min{left:12px;right:auto;margin:0}
+.col-root.col-fs .dr-bar{position:absolute;top:calc(10px + env(safe-area-inset-top));left:0;right:0;width:fit-content;z-index:46;margin:0 auto;max-width:calc(100% - 16px);max-height:calc(100% - 100px);overflow:auto;background:rgba(4,32,52,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.col-root.col-fs .dr-bar.fab{left:auto;right:12px;margin:0}
+.col-dot{width:34px;height:34px}
+.dr-tap{gap:6px;align-items:center;flex-wrap:wrap}
+.dr-tapl{font-size:14px;color:#d6ebf3}
+.dr-tap .st-chip{min-height:34px;padding:2px 12px;font-size:13px}
 .py-tkhost{display:none;margin-top:8px}
 .py-tkhost.on{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}
 .tkw{display:inline-block;max-width:100%;border-radius:10px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.35);background:#f0f0f0;color:#000}
@@ -10349,11 +10374,42 @@ var ST = (function(){
   var HL_COLORS = ["#fde047", "#a3e635", "#f472b6", "#fb923c", "#67e8f9", "#c4b5fd"];
   var MG_COLORS = ["#ffd60a", "#ff2bd6", "#22d3ee", "#a3e635", "#ff5a36", "#ffffff"];
   var DT = {tool:"pen", pen:{c:"#dc2626", o:1, w:3, f:0}, hl:{c:"#fde047", o:0.4, w:14}, mg:{c:"#ff2bd6", w:5, s:3}, tx:{c:"#111827", o:1, s:28, b:1}};
-  try{ var dsv = load("qz_bk_draw", null); if(dsv && dsv.pen && dsv.hl){ DT.pen = dsv.pen; DT.hl = dsv.hl; if(dsv.mg) DT.mg = dsv.mg; if(dsv.tx) DT.tx = dsv.tx; } }catch(e){}
-  function dtSave(){ save("qz_bk_draw", {pen:DT.pen, hl:DT.hl, mg:DT.mg, tx:DT.tx}); }
+  DT.tap = 2;
+  try{ var dsv = load("qz_bk_draw", null); if(dsv && dsv.pen && dsv.hl){ DT.pen = dsv.pen; DT.hl = dsv.hl; if(dsv.mg) DT.mg = dsv.mg; if(dsv.tx) DT.tx = dsv.tx; } if(dsv && dsv.tap != null) DT.tap = dsv.tap; }catch(e){}
+  function dtSave(){ save("qz_bk_draw", {pen:DT.pen, hl:DT.hl, mg:DT.mg, tx:DT.tx, tap:DT.tap}); }
+  /* التراجع باللمس: نقرة سريعة بإصبعين أو ثلاث أصابع (يختارها المستخدم من الأدوات) */
+  function tapUndo(el, fn, on){
+    var t = null;
+    el.addEventListener("touchstart", function(e){
+      var n = e.touches.length;
+      if(!t || n === 1) t = {n:0, t0:Date.now(), pts:{}, moved:false};   /* إصبع أول = لمسة جديدة */
+      t.n = Math.max(t.n, n);
+      for(var i = 0; i < e.touches.length; i++){ var q = e.touches[i]; if(!t.pts[q.identifier]) t.pts[q.identifier] = [q.clientX, q.clientY]; }
+    }, {passive:true});
+    el.addEventListener("touchmove", function(e){
+      if(!t) return;
+      for(var i = 0; i < e.touches.length; i++){ var q = e.touches[i], p0 = t.pts[q.identifier]; if(p0 && Math.abs(q.clientX - p0[0]) + Math.abs(q.clientY - p0[1]) > 24) t.moved = true; }
+    }, {passive:true});
+    el.addEventListener("touchend", function(e){
+      if(!t || e.touches.length) return;
+      var x = t; t = null;
+      if(!DT.tap || x.n !== DT.tap || x.moved || Date.now() - x.t0 > 400) return;
+      if(on && !on()) return;
+      fn(); toast("↩ تراجع", 700);
+    }, {passive:true});
+    el.addEventListener("touchcancel", function(){ t = null; }, {passive:true});
+  }
+  function tapRow(bar){
+    var r = E("div", "dr-row dr-tap"); r.appendChild(E("span", "dr-tapl", "👆 التراجع باللمس:"));
+    [[0, "إيقاف"], [2, "نقرة بإصبعين"], [3, "نقرة بثلاث أصابع"]].forEach(function(o){
+      var b = B(o[1], "st-chip" + (DT.tap === o[0] ? " on" : ""), function(){ DT.tap = o[0]; dtSave(); var all = r.querySelectorAll(".st-chip"); for(var i = 0; i < all.length; i++) all[i].className = "st-chip"; b.className = "st-chip on"; });
+      r.appendChild(b);
+    });
+    bar.appendChild(r);
+  }
   function svgEl(tag, at){ var e = document.createElementNS(SVGNS, tag); for(var k in at) if(at.hasOwnProperty(k)) e.setAttribute(k, at[k]); return e; }
   function extend(a, b){ var o = {}, k; for(k in a) o[k] = a[k]; for(k in b) o[k] = b[k]; return o; }
-  var TOOLS = {magic:["🪄", "سحري"], pen:["✏️", "قلم"], hl:["🖍️", "تمييز"], line:["╱", "خط"], arrow:["↗", "سهم"], rect:["▭", "مستطيل"], ell:["◯", "دائرة"], tri:["△", "مثلث"], text:["𝐓", "نص"], note:["📝", "ملاحظة"], eraser:["🧽", "ممحاة"]};
+  var TOOLS = {magic:["🪄", "سحري"], pen:["✏️", "قلم"], hl:["🖍️", "تمييز"], line:["╱", "خط"], arrow:["↗", "سهم"], rect:["▭", "مستطيل"], ell:["◯", "دائرة"], tri:["△", "مثلث"], cube:["🧊", "مكعب"], cyl:["🥫", "أسطوانة"], pyr:["🔺", "هرم"], sph:["🔮", "كرة"], text:["𝐓", "نص"], note:["📝", "ملاحظة"], eraser:["🧽", "ممحاة"]};
 
   /* رسم عنصر واحد بصيغة SVG */
   function shapeNode(s){
@@ -10377,9 +10433,51 @@ var ST = (function(){
       if(s.t === "rect") g = svgEl("rect", extend(fa, {x:x, y:y, width:w, height:h, rx:Math.min(6, w / 4)}));
       else if(s.t === "ell") g = svgEl("ellipse", extend(fa, {cx:x + w / 2, cy:y + h / 2, rx:w / 2, ry:h / 2}));
       else g = svgEl("polygon", extend(fa, {points:(x + w / 2) + "," + y + " " + (x + w) + "," + (y + h) + " " + x + "," + (y + h)}));
+    } else if(s.t === "cube" || s.t === "cyl" || s.t === "pyr" || s.t === "sph"){
+      g = shape3d(s, st);
     } else if(s.t === "text"){
       g = svgEl("text", {x:s.x, y:s.y, fill:s.c, "fill-opacity":s.o, "font-size":s.s, "font-family":"Tahoma, Arial, sans-serif", "font-weight":s.b ? "bold" : "normal", direction:"rtl", "text-anchor":"end"});
       String(s.txt).split("\n").forEach(function(line, i){ var ts = svgEl("tspan", {x:s.x, dy:i ? s.s * 1.25 : 0}); ts.textContent = line || " "; g.appendChild(ts); });
+    }
+    return g;
+  }
+  /* مجسّمات ثلاثية الأبعاد: مكعب، أسطوانة، هرم، كرة — مع ظل، والأحرف المخفية متقطعة إن لم تكن معبأة */
+  function shape3d(s, st){
+    var x = Math.min(s.x1, s.x2), y = Math.min(s.y1, s.y2), w = Math.max(4, Math.abs(s.x2 - s.x1)), h = Math.max(4, Math.abs(s.y2 - s.y1));
+    var f = s.f || 0, g = svgEl("g", {}), fillA = f > 0 ? {fill:s.c, "fill-opacity":f} : {fill:"none"};
+    function face(pts, shade){
+      var ps = pts.map(function(p){ return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ");
+      g.appendChild(svgEl("polygon", extend(extend({}, st), extend({points:ps}, f > 0 ? fillA : {fill:"#fff", "fill-opacity":0}))));
+      if(f > 0 && shade) g.appendChild(svgEl("polygon", {points:ps, fill:shade > 0 ? "#000" : "#fff", "fill-opacity":Math.abs(shade) * f, stroke:"none"}));
+    }
+    var dash = extend(extend({}, st), {"stroke-dasharray":(s.w * 2.5) + " " + (s.w * 2), "stroke-opacity":(s.o || 1) * 0.7});
+    if(s.t === "cube"){
+      var d = Math.min(w, h) * 0.32;
+      if(!f) g.appendChild(svgEl("path", extend({d:"M" + (x + d) + " " + y + " L" + (x + d) + " " + (y + h - d) + " L" + x + " " + (y + h) + " M" + (x + d) + " " + (y + h - d) + " L" + (x + w) + " " + (y + h - d)}, dash)));
+      face([[x, y + d], [x + w - d, y + d], [x + w - d, y + h], [x, y + h]], 0);
+      face([[x, y + d], [x + d, y], [x + w, y], [x + w - d, y + d]], -0.35);
+      face([[x + w - d, y + d], [x + w, y], [x + w, y + h - d], [x + w - d, y + h]], 0.28);
+    } else if(s.t === "cyl"){
+      var ry = Math.min(h * 0.16, w * 0.22), rx = w / 2, cx = x + rx;
+      g.appendChild(svgEl("path", extend(extend({}, st), extend({d:"M" + x + " " + (y + ry) + " L" + x + " " + (y + h - ry) + " A" + rx + " " + ry + " 0 0 0 " + (x + w) + " " + (y + h - ry) + " L" + (x + w) + " " + (y + ry) + " Z"}, f > 0 ? fillA : {fill:"none"}))));
+      if(f > 0) g.appendChild(svgEl("path", {d:"M" + (cx + rx * 0.35) + " " + (y + ry) + " L" + (cx + rx * 0.35) + " " + (y + h - ry + ry * 0.94) + " A" + rx + " " + ry + " 0 0 0 " + (x + w) + " " + (y + h - ry) + " L" + (x + w) + " " + (y + ry) + " Z", fill:"#000", "fill-opacity":0.22 * f, stroke:"none"}));
+      else g.appendChild(svgEl("path", extend({d:"M" + x + " " + (y + h - ry) + " A" + rx + " " + ry + " 0 0 1 " + (x + w) + " " + (y + h - ry)}, dash)));
+      g.appendChild(svgEl("ellipse", extend(extend({}, st), extend({cx:cx, cy:y + ry, rx:rx, ry:ry}, f > 0 ? fillA : {fill:"none"}))));
+      if(f > 0) g.appendChild(svgEl("ellipse", {cx:cx, cy:y + ry, rx:rx, ry:ry, fill:"#fff", "fill-opacity":0.35 * f}));
+    } else if(s.t === "pyr"){
+      var A = [x + w * 0.5, y], FL = [x, y + h], FR = [x + w * 0.68, y + h], BR = [x + w, y + h * 0.8], BL = [x + w * 0.32, y + h * 0.8];
+      if(!f) g.appendChild(svgEl("path", extend({d:"M" + A.join(" ") + " L" + BL.join(" ") + " M" + FL.join(" ") + " L" + BL.join(" ") + " L" + BR.join(" ")}, dash)));
+      face([A, FL, FR], 0); face([A, FR, BR], 0.3);
+    } else {
+      var cx2 = x + w / 2, cy2 = y + h / 2;
+      g.appendChild(svgEl("ellipse", extend(extend({}, st), extend({cx:cx2, cy:cy2, rx:w / 2, ry:h / 2}, f > 0 ? fillA : {fill:"none"}))));
+      if(f > 0){
+        g.appendChild(svgEl("path", {d:"M" + (cx2 - w / 2) + " " + cy2 + " A" + (w / 2) + " " + (h / 2) + " 0 0 0 " + (cx2 + w / 2) + " " + cy2 + " A" + (w / 2) + " " + (h * 0.3) + " 0 0 1 " + (cx2 - w / 2) + " " + cy2 + " Z", fill:"#000", "fill-opacity":0.2 * f, stroke:"none"}));
+        g.appendChild(svgEl("ellipse", {cx:cx2 - w * 0.17, cy:cy2 - h * 0.2, rx:w * 0.13, ry:h * 0.09, fill:"#fff", "fill-opacity":0.55 * f, transform:"rotate(-30 " + (cx2 - w * 0.17) + " " + (cy2 - h * 0.2) + ")"}));
+      } else {
+        g.appendChild(svgEl("path", extend({d:"M" + (cx2 - w / 2) + " " + cy2 + " A" + (w / 2) + " " + (h * 0.16) + " 0 0 1 " + (cx2 + w / 2) + " " + cy2}, dash)));
+        g.appendChild(svgEl("path", extend(extend({}, st), {d:"M" + (cx2 - w / 2) + " " + cy2 + " A" + (w / 2) + " " + (h * 0.16) + " 0 0 0 " + (cx2 + w / 2) + " " + cy2})));
+      }
     }
     return g;
   }
@@ -10422,6 +10520,7 @@ var ST = (function(){
         var x = (e.touches[0].clientX + e.touches[1].clientX) / 2, y = (e.touches[0].clientY + e.touches[1].clientY) / 2; pg.el.scrollLeft = pg.l - (x - pg.x); pg.el.scrollTop = pg.t - (y - pg.y); }, {passive:false});
       ov.addEventListener("touchend", function(e){ if(e.touches.length < 2) pg = null; }, {passive:true});
     }
+    if(c.undo) tapUndo(ov, c.undo, c.on);
     function pt(e){ var r = ov.getBoundingClientRect(); return [Math.round((e.clientX - r.left) / r.width * c.W() * 10) / 10, Math.round((e.clientY - r.top) / r.height * c.H() * 10) / 10]; }
     var k = function(){ return c.W() / 1000 * 1.2; };
     ov.addEventListener("pointerdown", function(e){
@@ -10445,7 +10544,7 @@ var ST = (function(){
       else {
         var stl = t === "hl" ? DT.hl : DT.pen;
         s = {t:t, c:stl.c, o:stl.o, w:Math.round(stl.w * k() * 10) / 10};
-        if(t === "pen" || t === "hl") s.p = [xy[0], xy[1]]; else { s.x1 = s.x2 = xy[0]; s.y1 = s.y2 = xy[1]; if(t === "rect" || t === "ell" || t === "tri") s.f = DT.pen.f || 0; }
+        if(t === "pen" || t === "hl") s.p = [xy[0], xy[1]]; else { s.x1 = s.x2 = xy[0]; s.y1 = s.y2 = xy[1]; if(/^(rect|ell|tri|cube|cyl|pyr|sph)$/.test(t)) s.f = DT.pen.f || 0; }
       }
       if(t === "magic") clearTimeout(MG.t);
       cur = {s:s, magic:t === "magic"}; pid = e.pointerId;
@@ -10545,6 +10644,7 @@ var ST = (function(){
     if(o.close) r1.appendChild(B("✕", "dr-tool dr-x", o.close, "إنهاء الرسم"));
     bar.appendChild(r1);
     styleRow(bar, t, rerender);
+    tapRow(bar);
   }
   /* لوحة الألوان المربعة: تلمس نقطة فيُختار لونها (الألوان أفقياً، والفاتح إلى الداكن عمودياً) */
   function hsl2rgb(h, s2, l){ s2 /= 100; l /= 100; var a = s2 * Math.min(l, 1 - l); function f(n){ var k = (n + h / 30) % 12; return Math.round((l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1))) * 255); } return [f(0), f(8), f(4)]; }
@@ -10618,7 +10718,8 @@ var ST = (function(){
     r2.appendChild(colorRow(isHl ? HL_COLORS : PEN_COLORS, stl.c, function(c){ stl.c = c; }, rerender));
     r2.appendChild(slider("الشفافية", 0.1, 1, 0.05, stl.o, pc, function(x){ stl.o = x; }));
     r2.appendChild(slider("السُّمك", 1, isHl ? 40 : 20, 1, stl.w, function(x){ return x; }, function(x){ stl.w = x; }));
-    if(t === "rect" || t === "ell" || t === "tri") r2.appendChild(slider("التعبئة", 0, 1, 0.05, DT.pen.f || 0, pc, function(x){ DT.pen.f = x; }));
+    if(/^(rect|ell|tri|cube|cyl|pyr|sph)$/.test(t)) r2.appendChild(slider("التعبئة", 0, 1, 0.05, DT.pen.f || 0, pc, function(x){ DT.pen.f = x; }));
+    if(/^(cube|cyl|pyr|sph)$/.test(t)) bar.appendChild(E("div", "dr-hint", "🧊 اسحب لرسم المجسّم. بدون تعبئة تظهر الأحرف المخفية متقطعة، ومع التعبئة يظهر الظل والإضاءة."));
     var pv = svgEl("svg", {viewBox:"0 0 60 24", "class":"dr-pv"});
     pv.appendChild(svgEl("line", {x1:6, y1:12, x2:54, y2:12, stroke:stl.c, "stroke-opacity":stl.o, "stroke-width":Math.min(18, stl.w * (isHl ? 0.6 : 1)), "stroke-linecap":isHl ? "butt" : "round"}));
     r2.appendChild(pv); bar.appendChild(r2);
@@ -10640,7 +10741,7 @@ var ST = (function(){
     if(!ov){
       ov = E("div", "bv-ov"); slot._ov = ov; slot.appendChild(ov);
       var svg = svgEl("svg", {"class":"bv-svg", preserveAspectRatio:"none"}); ov.appendChild(svg); ov._svg = svg;
-      bindSurface(ov, {on:function(){ return !!(V && V.draw); }, svg:function(){ return ov._svg; }, W:function(){ return 1000; }, H:function(){ return ov._R; },
+      bindSurface(ov, {on:function(){ return !!(V && V.draw); }, undo:function(){ undo(); }, svg:function(){ return ov._svg; }, W:function(){ return 1000; }, H:function(){ return ov._R; },
         list:function(){ return pageList(ov._p); }, add:function(s){ addShape(ov._p, s); }, remove:function(s){ removeShape(ov._p, s); },
         note:function(xy){ noteDlg(ov._p, null, xy); },
         text:function(xy, s){ var p = ov._p; textDlg(1000, s, function(r){ if(s){ s.txt = r.txt; s.c = r.c; s.s = r.s; s.b = r.b; annSave(); redrawPage(p); } else addShape(p, extend(r, {t:"text", x:xy[0], y:xy[1]})); }, function(){ removeShape(p, s); }); }});
@@ -10779,19 +10880,48 @@ var ST = (function(){
      صفحة «الرسم»: لوحة رسم بأبعاد يختارها المستخدم (بحد أقصى معقول)، وتُحفظ في الجهاز
      ================================================================= */
   var SIZES = [["A4 عمودي", 794, 1123], ["A4 أفقي", 1123, 794], ["شاشة 16:9", 1280, 720], ["مربع", 900, 900], ["سبورة عريضة", 1280, 640]];
-  var BGS = [["white", "⬜ أبيض"], ["grid", "▦ مربعات"], ["lines", "☰ أسطر"], ["dots", "⠿ نقاط"], ["dark", "⬛ سبورة"]];
+  var BGS = [["white", "⬜ أبيض"], ["grid", "▦ مربعات"], ["lines", "☰ أسطر"], ["dots", "⠿ نقاط"], ["dark", "⬛ سبورة"],
+             ["iso", "🔷 شبكة ثلاثية الأبعاد"], ["isodot", "∴ نقاط ثلاثية الأبعاد"], ["graph", "📐 ورق رسم بياني"], ["note", "📒 كراسة"], ["black", "◼️ سبورة سوداء"], ["navy", "🟦 سبورة زرقاء"], ["cream", "📜 ورق قديم"], ["pastel", "🌈 ألوان فاتحة"]];
+  /* مناظر ملوّنة تُستخدم خلفية للرسم */
+  var SCENES = [["s_sky", "🌄 سماء وتلال", "<defs><linearGradient id='g1' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#7dd3fc'/><stop offset='1' stop-color='#e0f2fe'/></linearGradient></defs><rect width='800' height='600' fill='url(#g1)'/><circle cx='660' cy='110' r='55' fill='#fde047'/><path d='M0 420 Q200 330 400 400 Q600 470 800 380 L800 600 L0 600 Z' fill='#a3c9a8'/><path d='M0 500 Q250 430 500 490 Q680 530 800 480 L800 600 L0 600 Z' fill='#7fb08a'/><g fill='#fff'><ellipse cx='170' cy='110' rx='70' ry='26'/><ellipse cx='210' cy='95' rx='45' ry='28'/><ellipse cx='420' cy='160' rx='60' ry='20'/></g>"],
+    ["s_sea", "🏖️ بحر وشاطئ", "<rect width='800' height='600' fill='#bae6fd'/><circle cx='640' cy='100' r='50' fill='#facc15'/><rect y='280' width='800' height='200' fill='#38bdf8'/><path d='M0 300 Q100 285 200 300 T400 300 T600 300 T800 300' stroke='#e0f2fe' stroke-width='6' fill='none'/><path d='M0 360 Q100 345 200 360 T400 360 T600 360 T800 360' stroke='#e0f2fe' stroke-width='5' fill='none'/><path d='M0 440 Q250 410 500 440 Q680 460 800 430 L800 600 L0 600 Z' fill='#fde68a'/>"],
+    ["s_desert", "🐪 صحراء", "<rect width='800' height='600' fill='#fed7aa'/><circle cx='620' cy='120' r='60' fill='#fb923c'/><path d='M0 380 Q200 300 400 360 Q600 420 800 340 L800 600 L0 600 Z' fill='#fcd34d'/><path d='M0 470 Q250 420 500 470 Q650 500 800 460 L800 600 L0 600 Z' fill='#f59e0b' opacity='.7'/>"],
+    ["s_night", "🌙 ليل ونجوم", "<rect width='800' height='600' fill='#1e1b4b'/><circle cx='650' cy='110' r='50' fill='#fef3c7'/><circle cx='670' cy='95' r='45' fill='#1e1b4b'/><g fill='#fde68a'><circle cx='100' cy='80' r='3'/><circle cx='240' cy='150' r='2'/><circle cx='360' cy='60' r='3'/><circle cx='480' cy='190' r='2'/><circle cx='560' cy='70' r='2'/><circle cx='150' cy='250' r='2'/><circle cx='720' cy='260' r='3'/><circle cx='300' cy='300' r='2'/></g><path d='M0 480 L120 430 L240 470 L380 410 L520 460 L660 420 L800 470 L800 600 L0 600 Z' fill='#312e81'/>"],
+    ["s_space", "🪐 فضاء", "<rect width='800' height='600' fill='#0f172a'/><g fill='#fff'><circle cx='60' cy='60' r='2'/><circle cx='200' cy='120' r='1.5'/><circle cx='320' cy='40' r='2'/><circle cx='520' cy='90' r='1.5'/><circle cx='700' cy='50' r='2'/><circle cx='120' cy='400' r='2'/><circle cx='420' cy='520' r='1.5'/><circle cx='760' cy='420' r='2'/></g><circle cx='620' cy='420' r='90' fill='#a78bfa'/><ellipse cx='620' cy='420' rx='160' ry='30' fill='none' stroke='#fcd34d' stroke-width='8' transform='rotate(-18 620 420)'/><circle cx='150' cy='170' r='40' fill='#60a5fa'/>"],
+    ["s_under", "🐠 تحت الماء", "<defs><linearGradient id='g2' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#67e8f9'/><stop offset='1' stop-color='#0e7490'/></linearGradient></defs><rect width='800' height='600' fill='url(#g2)'/><path d='M0 520 Q200 490 400 520 Q600 550 800 510 L800 600 L0 600 Z' fill='#fde68a'/><g fill='none' stroke='#fff' stroke-opacity='.7' stroke-width='3'><circle cx='120' cy='200' r='10'/><circle cx='140' cy='150' r='7'/><circle cx='660' cy='250' r='12'/><circle cx='640' cy='190' r='7'/></g><path d='M600 520 Q590 450 620 400 Q630 460 610 520 Z M650 520 Q660 440 640 380 Q690 440 665 520 Z' fill='#0f766e'/>"],
+    ["s_city", "🏙️ مدينة", "<rect width='800' height='600' fill='#e0e7ff'/><g fill='#a5b4fc'><rect x='20' y='260' width='110' height='340'/><rect x='140' y='180' width='90' height='420'/><rect x='240' y='300' width='120' height='300'/><rect x='370' y='140' width='100' height='460'/><rect x='480' y='240' width='120' height='360'/><rect x='610' y='200' width='80' height='400'/><rect x='700' y='300' width='100' height='300'/></g><rect y='540' width='800' height='60' fill='#64748b'/><g fill='#f8fafc'><rect x='60' y='566' width='60' height='8'/><rect x='260' y='566' width='60' height='8'/><rect x='460' y='566' width='60' height='8'/><rect x='660' y='566' width='60' height='8'/></g>"],
+    ["s_class", "🏫 فصل دراسي", "<rect width='800' height='600' fill='#fef3c7'/><rect y='460' width='800' height='140' fill='#d6a76c'/><rect x='150' y='60' width='500' height='280' rx='8' fill='#7c4a1e'/><rect x='170' y='80' width='460' height='240' fill='#1f3b4d'/><rect x='300' y='340' width='200' height='14' fill='#7c4a1e'/><circle cx='720' cy='100' r='40' fill='#fff' stroke='#7c4a1e' stroke-width='6'/><path d='M720 100 L720 75 M720 100 L740 112' stroke='#333' stroke-width='5'/>"]];
+  BGS = BGS.concat(SCENES.map(function(x){ return [x[0], x[1]]; }));
+  var BG_DARK = {dark:1, black:1, navy:1, s_night:1, s_space:1, s_class:0};
   var BD = null;
   function bdNew(w, h, bg){ return {id:"d" + Date.now().toString(36), name:"رسمة " + fmtT(Date.now()), w:w || 1280, h:h || 720, bg:bg || "white", items:[], t:Date.now()}; }
   function bdSaveCur(){ if(!BD) return; BD.b.t = Date.now(); clearTimeout(BD.st); var b = BD.b; BD.st = setTimeout(function(){ kvSet("board:cur", b)["catch"](function(){}); }, 300); }
   function bdDefs(svg, b){
-    var defs = svgEl("defs", {}), dark = b.bg === "dark", line = dark ? "rgba(255,255,255,.16)" : "#cfe0ea";
+    var defs = svgEl("defs", {}), dark = !!BG_DARK[b.bg], line = dark ? "rgba(255,255,255,.16)" : "#cfe0ea";
+    /* شبكة ثلاثية الأبعاد (متساوية القياس) */
+    var iw = 40, ih = 40 * Math.sqrt(3);
+    var pi = svgEl("pattern", {id:"bdi", width:iw, height:ih, patternUnits:"userSpaceOnUse"});
+    pi.appendChild(svgEl("path", {d:"M0 0 L" + iw + " " + ih + " M" + iw + " 0 L0 " + ih + " M0 " + (ih / 2) + " L" + iw + " " + (ih / 2) + " M" + (-iw / 2) + " 0 L" + (iw / 2) + " " + ih + " M" + (iw / 2) + " 0 L" + (iw * 1.5) + " " + ih, fill:"none", stroke:line, "stroke-width":1})); defs.appendChild(pi);
+    var pid = svgEl("pattern", {id:"bdid", width:iw, height:ih, patternUnits:"userSpaceOnUse"});
+    [[0, 0], [iw, 0], [iw / 2, ih / 2], [0, ih], [iw, ih]].forEach(function(q){ pid.appendChild(svgEl("circle", {cx:q[0], cy:q[1], r:2, fill:dark ? "rgba(255,255,255,.35)" : "#8fb0c2"})); }); defs.appendChild(pid);
+    /* ورق رسم بياني: مربعات صغيرة وكبيرة */
+    var pgr = svgEl("pattern", {id:"bdgr", width:100, height:100, patternUnits:"userSpaceOnUse"});
+    var dd = ""; for(var i = 0; i <= 100; i += 10) dd += "M" + i + " 0V100M0 " + i + "H100";
+    pgr.appendChild(svgEl("path", {d:dd, fill:"none", stroke:"#bfdbfe", "stroke-width":0.8})); pgr.appendChild(svgEl("path", {d:"M100 0H0V100", fill:"none", stroke:"#60a5fa", "stroke-width":1.6})); defs.appendChild(pgr);
+    var pn = svgEl("pattern", {id:"bdn", width:40, height:40, patternUnits:"userSpaceOnUse"}); pn.appendChild(svgEl("path", {d:"M0 39H40", fill:"none", stroke:"#93c5fd", "stroke-width":1.4})); defs.appendChild(pn);
     var pg = svgEl("pattern", {id:"bdg", width:32, height:32, patternUnits:"userSpaceOnUse"}); pg.appendChild(svgEl("path", {d:"M32 0H0V32", fill:"none", stroke:line, "stroke-width":1})); defs.appendChild(pg);
     var pl = svgEl("pattern", {id:"bdl", width:32, height:36, patternUnits:"userSpaceOnUse"}); pl.appendChild(svgEl("path", {d:"M0 35H32", fill:"none", stroke:line, "stroke-width":1.2})); defs.appendChild(pl);
     var pd = svgEl("pattern", {id:"bdd", width:28, height:28, patternUnits:"userSpaceOnUse"}); pd.appendChild(svgEl("circle", {cx:14, cy:14, r:1.6, fill:dark ? "rgba(255,255,255,.3)" : "#9fb8c6"})); defs.appendChild(pd);
     svg.appendChild(defs);
-    svg.appendChild(svgEl("rect", {x:0, y:0, width:b.w, height:b.h, fill:dark ? "#1d2b3a" : "#ffffff"}));
-    var pat = {grid:"bdg", lines:"bdl", dots:"bdd", dark:""}[b.bg];
+    var base = {dark:"#1d2b3a", black:"#111111", navy:"#16324f", cream:"#f5ecd7", note:"#fffef7"}[b.bg] || "#ffffff";
+    svg.appendChild(svgEl("rect", {x:0, y:0, width:b.w, height:b.h, fill:base}));
+    if(b.bg === "pastel"){ var lg = svgEl("linearGradient", {id:"bdpa", x1:0, y1:0, x2:1, y2:1}); [["0", "#fde2e4"], [".5", "#e0f2fe"], ["1", "#fef9c3"]].forEach(function(q){ lg.appendChild(svgEl("stop", {offset:q[0], "stop-color":q[1]})); }); defs.appendChild(lg);
+      svg.appendChild(svgEl("rect", {x:0, y:0, width:b.w, height:b.h, fill:"url(#bdpa)"})); }
+    var sc = SCENES.filter(function(x){ return x[0] === b.bg; })[0];
+    if(sc){ var ns = svgEl("svg", {x:0, y:0, width:b.w, height:b.h, viewBox:"0 0 800 600", preserveAspectRatio:"xMidYMid slice"}); ns.innerHTML = sc[2]; svg.appendChild(ns); }
+    var pat = {grid:"bdg", lines:"bdl", dots:"bdd", iso:"bdi", isodot:"bdid", graph:"bdgr", note:"bdn"}[b.bg];
     if(pat) svg.appendChild(svgEl("rect", {x:0, y:0, width:b.w, height:b.h, fill:"url(#" + pat + ")"}));
+    if(b.bg === "note") svg.appendChild(svgEl("line", {x1:b.w - 70, y1:0, x2:b.w - 70, y2:b.h, stroke:"#f87171", "stroke-width":2}));
   }
   function bdRender(){
     var b = BD.b, svg = BD.svg; while(svg.firstChild) svg.removeChild(svg.firstChild);
@@ -10842,7 +10972,7 @@ var ST = (function(){
     BD.hist.push(h); bdSaveCur(); bdRender();
   }
   function bdTools(){
-    toolUI({el:BD.bar, st:BD.st0, tools:["magic", "pen", "hl", "line", "arrow", "rect", "ell", "tri", "text", "eraser"], undo:bdUndo, redo:bdRedo,
+    toolUI({el:BD.bar, st:BD.st0, tools:["magic", "pen", "hl", "line", "arrow", "rect", "ell", "tri", "cube", "cyl", "pyr", "sph", "text", "eraser"], undo:bdUndo, redo:bdRedo,
       clearTitle:"مسح اللوحة", clear:function(){ if(!BD.b.items.length) return; BD.hist.push({op:"clr", list:BD.b.items.slice()}); BD.fut = []; BD.b.items = []; bdSaveCur(); bdRender(); }});
   }
   function bdList(){ return kvGet("boards").then(function(a){ return a && a.length ? a : []; })["catch"](function(){ return []; }); }
@@ -10875,9 +11005,10 @@ var ST = (function(){
       r.appendChild(c1); r.appendChild(c2); d.appendChild(r);
       d.appendChild(E("label", null, "الخلفية"));
       var gb = E("div", "bd-opts");
-      BGS.forEach(function(x){ var bt = B(x[1], "st-btn" + (bg === x[0] ? " on" : ""), function(){ bg = x[0]; mark(gb, bt); }); gb.appendChild(bt); });
-      d.appendChild(gb);
-      function mark(box, on){ var all = box.querySelectorAll(".st-btn"); for(var i = 0; i < all.length; i++) all[i].className = "st-btn"; on.className = "st-btn on"; }
+      var gs2 = E("div", "bd-opts");
+      BGS.forEach(function(x){ var box = /^s_/.test(x[0]) ? gs2 : gb; var bt = B(x[1], "st-btn" + (bg === x[0] ? " on" : ""), function(){ bg = x[0]; mark(gb, bt); mark(gs2, null); mark(gb, null); bt.className = "st-btn on"; }); box.appendChild(bt); });
+      d.appendChild(gb); d.appendChild(E("label", null, "مناظر ملوّنة (للرسم فوقها)")); d.appendChild(gs2);
+      function mark(box, on){ var all = box.querySelectorAll(".st-btn"); for(var i = 0; i < all.length; i++) all[i].className = "st-btn"; if(on) on.className = "st-btn on"; }
       var ok = B(newOne ? "✔ إنشاء اللوحة" : "✔ تطبيق", "st-btn gold", function(){
         var W = Math.max(300, Math.min(1600, parseInt(iw.value, 10) || 1280)), H = Math.max(300, Math.min(1600, parseInt(ih.value, 10) || 720));
         if(newOne){ BD.b = bdNew(W, H, bg); BD.hist = []; BD.fut = []; }
@@ -10928,13 +11059,342 @@ var ST = (function(){
     img.onerror = function(){ toast("تعذر تحويل اللوحة إلى صورة"); };
     img.src = url;
   }
+  /* =================================================================
+     التلوين: رسومات جاهزة حسب المرحلة + رسومات يضيفها المعلم من جهازه
+     ================================================================= */
+  var CL = null, COL_ST = [["k", "رياض الأطفال"], ["p", "ابتدائي"], ["m", "متوسط"]];
+  var COL_C = ["#e53935", "#fb8c00", "#fdd835", "#43a047", "#1e88e5", "#8e24aa", "#ec407a", "#8d6e63", "#90caf9", "#a5d6a7", "#ffcc80", "#f8bbd0", "#00acc1", "#607d8b", "#212121", "#ffffff"];
+  function colData(){ return window.QZ_COLOR_PAGES ? Promise.resolve(window.QZ_COLOR_PAGES) : loadScript("./coloring.js").then(function(){ return window.QZ_COLOR_PAGES || {k:[], p:[], m:[]}; }); }
+  function colSvgUrl(inner){ return "data:image/svg+xml;charset=utf-8," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600' width='800' height='600'><rect width='800' height='600' fill='#fff'/>" + inner + "</svg>"); }
+  function colHome(){
+    var root = $("drRoot"); CL = CL || {stage:load("qz_col_stage", "k"), tool:"fill", col:"#e53935", w:16, min:false};
+    CL.open = true; kids(root); var wr = E("div", "col-root"); root.appendChild(wr); CL.root = wr;
+    head(wr, "🖍️", "التلوين", "اختر المرحلة ثم الرسمة، ولوّن بالضغط داخل المساحات");
+    var top = E("div", "st-bar bd-top");
+    top.appendChild(B("🎨 العودة للرسم", "st-btn", function(){ CL.open = false; BD = null; drawHome(); }));
+    top.appendChild(B("➕ إضافة رسمة", "st-btn gl", colAdd, "أضف صفحات تلوين من جهازك (PDF أو صورة) — تُحفظ في جهازك فقط"));
+    wr.appendChild(top);
+    var chips = E("div", "st-bar col-chips"); wr.appendChild(chips);
+    var gal = E("div", "col-gal"); wr.appendChild(gal);
+    function drawChips(){
+      kids(chips);
+      COL_ST.concat([["u", "⭐ رسوماتي المضافة"], ["w", "💾 أعمالي"]]).forEach(function(x){
+        chips.appendChild(B(x[1], "st-chip" + (CL.stage === x[0] ? " on" : ""), function(){ CL.stage = x[0]; save("qz_col_stage", x[0]); drawChips(); drawGal(); }));
+      });
+    }
+    function card(name, src, fn, del){
+      var c = E("div", "col-card"), im = E("img"); im.src = src; im.alt = name; im.loading = "lazy";
+      c.appendChild(im); c.appendChild(E("span", null, name)); c.onclick = fn;
+      if(del){ var x = B("🗑", "col-del", null, "حذف"); x.onclick = function(ev){ ev.stopPropagation(); confirm2(x, "حذف؟", del); }; c.appendChild(x); }
+      gal.appendChild(c);
+    }
+    function drawGal(){
+      kids(gal); gal.appendChild(E("div", "st-src", "جارٍ التحميل…"));
+      if(CL.stage === "u"){
+        kvGet("col:user").then(function(list){ list = list || []; kids(gal);
+          if(!list.length){ gal.appendChild(E("div", "st-empty", "لم تضف رسومات بعد. اضغط «➕ إضافة رسمة» لإضافة صفحات تلوين من ملف PDF أو صورة في جهازك.")); return; }
+          list.forEach(function(u){ card(u.name + " · " + (COL_ST.filter(function(s){ return s[0] === u.stage; })[0] || ["", ""])[1], u.src, function(){ colOpen({key:"u:" + u.id, name:u.name, src:u.src}); },
+            function(){ kvSet("col:user", list.filter(function(x){ return x.id !== u.id; })).then(drawGal); }); });
+        }); return;
+      }
+      if(CL.stage === "w"){
+        kvGet("col:works").then(function(list){ list = list || []; kids(gal);
+          if(!list.length){ gal.appendChild(E("div", "st-empty", "لا توجد أعمال محفوظة. بعد التلوين اضغط «💾 حفظ» لتظهر هنا.")); return; }
+          list.forEach(function(w){ card(w.name, w.thumb, function(){ colResume(w); }, function(){ kvSet("col:works", list.filter(function(x){ return x.id !== w.id; })).then(drawGal); }); });
+        }); return;
+      }
+      Promise.all([colData(), kvGet("col:user")]).then(function(r){
+        var D = r[0], U = (r[1] || []).filter(function(u){ return u.stage === CL.stage; }); kids(gal);
+        [["", "✏️ رسومات"], ["3d", "🧊 مجسّمات ثلاثية الأبعاد"], ["scene", "🏞️ مناظر"]].forEach(function(cat){
+          var items = (D[CL.stage] || []).map(function(x, i){ return [x, i]; }).filter(function(q){ return (q[0][2] || "") === cat[0]; });
+          if(!items.length) return;
+          gal.appendChild(E("h3", "col-h", cat[1]));
+          items.forEach(function(q){ var x = q[0], i = q[1]; card(x[0], colSvgUrl(x[1]), function(){ colOpen({key:"b:" + CL.stage + ":" + i, name:x[0], src:colSvgUrl(x[1])}); }); });
+        });
+        if(U.length) gal.appendChild(E("h3", "col-h", "⭐ رسوماتي المضافة"));
+        U.forEach(function(u){ card("⭐ " + u.name, u.src, function(){ colOpen({key:"u:" + u.id, name:u.name, src:u.src}); }); });
+      }, function(){ kids(gal); gal.appendChild(E("div", "st-empty", "تعذّر تحميل الرسومات. افتح الصفحة مرة مع اتصال بالإنترنت لتُحفظ في جهازك.")); });
+    }
+    CL.drawGal = drawGal; drawChips(); drawGal();
+  }
+  /* إضافة رسومات من الجهاز: صفحات PDF أو صور — تبقى في الجهاز فقط */
+  function colAdd(){
+    var m = E("div", "st-modal"), d = E("div", "st-dlg"); m.appendChild(d);
+    function close(){ if(m.parentNode) m.parentNode.removeChild(m); }
+    m.onclick = function(ev){ if(ev.target === m) close(); };
+    d.appendChild(E("h3", null, "➕ إضافة رسومات للتلوين"));
+    d.appendChild(E("div", "st-msg", "اختر ملف PDF (تُضاف كل صفحاته) أو صوراً. تُحفظ في جهازك فقط ولا تُنشر على الموقع. استخدم رسومات تملك حق استخدامها."));
+    d.appendChild(E("label", null, "المرحلة"));
+    var st = E("select", "st-in"); COL_ST.forEach(function(x){ var o = E("option", null, x[1]); o.value = x[0]; st.appendChild(o); }); st.value = /^[kpm]$/.test(CL.stage) ? CL.stage : "k"; d.appendChild(st);
+    d.appendChild(E("label", null, "الاسم"));
+    var nm = E("input", "st-in"); nm.maxLength = 40; nm.placeholder = "مثال: حيوانات"; d.appendChild(nm);
+    var fi = E("input"); fi.type = "file"; fi.accept = "application/pdf,image/*"; fi.multiple = true; fi.style.display = "none"; d.appendChild(fi);
+    var pick = B("📂 اختر الملفات…", "st-file", function(){ fi.click(); }); pick.style.marginTop = "12px"; d.appendChild(pick);
+    var msg = E("div", "st-msg"); msg.style.display = "none"; d.appendChild(msg);
+    var bar = E("div", "st-bar"); bar.style.margin = "14px 0 0"; bar.appendChild(B("إغلاق", "st-btn", close)); d.appendChild(bar);
+    function say(t){ msg.style.display = ""; msg.textContent = t; }
+    function shrink(img){ var k = Math.min(1, 1100 / Math.max(img.width, img.height)), c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      var g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height); return c.toDataURL("image/jpeg", 0.88); }
+    fi.onchange = function(){
+      var files = [].slice.call(fi.files || []); if(!files.length) return;
+      var base = trim(nm.value) || "رسمة", out = [], stage = st.value;
+      say("جارٍ التجهيز…");
+      var chain = Promise.resolve();
+      files.forEach(function(f){
+        chain = chain.then(function(){
+          if(/pdf$/i.test(f.type) || /\.pdf$/i.test(f.name)){
+            return f.arrayBuffer().then(function(buf){ return openPdf(buf); }).then(function(pdf){
+              var n = Math.min(pdf.numPages, 40), seq = Promise.resolve();
+              for(var i = 1; i <= n; i++) (function(i){ seq = seq.then(function(){ say("صفحة " + i + " من " + n + "…");
+                return pdf.getPage(i).then(function(pg){ var v1 = pg.getViewport({scale:1}), vp = pg.getViewport({scale:1100 / Math.max(v1.width, v1.height)}), c = document.createElement("canvas");
+                  c.width = Math.round(vp.width); c.height = Math.round(vp.height); var g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+                  return pg.render({canvasContext:g, viewport:vp}).promise.then(function(){ out.push(c.toDataURL("image/jpeg", 0.88)); }); }); }); })(i);
+              return seq;
+            });
+          }
+          return new Promise(function(res){ var r = new FileReader(); r.onload = function(){ var im = new Image(); im.onload = function(){ out.push(shrink(im)); res(); }; im.onerror = res; im.src = r.result; }; r.readAsDataURL(f); });
+        });
+      });
+      chain.then(function(){ return kvGet("col:user"); }).then(function(list){
+        list = list || [];
+        out.forEach(function(src, i){ list.push({id:Date.now().toString(36) + i, name:base + (out.length > 1 ? " " + (i + 1) : ""), stage:stage, src:src}); });
+        return kvSet("col:user", list);
+      }).then(function(){ toast("أُضيفت " + out.length + " رسمة ✓"); close(); CL.stage = "u"; save("qz_col_stage", "u"); colHome(); },
+        function(e){ say("تعذّر قراءة الملف: " + (e && e.message || e)); });
+    };
+    document.body.appendChild(m);
+  }
+  /* شاشة التلوين */
+  function colResume(w){
+    colOpen({key:w.key, name:w.name, src:w.src, layer:w.layer, wid:w.id});
+  }
+  function colOpen(pg){
+    var wr = CL.root; kids(wr); CL.pg = pg; CL.hist = []; CL.fut = [];
+    var top = E("div", "st-bar bd-top");
+    top.appendChild(B("⬅ الرسومات", "st-btn", function(){ colHome(); }));
+    top.appendChild(B("💾 حفظ", "st-btn gl", colSave, "حفظ في «أعمالي»"));
+    top.appendChild(B("⬇ صورة PNG", "st-btn", function(){ colComposite().toBlob(function(b){ dlFile((pg.name || "تلوين") + ".png", b); }, "image/png"); }));
+    top.appendChild(B("🖨 طباعة", "st-btn", colPrintDlg, "طباعة الرسمة ملونة أو فارغة"));
+    top.appendChild(B("🖼 خلفية", "st-btn", colBgDlg, "لوّن خلفية الرسمة (المساحة حولها) بلون أو نقشة"));
+    top.appendChild(B("⛶ ملء الشاشة", "st-btn gold", function(){ colFs(!CL.fs); }));
+    top.appendChild(E("span", "col-name", pg.name || ""));
+    wr.appendChild(top);
+    CL.bar = E("div", "dr-bar"); wr.appendChild(CL.bar);
+    var stage = E("div", "col-stage"), cv = E("canvas", "col-cv"); stage.appendChild(cv); wr.appendChild(stage);
+    CL.cv = cv; CL.stageEl = stage;
+    CL.fsb = E("div", "bv-fsb"); wr.appendChild(CL.fsb); colFsb();
+    var img = new Image();
+    img.onload = function(){
+      var k = Math.min(1, 1200 / Math.max(img.width, img.height)), W = Math.round(img.width * k), H = Math.round(img.height * k);
+      if(/^data:image\/svg/.test(pg.src)){ W = 1200; H = 900; }
+      cv.width = W; cv.height = H; CL.W = W; CL.H = H;
+      var src = document.createElement("canvas"); src.width = W; src.height = H; var sg = src.getContext("2d"); sg.fillStyle = "#fff"; sg.fillRect(0, 0, W, H); sg.drawImage(img, 0, 0, W, H); CL.src = src;
+      /* حدود الرسمة: البكسلات الداكنة لا تُلوَّن */
+      var d = sg.getImageData(0, 0, W, H).data, wall = new Uint8Array(W * H);
+      for(var i = 0, j = 0; i < wall.length; i++, j += 4) wall[i] = (d[j] * 0.3 + d[j + 1] * 0.59 + d[j + 2] * 0.11) < 170 ? 1 : 0;
+      CL.wall = wall;
+      var lay = document.createElement("canvas"); lay.width = W; lay.height = H; var lg = lay.getContext("2d", {willReadFrequently:true}); lg.fillStyle = "#fff"; lg.fillRect(0, 0, W, H); CL.lay = lay; CL.lg = lg;
+      function go(){ colDraw(); colTools(); colFit(); }
+      if(pg.layer){ var li = new Image(); li.onload = function(){ lg.drawImage(li, 0, 0, W, H); go(); }; li.onerror = go; li.src = pg.layer; } else go();
+    };
+    img.onerror = function(){ toast("تعذّر فتح الرسمة"); };
+    /* استكمال آخر تلوين لنفس الرسمة */
+    (pg.layer ? Promise.resolve() : kvGet("col:cur").then(function(c){ if(c && c.key === pg.key && c.layer) pg.layer = c.layer; })["catch"](function(){})).then(function(){ img.src = pg.src; });
+    /* اللمس والرسم */
+    var drawing = null;
+    function pt(e){ var r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * CL.W / r.width, (e.clientY - r.top) * CL.H / r.height]; }
+    var tn = 0, tch = {}, pend = null;
+    cv.addEventListener("pointerdown", function(e){
+      if(!CL.lay) return;
+      if(e.pointerType === "touch"){ if(e.isPrimary) tch = {}; tch[e.pointerId] = 1; tn = Object.keys(tch).length; if(tn > 1){ pend = null; if(drawing){ CL.lg.putImageData(CL.hist.pop(), 0, 0); drawing = null; colDraw(); } return; } }
+      var p = pt(e); e.preventDefault();
+      /* التعبئة عند رفع الإصبع، حتى لا تُحسب لمسة الإصبعين تلويناً */
+      if(CL.tool === "fill"){ pend = {id:e.pointerId, p:p, x:e.clientX, y:e.clientY}; return; }
+      colPush(); drawing = {last:p}; try{ cv.setPointerCapture(e.pointerId); }catch(er){}
+      colStroke(p, p);
+    });
+    cv.addEventListener("pointermove", function(e){ if(!drawing) return; var p = pt(e); colStroke(drawing.last, p); drawing.last = p; });
+    function up(e){
+      delete tch[e.pointerId]; tn = Object.keys(tch).length;
+      if(pend && pend.id === e.pointerId && e.type === "pointerup" && Math.abs(e.clientX - pend.x) + Math.abs(e.clientY - pend.y) < 20){ var q = pend.p; pend = null; colFill(Math.floor(q[0]), Math.floor(q[1])); }
+      pend = null;
+      if(drawing){ drawing = null; colAuto(); }
+    }
+    cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+    tapUndo(cv, colUndo);
+    /* إصبعان: تحريك الصفحة */
+    var pgm = null;
+    cv.addEventListener("touchstart", function(e){ if(e.touches.length === 2){ var el = document.scrollingElement; var sc = cv.parentNode; while(sc && sc !== document.body){ var cs = getComputedStyle(sc); if(/(auto|scroll)/.test(cs.overflowY) && sc.scrollHeight > sc.clientHeight){ el = sc; break; } sc = sc.parentNode; }
+      pgm = {el:el, y:(e.touches[0].clientY + e.touches[1].clientY) / 2, t:el.scrollTop}; } }, {passive:true});
+    cv.addEventListener("touchmove", function(e){ if(!pgm || e.touches.length !== 2) return; if(e.cancelable) e.preventDefault(); pgm.el.scrollTop = pgm.t - ((e.touches[0].clientY + e.touches[1].clientY) / 2 - pgm.y); }, {passive:false});
+    cv.addEventListener("touchend", function(e){ if(e.touches.length < 2) pgm = null; }, {passive:true});
+  }
+  function colDraw(){
+    var g = CL.cv.getContext("2d"); g.globalCompositeOperation = "source-over"; g.drawImage(CL.lay, 0, 0);
+    g.globalCompositeOperation = "multiply"; g.drawImage(CL.src, 0, 0); g.globalCompositeOperation = "source-over";
+  }
+  function colComposite(){ var c = document.createElement("canvas"); c.width = CL.W; c.height = CL.H; var g = c.getContext("2d"); g.drawImage(CL.lay, 0, 0); g.globalCompositeOperation = "multiply"; g.drawImage(CL.src, 0, 0); return c; }
+  function colPush(){ CL.hist.push(CL.lg.getImageData(0, 0, CL.W, CL.H)); if(CL.hist.length > 15) CL.hist.shift(); CL.fut = []; }
+  function colUndo(){ if(!CL || !CL.hist || !CL.hist.length) return; CL.fut.push(CL.lg.getImageData(0, 0, CL.W, CL.H)); CL.lg.putImageData(CL.hist.pop(), 0, 0); colDraw(); colAuto(); }
+  function colRedo(){ if(!CL || !CL.fut || !CL.fut.length) return; CL.hist.push(CL.lg.getImageData(0, 0, CL.W, CL.H)); CL.lg.putImageData(CL.fut.pop(), 0, 0); colDraw(); colAuto(); }
+  function hexRgb(c){ c = String(c).replace("#", ""); if(c.length === 3) c = c.replace(/./g, "$&$&"); return [parseInt(c.slice(0, 2), 16), parseInt(c.slice(2, 4), 16), parseInt(c.slice(4, 6), 16)]; }
+  function colFill(x, y){
+    var W = CL.W, H = CL.H; if(x < 0 || y < 0 || x >= W || y >= H) return;
+    var wall = CL.wall; if(wall[y * W + x]){ toast("اضغط داخل المساحة وليس على الخط", 1200); return; }
+    var im = CL.lg.getImageData(0, 0, W, H), d = im.data, i0 = (y * W + x) * 4, t0 = d[i0], t1 = d[i0 + 1], t2 = d[i0 + 2], f = hexRgb(CL.col);
+    if(Math.abs(t0 - f[0]) + Math.abs(t1 - f[1]) + Math.abs(t2 - f[2]) < 6) return;
+    CL.hist.push(CL.lg.getImageData(0, 0, W, H)); if(CL.hist.length > 15) CL.hist.shift(); CL.fut = [];
+    var seen = new Uint8Array(W * H), st = [x, y];
+    function ok(p){ if(seen[p] || wall[p]) return false; var j = p * 4; return Math.abs(d[j] - t0) + Math.abs(d[j + 1] - t1) + Math.abs(d[j + 2] - t2) < 60; }
+    function paint(p){ var j = p * 4; seen[p] = 1; d[j] = f[0]; d[j + 1] = f[1]; d[j + 2] = f[2]; d[j + 3] = 255; }
+    while(st.length){
+      var py = st.pop(), px = st.pop(), p = py * W + px; if(!ok(p)) continue;
+      var l = px, r = px; while(l > 0 && ok(py * W + l - 1)) l--; while(r < W - 1 && ok(py * W + r + 1)) r++;
+      for(var k = l; k <= r; k++){ var q = py * W + k; paint(q); if(py > 0 && ok(q - W)) st.push(k, py - 1); if(py < H - 1 && ok(q + W)) st.push(k, py + 1); }
+    }
+    /* سدّ الفراغ الرفيع بين اللون والخط */
+    for(var pass = 0; pass < 2; pass++){
+      var add = [];
+      for(var yy = 1; yy < H - 1; yy++) for(var xx = 1; xx < W - 1; xx++){ var pp = yy * W + xx; if(seen[pp]) continue;
+        if(!seen[pp] && (seen[pp - 1] || seen[pp + 1] || seen[pp - W] || seen[pp + W])) add.push(pp); }
+      add.forEach(function(pp){ paint(pp); });
+    }
+    CL.lg.putImageData(im, 0, 0); colDraw(); colAuto();
+  }
+  function colStroke(a, b){
+    var g = CL.lg; g.save(); g.lineCap = "round"; g.lineJoin = "round"; g.lineWidth = CL.w * CL.W / 1000;
+    g.strokeStyle = CL.tool === "eraser" ? "#ffffff" : CL.col; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0] + 0.01, b[1]); g.stroke(); g.restore(); colDraw();
+  }
+  var colT = null;
+  function colAuto(){ clearTimeout(colT); colT = setTimeout(function(){ if(CL && CL.lay) kvSet("col:cur", {key:CL.pg.key, name:CL.pg.name, src:CL.pg.src, layer:CL.lay.toDataURL("image/png")})["catch"](function(){}); }, 800); }
+  function colTools(){
+    var bar = CL.bar; kids(bar); bar.className = "dr-bar" + (CL.min ? " min" : "") + (CL.hid ? " min fab" : "");
+    if(CL.hid){ var fb = B("🖍️", "dr-tool on", function(){ CL.hid = false; colTools(); }, "إظهار الأدوات"); bar.appendChild(fb); return; }
+    var r1 = E("div", "dr-row");
+    [["fill", "🪣", "تعبئة"], ["brush", "🖌️", "فرشاة"], ["eraser", "🧽", "ممحاة"]].forEach(function(t){
+      var b = B("", "dr-tool" + (CL.tool === t[0] ? " on" : ""), function(){ CL.tool = t[0]; colTools(); }, t[2]);
+      b.appendChild(E("span", "i", t[1])); b.appendChild(E("span", "l", t[2])); r1.appendChild(b);
+    });
+    var dot = E("span", "dr-cdot"); dot.style.background = CL.col; r1.appendChild(dot);
+    r1.appendChild(E("span", "dr-sep"));
+    r1.appendChild(B("↩", "dr-tool", colUndo, "تراجع")); r1.appendChild(B("↪", "dr-tool", colRedo, "إعادة"));
+    var clr = B("🗑", "dr-tool", null, "مسح الألوان"); clr.onclick = function(){ confirm2(clr, "مسح الألوان؟", function(){ colPush(); CL.lg.fillStyle = "#fff"; CL.lg.fillRect(0, 0, CL.W, CL.H); colDraw(); colAuto(); }); }; r1.appendChild(clr);
+    r1.appendChild(B(CL.min ? "▾" : "▴", "dr-tool", function(){ CL.min = !CL.min; colTools(); }, CL.min ? "إظهار الألوان" : "طيّ الشريط"));
+    r1.appendChild(B("🙈", "dr-tool", function(){ CL.hid = true; colTools(); }, "إخفاء الأدوات"));
+    bar.appendChild(r1);
+    if(CL.min) return;
+    var r2 = E("div", "dr-row dr-st"), sw = E("div", "dr-sw");
+    COL_C.forEach(function(c){ var b = B("", "dr-dot col-dot" + (CL.col === c ? " on" : ""), function(){ CL.col = c; if(CL.tool === "eraser") CL.tool = "fill"; colTools(); }, "اللون"); b.style.background = c; sw.appendChild(b); });
+    sw.appendChild(cpBtn(function(){ return CL.col; }, function(c){ CL.col = c; dot.style.background = c; }, function(){ colTools(); }));
+    r2.appendChild(sw);
+    if(CL.tool !== "fill"){
+      var w = E("label", "dr-sl"), v = E("b", null, String(CL.w)), r = E("input"); r.type = "range"; r.min = 4; r.max = 60; r.step = 1; r.value = CL.w;
+      r.oninput = function(){ CL.w = +r.value; v.textContent = r.value; }; w.appendChild(E("span", null, "الحجم")); w.appendChild(r); w.appendChild(v); r2.appendChild(w);
+    }
+    bar.appendChild(r2);
+    bar.appendChild(E("div", "dr-hint", CL.tool === "fill" ? "🪣 اضغط داخل أي مساحة فتتلوّن، ولا يخرج اللون عن الخطوط." : CL.tool === "brush" ? "🖌️ لوّن بحرية — الخطوط تبقى ظاهرة فوق اللون." : "🧽 امسح اللون، والخطوط لا تُمسح."));
+    tapRow(bar);
+  }
+  function colFit(){
+    if(!CL || !CL.cv || !CL.W) return;
+    var cv = CL.cv;
+    if(CL.fs){ var W = window.innerWidth - 10, H = window.innerHeight - 10, k = Math.min(W / CL.W, H / CL.H); cv.style.width = Math.floor(CL.W * k) + "px"; cv.style.height = Math.floor(CL.H * k) + "px"; }
+    else { cv.style.width = ""; cv.style.height = ""; }
+  }
+  function colFs(on){
+    CL.fs = on; var r = CL.root; r.className = "col-root" + (on ? " col-fs" : "");
+    try{ if(on){ var rq = r.requestFullscreen || r.webkitRequestFullscreen; if(rq) rq.call(r); } else if(fsEl()) (document.exitFullscreen || document.webkitExitFullscreen).call(document); }catch(e){}
+    CL.min = on ? true : CL.min; colTools(); colFsb(); colFit(); setTimeout(colFit, 250);
+  }
+  function colFsb(){
+    var f = CL.fsb; if(!f) return; kids(f); f.className = "bv-fsb" + (CL.fsMin ? " min" : "");
+    if(CL.fsMin){ f.appendChild(B("⋯", "st-btn", function(){ CL.fsMin = false; colFsb(); })); return; }
+    f.appendChild(B("💾 حفظ", "st-btn gl", colSave)); f.appendChild(B("↩", "st-btn", colUndo, "تراجع"));
+    f.appendChild(B("▾", "st-btn", function(){ CL.fsMin = true; colFsb(); }, "إخفاء الشريط"));
+    f.appendChild(B("⛶ خروج", "st-btn gold", function(){ colFs(false); }));
+  }
+  window.addEventListener("resize", function(){ if(CL && CL.fs) colFit(); });
+  document.addEventListener("fullscreenchange", function(){ if(CL && CL.fs && !fsEl() && CL.fsReal) colFs(false); if(CL) CL.fsReal = !!fsEl(); });
+  function colSave(){
+    if(!CL || !CL.lay) return;
+    var full = colComposite(), t = document.createElement("canvas"), k = 320 / CL.W; t.width = 320; t.height = Math.round(CL.H * k);
+    t.getContext("2d").drawImage(full, 0, 0, t.width, t.height);
+    kvGet("col:works").then(function(list){
+      list = list || []; var id = CL.pg.wid || Date.now().toString(36);
+      var w = {id:id, key:CL.pg.key, name:CL.pg.name, src:CL.pg.src, layer:CL.lay.toDataURL("image/png"), thumb:t.toDataURL("image/jpeg", 0.8), at:Date.now()};
+      list = list.filter(function(x){ return x.id !== id; }); list.unshift(w); CL.pg.wid = id;
+      return kvSet("col:works", list.slice(0, 60));
+    }).then(function(){ toast("حُفظ في «💾 أعمالي» ✓"); }, function(){ toast("تعذّر الحفظ: مساحة الجهاز ممتلئة؟"); });
+  }
+  /* خلفية التلوين: تُلوَّن المساحة الخارجية المتصلة بأطراف الصفحة */
+  var COL_BG = [["sky", "🌤 سماء", function(g, W, H){ var gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, "#7dd3fc"); gr.addColorStop(1, "#e0f2fe"); g.fillStyle = gr; g.fillRect(0, 0, W, H); }],
+    ["sunset", "🌅 غروب", function(g, W, H){ var gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, "#fb923c"); gr.addColorStop(0.5, "#fbcfe8"); gr.addColorStop(1, "#fde68a"); g.fillStyle = gr; g.fillRect(0, 0, W, H); }],
+    ["night", "🌙 ليل ونجوم", function(g, W, H){ g.fillStyle = "#1e3a8a"; g.fillRect(0, 0, W, H); g.fillStyle = "#fde68a"; for(var i = 0; i < 160; i++){ var x = (i * 977) % W, y = (i * 571) % H, r = 1 + (i % 3); g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); } }],
+    ["pink", "🌸 وردي", function(g, W, H){ g.fillStyle = "#fce7f3"; g.fillRect(0, 0, W, H); }],
+    ["yellow", "🌼 أصفر", function(g, W, H){ g.fillStyle = "#fef9c3"; g.fillRect(0, 0, W, H); }],
+    ["lav", "💜 بنفسجي", function(g, W, H){ g.fillStyle = "#ede9fe"; g.fillRect(0, 0, W, H); }],
+    ["dots", "⚪ نقاط", function(g, W, H){ g.fillStyle = "#e0f2fe"; g.fillRect(0, 0, W, H); g.fillStyle = "#93c5fd"; for(var y = 20; y < H; y += 44) for(var x = (y / 44 % 2) * 22 + 20; x < W; x += 44){ g.beginPath(); g.arc(x, y, 7, 0, 7); g.fill(); } }],
+    ["stars", "⭐ نجوم", function(g, W, H){ g.fillStyle = "#fff7ed"; g.fillRect(0, 0, W, H); g.fillStyle = "#fdba74"; g.font = "28px serif"; for(var y = 40; y < H; y += 70) for(var x = (y / 70 % 2) * 35 + 20; x < W; x += 70) g.fillText("★", x, y); }],
+    ["stripes", "🍭 خطوط", function(g, W, H){ g.fillStyle = "#fff"; g.fillRect(0, 0, W, H); g.fillStyle = "#c7d2fe"; for(var x = -H; x < W; x += 60){ g.beginPath(); g.moveTo(x, 0); g.lineTo(x + 30, 0); g.lineTo(x + 30 + H, H); g.lineTo(x + H, H); g.fill(); } }],
+    ["white", "⬜ بدون خلفية", null]];
+  function colBgDlg(){
+    if(!CL || !CL.lay) return;
+    var m = E("div", "st-modal"), d = E("div", "st-dlg"); m.appendChild(d);
+    function close(){ if(m.parentNode) m.parentNode.removeChild(m); }
+    m.onclick = function(ev){ if(ev.target === m) close(); };
+    d.appendChild(E("h3", null, "🖼 خلفية الرسمة"));
+    d.appendChild(E("div", "st-src", "تُلوَّن المساحة حول الرسمة فقط، وتبقى المساحات داخلها كما هي."));
+    var g = E("div", "bd-opts");
+    COL_BG.forEach(function(x){ g.appendChild(B(x[1], "st-btn", function(){ close(); colBg(x[2]); })); });
+    d.appendChild(g);
+    var bar = E("div", "st-bar"); bar.style.margin = "14px 0 0"; bar.appendChild(B("إغلاق", "st-btn", close)); d.appendChild(bar);
+    document.body.appendChild(m);
+  }
+  function colBg(paint){
+    var W = CL.W, H = CL.H, wall = CL.wall, out = new Uint8Array(W * H), st = [];
+    function seed(p){ if(!wall[p] && !out[p]){ out[p] = 1; st.push(p); } }
+    for(var x = 0; x < W; x++){ seed(x); seed((H - 1) * W + x); }
+    for(var y = 0; y < H; y++){ seed(y * W); seed(y * W + W - 1); }
+    while(st.length){ var p = st.pop(), px = p % W;
+      if(px > 0) seed(p - 1); if(px < W - 1) seed(p + 1); if(p >= W) seed(p - W); if(p < W * (H - 1)) seed(p + W); }
+    /* حافة رفيعة حتى لا يبقى خط أبيض بجانب الحدود */
+    for(var pass = 0; pass < 2; pass++){ var add = []; for(var q = W; q < W * (H - 1); q++){ if(out[q]) continue; if(out[q - 1] || out[q + 1] || out[q - W] || out[q + W]) add.push(q); } add.forEach(function(q){ out[q] = 1; }); }
+    var bg = document.createElement("canvas"); bg.width = W; bg.height = H; var bgc = bg.getContext("2d");
+    if(paint) paint(bgc, W, H); else { bgc.fillStyle = "#fff"; bgc.fillRect(0, 0, W, H); }
+    colPush();
+    var im = CL.lg.getImageData(0, 0, W, H), d = im.data, b = bgc.getImageData(0, 0, W, H).data;
+    for(var i = 0; i < out.length; i++) if(out[i]){ var j = i * 4; d[j] = b[j]; d[j + 1] = b[j + 1]; d[j + 2] = b[j + 2]; d[j + 3] = 255; }
+    CL.lg.putImageData(im, 0, 0); colDraw(); colAuto();
+  }
+  function colPrintDlg(){
+    var m = E("div", "st-modal"), d = E("div", "st-dlg"); m.appendChild(d);
+    function close(){ if(m.parentNode) m.parentNode.removeChild(m); }
+    m.onclick = function(ev){ if(ev.target === m) close(); };
+    d.appendChild(E("h3", null, "🖨 طباعة"));
+    var bar = E("div", "st-bar");
+    bar.appendChild(B("🎨 ملوّنة", "st-btn gold", function(){ close(); colPrint(colComposite()); }));
+    bar.appendChild(B("⬜ فارغة للتلوين", "st-btn", function(){ close(); colPrint(CL.src); }));
+    bar.appendChild(B("إغلاق", "st-btn", close));
+    d.appendChild(bar); document.body.appendChild(m);
+  }
+  function colPrint(c){
+    var url = c.toDataURL("image/png"), fr = document.createElement("iframe");
+    fr.style.cssText = "position:fixed;width:0;height:0;border:0;left:-9999px";
+    document.body.appendChild(fr);
+    var doc = fr.contentWindow.document;
+    doc.open(); doc.write("<!DOCTYPE html><html><head><title>" + (CL.pg.name || "تلوين") + "</title><style>@page{margin:10mm}html,body{margin:0;height:100%}body{display:flex;align-items:center;justify-content:center}img{max-width:100%;max-height:100vh}</style></head><body><img></body></html>"); doc.close();
+    var im = doc.querySelector("img"); im.onload = function(){ setTimeout(function(){ try{ fr.contentWindow.focus(); fr.contentWindow.print(); }catch(e){ window.open(url); } setTimeout(function(){ fr.remove(); }, 4000); }, 150); };
+    im.src = url;
+  }
   function drawHome(){
     var root = $("drRoot");
-    if(BD && BD.root === root && root.firstChild){ bdTools(); bdRender(); return; }
+    if(CL && CL.open && root.firstChild && /col-root/.test(root.firstChild.className)) return;
+    if(BD && BD.root === root && root.firstChild && root.firstChild.className !== "col-root"){ bdTools(); bdRender(); return; }
     kids(root);
     head(root, "🎨", "الرسم", "لوحة رسم وكتابة بكل الأدوات، تُحفظ في جهازك");
     BD = {root:root, hist:[], fut:[], st0:{min:false}};
     var top = E("div", "st-bar bd-top");
+    top.appendChild(B("🖍️ تلوين", "st-btn gold", function(){ colHome(); }, "رسومات جاهزة للتلوين حسب المرحلة"));
     top.appendChild(B("📄 جديد", "st-btn", function(){ bdSizeDlg(true); }, "لوحة جديدة"));
     top.appendChild(B("💾 حفظ", "st-btn gl", bdStore, "حفظ في رسوماتي"));
     top.appendChild(B("🖼️ رسوماتي", "st-btn", bdGallery));
@@ -10949,7 +11409,7 @@ var ST = (function(){
     BD.frame.appendChild(BD.svg); wrap.appendChild(BD.frame); root.appendChild(wrap);
     BD.info = E("div", "st-src"); root.appendChild(BD.info);
     BD.fsb = E("div", "bv-fsb"); root.appendChild(BD.fsb); BD.fsMin = false; bdFsb();
-    bindSurface(BD.frame, {pan2:true, on:function(){ return true; }, svg:function(){ return BD.layer; }, W:function(){ return BD.b.w; }, H:function(){ return BD.b.h; },
+    bindSurface(BD.frame, {pan2:true, undo:bdUndo, on:function(){ return true; }, svg:function(){ return BD.layer; }, W:function(){ return BD.b.w; }, H:function(){ return BD.b.h; },
       list:function(){ return BD.b.items; }, add:bdAdd, remove:bdDel,
       text:function(xy, s){ textDlg(BD.b.w, s, function(r){ if(s){ s.txt = r.txt; s.c = r.c; s.s = r.s; s.b = r.b; bdSaveCur(); bdRender(); } else bdAdd(extend(r, {t:"text", x:xy[0], y:xy[1]})); }, function(){ bdDel(s); }); }});
     if(DT.tool === "note") DT.tool = "pen";
@@ -12611,7 +13071,7 @@ var OWN = (function(){
     root.appendChild(el("div", "center", "")).appendChild(btn("رجوع للرئيسية", "alt", function(){ (window.openHome || goHome)(); }));
   }
   function siteFiles(){
-    var base = ["index.html", "qb-data.js", "pyx.js", "teams.html", "sw.js", "manifest.webmanifest", "og.jpg", "covers/g1.jpg", "covers/g2.jpg", "covers/g3.jpg", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "sounds/LICENSE.txt"];
+    var base = ["index.html", "qb-data.js", "pyx.js", "coloring.js", "teams.html", "sw.js", "manifest.webmanifest", "og.jpg", "covers/g1.jpg", "covers/g2.jpg", "covers/g3.jpg", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "sounds/LICENSE.txt"];
     return fetch("sw.js", {cache:"no-store"}).then(function(r){ return r.text(); }).then(function(t){
       var m = t.match(/SOUND_FILES\s*=\s*(\[[\s\S]*?\]);/), snd = [];
       try{ snd = JSON.parse(m[1]); }catch(e){}
