@@ -949,6 +949,24 @@ select.st-in option{background:#0b3347;color:#fff}
 .py-pre input{min-width:160px;min-height:32px;border-radius:6px;border:1px solid #ffc83d;background:#102b3d;color:#fff;font:15px Consolas,monospace}
 #pyTurtle{display:none;background:#fff;border-radius:8px;margin-top:8px;overflow:auto}
 #pyTurtle.on{display:block}
+.py-tkhost{display:none;margin-top:8px}
+.py-tkhost.on{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}
+.tkw{display:inline-block;max-width:100%;border-radius:10px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.35);background:#f0f0f0;color:#000}
+.tkw-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 6px 4px 10px;background:linear-gradient(180deg,#e8eef3,#cfd9e1);font:13px Tahoma,Arial,sans-serif;color:#222;direction:ltr}
+.tkw-x{border:0;background:#e05555;color:#fff;border-radius:6px;width:26px;height:22px;cursor:pointer;font-size:12px}
+.tkw-b{position:relative;min-width:160px;min-height:60px;padding:6px;box-sizing:border-box;overflow:auto;max-width:100%;font:15px Tahoma,Arial,sans-serif;background:#f0f0f0;color:#000;text-align:left}
+.tkw-b button,.tkw-b .tk-button{font:14px Tahoma,Arial,sans-serif;padding:4px 12px;border:1px solid #999;border-radius:4px;background:#e1e1e1;color:#000;cursor:pointer;min-height:0}
+.tkw-b .tk-button:active{background:#cdcdcd}
+.tkw-b input[type=text],.tkw-b input[type=password],.tkw-b input[type=number],.tkw-b textarea,.tkw-b select{font:14px Tahoma,Arial,sans-serif;border:1px solid #888;background:#fff;color:#000;padding:3px 5px;border-radius:2px;min-height:0;box-sizing:border-box}
+.tkw-b canvas{display:block;max-width:100%;background:#fff;border:1px solid #bbb}
+.tkw-b .tk-label,.tkw-b .tk-message{padding:2px 4px;white-space:pre-wrap}
+.tkw-b fieldset{border:1px solid #aaa;padding:6px;margin:0}
+.tkw-b .tk-checkbutton,.tkw-b .tk-radiobutton{display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+.pyfs{margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18)}
+.pyfs-h{font-weight:bold;color:#ffd166;margin-bottom:4px}
+.pyfs-it{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0}
+.pyfs-n{flex:1;min-width:140px;direction:ltr;text-align:right}
+.pyfs-it .st-btn{min-height:32px;padding:2px 10px;font-size:13px}
 .py-side{flex:1 1 250px;max-width:320px;display:flex;display:-webkit-flex;flex-direction:column;gap:12px}
 .py-box{padding:12px;border-radius:16px;background:rgba(3,29,51,.5);border:1px solid rgba(255,255,255,.15);text-align:right}
 .py-box .bh{display:flex;display:-webkit-flex;justify-content:space-between;align-items:center;width:100%;min-height:40px;padding:0;border:0;background:transparent;font:bold 16px Tahoma,Arial,sans-serif;color:#ffd166;cursor:pointer;text-align:right}
@@ -982,7 +1000,10 @@ select.st-in option{background:#0b3347;color:#fff}
 .py-main.fs .py-work{flex:1;min-height:0;height:auto}.py-main.fs .py-work.lb .py-ed{flex:1 1 auto}
 /* القائمة ☰ */
 #topBar .tburger{font-size:22px}
-#topBar .tburger.hidden,#topBar .tinst.hidden{display:none}
+#topBar .tburger.hidden,#topBar .tinst.hidden,#topBar .tquick.hidden{display:none}
+#topBar .tquick{font-size:22px}
+#topBar .tquick.on{background:#ffc83d}
+@media (max-width:440px){#topBar{gap:4px}#topBar .thome{width:40px;height:40px;line-height:36px;font-size:19px}#topBar .tright{gap:4px}#topBar .tthemes{gap:4px}#topBar .tpick{height:40px;padding:0 6px 0 4px}#topBar .tpick .tsw{width:26px;height:26px}}
 .navdd{position:absolute;z-index:200;width:250px;padding:8px;border-radius:16px;background:var(--menu-bg,rgba(5,58,84,.97));border:1px solid rgba(255,200,61,.45);box-shadow:0 14px 34px rgba(0,0,0,.45);text-align:right}
 .navdd.hidden{display:none}
 .navdd button{display:flex;display:-webkit-flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 12px;border-radius:10px;border:0;background:transparent;color:#fff;font:bold 16px Tahoma,Arial,sans-serif;cursor:pointer;text-align:right}
@@ -9893,6 +9914,7 @@ var ST = (function(){
   function loadSk(){
     if(skP) return skP;
     skP = (window.Sk && Sk.builtinFiles ? Promise.resolve() : loadScript("./lib/skulpt/skulpt.min.js").then(function(){ return loadScript("./lib/skulpt/skulpt-stdlib.js"); }))
+      .then(function(){ return window.QZPYX ? null : loadScript("./pyx.js"); })
       .then(function(){ return window.Sk; });
     skP["catch"](function(){ skP = null; });
     return skP;
@@ -11301,7 +11323,7 @@ var ST = (function(){
     ["لعبة تخمين", 'import random\nsecret = random.randint(1, 10)\nguess = 0\nwhile guess != secret:\n    guess = int(input("خمّن رقماً من 1 إلى 10: "))\n    if guess < secret:\n        print("أكبر")\n    elif guess > secret:\n        print("أصغر")\nprint("أحسنت! الرقم هو", secret)\n']
   ];
   /* أمثلة كتب المهارات الرقمية مرتبة حسب الدروس (للتقريب والتسهيل) */
-  var PYB = [{"g": "أول متوسط", "b": "lib-g1-t1", "u": "الوحدة الرابعة: البرمجة مع بايثون", "ls": [{"t": "الدرس الأول: ما البرنامج", "p": 121, "ex": [["أول برنامج", "print(\"Hello world!\")\nprint(\"مرحباً بالعالم\")\n"], ["من الخوارزمية إلى البرنامج: مساحة المستطيل", "# الخطوات: أدخل الطول، أدخل العرض، احسب المساحة، اعرض الناتج\nlength = int(input(\"أدخل الطول: \"))\nwidth = int(input(\"أدخل العرض: \"))\narea = length * width\nprint(\"المساحة =\", area)\n"]]}, {"t": "الدرس الثاني: المتغيرات والثوابت", "p": 130, "ex": [["المتغيرات", "TotalAmount = 120.50\nEmailAddress = \"mohammad@binary-academy.com\"\nStudentName = \"خالد\"\nprint(StudentName)\nprint(TotalAmount)\nprint(EmailAddress)\n"], ["تغيير قيمة المتغير", "score = 10\nprint(\"النقاط في البداية:\", score)\nscore = score + 5\nprint(\"النقاط بعد الإضافة:\", score)\n"], ["التعليقات", "# هذا تعليق: يكتبه المبرمج للشرح، ولا ينفذه الحاسب\nSwimmingScore = 30   # نقاط السباحة\nCyclingScore = 25    # نقاط الدراجة\nRunningScore = 35    # نقاط الجري\nTriathlonScore = SwimmingScore + CyclingScore + RunningScore\nprint(\"مجموع نقاط السباق الثلاثي:\", TriathlonScore)\n"], ["الثوابت: العدد باي", "from math import pi\nradius = 5\narea = pi * radius * radius\nprint(\"قيمة باي:\", pi)\nprint(\"مساحة الدائرة:\", round(area, 2))\n"]]}, {"t": "الدرس الثالث: إدخال البيانات", "p": 140, "ex": [["إدخال نص", "AthleteName = input(\"اكتب اسم اللاعب: \")\nprint(\"مرحباً يا\", AthleteName)\n"], ["أنواع البيانات", "age = 13            # عدد صحيح int\nheight = 1.55       # عدد عشري float\nname = \"فهد\"        # نص str\nprint(type(age))\nprint(type(height))\nprint(type(name))\n"], ["إدخال الأرقام وجمعها", "x = int(input(\"أدخل العدد الأول: \"))\ny = int(input(\"أدخل العدد الثاني: \"))\nTotal = x + y\nprint(\"مجموع x و y يساوي:\", Total)\n"], ["لماذا نستخدم int؟", "a = input(\"أدخل عدداً: \")\nb = input(\"أدخل عدداً آخر: \")\nprint(\"بدون int يُلصق النصان:\", a + b)\nprint(\"مع int يُجمع العددان:\", int(a) + int(b))\n"]]}, {"t": "الدرس الرابع: المعاملات في بايثون", "p": 146, "ex": [["المعاملات الحسابية", "a = 17\nb = 5\nprint(\"الجمع:\", a + b)\nprint(\"الطرح:\", a - b)\nprint(\"الضرب:\", a * b)\nprint(\"القسمة:\", a / b)\nprint(\"القسمة الصحيحة:\", a // b)\nprint(\"باقي القسمة:\", a % b)\nprint(\"الأُس:\", a ** 2)\n"], ["أولوية العمليات", "print(2 + 3 * 4)     # الضرب أولاً = 14\nprint((2 + 3) * 4)   # الأقواس أولاً = 20\n"], ["متوسط نقاط اللاعب", "AthleteName = input(\"اسم اللاعب: \")\nSwimmingScore = int(input(\"نقاط السباحة: \"))\nCyclingScore = int(input(\"نقاط الدراجة: \"))\nRunningScore = int(input(\"نقاط الجري: \"))\nTriathlonPoints = (SwimmingScore + CyclingScore + RunningScore) / 3\nprint(\"متوسط نقاط\", AthleteName, \"هو\", round(TriathlonPoints, 2))\n"]]}, {"t": "الدرس الخامس: الرسم باستخدام البرمجة", "p": 152, "ex": [["شكل السلحفاة ولونها", "from turtle import *\nminiTurtle = Turtle()\nminiTurtle.shape(\"turtle\")\nminiTurtle.color(\"green\")\nminiTurtle.shapesize(2)\n"], ["رسم مربع", "from turtle import *\nminiTurtle = Turtle()\nminiTurtle.shape(\"turtle\")\nminiTurtle.color(\"green\")\nminiTurtle.forward(70)\nminiTurtle.left(90)\nminiTurtle.forward(70)\nminiTurtle.left(90)\nminiTurtle.forward(70)\nminiTurtle.left(90)\nminiTurtle.forward(70)\nminiTurtle.left(90)\n"], ["رسم مثلث", "from turtle import *\nminiTurtle = Turtle()\nminiTurtle.shape(\"turtle\")\nminiTurtle.color(\"blue\")\nminiTurtle.forward(100)\nminiTurtle.left(120)\nminiTurtle.forward(100)\nminiTurtle.left(120)\nminiTurtle.forward(100)\nminiTurtle.left(120)\n"], ["رسم دائرة", "from turtle import *\nminiTurtle = Turtle()\nminiTurtle.shape(\"turtle\")\nminiTurtle.color(\"red\")\nminiTurtle.circle(50)\n"], ["كتابة نص", "from turtle import *\nminiTurtle = Turtle()\nminiTurtle.hideturtle()\nminiTurtle.pencolor(\"blue\")\nminiTurtle.write(\"Python\", align=\"center\", font=(\"Arial\", 24, \"bold\"))\n"], ["شكل معقد: وجه مبتسم", "from turtle import *\nt = Turtle()\nt.speed(0)\nt.penup(); t.goto(0, -100); t.pendown()\nt.color(\"orange\")\nt.circle(100)          # الوجه\nt.penup(); t.goto(-40, 30); t.pendown()\nt.circle(12)           # العين اليسرى\nt.penup(); t.goto(40, 30); t.pendown()\nt.circle(12)           # العين اليمنى\nt.penup(); t.goto(-50, -20); t.setheading(-60); t.pendown()\nt.circle(58, 120)      # الابتسامة\nt.hideturtle()\n"]]}, {"t": "مشروع الوحدة", "p": 161, "ex": [["حاسبة نقاط السباق الثلاثي", "# مشروع: يدخل المستخدم نقاط لاعب في ثلاث رياضات، فيعرض المجموع والمتوسط\nAthleteName = input(\"اسم اللاعب: \")\nSwimmingScore = int(input(\"نقاط السباحة: \"))\nCyclingScore = int(input(\"نقاط الدراجة: \"))\nRunningScore = int(input(\"نقاط الجري: \"))\nTotal = SwimmingScore + CyclingScore + RunningScore\nprint(\"-----------------------\")\nprint(\"اللاعب:\", AthleteName)\nprint(\"المجموع:\", Total)\nprint(\"المتوسط:\", round(Total / 3, 2))\n"]]}]}, {"g": "ثاني متوسط", "b": "lib-g2-t1", "u": "الوحدة الثالثة: البرمجة مع بايثون", "ls": [{"t": "الدرس الأول: المعاملات الشرطية والمنطقية", "p": 112, "ex": [["معاملات المقارنة", "a = 10\nb = 7\nprint(\"a > b :\", a > b)\nprint(\"a < b :\", a < b)\nprint(\"a == b:\", a == b)\nprint(\"a != b:\", a != b)\nprint(\"a >= 10:\", a >= 10)\n"], ["المعاملات المنطقية and و or و not", "age = 14\nhasTicket = True\nprint(age >= 12 and hasTicket)   # يجب أن يتحقق الشرطان\nprint(age < 10 or hasTicket)     # يكفي أن يتحقق أحدهما\nprint(not hasTicket)             # يعكس القيمة\n"]]}, {"t": "الدرس الثاني: الجمل الشرطية", "p": 122, "ex": [["جملة if البسيطة", "temp = int(input(\"كم درجة الحرارة؟ \"))\nif temp > 40:\n    print(\"الجو حار جداً، اشرب الماء\")\nprint(\"انتهى البرنامج\")\n"], ["المسافة البادئة", "mark = 95\nif mark >= 90:\n    print(\"ممتاز\")          # داخل if: مسافة بادئة\n    print(\"أحسنت يا بطل\")   # ما زال داخل if\nprint(\"هذا السطر يُطبع دائماً\")  # خارج if\n"]]}, {"t": "الدرس الثالث: اتخاذ القرارات", "p": 129, "ex": [["if...else: زوجي أم فردي", "n = int(input(\"أدخل عدداً: \"))\nif n % 2 == 0:\n    print(n, \"عدد زوجي\")\nelse:\n    print(n, \"عدد فردي\")\n"], ["if...elif: تقدير الدرجة", "mark = int(input(\"أدخل الدرجة من 100: \"))\nif mark >= 90:\n    print(\"ممتاز\")\nelif mark >= 80:\n    print(\"جيد جداً\")\nelif mark >= 65:\n    print(\"جيد\")\nelif mark >= 50:\n    print(\"مقبول\")\nelse:\n    print(\"يحتاج إلى تحسين\")\n"]]}, {"t": "الدرس الرابع: الشروط المتداخلة", "p": 138, "ex": [["if المتداخلة: دخول المسابقة", "age = int(input(\"كم عمرك؟ \"))\nif age >= 12:\n    score = int(input(\"كم نقاطك في الاختبار؟ \"))\n    if score >= 80:\n        print(\"مبروك! تأهلت للمسابقة\")\n    else:\n        print(\"عمرك مناسب، لكن تحتاج 80 نقطة\")\nelse:\n    print(\"المسابقة لمن عمره 12 فأكثر\")\n"]]}, {"t": "الدرس الخامس: الحلقات", "p": 144, "ex": [["حلقة for على قائمة", "fruits = [\"تفاح\", \"موز\", \"برتقال\"]\nfor f in fruits:\n    print(\"أحب\", f)\n"], ["دالة النطاق range", "for i in range(5):\n    print(i)            # من 0 إلى 4\nprint(\"---\")\nfor i in range(1, 11, 2):\n    print(i)            # 1 3 5 7 9\n"], ["جدول الضرب", "n = int(input(\"جدول ضرب أي عدد؟ \"))\nfor i in range(1, 11):\n    print(n, \"×\", i, \"=\", n * i)\n"], ["حلقة while", "count = 1\nwhile count <= 5:\n    print(\"المحاولة\", count)\n    count = count + 1\nprint(\"انتهت الحلقة\")\n"], ["عبارة الإيقاف break", "# حلقة لا نهائية تتوقف بـ break\nwhile True:\n    word = input(\"اكتب كلمة (أو خروج): \")\n    if word == \"خروج\":\n        break\n    print(\"كتبت:\", word)\nprint(\"وداعاً\")\n"]]}, {"t": "الدرس السادس: الحلقات المتداخلة", "p": 153, "ex": [["جداول الضرب من 1 إلى 3", "for a in range(1, 4):\n    print(\"جدول\", a)\n    for b in range(1, 6):\n        print(\"  \", a, \"×\", b, \"=\", a * b)\n"], ["مثلث النجوم", "for row in range(1, 6):\n    line = \"\"\n    for col in range(row):\n        line = line + \"* \"\n    print(line)\n"], ["رسم مربعات بالسلحفاة", "import turtle\nt = turtle.Turtle()\nt.speed(0)\nfor k in range(6):\n    for side in range(4):\n        t.forward(60)\n        t.left(90)\n    t.left(60)\n"]]}, {"t": "الدرس السابع: الدوال", "p": 163, "ex": [["إنشاء دالة", "def welcome():\n    print(\"أهلاً بك في درس الدوال\")\n\nwelcome()\nwelcome()\n"], ["المعاملات والوسائط", "def greet(name, grade):\n    print(\"مرحباً\", name, \"في الصف\", grade)\n\ngreet(\"عبدالله\", \"الثاني المتوسط\")\ngreet(\"سلمان\", \"الثالث المتوسط\")\n"], ["عبارة الإرجاع return", "def area(w, h):\n    return w * h\n\nroom = area(4, 5)\nprint(\"مساحة الغرفة:\", room)\nprint(\"مساحة الملعب:\", area(20, 40))\n"], ["المتغيرات المحلية والعامة", "total = 100          # متغير عام\n\ndef show():\n    bonus = 5        # متغير محلي داخل الدالة فقط\n    print(\"داخل الدالة:\", total + bonus)\n\nshow()\nprint(\"خارج الدالة:\", total)\n# print(bonus)  ← خطأ: bonus غير معروف خارج الدالة\n"]]}, {"t": "الدرس الثامن: جداول بيانات إكسل في بايثون", "p": 172, "ex": [["قراءة خلايا ملف إكسل (openpyxl)", "# يحتاج بايثون على جهازك مع مكتبة openpyxl\n# التثبيت: pip install openpyxl\nimport openpyxl\nwb = openpyxl.load_workbook(\"grades.xlsx\")\nsheet = wb.active\nprint(\"اسم الورقة:\", sheet.title)\nprint(\"الخلية A1:\", sheet[\"A1\"].value)\nfor row in range(2, sheet.max_row + 1):\n    name = sheet.cell(row=row, column=1).value\n    mark = sheet.cell(row=row, column=2).value\n    print(name, mark)\n", true]]}, {"t": "مشروع الوحدة", "p": 183, "ex": [["آلة حاسبة بقائمة اختيارات", "def calc(a, b, op):\n    if op == \"+\":\n        return a + b\n    elif op == \"-\":\n        return a - b\n    elif op == \"*\":\n        return a * b\n    elif op == \"/\":\n        if b == 0:\n            return \"لا يمكن القسمة على صفر\"\n        return a / b\n    return \"عملية غير معروفة\"\n\nwhile True:\n    op = input(\"العملية (+ - * /) أو q للخروج: \")\n    if op == \"q\":\n        break\n    a = float(input(\"العدد الأول: \"))\n    b = float(input(\"العدد الثاني: \"))\n    print(\"الناتج:\", calc(a, b, op))\n"]]}]}, {"g": "ثالث متوسط", "b": "lib-g3-t1", "u": "الوحدة الرابعة: البرمجة مع بايثون", "ls": [{"t": "الدرس الأول: القوائم وصفوف البيانات", "p": 133, "ex": [["إنشاء قائمة والوصول لعناصرها", "cities = [\"الرياض\", \"جدة\", \"الدمام\", \"أبها\"]\nprint(cities)\nprint(\"أول عنصر:\", cities[0])\nprint(\"آخر عنصر:\", cities[-1])\nprint(\"عدد العناصر:\", len(cities))\n"], ["الإضافة والحذف والترتيب", "marks = [85, 92, 70]\nmarks.append(99)        # إضافة في النهاية\nmarks.insert(0, 60)     # إضافة في موضع محدد\nmarks.remove(70)        # حذف قيمة\nmarks.sort()            # ترتيب تصاعدي\nprint(marks)\nprint(\"أعلى درجة:\", max(marks), \"— أقل درجة:\", min(marks))\n"], ["صفوف البيانات tuple", "point = (3, 4)\ndays = (\"الأحد\", \"الاثنين\", \"الثلاثاء\")\nprint(\"x =\", point[0], \"y =\", point[1])\nprint(days[1])\n# صف البيانات لا يمكن تعديله:\n# days[0] = \"السبت\"  ← خطأ\n"]]}, {"t": "الدرس الثاني: المكتبات البرمجية", "p": 148, "ex": [["مكتبة الرياضيات math", "import math\nprint(\"الجذر التربيعي لـ 144:\", math.sqrt(144))\nprint(\"باي:\", math.pi)\nprint(\"تقريب للأعلى 4.2:\", math.ceil(4.2))\nprint(\"تقريب للأسفل 4.8:\", math.floor(4.8))\n"], ["مكتبة العشوائية random", "import random\nprint(\"رقم من 1 إلى 6:\", random.randint(1, 6))\nteam = [\"خالد\", \"فهد\", \"سعد\", \"ماجد\"]\nprint(\"القائد:\", random.choice(team))\nrandom.shuffle(team)\nprint(\"ترتيب عشوائي:\", team)\n"], ["الاستيراد بـ from", "from math import sqrt, pi\nfrom random import randint\nr = randint(1, 10)\nprint(\"نصف القطر:\", r)\nprint(\"المساحة:\", round(pi * r * r, 2))\nprint(\"الجذر:\", round(sqrt(r), 3))\n"], ["بداية لعبة باي جايم (pygame)", "# يحتاج بايثون على جهازك مع مكتبة pygame\n# التثبيت: pip install pygame\nimport pygame\npygame.init()\nscreen = pygame.display.set_mode((400, 300))\npygame.display.set_caption(\"لعبتي\")\nrunning = True\nwhile running:\n    for event in pygame.event.get():\n        if event.type == pygame.QUIT:\n            running = False\n    screen.fill((10, 77, 104))\n    pygame.draw.circle(screen, (255, 209, 102), (200, 150), 40)\n    pygame.display.flip()\npygame.quit()\n", true]]}, {"t": "الدرس الثالث: بناء الواجهات الرسومية", "p": 171, "ex": [["نافذة تكينتر بزر وإحداثيات", "# يحتاج بايثون على جهازك (تكينتر مدمجة مع بايثون)\nfrom tkinter import *\nwin = Tk()\nwin.title(\"واجهتي\")\ncanvas = Canvas(win, width=300, height=200, bg=\"white\")\ncanvas.pack()\ncanvas.create_rectangle(30, 30, 130, 100, fill=\"skyblue\")\ncanvas.create_oval(160, 40, 260, 140, fill=\"gold\")\n\ndef clicked(event):\n    canvas.create_text(event.x, event.y, text=\"●\", fill=\"red\")\n\ncanvas.bind(\"<Button-1>\", clicked)\nwin.mainloop()\n", true], ["الألوان والإحداثيات (بالسلحفاة في المحرر)", "import turtle\nt = turtle.Turtle()\nt.speed(0)\ncolors = [\"red\", \"orange\", \"gold\", \"green\", \"blue\", \"purple\"]\nx = -150\nfor c in colors:\n    t.penup(); t.goto(x, 0); t.pendown()\n    t.color(c)\n    t.begin_fill()\n    t.circle(22)\n    t.end_fill()\n    x = x + 60\nt.hideturtle()\n"]]}, {"t": "الدرس الرابع: القواميس", "p": 183, "ex": [["إنشاء قاموس والوصول لعناصره", "student = {\"name\": \"تركي\", \"grade\": 3, \"mark\": 95}\nprint(student[\"name\"])\nprint(student.get(\"mark\"))\nstudent[\"mark\"] = 98       # تعديل\nstudent[\"city\"] = \"حائل\"   # إضافة\nprint(student)\n"], ["المرور على القاموس", "prices = {\"قلم\": 3, \"دفتر\": 7, \"مسطرة\": 4}\nfor item in prices:\n    print(item, \"بسعر\", prices[item], \"ريال\")\nprint(\"المجموع:\", sum(prices.values()))\n"], ["مشروع البنك", "accounts = {\"1001\": 500, \"1002\": 1200}\nnum = input(\"رقم الحساب: \")\nif num in accounts:\n    print(\"الرصيد الحالي:\", accounts[num])\n    op = input(\"إيداع (د) أم سحب (س)؟ \")\n    amount = int(input(\"المبلغ: \"))\n    if op == \"د\":\n        accounts[num] = accounts[num] + amount\n    elif op == \"س\" and amount <= accounts[num]:\n        accounts[num] = accounts[num] - amount\n    else:\n        print(\"العملية غير ممكنة\")\n    print(\"الرصيد الجديد:\", accounts[num])\nelse:\n    print(\"الحساب غير موجود\")\n"]]}, {"t": "الدرس الخامس: القوائم المتداخلة", "p": 195, "ex": [["جدول درجات بقائمة متداخلة", "grades = [\n    [\"خالد\", 90, 85],\n    [\"فهد\", 75, 88],\n    [\"سعد\", 95, 92],\n]\nprint(\"درجة فهد الثانية:\", grades[1][2])\nfor row in grades:\n    avg = (row[1] + row[2]) / 2\n    print(row[0], \"المتوسط:\", avg)\n"], ["مصفوفة أرقام", "matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\nfor row in matrix:\n    line = \"\"\n    for n in row:\n        line = line + str(n) + \"  \"\n    print(line)\nprint(\"العنصر في الوسط:\", matrix[1][1])\n"]]}, {"t": "الدرس السادس: الملفات", "p": 201, "ex": [["الكتابة في ملف وقراءته", "# يحتاج بايثون على جهازك: محرر الموقع لا يكتب ملفات\nf = open(\"notes.txt\", \"w\", encoding=\"utf-8\")\nf.write(\"السطر الأول\\n\")\nf.write(\"السطر الثاني\\n\")\nf.close()\n\nf = open(\"notes.txt\", \"r\", encoding=\"utf-8\")\nprint(f.read())\nf.close()\n", true], ["القراءة سطراً سطراً بـ with", "# يحتاج بايثون على جهازك\nwith open(\"notes.txt\", \"a\", encoding=\"utf-8\") as f:\n    f.write(\"سطر جديد\\n\")\n\nwith open(\"notes.txt\", encoding=\"utf-8\") as f:\n    for line in f.readlines():\n        print(line.strip())\n", true]]}, {"t": "مشروع الوحدة", "p": 215, "ex": [["إدارة درجات الطلاب", "students = {}\nwhile True:\n    name = input(\"اسم الطالب (أو انتهى): \")\n    if name == \"انتهى\":\n        break\n    mark = int(input(\"درجته: \"))\n    students[name] = mark\n\nprint(\"------ النتائج ------\")\nfor n in students:\n    print(n, \":\", students[n])\nif students:\n    best = max(students, key=students.get)\n    print(\"الأعلى:\", best, \"بدرجة\", students[best])\n"]]}]}];
+  var PYB = [{"g": "أول متوسط", "b": "lib-g1-t1", "u": "الوحدة الرابعة: البرمجة مع بايثون", "ls": [{"t": "الدرس الأول: ما البرنامج", "p": 121, "ex": [["أول برنامج", "print(\"Hello world!\")\nprint(\"مرحباً بالعالم\")\n"], ["من الخوارزمية إلى البرنامج: مساحة المستطيل", "# الخطوات: أدخل الطول، أدخل العرض، احسب المساحة، اعرض الناتج\nlength = int(input(\"أدخل الطول: \"))\nwidth = int(input(\"أدخل العرض: \"))\narea = length * width\nprint(\"المساحة =\", area)\n"]]}, {"t": "الدرس الثاني: المتغيرات والثوابت", "p": 130, "ex": [["المتغيرات", "TotalAmount = 120.50\nEmailAddress = \"mohammad@binary-academy.com\"\nStudentName = \"خالد\"\nprint(StudentName)\nprint(TotalAmount)\nprint(EmailAddress)\n"], ["تغيير قيمة المتغير", "score = 10\nprint(\"النقاط في البداية:\", score)\nscore = score + 5\nprint(\"النقاط بعد الإضافة:\", score)\n"], ["التعليقات", "# هذا تعليق: يكتبه المبرمج للشرح، ولا ينفذه الحاسب\nSwimmingScore = 30   # نقاط السباحة\nCyclingScore = 25    # نقاط الدراجة\nRunningScore = 35    # نقاط الجري\nTriathlonScore = SwimmingScore + CyclingScore + RunningScore\nprint(\"مجموع نقاط السباق الثلاثي:\", TriathlonScore)\n"], ["الثوابت: العدد باي", "from math import pi\nradius = 5\narea = pi * radius * radius\nprint(\"قيمة باي:\", pi)\nprint(\"مساحة الدائرة:\", round(area, 2))\n"]]}, {"t": "الدرس الثالث: إدخال البيانات", "p": 140, "ex": [["إدخال نص", "AthleteName = input(\"اكتب اسم اللاعب: \")\nprint(\"مرحباً يا\", AthleteName)\n"], ["أنواع البيانات", "age = 13            # عدد صحيح int\nheight = 1.55       # عدد عشري float\nname = \"فهد\"        # نص str\nprint(type(age))\nprint(type(height))\nprint(type(name))\n"], ["إدخال الأرقام وجمعها", "x = int(input(\"أدخل العدد الأول: \"))\ny = int(input(\"أدخل العدد الثاني: \"))\nTotal = x + y\nprint(\"مجموع x و y يساوي:\", Total)\n"], ["لماذا نستخدم int؟", "a = input(\"أدخل عدداً: \")\nb = input(\"أدخل عدداً آخر: \")\nprint(\"بدون int يُلصق النصان:\", a + b)\nprint(\"مع int يُجمع العددان:\", int(a) + int(b))\n"]]}, {"t": "الدرس الرابع: المعاملات في بايثون", "p": 146, "ex": [["المعاملات الحسابية", "a = 17\nb = 5\nprint(\"الجمع:\", a + b)\nprint(\"الطرح:\", a - b)\nprint(\"الضرب:\", a * b)\nprint(\"القسمة:\", a / b)\nprint(\"القسمة الصحيحة:\", a // b)\nprint(\"باقي القسمة:\", a % b)\nprint(\"الأُس:\", a ** 2)\n"], ["أولوية العمليات", "print(2 + 3 * 4)     # الضرب أولاً = 14\nprint((2 + 3) * 4)   # الأقواس أولاً = 20\n"], ["متوسط نقاط اللاعب", "AthleteName = input(\"اسم اللاعب: \")\nSwimmingScore = int(input(\"نقاط السباحة: \"))\nCyclingScore = int(input(\"نقاط الدراجة: \"))\nRunningScore = int(input(\"نقاط الجري: \"))\nTriathlonPoints = (SwimmingScore + CyclingScore + RunningScore) / 3\nprint(\"متوسط نقاط\", AthleteName, \"هو\", round(TriathlonPoints, 2))\n"]]}, {"t": "الدرس الخامس: الرسم باستخدام البرمجة", "p": 152, "ex": [["شكل السلحفاة ولونها", "from turtle import *\nminiTurtle = Turtle()\nminiTurtle.shape(\"turtle\")\nminiTurtle.color(\"green\")\nminiTurtle.shapesize(2)\n"], ["رسم مربع", "from turtle import *\nminiTurtle = Turtle()\nminiTurtle.shape(\"turtle\")\nminiTurtle.color(\"green\")\nminiTurtle.forward(70)\nminiTurtle.left(90)\nminiTurtle.forward(70)\nminiTurtle.left(90)\nminiTurtle.forward(70)\nminiTurtle.left(90)\nminiTurtle.forward(70)\nminiTurtle.left(90)\n"], ["رسم مثلث", "from turtle import *\nminiTurtle = Turtle()\nminiTurtle.shape(\"turtle\")\nminiTurtle.color(\"blue\")\nminiTurtle.forward(100)\nminiTurtle.left(120)\nminiTurtle.forward(100)\nminiTurtle.left(120)\nminiTurtle.forward(100)\nminiTurtle.left(120)\n"], ["رسم دائرة", "from turtle import *\nminiTurtle = Turtle()\nminiTurtle.shape(\"turtle\")\nminiTurtle.color(\"red\")\nminiTurtle.circle(50)\n"], ["كتابة نص", "from turtle import *\nminiTurtle = Turtle()\nminiTurtle.hideturtle()\nminiTurtle.pencolor(\"blue\")\nminiTurtle.write(\"Python\", align=\"center\", font=(\"Arial\", 24, \"bold\"))\n"], ["شكل معقد: وجه مبتسم", "from turtle import *\nt = Turtle()\nt.speed(0)\nt.penup(); t.goto(0, -100); t.pendown()\nt.color(\"orange\")\nt.circle(100)          # الوجه\nt.penup(); t.goto(-40, 30); t.pendown()\nt.circle(12)           # العين اليسرى\nt.penup(); t.goto(40, 30); t.pendown()\nt.circle(12)           # العين اليمنى\nt.penup(); t.goto(-50, -20); t.setheading(-60); t.pendown()\nt.circle(58, 120)      # الابتسامة\nt.hideturtle()\n"]]}, {"t": "مشروع الوحدة", "p": 161, "ex": [["حاسبة نقاط السباق الثلاثي", "# مشروع: يدخل المستخدم نقاط لاعب في ثلاث رياضات، فيعرض المجموع والمتوسط\nAthleteName = input(\"اسم اللاعب: \")\nSwimmingScore = int(input(\"نقاط السباحة: \"))\nCyclingScore = int(input(\"نقاط الدراجة: \"))\nRunningScore = int(input(\"نقاط الجري: \"))\nTotal = SwimmingScore + CyclingScore + RunningScore\nprint(\"-----------------------\")\nprint(\"اللاعب:\", AthleteName)\nprint(\"المجموع:\", Total)\nprint(\"المتوسط:\", round(Total / 3, 2))\n"]]}]}, {"g": "ثاني متوسط", "b": "lib-g2-t1", "u": "الوحدة الثالثة: البرمجة مع بايثون", "ls": [{"t": "الدرس الأول: المعاملات الشرطية والمنطقية", "p": 112, "ex": [["معاملات المقارنة", "a = 10\nb = 7\nprint(\"a > b :\", a > b)\nprint(\"a < b :\", a < b)\nprint(\"a == b:\", a == b)\nprint(\"a != b:\", a != b)\nprint(\"a >= 10:\", a >= 10)\n"], ["المعاملات المنطقية and و or و not", "age = 14\nhasTicket = True\nprint(age >= 12 and hasTicket)   # يجب أن يتحقق الشرطان\nprint(age < 10 or hasTicket)     # يكفي أن يتحقق أحدهما\nprint(not hasTicket)             # يعكس القيمة\n"]]}, {"t": "الدرس الثاني: الجمل الشرطية", "p": 122, "ex": [["جملة if البسيطة", "temp = int(input(\"كم درجة الحرارة؟ \"))\nif temp > 40:\n    print(\"الجو حار جداً، اشرب الماء\")\nprint(\"انتهى البرنامج\")\n"], ["المسافة البادئة", "mark = 95\nif mark >= 90:\n    print(\"ممتاز\")          # داخل if: مسافة بادئة\n    print(\"أحسنت يا بطل\")   # ما زال داخل if\nprint(\"هذا السطر يُطبع دائماً\")  # خارج if\n"]]}, {"t": "الدرس الثالث: اتخاذ القرارات", "p": 129, "ex": [["if...else: زوجي أم فردي", "n = int(input(\"أدخل عدداً: \"))\nif n % 2 == 0:\n    print(n, \"عدد زوجي\")\nelse:\n    print(n, \"عدد فردي\")\n"], ["if...elif: تقدير الدرجة", "mark = int(input(\"أدخل الدرجة من 100: \"))\nif mark >= 90:\n    print(\"ممتاز\")\nelif mark >= 80:\n    print(\"جيد جداً\")\nelif mark >= 65:\n    print(\"جيد\")\nelif mark >= 50:\n    print(\"مقبول\")\nelse:\n    print(\"يحتاج إلى تحسين\")\n"]]}, {"t": "الدرس الرابع: الشروط المتداخلة", "p": 138, "ex": [["if المتداخلة: دخول المسابقة", "age = int(input(\"كم عمرك؟ \"))\nif age >= 12:\n    score = int(input(\"كم نقاطك في الاختبار؟ \"))\n    if score >= 80:\n        print(\"مبروك! تأهلت للمسابقة\")\n    else:\n        print(\"عمرك مناسب، لكن تحتاج 80 نقطة\")\nelse:\n    print(\"المسابقة لمن عمره 12 فأكثر\")\n"]]}, {"t": "الدرس الخامس: الحلقات", "p": 144, "ex": [["حلقة for على قائمة", "fruits = [\"تفاح\", \"موز\", \"برتقال\"]\nfor f in fruits:\n    print(\"أحب\", f)\n"], ["دالة النطاق range", "for i in range(5):\n    print(i)            # من 0 إلى 4\nprint(\"---\")\nfor i in range(1, 11, 2):\n    print(i)            # 1 3 5 7 9\n"], ["جدول الضرب", "n = int(input(\"جدول ضرب أي عدد؟ \"))\nfor i in range(1, 11):\n    print(n, \"×\", i, \"=\", n * i)\n"], ["حلقة while", "count = 1\nwhile count <= 5:\n    print(\"المحاولة\", count)\n    count = count + 1\nprint(\"انتهت الحلقة\")\n"], ["عبارة الإيقاف break", "# حلقة لا نهائية تتوقف بـ break\nwhile True:\n    word = input(\"اكتب كلمة (أو خروج): \")\n    if word == \"خروج\":\n        break\n    print(\"كتبت:\", word)\nprint(\"وداعاً\")\n"]]}, {"t": "الدرس السادس: الحلقات المتداخلة", "p": 153, "ex": [["جداول الضرب من 1 إلى 3", "for a in range(1, 4):\n    print(\"جدول\", a)\n    for b in range(1, 6):\n        print(\"  \", a, \"×\", b, \"=\", a * b)\n"], ["مثلث النجوم", "for row in range(1, 6):\n    line = \"\"\n    for col in range(row):\n        line = line + \"* \"\n    print(line)\n"], ["رسم مربعات بالسلحفاة", "import turtle\nt = turtle.Turtle()\nt.speed(0)\nfor k in range(6):\n    for side in range(4):\n        t.forward(60)\n        t.left(90)\n    t.left(60)\n"]]}, {"t": "الدرس السابع: الدوال", "p": 163, "ex": [["إنشاء دالة", "def welcome():\n    print(\"أهلاً بك في درس الدوال\")\n\nwelcome()\nwelcome()\n"], ["المعاملات والوسائط", "def greet(name, grade):\n    print(\"مرحباً\", name, \"في الصف\", grade)\n\ngreet(\"عبدالله\", \"الثاني المتوسط\")\ngreet(\"سلمان\", \"الثالث المتوسط\")\n"], ["عبارة الإرجاع return", "def area(w, h):\n    return w * h\n\nroom = area(4, 5)\nprint(\"مساحة الغرفة:\", room)\nprint(\"مساحة الملعب:\", area(20, 40))\n"], ["المتغيرات المحلية والعامة", "total = 100          # متغير عام\n\ndef show():\n    bonus = 5        # متغير محلي داخل الدالة فقط\n    print(\"داخل الدالة:\", total + bonus)\n\nshow()\nprint(\"خارج الدالة:\", total)\n# print(bonus)  ← خطأ: bonus غير معروف خارج الدالة\n"]]}, {"t": "الدرس الثامن: جداول بيانات إكسل في بايثون", "p": 172, "ex": [["إنشاء ملف إكسل وقراءته (openpyxl)", "# يعمل في «🚀 بايثون الكامل» أو في بايثون على جهازك (pip install openpyxl)\nimport openpyxl\n\n# 1) إنشاء ملف إكسل\nwb = openpyxl.Workbook()\nsheet = wb.active\nsheet.title = \"الدرجات\"\nsheet[\"A1\"] = \"الاسم\"\nsheet[\"B1\"] = \"الدرجة\"\nstudents = [[\"خالد\", 95], [\"فهد\", 88], [\"سعد\", 92]]\nfor row in students:\n    sheet.append(row)\nwb.save(\"grades.xlsx\")\nprint(\"تم حفظ الملف grades.xlsx\")\n\n# 2) قراءة الملف\nwb = openpyxl.load_workbook(\"grades.xlsx\")\nsheet = wb.active\nprint(\"اسم الورقة:\", sheet.title)\nfor row in range(2, sheet.max_row + 1):\n    name = sheet.cell(row=row, column=1).value\n    mark = sheet.cell(row=row, column=2).value\n    print(name, mark)\n", true]]}, {"t": "مشروع الوحدة", "p": 183, "ex": [["آلة حاسبة بقائمة اختيارات", "def calc(a, b, op):\n    if op == \"+\":\n        return a + b\n    elif op == \"-\":\n        return a - b\n    elif op == \"*\":\n        return a * b\n    elif op == \"/\":\n        if b == 0:\n            return \"لا يمكن القسمة على صفر\"\n        return a / b\n    return \"عملية غير معروفة\"\n\nwhile True:\n    op = input(\"العملية (+ - * /) أو q للخروج: \")\n    if op == \"q\":\n        break\n    a = float(input(\"العدد الأول: \"))\n    b = float(input(\"العدد الثاني: \"))\n    print(\"الناتج:\", calc(a, b, op))\n"]]}]}, {"g": "ثالث متوسط", "b": "lib-g3-t1", "u": "الوحدة الرابعة: البرمجة مع بايثون", "ls": [{"t": "الدرس الأول: القوائم وصفوف البيانات", "p": 133, "ex": [["إنشاء قائمة والوصول لعناصرها", "cities = [\"الرياض\", \"جدة\", \"الدمام\", \"أبها\"]\nprint(cities)\nprint(\"أول عنصر:\", cities[0])\nprint(\"آخر عنصر:\", cities[-1])\nprint(\"عدد العناصر:\", len(cities))\n"], ["الإضافة والحذف والترتيب", "marks = [85, 92, 70]\nmarks.append(99)        # إضافة في النهاية\nmarks.insert(0, 60)     # إضافة في موضع محدد\nmarks.remove(70)        # حذف قيمة\nmarks.sort()            # ترتيب تصاعدي\nprint(marks)\nprint(\"أعلى درجة:\", max(marks), \"— أقل درجة:\", min(marks))\n"], ["صفوف البيانات tuple", "point = (3, 4)\ndays = (\"الأحد\", \"الاثنين\", \"الثلاثاء\")\nprint(\"x =\", point[0], \"y =\", point[1])\nprint(days[1])\n# صف البيانات لا يمكن تعديله:\n# days[0] = \"السبت\"  ← خطأ\n"]]}, {"t": "الدرس الثاني: المكتبات البرمجية", "p": 148, "ex": [["مكتبة الرياضيات math", "import math\nprint(\"الجذر التربيعي لـ 144:\", math.sqrt(144))\nprint(\"باي:\", math.pi)\nprint(\"تقريب للأعلى 4.2:\", math.ceil(4.2))\nprint(\"تقريب للأسفل 4.8:\", math.floor(4.8))\n"], ["مكتبة العشوائية random", "import random\nprint(\"رقم من 1 إلى 6:\", random.randint(1, 6))\nteam = [\"خالد\", \"فهد\", \"سعد\", \"ماجد\"]\nprint(\"القائد:\", random.choice(team))\nrandom.shuffle(team)\nprint(\"ترتيب عشوائي:\", team)\n"], ["الاستيراد بـ from", "from math import sqrt, pi\nfrom random import randint\nr = randint(1, 10)\nprint(\"نصف القطر:\", r)\nprint(\"المساحة:\", round(pi * r * r, 2))\nprint(\"الجذر:\", round(sqrt(r), 3))\n"], ["بداية لعبة باي جايم (pygame)", "# يحتاج بايثون على جهازك مع مكتبة pygame\n# التثبيت: pip install pygame\nimport pygame\npygame.init()\nscreen = pygame.display.set_mode((400, 300))\npygame.display.set_caption(\"لعبتي\")\nrunning = True\nwhile running:\n    for event in pygame.event.get():\n        if event.type == pygame.QUIT:\n            running = False\n    screen.fill((10, 77, 104))\n    pygame.draw.circle(screen, (255, 209, 102), (200, 150), 40)\n    pygame.display.flip()\npygame.quit()\n", true]]}, {"t": "الدرس الثالث: بناء الواجهات الرسومية", "p": 171, "ex": [["نافذة ترحيب: إدخال وزر", "from tkinter import *\n\ndef greet():\n    name = entry.get()\n    result.config(text=\"مرحباً يا \" + name + \" 👋\")\n\nwin = Tk()\nwin.title(\"برنامج الترحيب\")\nwin.geometry(\"320x180\")\n\nLabel(win, text=\"اكتب اسمك:\", font=(\"Arial\", 14)).pack(pady=6)\nentry = Entry(win, font=(\"Arial\", 14))\nentry.pack()\nButton(win, text=\"رحّب بي\", command=greet, bg=\"lightblue\").pack(pady=8)\nresult = Label(win, text=\"\", fg=\"blue\", font=(\"Arial\", 14, \"bold\"))\nresult.pack()\n\nwin.mainloop()\n"], ["آلة حاسبة صغيرة بالشبكة grid", "from tkinter import *\nfrom tkinter import messagebox\n\ndef add():\n    try:\n        r = float(a.get()) + float(b.get())\n        out.config(text=\"الناتج = \" + str(r))\n    except ValueError:\n        messagebox.showerror(\"خطأ\", \"اكتب أرقاماً فقط\")\n\nwin = Tk()\nwin.title(\"حاسبة الجمع\")\nLabel(win, text=\"العدد الأول\").grid(row=0, column=0, padx=5, pady=5)\na = Entry(win, width=10)\na.grid(row=0, column=1)\nLabel(win, text=\"العدد الثاني\").grid(row=1, column=0, padx=5, pady=5)\nb = Entry(win, width=10)\nb.grid(row=1, column=1)\nButton(win, text=\"اجمع\", command=add).grid(row=2, column=0, columnspan=2, pady=6)\nout = Label(win, text=\"الناتج = ؟\", font=(\"Arial\", 13, \"bold\"))\nout.grid(row=3, column=0, columnspan=2)\nwin.mainloop()\n"], ["نافذة تكينتر بزر وإحداثيات", "from tkinter import *\nwin = Tk()\nwin.title(\"واجهتي\")\ncanvas = Canvas(win, width=300, height=200, bg=\"white\")\ncanvas.pack()\ncanvas.create_rectangle(30, 30, 130, 100, fill=\"skyblue\")\ncanvas.create_oval(160, 40, 260, 140, fill=\"gold\")\n\ndef clicked(event):\n    canvas.create_text(event.x, event.y, text=\"●\", fill=\"red\")\n\ncanvas.bind(\"<Button-1>\", clicked)\nwin.mainloop()\n"], ["الألوان والإحداثيات (بالسلحفاة في المحرر)", "import turtle\nt = turtle.Turtle()\nt.speed(0)\ncolors = [\"red\", \"orange\", \"gold\", \"green\", \"blue\", \"purple\"]\nx = -150\nfor c in colors:\n    t.penup(); t.goto(x, 0); t.pendown()\n    t.color(c)\n    t.begin_fill()\n    t.circle(22)\n    t.end_fill()\n    x = x + 60\nt.hideturtle()\n"], ["حركة كرة بـ after", "from tkinter import *\n\nwin = Tk()\nwin.title(\"كرة متحركة\")\ncanvas = Canvas(win, width=360, height=200, bg=\"white\")\ncanvas.pack()\nball = canvas.create_oval(10, 80, 50, 120, fill=\"orange\")\ndx = 4\n\ndef move():\n    global dx\n    canvas.move(ball, dx, 0)\n    x1, y1, x2, y2 = canvas.coords(ball)\n    if x2 >= 360 or x1 <= 0:\n        dx = -dx\n    win.after(30, move)\n\nmove()\nwin.mainloop()\n"]]}, {"t": "الدرس الرابع: القواميس", "p": 183, "ex": [["إنشاء قاموس والوصول لعناصره", "student = {\"name\": \"تركي\", \"grade\": 3, \"mark\": 95}\nprint(student[\"name\"])\nprint(student.get(\"mark\"))\nstudent[\"mark\"] = 98       # تعديل\nstudent[\"city\"] = \"حائل\"   # إضافة\nprint(student)\n"], ["المرور على القاموس", "prices = {\"قلم\": 3, \"دفتر\": 7, \"مسطرة\": 4}\nfor item in prices:\n    print(item, \"بسعر\", prices[item], \"ريال\")\nprint(\"المجموع:\", sum(prices.values()))\n"], ["مشروع البنك", "accounts = {\"1001\": 500, \"1002\": 1200}\nnum = input(\"رقم الحساب: \")\nif num in accounts:\n    print(\"الرصيد الحالي:\", accounts[num])\n    op = input(\"إيداع (د) أم سحب (س)؟ \")\n    amount = int(input(\"المبلغ: \"))\n    if op == \"د\":\n        accounts[num] = accounts[num] + amount\n    elif op == \"س\" and amount <= accounts[num]:\n        accounts[num] = accounts[num] - amount\n    else:\n        print(\"العملية غير ممكنة\")\n    print(\"الرصيد الجديد:\", accounts[num])\nelse:\n    print(\"الحساب غير موجود\")\n"]]}, {"t": "الدرس الخامس: القوائم المتداخلة", "p": 195, "ex": [["جدول درجات بقائمة متداخلة", "grades = [\n    [\"خالد\", 90, 85],\n    [\"فهد\", 75, 88],\n    [\"سعد\", 95, 92],\n]\nprint(\"درجة فهد الثانية:\", grades[1][2])\nfor row in grades:\n    avg = (row[1] + row[2]) / 2\n    print(row[0], \"المتوسط:\", avg)\n"], ["مصفوفة أرقام", "matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\nfor row in matrix:\n    line = \"\"\n    for n in row:\n        line = line + str(n) + \"  \"\n    print(line)\nprint(\"العنصر في الوسط:\", matrix[1][1])\n"]]}, {"t": "الدرس السادس: الملفات", "p": 201, "ex": [["الكتابة في ملف وقراءته", "# الملف يُحفظ في ذاكرة المحرر، ويظهر أسفل المخرجات للتنزيل\nf = open(\"notes.txt\", \"w\", encoding=\"utf-8\")\nf.write(\"السطر الأول\\n\")\nf.write(\"السطر الثاني\\n\")\nf.close()\n\nf = open(\"notes.txt\", \"r\", encoding=\"utf-8\")\nprint(f.read())\nf.close()\n"], ["القراءة سطراً سطراً بـ with", "with open(\"notes.txt\", \"a\", encoding=\"utf-8\") as f:\n    f.write(\"سطر جديد\\n\")\n\nwith open(\"notes.txt\", encoding=\"utf-8\") as f:\n    for line in f.readlines():\n        print(line.strip())\n"]]}, {"t": "مشروع الوحدة", "p": 215, "ex": [["إدارة درجات الطلاب", "students = {}\nwhile True:\n    name = input(\"اسم الطالب (أو انتهى): \")\n    if name == \"انتهى\":\n        break\n    mark = int(input(\"درجته: \"))\n    students[name] = mark\n\nprint(\"------ النتائج ------\")\nfor n in students:\n    print(n, \":\", students[n])\nif students:\n    best = max(students, key=students.get)\n    print(\"الأعلى:\", best, \"بدرجة\", students[best])\n"]]}]}];
   var PY = {name:"", dirty:false, handle:null, dir:null, dirFiles:[], running:false, stop:false, ui:null};
   function projAll(){ return load("qz_py_proj", {}); }
   function projSave(name, code){ var a = projAll(); a[name] = {c:code, t:Date.now()}; save("qz_py_proj", a); }
@@ -11315,8 +11337,16 @@ var ST = (function(){
     var wrap = E("div", "py"), main = E("div", "py-main"), side = E("div", "py-side");
     var tb = E("div", "py-tb");
     var run = B("▶ تشغيل", "st-btn gold", runCode, "تشغيل (Ctrl+Enter)");
-    var stop = B("■ إيقاف", "st-btn red", function(){ PY.stop = true; }, "إيقاف البرنامج"); stop.disabled = true;
+    var stop = B("■ إيقاف", "st-btn red", function(){ PY.stop = true; if(window.QZPYX) QZPYX.stop(); }, "إيقاف البرنامج"); stop.disabled = true;
     tb.appendChild(run); tb.appendChild(stop);
+    /* «بايثون الكامل» (Pyodide): يظهر فقط إذا فعّله مدير الموقع من لوحة المالك */
+    PY.full = !!load("qz_py_full", false);
+    var fullB = B("", "st-btn", function(){ PY.full = !PY.full; save("qz_py_full", PY.full); fullUI();
+      toast(PY.full ? "🚀 بايثون الكامل: يدعم مكتبات مثل openpyxl و pandas و numpy و matplotlib. أول تشغيل يحتاج إنترنت وقد يستغرق دقيقة. تجنّب الحلقات التي لا تنتهي في هذا الوضع." : "عدت إلى المحرر العادي (أسرع، ويدعم السلحفاة و tkinter).", 5000); },
+      "بايثون الكامل: تشغيل بايثون الأصلية في المتصفح مع مكتباتها");
+    function fullUI(){ var on = !!window.QZ_PYFULL; fullB.style.display = on ? "" : "none"; if(!on) PY.full = false; setText(fullB, PY.full ? "🚀 بايثون الكامل: مفعّل" : "🚀 بايثون الكامل"); fullB.className = "st-btn" + (PY.full ? " on" : ""); }
+    PY.fullUI = fullUI; window.QZ_PYFULL_CB = fullUI;
+    tb.appendChild(fullB); fullUI();
     tb.appendChild(B("📄 جديد", "st-btn", newFile));
     tb.appendChild(B("💾 حفظ", "st-btn gl", saveDlg, "حفظ المشروع (Ctrl+S)"));
     tb.appendChild(B("📂 فتح ملف…", "st-btn", function(){ fi.click(); }, "فتح ملف ‎.py أو ‎.txt من جهازك"));
@@ -11335,15 +11365,16 @@ var ST = (function(){
     var out = E("div", "py-out"), oh = E("div", "oh"); out.dir = "rtl"; oh.appendChild(E("span", null, "المخرجات"));
     var ohb = E("span", "py-lay");
     var lb = B("⬇ أسفل", "st-btn", function(){ setLay("b"); }, "المخرجات أسفل المحرر"), lr = B("➡ يمين", "st-btn", function(){ setLay("r"); }, "المخرجات يمين المحرر");
-    ohb.appendChild(lb); ohb.appendChild(lr); ohb.appendChild(B("مسح", "st-btn", function(){ kids(pre); turtleOff(); })); oh.appendChild(ohb); out.appendChild(oh);
+    ohb.appendChild(lb); ohb.appendChild(lr); ohb.appendChild(B("مسح", "st-btn", function(){ kids(pre); turtleOff(); if(window.QZPYX) QZPYX.tk.reset(tkh); })); oh.appendChild(ohb); out.appendChild(oh);
     var pre = E("pre", "py-pre"); out.appendChild(pre);
     var tur = E("div"); tur.id = "pyTurtle"; out.appendChild(tur);
+    var tkh = E("div", "py-tkhost"); tkh.dir = "ltr"; out.appendChild(tkh);
     var work = E("div", "py-work"), split = E("div", "py-split"); work.dir = "ltr";
     split.setAttribute("role", "separator"); split.title = "اسحب لتغيير المساحة بين المحرر والمخرجات";
     work.appendChild(ed); work.appendChild(split); work.appendChild(out);
     main.appendChild(tb); main.appendChild(nb); main.appendChild(work);
     wrap.appendChild(side); wrap.appendChild(main); root.appendChild(wrap);
-    PY.ui = {root:root, ta:ta, ln:ln, nm:nm, dirty:dirty, pre:pre, side:side, run:run, stopB:stop, main:main, tur:tur, work:work, ed:ed, out:out, lb:lb, lr:lr};
+    PY.ui = {root:root, ta:ta, ln:ln, nm:nm, dirty:dirty, pre:pre, side:side, run:run, stopB:stop, main:main, tur:tur, tk:tkh, work:work, ed:ed, out:out, lb:lb, lr:lr};
     /* موضع المخرجات (أسفل / يمين) والفاصل القابل للسحب */
     PY.lay = load("qz_py_lay", {m:"b", h:360, w:58});
     function applyLay(){
@@ -11550,7 +11581,7 @@ var ST = (function(){
             if(PY.dirty) projSave(PY.name, PY.ui.ta.value);
             var hd = "# 📗 المهارات الرقمية — " + G.g + " — " + L.t + " (ص " + L.p + ")\n";
             setCode(hd + x[1], (L.t.split(":")[0] + " - " + x[0]).replace(/[\\\/:*?"<>|]+/g, " ").slice(0, 50) + ".py", null); kids(PY.ui.pre); turtleOff();
-            if(x[2]) toast("💻 هذا المثال للاطلاع: يحتاج بايثون على جهازك لأن مكتبته غير متوفرة في محرر الموقع.", 5000);
+            if(x[2]) toast(window.QZ_PYFULL ? "💻 هذا المثال يعمل بزر «🚀 بايثون الكامل» أعلى المحرر، أو في بايثون على جهازك." : "💻 هذا المثال للاطلاع: يحتاج بايثون على جهازك لأن مكتبته غير متوفرة في محرر الموقع.", 5000);
             if(narrow){ OP = {}; save("qz_py_open_m", OP); refreshSide(); }
           }, x[2] ? "يحتاج بايثون على الجهاز" : null);
           d.appendChild(b);
@@ -11558,7 +11589,7 @@ var ST = (function(){
         if(libById(G.b)) d.appendChild(B("📖 افتح الدرس في الكتاب (ص " + L.p + ")", "py-ex py-bk", function(){ openLib(G.b, L.p); }));
         bk.appendChild(d);
       });
-      bk.appendChild(E("div", "bn", "💻 = مثال للاطلاع يحتاج بايثون على جهازك."));
+      bk.appendChild(E("div", "bn", "💻 = مثال يحتاج بايثون على جهازك (أو «بايثون الكامل» إن فعّله مدير الموقع)."));
     })();
     /* أمثلة */
     var b3 = box("e", "📘 أمثلة جاهزة");
@@ -11590,12 +11621,14 @@ var ST = (function(){
     var ui = PY.ui, code = ui.ta.value; kids(ui.pre); turtleOff();
     /* حجم السلحفاة shapesize غير متوفر في محرك المتصفح: يُتجاوز السطر بدل ظهور خطأ (أرقام الأسطر لا تتغير) */
     code = code.replace(/^([ \t]*)[\w.]+\.(shapesize|turtlesize)\([^\n]*\)[ \t]*$/gm, "$1pass");
+    if(PY.full && window.QZ_PYFULL) return runFull(code);
     if(/^\s*(import|from)\s+turtle/m.test(code)) ui.tur.className = "on";
     PY.running = true; PY.stop = false; ui.run.disabled = true; ui.stopB.disabled = false;
     outText("جارٍ التشغيل...\n", "hn");
+    var usesTk = false;
     loadSk().then(function(Sk){
       kids(ui.pre);
-      Sk.configure({
+      var cfg = {
         output:function(t){ outText(t); },
         read:function(x){ if(Sk.builtinFiles === undefined || Sk.builtinFiles.files[x] === undefined) throw "File not found: '" + x + "'"; return Sk.builtinFiles.files[x]; },
         inputfun:function(prompt){ return new Promise(function(res){
@@ -11605,12 +11638,18 @@ var ST = (function(){
           PY._inputRes = function(){ if(inp.parentNode) ui.pre.removeChild(inp); res(""); };
         }); },
         inputfunTakesPrompt:true, __future__:Sk.python3, killableWhile:true, killableFor:true, yieldLimit:200
-      });
+      };
+      /* tkinter والملفات (pyx.js) */
+      if(window.QZPYX){
+        QZPYX.prepare(Sk, cfg, ui, function(e){ outText("\n" + String(e && e.toString ? e.toString() : e) + "\n", "er"); });
+        code = QZPYX.fixCode(code); usesTk = QZPYX.usesTk(code);
+      }
+      Sk.configure(cfg);
       (Sk.TurtleGraphics || (Sk.TurtleGraphics = {})).target = "pyTurtle";
       Sk.TurtleGraphics.width = Math.min(560, Math.max(260, ui.pre.clientWidth - 10)); Sk.TurtleGraphics.height = 360;
       return Sk.misceval.asyncToPromise(function(){ return Sk.importMainWithBody("<stdin>", false, code, true); },
         {"*":function(){ if(PY.stop) throw new Sk.builtin.KeyboardInterrupt("أوقفه المستخدم"); }});
-    }).then(function(){ outText("\n✓ انتهى التشغيل", "hn"); }, function(err){
+    }).then(function(){ outText(usesTk ? "\n✓ النافذة جاهزة: تفاعل معها في الأسفل 👇" : "\n✓ انتهى التشغيل", "hn"); }, function(err){
       if(err && err.message === "pyload"){ return; }
       if(!window.Sk){ outText("تعذر تحميل محرك بايثون. افتح الصفحة مرة مع اتصال بالإنترنت ليُحفظ في جهازك.", "er"); return; }
       var t = String(err && err.toString ? err.toString() : err), m = t.match(/^(\w+Error|KeyboardInterrupt)/), ty = m ? m[1] : "";
@@ -11619,6 +11658,28 @@ var ST = (function(){
       outText("\n" + t + "\n", "er");
       outText((HINTS[ty] || "حدث خطأ أثناء التشغيل.") + (ln ? " (السطر " + ln[1] + ")" : "") + "\n", "hn");
     }).then(function(){ PY.running = false; ui.run.disabled = false; ui.stopB.disabled = true; PY._inputRes = null; });
+  }
+  /* التشغيل في «بايثون الكامل» (Pyodide) */
+  function runFull(code){
+    var ui = PY.ui; PY.running = true; ui.run.disabled = true; ui.stopB.disabled = true;
+    var st = E("span", "hn", "جارٍ تحميل بايثون الكامل…\n"); ui.pre.appendChild(st);
+    (window.QZPYX ? Promise.resolve() : loadScript("./pyx.js")).then(function(){
+      QZPYX.fsUI(ui.out);
+      return QZPYX.pyodide(code, {
+        out:function(t, cls){ outText(t, cls); },
+        status:function(t){ st.textContent = t ? t + "\n" : ""; },
+        input:function(){ return window.prompt("الإدخال (input):", ""); },
+        plot:function(el){ ui.pre.appendChild(el); }
+      });
+    }).then(function(){ outText("\n✓ انتهى التشغيل (بايثون الكامل)", "hn"); }, function(err){
+      var t = String(err && err.message || err);
+      if(t === "net"){ outText("تعذّر تحميل بايثون الكامل: يحتاج اتصالاً بالإنترنت في أول مرة.\n", "er"); return; }
+      if(t === "pygame"){ outText("ألعاب pygame تحتاج نافذة مستقلة وحلقة لا تتوقف، فلا تعمل داخل المتصفح. شغّلها في بايثون على جهازك.\n", "hn"); return; }
+      var m = t.match(/(\w+Error): ([^\n]*)\s*$/), ty = m ? m[1] : "";
+      outText("\n" + (m ? m[0] : t.split("\n").slice(-3).join("\n")) + "\n", "er");
+      if(ty === "ModuleNotFoundError") outText("هذه المكتبة غير متوفرة حتى في بايثون الكامل.\n", "hn");
+      else if(HINTS[ty]) outText(HINTS[ty] + "\n", "hn");
+    }).then(function(){ PY.running = false; ui.run.disabled = false; ui.stopB.disabled = true; });
   }
   function openPy(){ show("screen-py"); pyHome(); }
   window.addEventListener("beforeunload", function(){ if(PY.ui) draft(); });
@@ -11667,14 +11728,14 @@ var QZ_INST = (function(){
 (function(){
   var w = document.querySelector(".wrap"); if(!w) return;
   var nav = document.createElement("div"); nav.id = "mainNav"; nav.className = "mnav";
-  var tabs = [["تحدي الثقافة", "screen-start", function(){ goHome(); }],
+  var tabs = [["محرر بايثون", "screen-py", function(){ openPyEd(); }],
+              ["الكتب الدراسية", "screen-books", function(){ openBooks(); }],
+              ["دليل الحاسب", "screen-guide", function(){ openGuide(); }],
+              ["الرسم", "screen-draw", function(){ openDraw(); }],
+              ["تحدي الثقافة", "screen-start", function(){ goHome(); }],
               ["الفرق والمجموعات", "screen-teams", function(){ openTeams(); }],
               ["الألعاب", "screen-games", function(){ $("btnGames").click(); }],
-              ["تعلّم", "screen-learn", function(){ openLearn(); }],
-              ["الكتب الدراسية", "screen-books", function(){ openBooks(); }],
-              ["الرسم", "screen-draw", function(){ openDraw(); }],
-              ["دليل الحاسب", "screen-guide", function(){ openGuide(); }],
-              ["محرر بايثون", "screen-py", function(){ openPyEd(); }]];
+              ["تعلّم", "screen-learn", function(){ openLearn(); }]];
   window.QZ_TABS = tabs;
   for(var i = 0; i < tabs.length; i++) (function(t){
     var b = document.createElement("button"); b.type = "button"; b.setAttribute("data-scr", t[1]);
@@ -11748,7 +11809,9 @@ var QZ_INST = (function(){
   var rg = document.createElement("div"); rg.className = "tright";
   var ab = document.createElement("button"); ab.type = "button"; ab.id = "btnAdmin"; ab.className = "thome tadmin";
   ab.onclick = function(){ try{ beep(520, 40); }catch(e){} setTimeout(openAdmin, 60); }; ab.title = "لوحة المشرف"; ab.setAttribute("aria-label", "لوحة المشرف"); ab.appendChild(document.createTextNode("🔐"));
-  rg.appendChild(hb); rg.appendChild(ab);
+  rg.appendChild(hb);
+  /* زر لوحة المشرف 🔐 في اليسار بجانب الثيمات */
+  tb.appendChild(ab);
   bar.appendChild(rg); bar.appendChild(tb);
   w.insertBefore(bar, w.firstChild);
   var saved = load("qz_theme2", DEF_THEME), okT = false;
@@ -11769,10 +11832,15 @@ var QZ_INST = (function(){
   bm.appendChild(document.createTextNode("☰"));
   var bi = document.createElement("button"); bi.type = "button"; bi.className = "thome tinst hidden"; bi.title = "تثبيت على الجهاز"; bi.setAttribute("aria-label", "تثبيت على الجهاز");
   bi.appendChild(document.createTextNode("📲")); bi.onclick = function(){ QZ_INST.run(); };
-  rg.insertBefore(bm, rg.firstChild); rg.appendChild(bi);
+  rg.insertBefore(bm, rg.firstChild);
+  /* اختصارات تظهر عند التزاحم: محرر بايثون والكتب بجانب الرئيسية */
+  function quick(ic, tl, scr){ var q = document.createElement("button"); q.type = "button"; q.className = "thome tquick hidden"; q.title = tl; q.setAttribute("aria-label", tl);
+    q.appendChild(document.createTextNode(ic)); q.onclick = function(){ try{ beep(520, 40); }catch(e){} var T = window.QZ_TABS || []; for(var i = 0; i < T.length; i++) if(T[i][1] === scr) T[i][2](); }; rg.appendChild(q); return q; }
+  var qPy = quick("🐍", "محرر بايثون", "screen-py"), qBk = quick("📚", "الكتب الدراسية", "screen-books");
+  rg.appendChild(bi);
   var dd = document.createElement("div"); dd.className = "navdd hidden"; dd.setAttribute("role", "menu"); bar.appendChild(dd);
   var ICO = {"screen-home":"🏠", "screen-start":"🏆", "screen-teams":"👥", "screen-games":"🎮", "screen-learn":"😄", "screen-books":"📚", "screen-draw":"🎨", "screen-guide":"🖥️", "screen-py":"🐍"};
-  var cur = "screen-start";
+  var cur = "screen-home";
   function build(){
     while(dd.firstChild) dd.removeChild(dd.firstChild);
     var tabs = window.QZ_TABS || [], i;
@@ -11809,6 +11877,8 @@ var QZ_INST = (function(){
     window.QZ_FOLD = fold;
     if(fold) nav.className += " fold";
     bm.className = "thome tburger" + (fold ? "" : " hidden");
+    [[qPy, "screen-py"], [qBk, "screen-books"]].forEach(function(q){ var nb = nav.querySelector('[data-scr="' + q[1] + '"]'), off = nb && nb.style.display === "none";
+      q[0].className = "thome tquick" + (fold && !off ? "" : " hidden") + (cur === q[1] ? " on" : ""); });
     bi.className = "thome tinst" + (fold || QZ_INST.installed() ? " hidden" : "");
   }
   window.addEventListener("resize", function(){ clearTimeout(fit._t); fit._t = setTimeout(fit, 120); });
@@ -11929,6 +11999,7 @@ var OWN = (function(){
     loadShared();
     showTop();
     drawAdminDl();
+    window.QZ_PYFULL = !!setting("py_full", false); if(window.QZ_PYFULL_CB) window.QZ_PYFULL_CB();
     window.QZ_CD = setting("countdown", null);
     if(window.QZ_TICK) window.QZ_TICK();
   }
@@ -12272,6 +12343,11 @@ var OWN = (function(){
       setText(saveBar.m, "");
     }, function(e){ saveBar.m.style.color = "#ff9b8f"; setText(saveBar.m, "تنبيه: " + why(e)); });
 
+    /* 0-أ) محرر بايثون: وضع «بايثون الكامل» */
+    var cpy = card("🐍 محرر بايثون");
+    note(cpy, "«بايثون الكامل» يشغّل بايثون الأصلية (Pyodide) داخل المتصفح، ويدعم مكتبات مثل openpyxl (إكسل) و pandas و numpy و matplotlib (الرسوم البيانية). يحتاج الزائر إنترنت في أول تشغيل ويُحمّل نحو 10 ميجابايت أو أكثر، لذلك قد يكون بطيئاً على الأجهزة الضعيفة. عند تفعيله يظهر زر «🚀 بايثون الكامل» في المحرر ويختاره المستخدم بنفسه.");
+    toggle(cpy, "إظهار زر «بايثون الكامل» في محرر بايثون لجميع الزوار", "py_full", function(){ applySettings(); });
+
     /* 0) رسائل «راسلني» */
     var cm = card("📨 الرسائل"), mList = el("div", null, "جارٍ التحميل…"), mTool = el("div", "own-row");
     cm.appendChild(mTool); cm.appendChild(mList);
@@ -12535,7 +12611,7 @@ var OWN = (function(){
     root.appendChild(el("div", "center", "")).appendChild(btn("رجوع للرئيسية", "alt", function(){ (window.openHome || goHome)(); }));
   }
   function siteFiles(){
-    var base = ["index.html", "qb-data.js", "teams.html", "sw.js", "manifest.webmanifest", "og.jpg", "covers/g1.jpg", "covers/g2.jpg", "covers/g3.jpg", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "sounds/LICENSE.txt"];
+    var base = ["index.html", "qb-data.js", "pyx.js", "teams.html", "sw.js", "manifest.webmanifest", "og.jpg", "covers/g1.jpg", "covers/g2.jpg", "covers/g3.jpg", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "sounds/LICENSE.txt"];
     return fetch("sw.js", {cache:"no-store"}).then(function(r){ return r.text(); }).then(function(t){
       var m = t.match(/SOUND_FILES\s*=\s*(\[[\s\S]*?\]);/), snd = [];
       try{ snd = JSON.parse(m[1]); }catch(e){}
@@ -12671,10 +12747,10 @@ function openContact(){
 /* ---------- [إضافة v51] الواجهة الرئيسية: بطاقات الأقسام + «تابع من حيث توقفت» ---------- */
 (function(){
   var root = $("homeRoot"); if(!root) return;
-  var SEC = [["screen-books", "📚", "الكتب الدراسية", "كتب المهارات الرقمية مع الفهرس والرسم والملاحظات"],
-             ["screen-draw", "🎨", "الرسم", "لوحة رسم وكتابة بملء الشاشة"],
-             ["screen-py", "🐍", "محرر بايثون", "اكتب الكود وشغّله، مع أمثلة الكتاب لكل درس"],
+  var SEC = [["screen-py", "🐍", "محرر بايثون", "اكتب الكود وشغّله، مع أمثلة الكتاب لكل درس"],
+             ["screen-books", "📚", "الكتب الدراسية", "كتب المهارات الرقمية مع الفهرس والرسم والملاحظات"],
              ["screen-guide", "🖥️", "دليل الحاسب", "دليل مصوّر لمصطلحات الحاسب من الكتب"],
+             ["screen-draw", "🎨", "الرسم", "لوحة رسم وكتابة بملء الشاشة"],
              ["screen-start", "🏆", "تحدي الثقافة", "مسابقة أسئلة في مجالات متنوعة"],
              ["screen-teams", "👥", "الفرق والمجموعات", "مسابقة بين الفرق داخل الفصل"],
              ["screen-games", "🎮", "الألعاب", "ألعاب تعليمية ممتعة"],
