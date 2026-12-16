@@ -1095,9 +1095,10 @@ select.st-in option{background:#0b3347;color:#fff}
 .fb-r2 .dr-tap{flex:0 0 auto;flex-wrap:nowrap}
 .fb-r2 .dr-tapl{font-size:12px;white-space:nowrap}
 .fb-r2 .st-chip{min-height:28px!important;padding:2px 10px!important;font-size:12px!important;white-space:nowrap}
+.fb-r2.fb-up{border-top:0;border-bottom:1px solid rgba(255,255,255,.15);padding:1px 2px 4px}
 .fb-r2 .fb-sp{flex:0 0 1px;align-self:stretch;background:rgba(255,255,255,.25)}
 .fb-b{flex:0 0 auto;min-height:30px!important;padding:2px 10px!important;font-size:13px!important;white-space:nowrap;border-radius:10px!important}
-.rbw{background:linear-gradient(90deg,#ef4444,#f97316,#eab308,#3b82f6,#8b5cf6,#ec4899)!important}
+.rbw{background:linear-gradient(90deg,#ef4444,#f97316,#eab308,#ec4899,#8b5cf6,#3b82f6)!important}
 @media (max-width:520px){.fb .dr-tool{min-width:32px;height:32px;min-height:32px;font-size:16px}.fb-host{padding-top:44px}.fb-r2 .dr-dot{width:24px;height:24px}}
 /* الصفحة الكاملة للرسم والتلوين: الورقة تملأ الشاشة ولا تتحرك */
 .pgm{position:fixed!important;left:0;top:0;right:0;bottom:0;z-index:250;margin:0!important;padding:0!important;background:#04263b;overflow:hidden;max-width:none!important;width:auto!important}
@@ -10435,7 +10436,7 @@ var ST = (function(){
   var PEN_COLORS = ["#111827", "#dc2626", "#2563eb", "#7c3aed", "#ea580c", "#0891b2", "#db2777", "#ffffff"];
   var HL_COLORS = ["#fde047", "#a3e635", "#f472b6", "#fb923c", "#67e8f9", "#c4b5fd"];
   var MG_COLORS = ["#ef4444", "#2563eb", "#f97316", "rainbow"];   /* القلم السحري: أحمر، أزرق، برتقالي، مخطط ملون */
-  var RBW = ["#ef4444", "#f97316", "#eab308", "#3b82f6", "#8b5cf6", "#ec4899"];
+  var RBW = ["#ef4444", "#f97316", "#eab308", "#ec4899", "#8b5cf6", "#3b82f6"];
   var DT = {tool:"pen", pen:{c:"#dc2626", o:1, w:3, f:0}, hl:{c:"#fde047", o:0.4, w:14}, mg:{c:"#ef4444", w:5, s:3}, tx:{c:"#111827", o:1, s:28, b:1}};
   /* ألواني: كل لون يختاره المستخدم من اللوحة يُحفظ تلقائياً ويظهر في كل الأدوات */
   var MYC = (function(){ try{ var a = load("qz_my_colors", null); if(a && a.length) return a; }catch(e){} return ["#000000", "#6b7280", "#ffffff"]; })();
@@ -10551,20 +10552,33 @@ var ST = (function(){
     return g;
   }
   /* القلم السحري: خط مضيء يختفي بعد ثوانٍ من آخر حركة، ولا يُحفظ */
+  /* المخطط الملون: يتدرّج اللون بنعومة على طول الخط */
+  function rbwAt(t){
+    var n = RBW.length, x = ((t % n) + n) % n, i = Math.floor(x), f = x - i, a = hexRgb2(RBW[i]), b = hexRgb2(RBW[(i + 1) % n]);
+    return "rgb(" + Math.round(a[0] + (b[0] - a[0]) * f) + "," + Math.round(a[1] + (b[1] - a[1]) * f) + "," + Math.round(a[2] + (b[2] - a[2]) * f) + ")";
+  }
+  function hexRgb2(c){ c = String(c).replace("#", ""); return [parseInt(c.slice(0, 2), 16), parseInt(c.slice(2, 4), 16), parseInt(c.slice(4, 6), 16)]; }
   function magicNode(s){
-    var segs = [], n2 = s.p.length / 2, j = 0;
-    if(s.c === "rainbow"){ for(var a = 0; ; a += 5, j++){ var b2 = Math.min(n2 - 1, a + 5); segs.push([s.p.slice(a * 2, b2 * 2 + 2), RBW[j % RBW.length]]); if(b2 >= n2 - 1) break; } }
-    else segs.push([s.p, s.c]);
-    var g = svgEl("g", {"class":"bv-magic"});
-    var L = [[0.22, 3.2], [0.45, 1.8], [1, 1], [0.85, 0.35]];
-    L.forEach(function(ly, li){
-      segs.forEach(function(sg){
-        var p = sg[0], pts = []; for(var i = 0; i < p.length; i += 2) pts.push(p[i] + "," + p[i + 1]);
-        if(pts.length === 1) pts.push((p[0] + 0.5) + "," + p[1]);
-        g.appendChild(svgEl("polyline", {points:pts.join(" "), fill:"none", "stroke-linecap":"round", "stroke-linejoin":"round", stroke:li === 3 ? "#ffffff" : sg[1], "stroke-opacity":ly[0], "stroke-width":li === 3 ? Math.max(0.8, s.w * ly[1]) : s.w * ly[1]}));
+    var p = s.p, pts = []; for(var i = 0; i < p.length; i += 2) pts.push(p[i] + "," + p[i + 1]);
+    if(pts.length === 1) pts.push((p[0] + 0.5) + "," + p[1]);
+    var P = pts.join(" "), g = svgEl("g", {"class":"bv-magic"}), base = {points:P, fill:"none", "stroke-linecap":"round", "stroke-linejoin":"round"};
+    if(s.c === "rainbow"){
+      var segs = [], d = 0, step = Math.max(6, s.w * 7);
+      for(var j = 2; j < p.length; j += 2){ var dx = p[j] - p[j - 2], dy = p[j + 1] - p[j - 1]; segs.push([p[j - 2], p[j - 1], p[j], p[j + 1], rbwAt(d / step)]); d += Math.sqrt(dx * dx + dy * dy); }
+      if(!segs.length) segs.push([p[0], p[1], p[0] + 0.5, p[1], rbwAt(0)]);
+      /* الطبقة المضيئة داخل مجموعة شفافة حتى لا تظهر نقاط عند تداخل الأجزاء */
+      [[0.28, 2.8], [1, 1]].forEach(function(ly){
+        var lg = svgEl("g", {opacity:ly[0]}); g.appendChild(lg);
+        segs.forEach(function(q){ lg.appendChild(svgEl("line", {x1:q[0], y1:q[1], x2:q[2], y2:q[3], stroke:q[4], "stroke-width":s.w * ly[1], "stroke-linecap":"round"})); });
       });
-    });
-    var n = s.p.length; g.appendChild(svgEl("circle", {cx:s.p[n - 2], cy:s.p[n - 1], r:s.w * 1.1, fill:"#ffffff", "fill-opacity":0.9, "class":"bv-mtip"}));
+      g.appendChild(svgEl("polyline", extend(base, {stroke:"#ffffff", "stroke-opacity":0.7, "stroke-width":Math.max(0.8, s.w * 0.3)})));
+    } else {
+      g.appendChild(svgEl("polyline", extend(base, {stroke:s.c, "stroke-opacity":0.22, "stroke-width":s.w * 3.2})));
+      g.appendChild(svgEl("polyline", extend(base, {stroke:s.c, "stroke-opacity":0.45, "stroke-width":s.w * 1.8})));
+      g.appendChild(svgEl("polyline", extend(base, {stroke:s.c, "stroke-width":s.w})));
+      g.appendChild(svgEl("polyline", extend(base, {stroke:"#ffffff", "stroke-opacity":0.85, "stroke-width":Math.max(0.8, s.w * 0.35)})));
+    }
+    var n = p.length; g.appendChild(svgEl("circle", {cx:p[n - 2], cy:p[n - 1], r:s.w * 1.1, fill:"#ffffff", "fill-opacity":0.9, "class":"bv-mtip"}));
     return g;
   }
   var MG = {nodes:[], t:null};
@@ -10711,9 +10725,9 @@ var ST = (function(){
     top.appendChild(tog); bar.appendChild(top);
     if(!st.hid && st.opt){
       var r2 = E("div", "fb-r fb-r2");
-      if(st.opt === "_more"){ (c.more || []).forEach(function(x){ r2.appendChild(B(x[0], "st-btn fb-b", x[2], x[1] || null)); }); if(c.more && c.more.length) r2.appendChild(E("span", "fb-sp")); tapRow(r2); }
-      else c.opts(r2, c.cur, re);
-      bar.appendChild(r2);
+      /* قائمة «⋯» (تلوين، جديد، حفظ…) تظهر أعلى الأدوات، وخيارات الأداة تحتها */
+      if(st.opt === "_more"){ r2.className += " fb-up"; (c.more || []).forEach(function(x){ r2.appendChild(B(x[0], "st-btn fb-b", x[2], x[1] || null)); }); if(c.more && c.more.length) r2.appendChild(E("span", "fb-sp")); tapRow(r2); bar.insertBefore(r2, top); }
+      else { c.opts(r2, c.cur, re); bar.appendChild(r2); }
     }
   }
   function toolUI(o){
@@ -12585,7 +12599,7 @@ var OWN = (function(){
     loadShared();
     showTop();
     drawAdminDl();
-    window.QZ_PYFULL = !!setting("py_full", false); if(window.QZ_PYFULL_CB) window.QZ_PYFULL_CB();
+    window.QZ_PYFULL = !!load("qz_pyfull_dev", false); if(window.QZ_PYFULL_CB) window.QZ_PYFULL_CB();
     window.QZ_CD = setting("countdown", null);
     if(window.QZ_TICK) window.QZ_TICK();
   }
@@ -12933,11 +12947,6 @@ var OWN = (function(){
       setText(saveBar.m, "");
     }, function(e){ saveBar.m.style.color = "#ff9b8f"; setText(saveBar.m, "تنبيه: " + why(e)); });
 
-    /* 0-أ) محرر بايثون: وضع «بايثون الكامل» */
-    var cpy = card("🐍 محرر بايثون");
-    note(cpy, "«بايثون الكامل» يشغّل بايثون الأصلية (Pyodide) داخل المتصفح، ويدعم مكتبات مثل openpyxl (إكسل) و pandas و numpy و matplotlib (الرسوم البيانية). يحتاج الزائر إنترنت في أول تشغيل ويُحمّل نحو 10 ميجابايت أو أكثر، لذلك قد يكون بطيئاً على الأجهزة الضعيفة. عند تفعيله يظهر زر «🚀 بايثون الكامل» في المحرر ويختاره المستخدم بنفسه.");
-    toggle(cpy, "إظهار زر «بايثون الكامل» في محرر بايثون لجميع الزوار", "py_full", function(){ applySettings(); });
-
     /* 0) رسائل «راسلني» */
     var cm = card("📨 الرسائل"), mList = el("div", null, "جارٍ التحميل…"), mTool = el("div", "own-row");
     cm.appendChild(mTool); cm.appendChild(mList);
@@ -13236,6 +13245,16 @@ var OWN = (function(){
   b.onclick = function(){ OWN.open(); };
   var w = document.createElement("div"); w.className = "center"; w.style.marginTop = "10px"; w.appendChild(b); c.appendChild(w);
   adm.insertBefore(c, adm.children[1]);
+  /* v58: «بايثون الكامل» لهذا الجهاز فقط — من لوحة المشرف (كلمة مرور اللوحة) بدون حساب المدير */
+  var cp = document.createElement("div"); cp.className = "card";
+  cp.innerHTML = '<h2>🐍 محرر بايثون — هذا الجهاز</h2><div class="meta" style="text-align:right">«بايثون الكامل» يشغّل بايثون الأصلية (Pyodide) داخل المتصفح ويدعم مكتبات مثل openpyxl و pandas و numpy و matplotlib. يحتاج إنترنت في أول تشغيل ويحمّل نحو 10 ميجابايت، وقد يكون بطيئاً على الأجهزة الضعيفة. التفعيل هنا يخص <b>هذا الجهاز وحده</b>.</div>';
+  var pl = document.createElement("label"); pl.style.cssText = "display:flex;gap:10px;align-items:center;justify-content:flex-start;margin-top:12px;font-size:17px;cursor:pointer";
+  var pc = document.createElement("input"); pc.type = "checkbox"; pc.style.cssText = "width:22px;height:22px"; pc.checked = !!load("qz_pyfull_dev", false);
+  pc.onchange = function(){ save("qz_pyfull_dev", pc.checked); window.QZ_PYFULL = pc.checked; if(window.QZ_PYFULL_CB) window.QZ_PYFULL_CB(); toast2b(pc.checked ? "🚀 ظهر زر «بايثون الكامل» في محرر بايثون على هذا الجهاز" : "أُخفي زر «بايثون الكامل» من هذا الجهاز"); };
+  pl.appendChild(pc); pl.appendChild(document.createTextNode("إظهار زر «🚀 بايثون الكامل» في محرر بايثون على هذا الجهاز"));
+  cp.appendChild(pl);
+  function toast2b(t){ var d = document.createElement("div"); d.className = "adm-toast"; d.style.background = "rgba(4,52,80,.95)"; d.textContent = t; document.body.appendChild(d); setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); }, 3000); }
+  adm.insertBefore(cp, c);
   /* «إضافة سؤال جديد» و«استيراد أسئلة» كقوائم منسدلة (مطوية افتراضياً) */
   var hs = adm.querySelectorAll(".card > h2");
   for(var hi = 0; hi < hs.length; hi++) (function(h){
