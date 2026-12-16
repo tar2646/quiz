@@ -29,7 +29,7 @@
 <meta name="twitter:image" content="https://tar2646.github.io/quiz/og.jpg">
 <title>منصة المهارات الرقمية - تصميم الأستاذ طارق الشمري</title>
 <!-- مسابقة الثقافة الكبرى
-     فكرة الموقع وتصميمه وإعداده ومحتواه: الأستاذ طارق الشمري (T2646@hotmail.com)
+     فكرة الموقع وتصميمه وإعداده ومحتواه: الأستاذ طارق الشمري
      جميع الحقوق محفوظة © 2026. يُمنع نسخ الموقع أو أجزاء منه أو إعادة نشره دون إذن خطي من المالك.
      يُستثنى ما ذُكر مصدره المفتوح داخل الموقع (أصوات GCompris - رخصة GPL). -->
 <meta name="copyright" content="© 2026 الأستاذ طارق الشمري - جميع الحقوق محفوظة">
@@ -191,6 +191,26 @@ label{display:block;margin:10px 0 4px;font-size:18px}
 .footer .ft-mail{direction:ltr;font-size:15px;color:#d9c9ff}
 .footer .ft-mail a{color:#ffe08a;text-decoration:none}
 .footer .ft-mail a:hover{text-decoration:underline}
+.footer .ft-contact{font:bold 15px Tahoma,Arial,sans-serif;color:#3a2a00;background:linear-gradient(180deg,#ffd166,#f4b400);border:0;border-radius:20px;padding:6px 18px;margin:4px 0;cursor:pointer}
+.footer .ft-contact:hover{filter:brightness(1.08)}
+.footer .ft-ct{display:flex;display:-webkit-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;font-size:15px;color:#e8f4f8}
+.footer .ft-ct a{color:#ffe08a;text-decoration:none;font-weight:bold}
+.footer .ft-ct a:hover{text-decoration:underline}
+.footer .ft-ct .em{direction:ltr;unicode-bidi:isolate}
+.footer .ft-ct button{font:13px Tahoma,Arial,sans-serif;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:3px 10px;cursor:pointer}
+.own-ann .ann-link{display:inline-block;margin:6px 6px 0;padding:6px 16px;border-radius:20px;background:#2a1060;color:#ffd166;text-decoration:none;font-size:16px}
+.own-ann .ann-link:hover{filter:brightness(1.15)}
+.own-in{width:100%;box-sizing:border-box;min-height:42px;padding:8px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font:16px Tahoma,Arial,sans-serif;margin:4px 0}
+select.own-in option{background:#0b3347;color:#fff}
+.ct-cnt{font-size:13px;color:#c9e3ef;text-align:left;margin-top:4px}
+.ct-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+textarea.st-in{min-height:140px;resize:vertical;line-height:1.7}
+.own-msg{border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 12px;margin:8px 0;background:rgba(255,255,255,.06)}
+.own-msg.new{border-color:#ffc83d;background:rgba(255,200,61,.1)}
+.own-msg .hd{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:14px;color:#c9e3ef;margin-bottom:6px}
+.own-msg .hd b{color:#ffd166;font-size:15px}
+.own-msg .bd{white-space:pre-wrap;line-height:1.8;word-wrap:break-word}
+.own-msg .ac{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
 
 /* ===================== قسم الألعاب ===================== */
 .pick.gpick{width:30%;margin:1.5%;padding:12px 8px}
@@ -990,6 +1010,7 @@ select.st-in option{background:#0b3347;color:#fff}
 .hm-cont-it .tx b{font-size:16px}
 .hm-cont-it .tx small{font-size:13px;color:#c9e3ef}
 .hm-cont-it .go{flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:linear-gradient(180deg,#ffd166,#f4b400);color:#3a2a00;display:flex;display:-webkit-flex;align-items:center;justify-content:center;font-weight:bold}
+.hm-ct{text-align:center;margin:0 0 14px}
 .hm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:14px;margin:0 auto 18px;max-width:1100px}
 .hm-card{display:flex;display:-webkit-flex;flex-direction:column;align-items:center;gap:6px;padding:18px 12px;border-radius:18px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-family:inherit;cursor:pointer;text-align:center;transition:transform .15s,border-color .15s;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .hm-card:hover{transform:translateY(-3px);border-color:#ffc83d}
@@ -1253,7 +1274,8 @@ select.st-in option{background:#0b3347;color:#fff}
   <div id="ftTeacher" class="ft-line hidden"></div>
   <div id="ftSubject" class="ft-line hidden"></div>
   <div class="ft-design">فكرة وتصميم وإعداد: الأستاذ طارق الشمري</div>
-  <span class="ft-mail">E-mail: <a href="mailto:T2646@hotmail.com">T2646@hotmail.com</a></span>
+  <span id="ftContact" class="ft-ct" style="display:none"></span>
+  <span class="ft-mail"><button type="button" class="ft-contact" onclick="openContact()">✉️ راسلني</button></span>
   <span>جميع الحقوق محفوظة &copy; 2026 — فكرة الموقع وتصميمه ومحتواه ملك للأستاذ طارق الشمري، ويُمنع نسخه أو إعادة نشره دون إذن.</span>
 </div>
 
@@ -11767,6 +11789,10 @@ var QZ_INST = (function(){
     var ic2 = document.createElement("span"); ic2.className = "ic"; ic2.appendChild(document.createTextNode("📲"));
     b2.appendChild(ic2); b2.appendChild(document.createTextNode(ins ? "مثبّت على الجهاز ✓" : "تثبيت على الجهاز"));
     b2.onclick = function(){ open(false); QZ_INST.run(); }; dd.appendChild(b2);
+    var b3 = document.createElement("button"); b3.type = "button";
+    var ic3 = document.createElement("span"); ic3.className = "ic"; ic3.appendChild(document.createTextNode("✉️"));
+    b3.appendChild(ic3); b3.appendChild(document.createTextNode("راسلني"));
+    b3.onclick = function(){ open(false); openContact(); }; dd.appendChild(b3);
     var nh = document.createElement("div"); nh.className = "nh"; nh.appendChild(document.createTextNode("يعمل الموقع بعد التثبيت دون إنترنت، وكتبك ومشاريعك محفوظة في جهازك."));
     dd.appendChild(nh);
   }
@@ -11888,13 +11914,52 @@ var OWN = (function(){
     if((b = navBtn("screen-learn"))) b.style.display = l ? "none" : "";
     if($("btnGames")) $("btnGames").style.display = "none";
     var an = setting("announce", null), box = $("ownAnnounce");
-    if(box){ var on = an && an.on && an.text; box.style.display = on ? "" : "none"; if(on) setText("ownAnnounceTx", an.text); }
+    if(box){
+      var lk = an && an.url && safeUrl(an.url), on = an && an.on && (an.text || lk);
+      box.style.display = on ? "" : "none";
+      if(on){
+        setText("ownAnnounceTx", an.text || "");
+        var ol = box.querySelector(".ann-link"); if(ol) ol.parentNode.removeChild(ol);
+        if(lk){ var a = document.createElement("a"); a.className = "ann-link"; a.href = lk; a.target = "_blank"; a.rel = "noopener";
+          a.appendChild(document.createTextNode("🔗 " + (an.label || "افتح الرابط"))); box.appendChild(a); }
+      }
+    }
+    drawFtContact();
     showCounter();
     loadShared();
     showTop();
     drawAdminDl();
     window.QZ_CD = setting("countdown", null);
     if(window.QZ_TICK) window.QZ_TICK();
+  }
+
+  /* روابط آمنة فقط (http/https) */
+  function safeUrl(u){ u = String(u || "").trim(); if(!u) return ""; if(!/^[a-z]+:/i.test(u)) u = "https://" + u; return /^https?:\/\/[^\s<>"]+$/i.test(u) ? u : ""; }
+  /* وسيلة التواصل أسفل الموقع: بريد مموّه، أو رسالة، أو رابط — يحددها المدير */
+  function drawFtContact(){
+    var box = $("ftContact"); if(!box) return; clearKids(box);
+    var c = setting("ft_contact", null), v = c && String(c.value || "").trim();
+    if(!c || !c.type || c.type === "none" || !v){ box.style.display = "none"; return; }
+    box.style.display = "";
+    if(c.type === "email"){
+      var at = v.indexOf("@"); if(at < 1){ box.style.display = "none"; return; }
+      var u = v.slice(0, at), d = v.slice(at + 1);
+      box.appendChild(document.createTextNode("✉️ البريد: "));
+      box.appendChild(el("span", "em", u + " (at) " + d));
+      var cp = el("button", null, "📋 نسخ البريد"); cp.type = "button";
+      cp.onclick = function(){
+        var full = u + "@" + d;
+        function ok(){ setText(cp, "✔ نُسخ"); setTimeout(function(){ setText(cp, "📋 نسخ البريد"); }, 1800); }
+        if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(full).then(ok, function(){ window.prompt("انسخ البريد:", full); });
+        else window.prompt("انسخ البريد:", full);
+      };
+      box.appendChild(cp);
+    } else if(c.type === "link"){
+      var lk = safeUrl(v); if(!lk){ box.style.display = "none"; return; }
+      var a = el("a", null, "🔗 " + (c.label || "رابط التواصل")); a.href = lk; a.target = "_blank"; a.rel = "noopener"; box.appendChild(a);
+    } else {
+      box.appendChild(el("span", null, v));
+    }
   }
 
   /* ---------- «الأكثر زيارة» ---------- */
@@ -12207,6 +12272,40 @@ var OWN = (function(){
       setText(saveBar.m, "");
     }, function(e){ saveBar.m.style.color = "#ff9b8f"; setText(saveBar.m, "تنبيه: " + why(e)); });
 
+    /* 0) رسائل «راسلني» */
+    var cm = card("📨 الرسائل"), mList = el("div", null, "جارٍ التحميل…"), mTool = el("div", "own-row");
+    cm.appendChild(mTool); cm.appendChild(mList);
+    function drawMsgs(){
+      clearKids(mTool); setText(mList, "جارٍ التحميل…");
+      req("GET", "/rest/v1/site_msgs?site=eq." + SITE + "&select=id,name,role,body,is_read,created_at&order=created_at.desc&limit=300", undefined, true).then(function(list){
+        list = list || []; clearKids(mList);
+        var unread = list.filter(function(m){ return !m.is_read; }).length;
+        mTool.appendChild(el("span", "own-nm", list.length ? ("عدد الرسائل: " + list.length + (unread ? " — غير مقروءة: " + unread : "")) : "لا توجد رسائل بعد."));
+        mTool.appendChild(btn("🔄 تحديث", "small alt", drawMsgs));
+        list.forEach(function(m){
+          var b = el("div", "own-msg" + (m.is_read ? "" : " new")), hd = el("div", "hd");
+          hd.appendChild(el("b", null, m.name || "بدون اسم"));
+          if(m.role) hd.appendChild(el("span", null, "• " + m.role));
+          var d = new Date(m.created_at); hd.appendChild(el("span", null, "• " + d.toLocaleDateString("ar-SA") + " " + d.toLocaleTimeString("ar-SA", {hour:"2-digit", minute:"2-digit"})));
+          if(!m.is_read) hd.appendChild(el("span", null, "• 🆕 جديدة"));
+          b.appendChild(hd); b.appendChild(el("div", "bd", m.body));
+          var ac = el("div", "ac");
+          ac.appendChild(btn(m.is_read ? "↩ غير مقروءة" : "✔ مقروءة", "small alt", function(){
+            req("PATCH", "/rest/v1/site_msgs?id=eq." + m.id, {is_read:!m.is_read}, true).then(drawMsgs, function(e){ window.alert("تعذّر: " + e.message); });
+          }));
+          ac.appendChild(btn("🗑 حذف", "small alt", function(){
+            if(!window.confirm("حذف هذه الرسالة نهائياً؟")) return;
+            req("DELETE", "/rest/v1/site_msgs?id=eq." + m.id, undefined, true).then(drawMsgs, function(e){ window.alert("تعذّر: " + e.message); });
+          }));
+          b.appendChild(ac); mList.appendChild(b);
+        });
+      }, function(e){
+        clearKids(mList);
+        mList.appendChild(el("div", "meta own-note", /site_msgs|relation|schema cache|404/i.test(e.message) ? "خدمة الرسائل غير مفعّلة بعد: شغّل ملف supabase-messages.sql مرة واحدة في Supabase (SQL Editor)." : "تعذّر جلب الرسائل: " + e.message));
+      });
+    }
+    drawMsgs();
+
     /* 1) عداد الزوار */
     var c1 = card("📊 عداد الزوار");
     var st = el("div", "own-stats", "جارٍ التحميل…"), chBox = el("div"); c1.appendChild(st); c1.appendChild(chBox);
@@ -12242,14 +12341,55 @@ var OWN = (function(){
       rpc("reset_hits", {p_site:SITE}, true).then(drawTop, function(e){ window.alert(e.message); });
     }));
 
-    /* 2) رسالة للزوار */
-    var c2 = card("📢 رسالة للزوار");
-    note(c2, "تظهر في أعلى الصفحة الرئيسية لكل الزوار، مثل: إعلان مسابقة، أو تهنئة، أو تنبيه.");
+    /* 2) رسالة أو رابط للزوار */
+    var c2 = card("📢 رسالة أو رابط للزوار");
+    note(c2, "تظهر في أعلى الصفحة الرئيسية لكل الزوار. «نشر الرسالة» ينشر النص وحده، و«نشر الرابط» ينشر زر رابط (ومعه النص إن كتبته)، مثل رابط استبانة أو مسابقة.");
     var an = setting("announce", {on:false, text:""}) || {on:false, text:""};
+    c2.appendChild(el("label", null, "نص الرسالة"));
     var ta = document.createElement("textarea"); ta.rows = 3; ta.maxLength = 300; ta.value = an.text || ""; ta.className = "own-ta"; c2.appendChild(ta);
+    c2.appendChild(el("label", null, "الرابط (اختياري)"));
+    var lu = document.createElement("input"); lu.className = "own-in"; lu.dir = "ltr"; lu.placeholder = "https://..."; lu.value = an.url || ""; c2.appendChild(lu);
+    c2.appendChild(el("label", null, "عنوان زر الرابط"));
+    var ll = document.createElement("input"); ll.className = "own-in"; ll.maxLength = 50; ll.placeholder = "مثال: سجّل في المسابقة"; ll.value = an.label || ""; c2.appendChild(ll);
     var m2 = msg(c2), r2 = el("div", "center"); c2.appendChild(r2);
-    r2.appendChild(btn("نشر الرسالة", "", function(){ if(!ta.value.trim()){ m2("اكتب الرسالة أولاً", true); return; } putSetting("announce", {on:true, text:ta.value.trim()}).then(function(){ m2("نُشرت الرسالة ✔"); }, function(e){ m2(e.message, true); }); }));
-    r2.appendChild(btn("إخفاء الرسالة", "alt", function(){ putSetting("announce", {on:false, text:ta.value.trim()}).then(function(){ m2("أُخفيت الرسالة ✔"); }, function(e){ m2(e.message, true); }); }));
+    r2.appendChild(btn("📢 نشر الرسالة", "", function(){
+      if(!ta.value.trim()){ m2("اكتب الرسالة أولاً", true); return; }
+      putSetting("announce", {on:true, text:ta.value.trim()}).then(function(){ m2("نُشرت الرسالة ✔"); }, function(e){ m2(e.message, true); }); }));
+    r2.appendChild(btn("🔗 نشر الرابط", "", function(){
+      var u = safeUrl(lu.value); if(!u){ m2("اكتب رابطاً صحيحاً يبدأ بـ https://", true); return; }
+      lu.value = u;
+      putSetting("announce", {on:true, text:ta.value.trim(), url:u, label:ll.value.trim()}).then(function(){ m2("نُشر الرابط ✔"); }, function(e){ m2(e.message, true); }); }));
+    r2.appendChild(btn("إخفاء", "alt", function(){ putSetting("announce", {on:false, text:ta.value.trim(), url:lu.value.trim(), label:ll.value.trim()}).then(function(){ m2("أُخفي الإعلان ✔"); }, function(e){ m2(e.message, true); }); }));
+
+    /* 2-أ) وسيلة التواصل أسفل الموقع */
+    var cf = card("✉️ وسيلة التواصل أسفل الموقع");
+    note(cf, "تظهر في تذييل كل الصفحات بجانب زر «راسلني». البريد يظهر مموّهاً مثل name (at) hotmail.com مع زر نسخ، حتى لا تلتقطه برامج جمع العناوين.");
+    var fc = setting("ft_contact", {type:"none", value:""}) || {type:"none", value:""};
+    cf.appendChild(el("label", null, "النوع"));
+    var ft = document.createElement("select"); ft.className = "own-in";
+    [["none", "لا شيء (زر «راسلني» فقط)"], ["email", "بريد إلكتروني"], ["text", "رسالة نصية"], ["link", "رابط"]].forEach(function(o){ var op = el("option", null, o[1]); op.value = o[0]; ft.appendChild(op); });
+    ft.value = fc.type || "none"; cf.appendChild(ft);
+    var fl1 = el("label", null, ""), fv = document.createElement("input"); fv.className = "own-in"; fv.maxLength = 200; fv.value = fc.value || "";
+    var fl2 = el("label", null, "عنوان الرابط"), fb = document.createElement("input"); fb.className = "own-in"; fb.maxLength = 50; fb.value = fc.label || ""; fb.placeholder = "مثال: حسابي في منصة X";
+    cf.appendChild(fl1); cf.appendChild(fv); cf.appendChild(fl2); cf.appendChild(fb);
+    function ftUI(){
+      var t = ft.value;
+      fl1.style.display = fv.style.display = t === "none" ? "none" : "";
+      fl2.style.display = fb.style.display = t === "link" ? "" : "none";
+      setText(fl1, t === "email" ? "البريد الإلكتروني" : t === "link" ? "الرابط" : "نص الرسالة");
+      fv.dir = t === "text" ? "rtl" : "ltr";
+      fv.placeholder = t === "email" ? "name@example.com" : t === "link" ? "https://..." : "مثال: للتواصل عبر إدارة المدرسة";
+    }
+    ft.onchange = ftUI; ftUI();
+    var mf = msg(cf), rf = el("div", "center"); cf.appendChild(rf);
+    rf.appendChild(btn("💾 حفظ ونشر", "", function(){
+      var t = ft.value, v = fv.value.trim(), o = {type:t, value:v};
+      if(t === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){ mf("اكتب بريداً صحيحاً", true); return; }
+      if(t === "link"){ var u = safeUrl(v); if(!u){ mf("اكتب رابطاً صحيحاً يبدأ بـ https://", true); return; } o.value = fv.value = u; o.label = fb.value.trim(); }
+      if(t === "text" && !v){ mf("اكتب الرسالة أولاً", true); return; }
+      if(t === "none") o.value = "";
+      putSetting("ft_contact", o).then(function(){ drawFtContact(); mf(t === "none" ? "أُخفيت وسيلة التواصل ✔" : "نُشرت في أسفل الموقع ✔"); }, function(e){ mf(e.message, true); });
+    }));
 
     /* 2-ب) العد التنازلي */
     var cc = card("⏳ العد التنازلي");
@@ -12410,7 +12550,8 @@ var OWN = (function(){
     loadSettings();
     countVisit().then(function(){ stats = null; showCounter(); });
   }
-  return {open:open, init:init, checkPanel:checkPanel, makeZip:makeZip, hit:hit, refreshAdminDl:function(){ loadSettings(); drawAdminDl(); }};
+  function sendMsg(o){ return rpc("send_msg", {p_site:SITE, p_name:o.name || "", p_role:o.role || "", p_body:o.body || ""}); }
+  return {open:open, init:init, checkPanel:checkPanel, makeZip:makeZip, hit:hit, sendMsg:sendMsg, refreshAdminDl:function(){ loadSettings(); drawAdminDl(); }};
 })();
 
 (function(){
@@ -12476,6 +12617,57 @@ var OWN = (function(){
   OWN.init();
 })();
 
+/* ---------- [إضافة v52] نموذج «راسلني»: الرسالة تصل إلى لوحة المالك دون إظهار أي بريد ---------- */
+function openContact(){
+  function E(t, c, x){ var e = document.createElement(t); if(c) e.className = c; if(x != null) e.appendChild(document.createTextNode(String(x))); return e; }
+  var old = document.getElementById("ctModal"); if(old) old.parentNode.removeChild(old);
+  var m = E("div", "st-modal"); m.id = "ctModal";
+  var d = E("div", "st-dlg"); m.appendChild(d);
+  d.appendChild(E("h3", null, "✉️ راسلني"));
+  d.appendChild(E("div", "meta", "اقتراح، ملاحظة، أو مشكلة في الموقع؟ اكتبها هنا وتصل مباشرة إلى معدّ المنصة."));
+  var r2 = E("div", "st-row2"), c1 = E("div"), c2 = E("div");
+  c1.appendChild(E("label", null, "الاسم (اختياري)"));
+  var nm = E("input", "st-in"); nm.maxLength = 60; nm.autocomplete = "name"; c1.appendChild(nm);
+  c2.appendChild(E("label", null, "الصفة"));
+  var rl = E("select", "st-in"); ["معلم", "طالب", "ولي أمر", "مشرف", "أخرى"].forEach(function(x){ var o = E("option", null, x); o.value = x; rl.appendChild(o); }); c2.appendChild(rl);
+  r2.appendChild(c1); r2.appendChild(c2); d.appendChild(r2);
+  d.appendChild(E("label", null, "الرسالة"));
+  var tx = E("textarea", "st-in"); tx.maxLength = 1000; tx.placeholder = "اكتب رسالتك هنا…"; d.appendChild(tx);
+  var cnt = E("div", "ct-cnt", "0 / 1000"); d.appendChild(cnt);
+  tx.dir = "auto"; nm.dir = "auto";
+  tx.oninput = function(){ cnt.textContent = tx.value.length + " / 1000"; msg.style.display = "none"; };
+  var hp = E("input", "ct-hp"); hp.tabIndex = -1; hp.autocomplete = "off"; hp.setAttribute("aria-hidden", "true"); d.appendChild(hp);   /* فخ للبرامج الآلية */
+  var msg = E("div", "st-msg"); msg.style.display = "none"; d.appendChild(msg);
+  function say(t, bad){ msg.style.display = ""; msg.style.background = bad ? "rgba(180,40,40,.35)" : "rgba(14,116,144,.35)"; msg.textContent = t; }
+  var row = E("div", "st-bar"); row.style.marginTop = "14px"; d.appendChild(row);
+  var send = E("button", "st-btn gold", "📨 إرسال"); send.type = "button";
+  var cls = E("button", "st-btn", "إغلاق"); cls.type = "button";
+  row.appendChild(send); row.appendChild(cls);
+  function close(){ if(m.parentNode) m.parentNode.removeChild(m); }
+  cls.onclick = close; m.onclick = function(e){ if(e.target === m) close(); };
+  send.onclick = function(){
+    var body = tx.value.replace(/^\s+|\s+$/g, "");
+    if(hp.value){ close(); return; }
+    if(body.length < 5){ say("اكتب رسالتك أولاً (5 أحرف على الأقل).", true); tx.focus(); return; }
+    var log = (load("qz_ct_log", []) || []).filter(function(t){ return Date.now() - t < 3600000; });
+    if(log.length >= 3){ say("أرسلت عدة رسائل خلال ساعة. حاول لاحقاً، شكراً لك.", true); return; }
+    if(!navigator.onLine){ say("لا يوجد اتصال بالإنترنت. اكتب رسالتك وأرسلها عند الاتصال.", true); return; }
+    send.disabled = true; say("جارٍ الإرسال…");
+    OWN.sendMsg({name:nm.value, role:rl.value, body:body}).then(function(r){
+      if(r && r.ok){
+        log.push(Date.now()); save("qz_ct_log", log);
+        say("✔ وصلت رسالتك، شكراً لك!"); tx.value = ""; cnt.textContent = "0 / 1000";
+        setTimeout(close, 2200);
+      } else {
+        send.disabled = false;
+        var er = r && r.err;
+        say(er === "rate" ? "أرسلت عدة رسائل للتو. انتظر قليلاً ثم حاول." : er === "long" ? "الرسالة طويلة جداً." : er === "short" ? "الرسالة قصيرة جداً." : "تعذّر الإرسال الآن، حاول لاحقاً.", true);
+      }
+    }, function(){ send.disabled = false; say("تعذّر الإرسال الآن. تأكد من الاتصال وحاول لاحقاً.", true); });
+  };
+  document.body.appendChild(m); setTimeout(function(){ tx.focus(); }, 50);
+}
+
 /* ---------- [إضافة v51] الواجهة الرئيسية: بطاقات الأقسام + «تابع من حيث توقفت» ---------- */
 (function(){
   var root = $("homeRoot"); if(!root) return;
@@ -12531,6 +12723,8 @@ var OWN = (function(){
       g.appendChild(b);
     });
     root.appendChild(g);
+    var ct = E("div", "hm-ct"); var cb = E("button", "st-btn", "✉️ عندك اقتراح أو ملاحظة؟ راسلني"); cb.type = "button"; cb.onclick = function(){ openContact(); };
+    ct.appendChild(cb); root.appendChild(ct);
   }
   window.openHome = function(){ render(); show("screen-home"); };
   var _show = show;
