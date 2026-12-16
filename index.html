@@ -1130,6 +1130,14 @@ body.qz-full #zoomCtl{display:none}
 .bv.fs .bv-top:hover,.bv.fs .bv-top:focus-within{opacity:1}
 .bv.fs .bv-stw>.dr-bar.fb{top:calc(var(--bvtop,52px) + 8px)}
 .bv.fs .bv-stage{padding-top:calc(var(--bvtop,52px) + 10px)}
+.hm-load{min-height:60vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+.hm-load-i{font-size:54px;animation:hmPulse 1.4s ease-in-out infinite}
+.hm-load-t{font-size:26px;font-weight:bold;color:#ffc83d}
+.hm-load-s{font-size:16px;color:#cfe8f3}
+.hm-load-b{width:180px;height:6px;border-radius:3px;background:rgba(255,255,255,.15);overflow:hidden}
+.hm-load-b i{display:block;width:40%;height:100%;border-radius:3px;background:#ffc83d;animation:hmBar 1.1s ease-in-out infinite}
+@keyframes hmPulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.08);opacity:1}}
+@keyframes hmBar{0%{transform:translateX(160%)}100%{transform:translateX(-260%)}}
 </style>
 </head>
 <body class="th-ocean">
@@ -1138,7 +1146,7 @@ body.qz-full #zoomCtl{display:none}
 <div class="wrap">
 
 <!-- الواجهة الرئيسية -->
-<div id="screen-home" class="screen"><div id="homeRoot"></div></div>
+<div id="screen-home" class="screen"><div id="homeRoot"><div class="hm-load" role="status"><div class="hm-load-i">💻</div><div class="hm-load-t">منصة المهارات الرقمية</div><div class="hm-load-s">جارٍ التحميل…</div><div class="hm-load-b"><i></i></div></div></div></div>
 
 <!-- تحدي الثقافة -->
 <div id="screen-start" class="screen hidden">
@@ -2397,7 +2405,9 @@ $("btnSound").onclick = function(){
   setText("btnSound", soundOn ? "الصوت: يعمل" : "الصوت: متوقف");
 };
 
-goHome();
+/* v63: لا تُعرض صفحة «تحدي الثقافة» عند فتح الموقع؛ الصفحة الرئيسية ظاهرة من البداية مع مؤشر التحميل */
+renderTabs();
+renderBoard("boardStart", boardTab, "", 10);
 </script>
 <script>
 /* ===== بيانات أسفل الصفحات (اسم المعلم والمادة) =====
