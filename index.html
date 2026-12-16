@@ -9930,8 +9930,21 @@ var ST = (function(){
   function E(tag, cls, txt){ var e = document.createElement(tag); if(cls) e.className = cls; if(txt != null) e.appendChild(document.createTextNode(String(txt))); return e; }
   function B(label, cls, fn, title){ var b = E("button", cls, label); b.type = "button"; if(fn) b.onclick = fn; if(title){ b.title = title; b.setAttribute("aria-label", title); } return b; }
   function kids(n){ while(n && n.firstChild) n.removeChild(n.firstChild); }
+  /* v62: النوافذ والتنبيهات تُفتح داخل ما هو معروض بملء الشاشة حتى تظهر دائماً أمام المستخدم */
+  function layer(){ var f = document.fullscreenElement || document.webkitFullscreenElement; return (f && f.nodeType === 1 && f !== document.documentElement) ? f : document.body; }
+  /* نافذة واحدة فقط بنفس العنوان: تُغلق النسخة القديمة قبل فتح الجديدة */
+  function popup(m){
+    /* لوحة الألوان تُفتح فوق نافذتها (مثل نافذة النص) دون إغلاقها؛ وأي نافذة أخرى تغلق النوافذ المفتوحة قبلها */
+    var child = !!m.querySelector(".cp-dlg"), old = document.querySelectorAll(".st-modal");
+    for(var i = 0; i < old.length; i++){ if(old[i] === m) continue; if(child && !old[i].querySelector(".cp-dlg")) continue; if(old[i].parentNode) old[i].parentNode.removeChild(old[i]); }
+    layer().appendChild(m); return m;
+  }
+  function relayer(){ var L = layer(), q = document.querySelectorAll(".st-modal,.py-toast,.gl-lb,.adm-toast"); for(var i = 0; i < q.length; i++) if(q[i].parentNode !== L) L.appendChild(q[i]); }
+  document.addEventListener("fullscreenchange", function(){ setTimeout(relayer, 30); });
+  document.addEventListener("webkitfullscreenchange", function(){ setTimeout(relayer, 30); });
   function toast(msg, ms){
-    var t = E("div", "py-toast", msg); document.body.appendChild(t);
+    var olds = document.querySelectorAll(".py-toast"); for(var oi = 0; oi < olds.length; oi++) if(olds[oi].parentNode) olds[oi].parentNode.removeChild(olds[oi]);
+    var t = E("div", "py-toast", msg); layer().appendChild(t);
     setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); }, ms || 2600);
   }
   function head(root, ico, title, desc){
@@ -10191,7 +10204,7 @@ var ST = (function(){
             /Quota/i.test(t) ? "مساحة التخزين في الجهاز لا تكفي لهذا الكتاب." : "تعذر قراءة الملف: تأكد أنه ملف PDF سليم.");
       });
     };
-    document.body.appendChild(m);
+    popup(m);
   }
   function readBuf(f){
     if(f.arrayBuffer) return f.arrayBuffer();
@@ -10694,7 +10707,7 @@ var ST = (function(){
     }));
     if(s && del) bar.appendChild(B("🗑 حذف", "st-btn red", function(){ close(); del(); }));
     bar.appendChild(B("إلغاء", "st-btn", close)); d.appendChild(bar);
-    document.body.appendChild(m); setTimeout(function(){ ta.focus(); }, 30);
+    popup(m); setTimeout(function(){ ta.focus(); }, 30);
   }
   /* شريط الأدوات الطافي (v56): صف واحد شفاف فوق الورقة، والخيارات في صف ثانٍ.
      ضغطة على أداة تختارها، وضغطتان (أو ضغطة على الأداة المختارة) تُظهر صف خياراتها.
@@ -10822,7 +10835,7 @@ var ST = (function(){
     wrap.addEventListener("pointermove", function(e){ if(dn){ at(e); e.preventDefault(); } });
     wrap.addEventListener("pointerup", function(){ dn = false; }); wrap.addEventListener("pointercancel", function(){ dn = false; });
     var bar = E("div", "st-bar"); bar.style.margin = "12px 0 0"; bar.appendChild(B("✔ تم", "st-btn gold", close)); d.appendChild(bar);
-    document.body.appendChild(m);
+    popup(m);
   }
   function cpBtn(cur, live, done){
     var b = B("", "dr-dot cp-open", function(){ pickColor(cur(), live, done); }, "ألوان أكثر: اختر من اللوحة");
@@ -10954,7 +10967,7 @@ var ST = (function(){
     }));
     if(s) bar.appendChild(B("🗑 حذف", "st-btn red", function(){ removeShape(p, s); close(); }));
     bar.appendChild(B("إغلاق", "st-btn", close));
-    d.appendChild(bar); document.body.appendChild(m); setTimeout(function(){ ta.focus(); }, 30);
+    d.appendChild(bar); popup(m); setTimeout(function(){ ta.focus(); }, 30);
   }
   function drawBar(){
     var bar = V.dbar;
@@ -11008,7 +11021,7 @@ var ST = (function(){
     d.appendChild(fi);
     bar.appendChild(B("⬆ استيراد ملف ملاحظات", "st-btn", function(){ fi.click(); }));
     bar.appendChild(B("إغلاق", "st-btn", close));
-    d.appendChild(bar); document.body.appendChild(m);
+    d.appendChild(bar); popup(m);
   }
   function dlFile(name, blob){
     try{
@@ -11124,7 +11137,7 @@ var ST = (function(){
     m.onclick = function(ev){ if(ev.target === m) close(); };
     d.appendChild(E("h3", null, title)); fill(d, close);
     var bar = E("div", "st-bar"); bar.style.margin = "14px 0 0"; bar.appendChild(B("إغلاق", "st-btn", close)); d.appendChild(bar);
-    document.body.appendChild(m);
+    popup(m);
   }
   function bdSizeDlg(newOne){
     bdPopup(newOne ? "📄 لوحة جديدة" : "📐 أبعاد اللوحة والخلفية", function(d, close){
@@ -11297,7 +11310,7 @@ var ST = (function(){
       }).then(function(){ toast("أُضيفت " + out.length + " رسمة ✓"); close(); CL.stage = "u"; save("qz_col_stage", "u"); colHome(); },
         function(e){ say("تعذّر قراءة الملف: " + (e && e.message || e)); });
     };
-    document.body.appendChild(m);
+    popup(m);
   }
   /* شاشة التلوين */
   function colResume(w){
@@ -11464,7 +11477,7 @@ var ST = (function(){
     COL_BG.forEach(function(x){ g.appendChild(B(x[1], "st-btn", function(){ close(); colBg(x[2]); })); });
     d.appendChild(g);
     var bar = E("div", "st-bar"); bar.style.margin = "14px 0 0"; bar.appendChild(B("إغلاق", "st-btn", close)); d.appendChild(bar);
-    document.body.appendChild(m);
+    popup(m);
   }
   function colBg(paint){
     var W = CL.W, H = CL.H, wall = CL.wall, out = new Uint8Array(W * H), st = [];
@@ -11491,7 +11504,7 @@ var ST = (function(){
     bar.appendChild(B("🎨 ملوّنة", "st-btn gold", function(){ close(); colPrint(colComposite()); }));
     bar.appendChild(B("⬜ فارغة للتلوين", "st-btn", function(){ close(); colPrint(CL.src); }));
     bar.appendChild(B("إغلاق", "st-btn", close));
-    d.appendChild(bar); document.body.appendChild(m);
+    d.appendChild(bar); popup(m);
   }
   function colPrint(c){
     var url = c.toDataURL("image/png"), fr = document.createElement("iframe");
@@ -11628,7 +11641,7 @@ var ST = (function(){
     var bar = E("div", "st-bar"); bar.style.margin = "14px 0 0";
     if(!pxEmpty()) bar.appendChild(B("💾 احفظ الحالية أولاً", "st-btn gl", function(){ pxSave(); }));
     bar.appendChild(B("إغلاق", "st-btn", close)); d.appendChild(bar);
-    document.body.appendChild(m);
+    popup(m);
   }
   function pxCanvas(scale){
     var N = PX.N, K = scale || Math.max(8, Math.floor(960 / N)), c = document.createElement("canvas"); c.width = N * K; c.height = N * K;
@@ -11652,7 +11665,7 @@ var ST = (function(){
     bar.appendChild(B("🎨 الرسمة", "st-btn gold", function(){ close(); prCanvas(pxCanvas(), "رسم البكسل"); }));
     bar.appendChild(B("▦ الرسمة مع المربعات", "st-btn", function(){ close(); prCanvas(pxGridCanvas(), "رسم البكسل"); }));
     bar.appendChild(B("إغلاق", "st-btn", close));
-    d.appendChild(bar); document.body.appendChild(m);
+    d.appendChild(bar); popup(m);
   }
   function prCanvas(c, title){
     var url = c.toDataURL("image/png"), fr = document.createElement("iframe");
@@ -11694,7 +11707,7 @@ var ST = (function(){
     }
     draw();
     var bar = E("div", "st-bar"); bar.style.margin = "14px 0 0"; bar.appendChild(B("إغلاق", "st-btn", close)); d.appendChild(bar);
-    document.body.appendChild(m);
+    popup(m);
   }
   function drawHome(){
     var root = $("drRoot");
@@ -12037,7 +12050,7 @@ var ST = (function(){
     stage.addEventListener("touchend", function(e){ if(sx === null || LB.zoom) return; var dx = e.changedTouches[0].clientX - sx; sx = null; if(Math.abs(dx) > 50) go2(dx > 0 ? 1 : -1); }, {passive:true});
     LB.key = function(e){ if(e.key === "Escape") closeLb(); else if(e.key === "ArrowLeft") go2(1); else if(e.key === "ArrowRight") go2(-1); };
     document.addEventListener("keydown", LB.key);
-    el.appendChild(top); el.appendChild(stage); el.appendChild(cap); document.body.appendChild(el);
+    el.appendChild(top); el.appendChild(stage); el.appendChild(cap); layer().appendChild(el);
     show2();
   }
   var gdSel = load("qz_gd_sel", 0), gdOpen = null;
@@ -12248,7 +12261,7 @@ var ST = (function(){
     bar.appendChild(ok); bar.appendChild(dev); bar.appendChild(B("إلغاء", "st-btn", close)); d.appendChild(bar);
     function apply(){ var n = cleanName(inp.value); if(n !== PY.name){ PY.handle = null; } PY.name = n; PY.ui.nm.value = n; }
     inp.onkeydown = function(e){ if(e.key === "Enter"){ e.preventDefault(); ok.click(); } else if(e.key === "Escape") close(); };
-    document.body.appendChild(m); setTimeout(function(){ inp.focus(); inp.select(); }, 30);
+    popup(m); setTimeout(function(){ inp.focus(); inp.select(); }, 30);
   }
   function writeTo(h, code){ return h.createWritable().then(function(w){ return w.write(code).then(function(){ return w.close(); }); }); }
   function saveAs(){
