@@ -582,7 +582,11 @@ body.lrlesson #mainNav,body.lrlesson #screen-learn > h1,body.lrlesson #screen-le
 /* ===== [إضافة v21] الشريط العلوي: زر الرئيسية + الثيمات ===== */
 #topBar{display:flex;display:-webkit-flex;align-items:center;-webkit-align-items:center;justify-content:space-between;-webkit-justify-content:space-between;margin:0 0 8px;gap:8px}
 #topBar .tright{display:flex;display:-webkit-flex;gap:8px;align-items:center;-webkit-align-items:center}
-#topBar .tadmin{font-size:22px;opacity:.85}
+#topBar .tadmin{font-size:22px;opacity:.85;position:relative}
+#topBar .tadmin .adm-bdg{position:absolute;top:-5px;right:-5px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:#dc2626;color:#fff;border:2px solid #fff;font:bold 12px/18px Tahoma,Arial,sans-serif;box-sizing:border-box;box-shadow:0 2px 6px rgba(0,0,0,.4);pointer-events:none}
+#topBar .tadmin:has(.adm-bdg){opacity:1}
+.adm-toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:400;max-width:90%;padding:10px 16px;border-radius:14px;background:rgba(127,29,29,.95);color:#fff;font:bold 15px Tahoma,Arial,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.4);cursor:pointer;text-align:center}
+.own-keep{display:block;margin:10px 0 4px;font-size:14px;line-height:1.7;cursor:pointer}
 #topBar .thome{width:48px;height:48px;border-radius:50%;border:2px solid #ffc83d;background:rgba(255,200,61,.15);font-size:24px;line-height:44px;padding:0;cursor:pointer;color:#fff}
 #topBar .thome:active{background:#ffc83d}
 #topBar .tthemes{display:flex;display:-webkit-flex;align-items:center;-webkit-align-items:center;gap:6px;direction:rtl}
@@ -858,8 +862,8 @@ select.st-in option{background:#0b3347;color:#fff}
 @media (max-width:520px){.bv-fsb .zb{display:none}.bv-fsb .st-btn{padding:4px 10px}}
 .bv-fsb .st-btn{min-height:40px;padding:4px 12px;border-radius:20px;white-space:nowrap;font-size:15px}
 .bv-fpg{min-width:42px;text-align:center;font-weight:bold;color:#ffd166}
-.bv.fs .dr-bar,#drRoot.bd-fs .dr-bar{position:absolute;top:calc(10px + env(safe-area-inset-top));left:0;right:0;width:-webkit-fit-content;width:-moz-fit-content;width:fit-content;z-index:46;margin:0 auto;max-width:calc(100% - 16px);max-height:calc(100% - 100px);overflow:auto;box-sizing:border-box;background:rgba(4,32,52,.5);border-color:rgba(255,255,255,.28);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 8px 26px rgba(0,0,0,.35)}
-.bv.fs .dr-bar.fab,#drRoot.bd-fs .dr-bar.fab{left:auto;right:12px;margin:0;opacity:.85}
+#drRoot.bd-fs .dr-bar{position:absolute;top:calc(10px + env(safe-area-inset-top));left:0;right:0;width:-webkit-fit-content;width:-moz-fit-content;width:fit-content;z-index:46;margin:0 auto;max-width:calc(100% - 16px);max-height:calc(100% - 100px);overflow:auto;box-sizing:border-box;background:rgba(4,32,52,.5);border-color:rgba(255,255,255,.28);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 8px 26px rgba(0,0,0,.35)}
+#drRoot.bd-fs .dr-bar.fab{left:auto;right:12px;margin:0;opacity:.85}
 .dr-bar.fab .dr-tool{min-width:44px;border-radius:50%}
 #drRoot.bd-fs{position:fixed;left:0;top:0;right:0;bottom:0;z-index:250;margin:0;padding:0;background:#04263b;display:flex;display:-webkit-flex;align-items:center;justify-content:center;overflow:hidden}
 #drRoot.bd-fs>.st-head,#drRoot.bd-fs>.bd-top,#drRoot.bd-fs>.st-src{display:none}
@@ -1064,6 +1068,64 @@ select.st-in option{background:#0b3347;color:#fff}
 .hm-card b{font-size:18px;color:#ffd166}
 .hm-card small{font-size:13px;color:#c9e3ef;line-height:1.5}
 @media (max-width:420px){.hm-grid{grid-template-columns:1fr 1fr;gap:10px}.hm-card{padding:14px 8px}.hm-card .ic{font-size:34px}.hm-card b{font-size:16px}}
+
+/* v56 — أدوات طافية شفافة (نموذج أ): صف واحد، وصف ثانٍ للخيارات، وزر الإخفاء في اليسار */
+.fb-host{position:relative;padding-top:50px}
+.dr-bar.fb{position:absolute;top:4px;left:6px;right:6px;z-index:46;margin:0;padding:3px;gap:3px;border-radius:12px;background:rgba(4,32,52,.45);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 4px 14px rgba(0,0,0,.25);max-width:none;max-height:none;overflow:visible;width:auto;box-sizing:border-box;display:flex;display:-webkit-flex;flex-direction:column}
+.dr-bar.fb.hid{right:auto;background:rgba(4,32,52,.3)}
+.fb-top{display:flex;display:-webkit-flex;align-items:center;gap:3px;min-width:0}
+.fb-r{display:flex;display:-webkit-flex;align-items:center;gap:3px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;min-width:0}
+.fb-r::-webkit-scrollbar{display:none}
+.fb-r1{flex:1}
+.fb-r2{gap:6px;padding:4px 2px 1px;border-top:1px solid rgba(255,255,255,.15)}
+.fb .dr-tool{flex:0 0 auto;width:auto;min-width:36px;height:36px;min-height:36px;padding:0 4px;border-radius:9px;font-size:18px;position:relative;box-sizing:border-box}
+.fb .dr-tool .l{display:none}
+.fb .dr-tool.on:after{content:"";position:absolute;bottom:2px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#ffc83d}
+.fb .fb-tog{margin-right:auto;flex:0 0 auto}
+.fb .fb-tog svg{width:20px;height:20px;display:block}
+.fb .dr-sep{align-self:center;height:22px;flex:0 0 1px}
+.fb-dot{flex:0 0 auto;width:24px;height:24px;padding:0;cursor:pointer;margin:0 2px}
+.fb-r2 .dr-sw{flex-wrap:nowrap;flex:0 0 auto;gap:5px}
+.fb-r2 .dr-dot{width:26px;height:26px;flex:0 0 auto}
+.fb-r2 .dr-sl{flex:0 0 auto;white-space:nowrap;font-size:12px;gap:4px}
+.fb-r2 .dr-sl input{width:84px}
+.fb-r2 .dr-sl b{min-width:30px}
+.fb-r2 .dr-pv{flex:0 0 auto;width:48px;height:22px}
+.fb-r2 .dr-hint{flex:0 0 auto;white-space:nowrap;font-size:12px}
+.fb-r2 .dr-tap{flex:0 0 auto;flex-wrap:nowrap}
+.fb-r2 .dr-tapl{font-size:12px;white-space:nowrap}
+.fb-r2 .st-chip{min-height:28px!important;padding:2px 10px!important;font-size:12px!important;white-space:nowrap}
+.fb-r2 .fb-sp{flex:0 0 1px;align-self:stretch;background:rgba(255,255,255,.25)}
+.fb-b{flex:0 0 auto;min-height:30px!important;padding:2px 10px!important;font-size:13px!important;white-space:nowrap;border-radius:10px!important}
+.rbw{background:linear-gradient(90deg,#ef4444,#f97316,#eab308,#3b82f6,#8b5cf6,#ec4899)!important}
+@media (max-width:520px){.fb .dr-tool{min-width:32px;height:32px;min-height:32px;font-size:16px}.fb-host{padding-top:44px}.fb-r2 .dr-dot{width:24px;height:24px}}
+/* الصفحة الكاملة للرسم والتلوين: الورقة تملأ الشاشة ولا تتحرك */
+.pgm{position:fixed!important;left:0;top:0;right:0;bottom:0;z-index:250;margin:0!important;padding:0!important;background:#04263b;overflow:hidden;max-width:none!important;width:auto!important}
+.pgm>:not(.fb-host):not(.fb-zm){display:none!important}
+.pgm>.fb-host{position:absolute;left:0;right:0;bottom:0;top:var(--qtop,0px);padding-top:50px}
+.pgm .bd-wrap,.pgm .col-stage{position:absolute;left:0;right:0;bottom:0;top:50px;margin:0;padding:0;border-radius:0;background:none;display:flex;display:-webkit-flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none}
+.pgm .bd-frame,.pgm .col-cv{transform-origin:0 0;border-radius:0;flex:0 0 auto}
+.pgm .bd-frame{aspect-ratio:auto!important}
+.pgm .col-cv{max-width:none;max-height:none}
+.fb-zm{display:none}
+.pgm>.fb-zm{display:flex;display:-webkit-flex;position:absolute;left:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:47;gap:4px;align-items:center;padding:3px 6px;border-radius:20px;background:rgba(4,32,52,.45);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-size:12px;direction:ltr}
+.fb-zm button{width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;padding:0;cursor:pointer;font-size:16px}
+.fb-zm span{min-width:40px;text-align:center}
+body.qz-full{overflow:hidden}
+body.qz-full #topBar{position:fixed;top:0;left:0;right:0;z-index:260;margin:0;padding:4px 8px;background:rgba(4,32,52,.3);opacity:.5;transition:opacity .2s;box-sizing:border-box}
+body.qz-full #topBar:hover,body.qz-full #topBar:focus-within{opacity:1}
+body.qz-full #topBar .qzclock{display:none}
+body.qz-full #zoomCtl{display:none}
+@media (max-width:520px){.pgm>.fb-host{padding-top:44px}.pgm .bd-wrap,.pgm .col-stage{top:44px}}
+/* الكتاب: الأدوات طافية فوق الصفحات، وفي ملء الشاشة يبقى الصف العلوي ظاهراً شفافاً */
+.bv-stw{position:relative;flex:1;min-width:0;display:flex;display:-webkit-flex}
+.bv-stw>.bv-stage{flex:1}
+.bv.fs .bv-stw{height:100%}
+.bv-stw>.dr-bar.fb{top:6px}
+.bv.fs .bv-top{display:flex!important;position:absolute;top:calc(4px + env(safe-area-inset-top));left:6px;right:6px;z-index:47;margin:0;padding:4px 6px;opacity:.4;background:rgba(3,29,51,.35);transition:opacity .2s}
+.bv.fs .bv-top:hover,.bv.fs .bv-top:focus-within{opacity:1}
+.bv.fs .bv-stw>.dr-bar.fb{top:calc(var(--bvtop,52px) + 8px)}
+.bv.fs .bv-stage{padding-top:calc(var(--bvtop,52px) + 10px)}
 </style>
 </head>
 <body class="th-ocean">
@@ -10274,10 +10336,10 @@ var ST = (function(){
     top.appendChild(B("⛶", "st-btn", function(){ toggleFs(); }, "ملء الشاشة"));
     top.appendChild(B("✕", "st-btn gl", function(){ closeViewer(); }, "إغلاق الكتاب"));
     w.appendChild(top);
-    V.dbar = E("div", "dr-bar hidden"); w.appendChild(V.dbar);
+    V.dbar = E("div", "dr-bar hidden");
     var body = E("div", "bv-body"); V.idx = E("div", "bv-idx"); V.stage = E("div", "bv-stage"); V.list = E("div", "bv-list");
-    V.stage.appendChild(V.list);
-    body.appendChild(V.idx); body.appendChild(V.stage); w.appendChild(body);
+    V.stage.appendChild(V.list); V.stw = E("div", "bv-stw"); V.stw.appendChild(V.stage); V.stw.appendChild(V.dbar);
+    body.appendChild(V.idx); body.appendChild(V.stw); w.appendChild(body);
     if(V.srcLine) w.appendChild(V.srcLine);
     /* شريط عائم في ملء الشاشة: التنقل والرسم والخروج */
     V.fsb = E("div", "bv-fsb"); V.fsMin = false;
@@ -10372,8 +10434,15 @@ var ST = (function(){
   var SVGNS = "http://www.w3.org/2000/svg";
   var PEN_COLORS = ["#111827", "#dc2626", "#2563eb", "#7c3aed", "#ea580c", "#0891b2", "#db2777", "#ffffff"];
   var HL_COLORS = ["#fde047", "#a3e635", "#f472b6", "#fb923c", "#67e8f9", "#c4b5fd"];
-  var MG_COLORS = ["#ffd60a", "#ff2bd6", "#22d3ee", "#a3e635", "#ff5a36", "#ffffff"];
-  var DT = {tool:"pen", pen:{c:"#dc2626", o:1, w:3, f:0}, hl:{c:"#fde047", o:0.4, w:14}, mg:{c:"#ff2bd6", w:5, s:3}, tx:{c:"#111827", o:1, s:28, b:1}};
+  var MG_COLORS = ["#ef4444", "#2563eb", "#f97316", "rainbow"];   /* القلم السحري: أحمر، أزرق، برتقالي، مخطط ملون */
+  var RBW = ["#ef4444", "#f97316", "#eab308", "#3b82f6", "#8b5cf6", "#ec4899"];
+  var DT = {tool:"pen", pen:{c:"#dc2626", o:1, w:3, f:0}, hl:{c:"#fde047", o:0.4, w:14}, mg:{c:"#ef4444", w:5, s:3}, tx:{c:"#111827", o:1, s:28, b:1}};
+  /* ألواني: كل لون يختاره المستخدم من اللوحة يُحفظ تلقائياً ويظهر في كل الأدوات */
+  var MYC = (function(){ try{ var a = load("qz_my_colors", null); if(a && a.length) return a; }catch(e){} return ["#000000", "#6b7280", "#ffffff"]; })();
+  function myAdd(c){ c = String(c || "").toLowerCase(); if(!/^#[0-9a-f]{6}$/.test(c)) return; MYC = [c].concat(MYC.filter(function(x){ return String(x).toLowerCase() !== c; })).slice(0, 10); save("qz_my_colors", MYC); }
+  function swBg(el, c){ if(c === "rainbow"){ el.className += " rbw"; el.style.background = ""; } else el.style.background = c; }
+  var CHV = {up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11l5-5l5 5"/><path d="M7 18l5-5l5 5"/></svg>',
+             dn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6l5 5l5-5"/><path d="M7 13l5 5l5-5"/></svg>'};
   DT.tap = 2;
   try{ var dsv = load("qz_bk_draw", null); if(dsv && dsv.pen && dsv.hl){ DT.pen = dsv.pen; DT.hl = dsv.hl; if(dsv.mg) DT.mg = dsv.mg; if(dsv.tx) DT.tx = dsv.tx; } if(dsv && dsv.tap != null) DT.tap = dsv.tap; }catch(e){}
   function dtSave(){ save("qz_bk_draw", {pen:DT.pen, hl:DT.hl, mg:DT.mg, tx:DT.tx, tap:DT.tap}); }
@@ -10483,13 +10552,18 @@ var ST = (function(){
   }
   /* القلم السحري: خط مضيء يختفي بعد ثوانٍ من آخر حركة، ولا يُحفظ */
   function magicNode(s){
-    var pts = []; for(var i = 0; i < s.p.length; i += 2) pts.push(s.p[i] + "," + s.p[i + 1]);
-    if(pts.length === 1) pts.push((s.p[0] + 0.5) + "," + s.p[1]);
-    var P = pts.join(" "), g = svgEl("g", {"class":"bv-magic"}), base = {points:P, fill:"none", "stroke-linecap":"round", "stroke-linejoin":"round"};
-    g.appendChild(svgEl("polyline", extend(base, {stroke:s.c, "stroke-opacity":0.22, "stroke-width":s.w * 3.2})));
-    g.appendChild(svgEl("polyline", extend(base, {stroke:s.c, "stroke-opacity":0.45, "stroke-width":s.w * 1.8})));
-    g.appendChild(svgEl("polyline", extend(base, {stroke:s.c, "stroke-width":s.w})));
-    g.appendChild(svgEl("polyline", extend(base, {stroke:"#ffffff", "stroke-opacity":0.85, "stroke-width":Math.max(0.8, s.w * 0.35)})));
+    var segs = [], n2 = s.p.length / 2, j = 0;
+    if(s.c === "rainbow"){ for(var a = 0; ; a += 5, j++){ var b2 = Math.min(n2 - 1, a + 5); segs.push([s.p.slice(a * 2, b2 * 2 + 2), RBW[j % RBW.length]]); if(b2 >= n2 - 1) break; } }
+    else segs.push([s.p, s.c]);
+    var g = svgEl("g", {"class":"bv-magic"});
+    var L = [[0.22, 3.2], [0.45, 1.8], [1, 1], [0.85, 0.35]];
+    L.forEach(function(ly, li){
+      segs.forEach(function(sg){
+        var p = sg[0], pts = []; for(var i = 0; i < p.length; i += 2) pts.push(p[i] + "," + p[i + 1]);
+        if(pts.length === 1) pts.push((p[0] + 0.5) + "," + p[1]);
+        g.appendChild(svgEl("polyline", {points:pts.join(" "), fill:"none", "stroke-linecap":"round", "stroke-linejoin":"round", stroke:li === 3 ? "#ffffff" : sg[1], "stroke-opacity":ly[0], "stroke-width":li === 3 ? Math.max(0.8, s.w * ly[1]) : s.w * ly[1]}));
+      });
+    });
     var n = s.p.length; g.appendChild(svgEl("circle", {cx:s.p[n - 2], cy:s.p[n - 1], r:s.w * 1.1, fill:"#ffffff", "fill-opacity":0.9, "class":"bv-mtip"}));
     return g;
   }
@@ -10515,7 +10589,7 @@ var ST = (function(){
     var pg = null, sp = c.scroller || null;
     function scP(){ if(sp) return sp; var n = ov.parentNode; while(n && n !== document.body){ var cs = getComputedStyle(n); if(/(auto|scroll)/.test(cs.overflowY + cs.overflowX) && (n.scrollHeight > n.clientHeight || n.scrollWidth > n.clientWidth)) return n; n = n.parentNode; } return document.scrollingElement || document.documentElement; }
     if(c.pan2){
-      ov.addEventListener("touchstart", function(e){ if(e.touches.length === 2){ var el = scP(); pg = {el:el, x:(e.touches[0].clientX + e.touches[1].clientX) / 2, y:(e.touches[0].clientY + e.touches[1].clientY) / 2, l:el.scrollLeft, t:el.scrollTop}; } }, {passive:true});
+      ov.addEventListener("touchstart", function(e){ if(c.noPan && c.noPan()) return; if(e.touches.length === 2){ var el = scP(); pg = {el:el, x:(e.touches[0].clientX + e.touches[1].clientX) / 2, y:(e.touches[0].clientY + e.touches[1].clientY) / 2, l:el.scrollLeft, t:el.scrollTop}; } }, {passive:true});
       ov.addEventListener("touchmove", function(e){ if(!pg || e.touches.length !== 2) return; if(e.cancelable) e.preventDefault();
         var x = (e.touches[0].clientX + e.touches[1].clientX) / 2, y = (e.touches[0].clientY + e.touches[1].clientY) / 2; pg.el.scrollLeft = pg.l - (x - pg.x); pg.el.scrollTop = pg.t - (y - pg.y); }, {passive:false});
       ov.addEventListener("touchend", function(e){ if(e.touches.length < 2) pg = null; }, {passive:true});
@@ -10605,46 +10679,92 @@ var ST = (function(){
     bar.appendChild(B("إلغاء", "st-btn", close)); d.appendChild(bar);
     document.body.appendChild(m); setTimeout(function(){ ta.focus(); }, 30);
   }
-  /* شريط الأدوات: يُطوى تلقائياً بعد اختيار أداة حتى لا يغطي الصفحة.
-     o: {el, tools, st:{min}, undo, redo, clear, extra:[[icon,title,fn]], close} */
+  /* شريط الأدوات الطافي (v56): صف واحد شفاف فوق الورقة، والخيارات في صف ثانٍ.
+     ضغطة على أداة تختارها، وضغطتان (أو ضغطة على الأداة المختارة) تُظهر صف خياراتها.
+     زر السهم المزدوج في اليسار يخفي الأدوات ويظهرها، والورقة لا تتحرك. */
+  function fbTap(st, k, active, sel){
+    var now = Date.now(), quick = st.lt && st.lt.k === k && now - st.lt.t < 450;
+    if(!active){ sel(); if(st.opt && st.opt !== "_more") st.opt = k; }
+    else if(quick) st.opt = k;
+    else st.opt = st.opt === k ? null : k;
+    st.lt = {k:k, t:now};
+  }
+  function fbBuild(c){
+    var bar = c.el, st = c.st; kids(bar);
+    bar.className = "dr-bar fb" + (st.hid ? " hid" : "");
+    var re = c.re, top = E("div", "fb-top");
+    var tog = B("", "dr-tool fb-tog", function(){ st.hid = !st.hid; st.opt = null; re(); }, st.hid ? "إظهار الأدوات" : "إخفاء الأدوات");
+    tog.innerHTML = st.hid ? CHV.dn : CHV.up;
+    if(!st.hid){
+      var r1 = E("div", "fb-r fb-r1");
+      c.tools.forEach(function(x){
+        var k = x[0], b = B("", "dr-tool" + (c.cur === k ? " on" : "") + (x[3] || ""), function(){ fbTap(st, k, c.cur === k, function(){ c.sel(k); }); re(); }, x[2] + " (اضغط مرتين للخيارات)");
+        b.setAttribute("data-t", k); b.appendChild(E("span", "i", x[1])); r1.appendChild(b);
+      });
+      if(c.dot){ var d = B("", "dr-cdot fb-dot", function(){ st.opt = st.opt && st.opt !== "_more" ? null : c.cur; re(); }, "الألوان والخيارات"); swBg(d, c.dot); r1.appendChild(d); }
+      r1.appendChild(E("span", "dr-sep"));
+      c.acts.forEach(function(x){ var b = B(x[0], "dr-tool", null, x[1]); b.onclick = x[3] ? function(){ confirm2(b, x[3], x[2]); } : x[2]; r1.appendChild(b); });
+      r1.appendChild(B("⋯", "dr-tool fb-more" + (st.opt === "_more" ? " on" : ""), function(){ st.opt = st.opt === "_more" ? null : "_more"; re(); }, "المزيد"));
+      if(c.close) r1.appendChild(B("✕", "dr-tool dr-x", c.close, "إنهاء الرسم"));
+      top.appendChild(r1);
+    }
+    top.appendChild(tog); bar.appendChild(top);
+    if(!st.hid && st.opt){
+      var r2 = E("div", "fb-r fb-r2");
+      if(st.opt === "_more"){ (c.more || []).forEach(function(x){ r2.appendChild(B(x[0], "st-btn fb-b", x[2], x[1] || null)); }); if(c.more && c.more.length) r2.appendChild(E("span", "fb-sp")); tapRow(r2); }
+      else c.opts(r2, c.cur, re);
+      bar.appendChild(r2);
+    }
+  }
   function toolUI(o){
-    var bar = o.el; kids(bar); bar.className = "dr-bar" + (o.st.min ? " min" : "");
-    var t = DT.tool, ti = TOOLS[t] || TOOLS.pen;
-    function rerender(){ toolUI(o); }
-    /* إخفاء الأدوات: يبقى زر صغير عائم يعيدها */
-    if(o.st.hid){
-      bar.className = "dr-bar min fab";
-      var fb = B("", "dr-tool on", function(){ o.st.hid = false; o.st.min = true; rerender(); }, "إظهار أدوات الرسم");
-      fb.appendChild(E("span", "i", ti[0])); bar.appendChild(fb); return;
-    }
-    var hideB = B("🙈", "dr-tool", function(){ o.st.hid = true; rerender(); }, "إخفاء الأدوات");
-    if(o.st.min){
-      var r0 = E("div", "dr-row");
-      var ex = B("", "dr-tool dr-cur on", function(){ o.st.min = false; rerender(); }, "إظهار الأدوات والإعدادات");
-      ex.appendChild(E("span", "i", ti[0])); ex.appendChild(E("span", "l", ti[1] + " ▾"));
-      r0.appendChild(ex);
-      if(t !== "eraser" && t !== "note" && t !== "text"){ var dot = E("span", "dr-cdot"); dot.style.background = t === "magic" ? DT.mg.c : t === "hl" ? DT.hl.c : DT.pen.c; r0.appendChild(dot); }
-      r0.appendChild(B("↩", "dr-tool", o.undo, "تراجع")); r0.appendChild(B("↪", "dr-tool", o.redo, "إعادة"));
-      r0.appendChild(hideB);
-      if(o.close) r0.appendChild(B("✕", "dr-tool dr-x", o.close, "إنهاء الرسم"));
-      bar.appendChild(r0); return;
-    }
-    var r1 = E("div", "dr-row");
-    o.tools.forEach(function(k){
-      var b = B("", "dr-tool" + (t === k ? " on" : "") + (k === "magic" ? " dr-mg" : ""), function(){ DT.tool = k; o.st.min = true; rerender(); }, TOOLS[k][1]);
-      b.appendChild(E("span", "i", TOOLS[k][0])); b.appendChild(E("span", "l", TOOLS[k][1])); r1.appendChild(b);
-    });
-    r1.appendChild(E("span", "dr-sep"));
-    r1.appendChild(B("↩", "dr-tool", o.undo, "تراجع")); r1.appendChild(B("↪", "dr-tool", o.redo, "إعادة"));
-    var clr = B("🗑", "dr-tool", null, o.clearTitle || "مسح الرسم");
-    clr.onclick = function(){ confirm2(clr, "مسح؟", o.clear); }; r1.appendChild(clr);
-    (o.extra || []).forEach(function(x){ r1.appendChild(B(x[0], "dr-tool", x[2], x[1])); });
-    r1.appendChild(B("▴", "dr-tool", function(){ o.st.min = true; rerender(); }, "طيّ الشريط"));
-    r1.appendChild(hideB);
-    if(o.close) r1.appendChild(B("✕", "dr-tool dr-x", o.close, "إنهاء الرسم"));
-    bar.appendChild(r1);
-    styleRow(bar, t, rerender);
-    tapRow(bar);
+    var t = DT.tool, dc = null;
+    if(t !== "eraser" && t !== "note") dc = t === "magic" ? DT.mg.c : t === "hl" ? DT.hl.c : t === "text" ? DT.tx.c : DT.pen.c;
+    var acts = [["↩", "تراجع", o.undo], ["↪", "إعادة", o.redo], ["🗑", o.clearTitle || "مسح الرسم", o.clear, "مسح؟"]];
+    (o.extra || []).forEach(function(x){ acts.push([x[0], x[1], x[2]]); });
+    fbBuild({el:o.el, st:o.st, cur:t, dot:dc, close:o.close, more:o.more, acts:acts, re:function(){ toolUI(o); },
+      tools:o.tools.map(function(k){ return [k, TOOLS[k][0], TOOLS[k][1], k === "magic" ? " dr-mg" : ""]; }),
+      sel:function(k){ DT.tool = k; }, opts:function(r2, k, re){ styleRow(r2, k, re); }});
+  }
+  /* التكبير والتصغير بالأصابع للورقة فقط (لا لصفحة الموقع) */
+  function zoomer(host, tgt, on, lab){
+    var Z = {z:1, x:0, y:0};
+    function ap(){ tgt.style.transform = Z.z === 1 && !Z.x && !Z.y ? "" : "translate(" + Z.x + "px," + Z.y + "px) scale(" + Z.z + ")"; if(lab) lab.textContent = Math.round(Z.z * 100) + "%"; }
+    function cl(z){ return Math.max(0.5, Math.min(6, z)); }
+    function base(mx, my){ var r = tgt.getBoundingClientRect(); return {lx:r.left - Z.x, ly:r.top - Z.y, qx:(mx - r.left) / Z.z, qy:(my - r.top) / Z.z}; }
+    Z.at = function(z, mx, my){ var b = base(mx, my); Z.z = cl(z); Z.x = mx - b.lx - Z.z * b.qx; Z.y = my - b.ly - Z.z * b.qy; ap(); };
+    Z.step = function(f){ var r = host.getBoundingClientRect(); Z.at(Z.z * f, r.left + r.width / 2, r.top + r.height / 2); };
+    Z.reset = function(){ Z.z = 1; Z.x = 0; Z.y = 0; ap(); };
+    var pin = null;
+    function mid(e){ var a = e.touches[0], b = e.touches[1], dx = a.clientX - b.clientX, dy = a.clientY - b.clientY; return {x:(a.clientX + b.clientX) / 2, y:(a.clientY + b.clientY) / 2, d:Math.sqrt(dx * dx + dy * dy) || 1}; }
+    host.addEventListener("touchstart", function(e){ if(!on() || e.touches.length !== 2){ if(e.touches.length !== 2) pin = null; return; } var m = mid(e); pin = base(m.x, m.y); pin.d = m.d; pin.z = Z.z; }, {passive:true});
+    host.addEventListener("touchmove", function(e){ if(!pin || e.touches.length !== 2) return; if(e.cancelable) e.preventDefault(); var m = mid(e); Z.z = cl(pin.z * m.d / pin.d); Z.x = m.x - pin.lx - Z.z * pin.qx; Z.y = m.y - pin.ly - Z.z * pin.qy; ap(); }, {passive:false});
+    host.addEventListener("touchend", function(e){ if(e.touches.length < 2) pin = null; }, {passive:true});
+    host.addEventListener("touchcancel", function(){ pin = null; }, {passive:true});
+    host.addEventListener("wheel", function(e){ if(!on()) return; if(e.ctrlKey){ e.preventDefault(); Z.at(Z.z * (e.deltaY < 0 ? 1.1 : 0.9), e.clientX, e.clientY); } else if(Z.z !== 1){ e.preventDefault(); Z.x -= e.deltaX; Z.y -= e.deltaY; ap(); } }, {passive:false});
+    return Z;
+  }
+  function zoomPill(get){
+    var p = E("div", "fb-zm"), lab = E("span", null, "100%");
+    p.appendChild(B("−", null, function(){ var z = get(); if(z) z.step(0.8); }, "تصغير الورقة"));
+    p.appendChild(lab);
+    p.appendChild(B("+", null, function(){ var z = get(); if(z) z.step(1.25); }, "تكبير الورقة"));
+    p.appendChild(B("⤢", null, function(){ var z = get(); if(z) z.reset(); }, "ملاءمة الشاشة"));
+    p._lab = lab; return p;
+  }
+  /* الصفحة الكاملة: يبقى الصف العلوي للموقع ظاهراً شفافاً */
+  function qtop(){ var tb = document.getElementById("topBar"), on = document.body.className.indexOf("qz-full") >= 0; document.documentElement.style.setProperty("--qtop", (on && tb ? tb.offsetHeight : 0) + "px"); }
+  function qzSync(){
+    var pg = document.querySelector(".pgm"), sc = document.getElementById("screen-draw"), on = !!(pg && sc && sc.className.indexOf("hidden") < 0), bd = document.body;
+    bd.className = bd.className.replace(/\s*qz-full/g, "") + (on ? " qz-full" : ""); qtop();
+    if(on){ if(BD && BD.fs) bdFit(); if(CL && CL.fs) colFit(); }
+  }
+  window.QZPG = qzSync;
+  function pgMode(el, on){ if(!el) return; el.className = el.className.replace(/\s*pgm/g, "") + (on ? " pgm" : ""); qzSync(); }
+  window.addEventListener("resize", function(){ qtop(); });
+  document.addEventListener("gesturestart", function(e){ if(document.body.className.indexOf("qz-full") >= 0) e.preventDefault(); });
+  function fullTog(){
+    try{ if(fsEl()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      else { var d = document.documentElement, rq = d.requestFullscreen || d.webkitRequestFullscreen; if(rq) rq.call(d); } }catch(e){}
   }
   /* لوحة الألوان المربعة: تلمس نقطة فيُختار لونها (الألوان أفقياً، والفاتح إلى الداكن عمودياً) */
   function hsl2rgb(h, s2, l){ s2 /= 100; l /= 100; var a = s2 * Math.min(l, 1 - l); function f(n){ var k = (n + h / 30) % 12; return Math.round((l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1))) * 255); } return [f(0), f(8), f(4)]; }
@@ -10652,7 +10772,8 @@ var ST = (function(){
   var CP_IMG = null;
   function pickColor(cur, live, done){
     var m = E("div", "st-modal"), d = E("div", "st-dlg cp-dlg"); m.appendChild(d);
-    function close(){ if(m.parentNode) m.parentNode.removeChild(m); if(done) done(); }
+    var picked = null;
+    function close(){ if(m.parentNode) m.parentNode.removeChild(m); if(picked) myAdd(picked); if(done) done(); }
     m.onclick = function(ev){ if(ev.target === m) close(); };
     d.appendChild(E("h3", null, "🎨 اختر اللون"));
     var wrap = E("div", "cp-wrap"), cv = E("canvas"), pt = E("div", "cp-pt"); cv.width = 480; cv.height = 480;
@@ -10666,9 +10787,9 @@ var ST = (function(){
     var row = E("div", "cp-row"), sw = E("span", "cp-sw"), hx = E("span", "cp-hex", cur);
     sw.style.background = cur; row.appendChild(sw); row.appendChild(hx);
     var grays = E("div", "cp-grays");
-    ["#000000", "#374151", "#6b7280", "#9ca3af", "#d1d5db", "#ffffff"].forEach(function(c){ var b = B("", "dr-dot", function(){ set(c); }, "رمادي"); b.style.background = c; grays.appendChild(b); });
+    MYC.forEach(function(c){ var b = B("", "dr-dot", function(){ set(c); }, "من ألواني المحفوظة"); b.style.background = c; grays.appendChild(b); });
     row.appendChild(grays); d.appendChild(row);
-    function set(c){ sw.style.background = c; hx.textContent = c; live(c); }
+    function set(c){ sw.style.background = c; hx.textContent = c; picked = c; live(c); }
     function at(e){
       var r = cv.getBoundingClientRect(), px = Math.max(0, Math.min(r.width - 1, e.clientX - r.left)), py = Math.max(0, Math.min(r.height - 1, e.clientY - r.top));
       pt.style.left = px + "px"; pt.style.top = py + "px"; pt.style.display = "block";
@@ -10694,40 +10815,41 @@ var ST = (function(){
   var pc = function(x){ return Math.round(x * 100) + "%"; };
   function colorRow(list, cur, set, rerender, glow){
     var sw = E("div", "dr-sw");
-    list.forEach(function(c){ var b = B("", "dr-dot" + (cur === c ? " on" : ""), function(){ set(c); dtSave(); rerender(); }, "اللون"); b.style.background = c; if(glow) b.style.boxShadow = "0 0 10px " + c; sw.appendChild(b); });
+    function dot(c, ttl){ var b = B("", "dr-dot" + (cur === c ? " on" : ""), function(){ set(c); dtSave(); rerender(); }, ttl); swBg(b, c); if(glow && c !== "rainbow") b.style.boxShadow = "0 0 10px " + c; sw.appendChild(b); }
+    list.forEach(function(c){ dot(c, c === "rainbow" ? "مخطط ملون" : "اللون"); });
+    var mine = MYC.filter(function(c){ return list.indexOf(c) < 0; });
+    if(mine.length){ sw.appendChild(E("span", "fb-sp")); mine.forEach(function(c){ dot(c, "من ألواني المحفوظة"); }); }
     sw.appendChild(cpBtn(function(){ return cur; }, function(c){ cur = c; set(c); dtSave(); }, rerender)); return sw;
   }
-  function styleRow(bar, t, rerender){
-    if(t === "note" || t === "eraser"){ bar.appendChild(E("div", "dr-hint", t === "note" ? "اضغط على الصفحة في المكان الذي تريد وضع الملاحظة فيه." : "اضغط على الرسم أو اسحب فوقه لمسحه.")); return; }
-    var r2 = E("div", "dr-row dr-st");
+  function styleRow(row, t, rerender){
+    function hint(x){ row.appendChild(E("span", "dr-hint", x)); }
+    if(t === "note" || t === "eraser"){ hint(t === "note" ? "📝 اضغط على الصفحة في المكان الذي تريد وضع الملاحظة فيه." : "🧽 اضغط على الرسم أو اسحب فوقه لمسحه."); return; }
     if(t === "magic"){
-      r2.appendChild(colorRow(MG_COLORS, DT.mg.c, function(c){ DT.mg.c = c; }, rerender, true));
-      r2.appendChild(slider("⏱ يختفي بعد", 1, 15, 0.5, DT.mg.s, function(x){ return x + " ث"; }, function(x){ DT.mg.s = x; }));
-      r2.appendChild(slider("السُّمك", 2, 14, 1, DT.mg.w, function(x){ return x; }, function(x){ DT.mg.w = x; }));
-      var mp = svgEl("svg", {viewBox:"0 0 60 24", "class":"dr-pv dr-pvm"}); mp.appendChild(magicNode({c:DT.mg.c, w:Math.min(5, DT.mg.w), p:[8, 16, 20, 8, 32, 16, 44, 8, 52, 12]})); r2.appendChild(mp);
-      bar.appendChild(r2);
-      bar.appendChild(E("div", "dr-hint", "🪄 للشرح: اكتب أو ارسم، ويختفي الرسم وحده بعد " + DT.mg.s + " ث من آخر حركة، ولا يُحفظ."));
+      row.appendChild(colorRow(MG_COLORS, DT.mg.c, function(c){ DT.mg.c = c; }, rerender, true));
+      row.appendChild(slider("⏱ يختفي بعد", 1, 15, 0.5, DT.mg.s, function(x){ return x + " ث"; }, function(x){ DT.mg.s = x; }));
+      row.appendChild(slider("السُّمك", 2, 14, 1, DT.mg.w, function(x){ return x; }, function(x){ DT.mg.w = x; }));
+      var mp = svgEl("svg", {viewBox:"0 0 60 24", "class":"dr-pv dr-pvm"}); mp.appendChild(magicNode({c:DT.mg.c, w:Math.min(5, DT.mg.w), p:[8, 16, 14, 8, 20, 16, 26, 8, 32, 16, 38, 8, 44, 16, 50, 8, 54, 12]})); row.appendChild(mp);
       return;
     }
     if(t === "text"){
-      r2.appendChild(colorRow(PEN_COLORS, DT.tx.c, function(c){ DT.tx.c = c; }, rerender));
-      r2.appendChild(slider("الحجم", 12, 90, 1, DT.tx.s, function(x){ return x; }, function(x){ DT.tx.s = x; }));
-      bar.appendChild(r2); bar.appendChild(E("div", "dr-hint", "اضغط مكان بداية النص، أو اضغط على نص موجود لتعديله.")); return;
+      row.appendChild(colorRow(PEN_COLORS, DT.tx.c, function(c){ DT.tx.c = c; }, rerender));
+      row.appendChild(slider("الحجم", 12, 90, 1, DT.tx.s, function(x){ return x; }, function(x){ DT.tx.s = x; }));
+      hint("اضغط مكان بداية النص، أو على نص موجود لتعديله."); return;
     }
     var isHl = t === "hl", stl = isHl ? DT.hl : DT.pen;
-    r2.appendChild(colorRow(isHl ? HL_COLORS : PEN_COLORS, stl.c, function(c){ stl.c = c; }, rerender));
-    r2.appendChild(slider("الشفافية", 0.1, 1, 0.05, stl.o, pc, function(x){ stl.o = x; }));
-    r2.appendChild(slider("السُّمك", 1, isHl ? 40 : 20, 1, stl.w, function(x){ return x; }, function(x){ stl.w = x; }));
-    if(/^(rect|ell|tri|cube|cyl|pyr|sph)$/.test(t)) r2.appendChild(slider("التعبئة", 0, 1, 0.05, DT.pen.f || 0, pc, function(x){ DT.pen.f = x; }));
-    if(/^(cube|cyl|pyr|sph)$/.test(t)) bar.appendChild(E("div", "dr-hint", "🧊 اسحب لرسم المجسّم. بدون تعبئة تظهر الأحرف المخفية متقطعة، ومع التعبئة يظهر الظل والإضاءة."));
+    row.appendChild(colorRow(isHl ? HL_COLORS : PEN_COLORS, stl.c, function(c){ stl.c = c; }, rerender));
+    row.appendChild(slider("الشفافية", 0.1, 1, 0.05, stl.o, pc, function(x){ stl.o = x; }));
+    row.appendChild(slider("السُّمك", 1, isHl ? 40 : 20, 1, stl.w, function(x){ return x; }, function(x){ stl.w = x; }));
+    if(/^(rect|ell|tri|cube|cyl|pyr|sph)$/.test(t)) row.appendChild(slider("التعبئة", 0, 1, 0.05, DT.pen.f || 0, pc, function(x){ DT.pen.f = x; }));
     var pv = svgEl("svg", {viewBox:"0 0 60 24", "class":"dr-pv"});
     pv.appendChild(svgEl("line", {x1:6, y1:12, x2:54, y2:12, stroke:stl.c, "stroke-opacity":stl.o, "stroke-width":Math.min(18, stl.w * (isHl ? 0.6 : 1)), "stroke-linecap":isHl ? "butt" : "round"}));
-    r2.appendChild(pv); bar.appendChild(r2);
+    row.appendChild(pv);
+    if(/^(cube|cyl|pyr|sph)$/.test(t)) hint("🧊 اسحب لرسم المجسّم؛ مع التعبئة يظهر الظل.");
   }
 
   /* ---------------- التعليق على صفحات الكتاب ---------------- */
   function annLoad(){
-    V.ann = {}; V.hist = []; V.fut = []; V.dst = {min:false};
+    V.ann = {}; V.hist = []; V.fut = []; V.dst = {min:false, opt:null};
     return kvGet("ann:" + V.id).then(function(a){ if(V && a && typeof a === "object") V.ann = a; })["catch"](function(){});
   }
   var annT = null;
@@ -10824,7 +10946,7 @@ var ST = (function(){
   function setDraw(on){
     V.draw = on; V.list.className = V.list.className.replace(/\s*drawing/g, "") + (on ? " drawing" : "");
     V.stage.className = V.stage.className.replace(/\s*drawing/g, "") + (on ? " drawing" : "");
-    V.bDraw.className = "st-btn gl" + (on ? " on" : ""); V.dst.min = false; V.dst.hid = false; drawBar();
+    V.bDraw.className = "st-btn gl" + (on ? " on" : ""); V.dst.min = false; V.dst.hid = false; V.dst.opt = null; drawBar();
     if(V.fsbBuild && !V.fsMin) V.fsbBuild();
     if(on) toast("وضع الرسم: إصبع واحد يرسم، وإصبعان لتحريك الصفحة وتكبيرها.", 3500);
   }
@@ -10938,26 +11060,14 @@ var ST = (function(){
   function bdFit(){
     if(!BD || !BD.frame || !BD.b) return;
     if(!BD.fs){ BD.frame.style.width = ""; BD.frame.style.height = ""; BD.frame.style.maxWidth = BD.b.w + "px"; return; }
-    var W = window.innerWidth - 12, H = window.innerHeight - 12, k = Math.min(W / BD.b.w, H / BD.b.h);
+    var wr = BD.wrapEl, W = ((wr && wr.clientWidth) || window.innerWidth) - 12, H = ((wr && wr.clientHeight) || window.innerHeight) - 12, k = Math.min(W / BD.b.w, H / BD.b.h);
     BD.frame.style.maxWidth = "none"; BD.frame.style.width = Math.floor(BD.b.w * k) + "px"; BD.frame.style.height = Math.floor(BD.b.h * k) + "px";
   }
   function bdFs(on){
-    if(!BD) return; BD.fs = on;
-    BD.root.className = BD.root.className.replace(/\s*bd-fs/g, "") + (on ? " bd-fs" : "");
-    try{
-      if(on){ var rq = BD.root.requestFullscreen || BD.root.webkitRequestFullscreen; if(rq) rq.call(BD.root); }
-      else if(fsEl()){ (document.exitFullscreen || document.webkitExitFullscreen).call(document); }
-    }catch(e){}
-    BD.st0.min = true; BD.st0.hid = false; bdTools(); bdFsb(); bdFit(); setTimeout(bdFit, 200); setTimeout(bdFit, 600);
+    if(!BD) return; BD.fs = on; pgMode(BD.root, on);
+    if(BD.zm) BD.zm.reset(); BD.st0.opt = null; bdTools(); bdFit(); setTimeout(bdFit, 200); setTimeout(bdFit, 600);
   }
-  function bdFsb(){
-    var f = BD.fsb; if(!f) return; kids(f); f.className = "bv-fsb" + (BD.fsMin ? " min" : "");
-    if(BD.fsMin){ f.appendChild(B("⋯", "st-btn", function(){ BD.fsMin = false; bdFsb(); }, "إظهار الشريط")); return; }
-    f.appendChild(B("💾 حفظ", "st-btn gl", bdStore, "حفظ في رسوماتي"));
-    f.appendChild(B("⬇ PNG", "st-btn", bdPng, "تنزيل اللوحة صورة"));
-    f.appendChild(B("▾", "st-btn", function(){ BD.fsMin = true; bdFsb(); }, "إخفاء الشريط"));
-    f.appendChild(B("⛶ خروج", "st-btn gold", function(){ bdFs(false); }, "الخروج من ملء الشاشة"));
-  }
+  function bdFsb(){}
   window.addEventListener("resize", function(){ if(BD && BD.fs) bdFit(); });
   function bdAdd(s){ BD.b.items.push(s); BD.hist.push({op:"add", s:s}); BD.fut = []; bdSaveCur(); bdRender(); }
   function bdDel(s){ var i = BD.b.items.indexOf(s); if(i < 0) return; BD.b.items.splice(i, 1); BD.hist.push({op:"del", s:s, i:i}); BD.fut = []; bdSaveCur(); bdRender(); }
@@ -10973,6 +11083,9 @@ var ST = (function(){
   }
   function bdTools(){
     toolUI({el:BD.bar, st:BD.st0, tools:["magic", "pen", "hl", "line", "arrow", "rect", "ell", "tri", "cube", "cyl", "pyr", "sph", "text", "eraser"], undo:bdUndo, redo:bdRedo,
+      more:[["🖍️ تلوين", "رسومات جاهزة للتلوين حسب المرحلة", function(){ colHome(); }], ["📄 جديد", "لوحة جديدة", function(){ bdSizeDlg(true); }], ["💾 حفظ", "حفظ في رسوماتي", bdStore], ["🖼️ رسوماتي", "", bdGallery],
+        ["📐 الأبعاد والخلفية", "", function(){ bdSizeDlg(false); }], ["⬇ PNG", "تنزيل اللوحة صورة", bdPng], ["⛶ ملء الشاشة", "إخفاء شريط المتصفح أو إظهاره", fullTog],
+        [BD.fs ? "▭ عرض عادي" : "⤢ صفحة كاملة", "", function(){ bdFs(!BD.fs); }]],
       clearTitle:"مسح اللوحة", clear:function(){ if(!BD.b.items.length) return; BD.hist.push({op:"clr", list:BD.b.items.slice()}); BD.fut = []; BD.b.items = []; bdSaveCur(); bdRender(); }});
   }
   function bdList(){ return kvGet("boards").then(function(a){ return a && a.length ? a : []; })["catch"](function(){ return []; }); }
@@ -11068,7 +11181,8 @@ var ST = (function(){
   function colSvgUrl(inner){ return "data:image/svg+xml;charset=utf-8," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600' width='800' height='600'><rect width='800' height='600' fill='#fff'/>" + inner + "</svg>"); }
   function colHome(){
     var root = $("drRoot"); CL = CL || {stage:load("qz_col_stage", "k"), tool:"fill", col:"#e53935", w:16, min:false};
-    CL.open = true; kids(root); var wr = E("div", "col-root"); root.appendChild(wr); CL.root = wr;
+    root.className = root.className.replace(/\s*pgm/g, ""); CL.fs = false;
+    CL.open = true; kids(root); var wr = E("div", "col-root"); root.appendChild(wr); CL.root = wr; qzSync();
     head(wr, "🖍️", "التلوين", "اختر المرحلة ثم الرسمة، ولوّن بالضغط داخل المساحات");
     var top = E("div", "st-bar bd-top");
     top.appendChild(B("🎨 العودة للرسم", "st-btn", function(){ CL.open = false; BD = null; drawHome(); }));
@@ -11179,10 +11293,12 @@ var ST = (function(){
     top.appendChild(B("⛶ ملء الشاشة", "st-btn gold", function(){ colFs(!CL.fs); }));
     top.appendChild(E("span", "col-name", pg.name || ""));
     wr.appendChild(top);
-    CL.bar = E("div", "dr-bar"); wr.appendChild(CL.bar);
-    var stage = E("div", "col-stage"), cv = E("canvas", "col-cv"); stage.appendChild(cv); wr.appendChild(stage);
-    CL.cv = cv; CL.stageEl = stage;
-    CL.fsb = E("div", "bv-fsb"); wr.appendChild(CL.fsb); colFsb();
+    var host = E("div", "fb-host"); CL.bar = E("div", "dr-bar"); host.appendChild(CL.bar);
+    var stage = E("div", "col-stage"), cv = E("canvas", "col-cv"); stage.appendChild(cv); host.appendChild(stage); wr.appendChild(host);
+    CL.cv = cv; CL.stageEl = stage; CL.st = {opt:null}; CL.fsb = null;
+    var zp = zoomPill(function(){ return CL && CL.zm; }); wr.appendChild(zp);
+    CL.zm = zoomer(stage, cv, function(){ return !!(CL && CL.fs); }, zp._lab);
+    CL.fs = true; pgMode(wr, true);
     var img = new Image();
     img.onload = function(){
       var k = Math.min(1, 1200 / Math.max(img.width, img.height)), W = Math.round(img.width * k), H = Math.round(img.height * k);
@@ -11224,7 +11340,7 @@ var ST = (function(){
     tapUndo(cv, colUndo);
     /* إصبعان: تحريك الصفحة */
     var pgm = null;
-    cv.addEventListener("touchstart", function(e){ if(e.touches.length === 2){ var el = document.scrollingElement; var sc = cv.parentNode; while(sc && sc !== document.body){ var cs = getComputedStyle(sc); if(/(auto|scroll)/.test(cs.overflowY) && sc.scrollHeight > sc.clientHeight){ el = sc; break; } sc = sc.parentNode; }
+    cv.addEventListener("touchstart", function(e){ if(CL.fs) return; if(e.touches.length === 2){ var el = document.scrollingElement; var sc = cv.parentNode; while(sc && sc !== document.body){ var cs = getComputedStyle(sc); if(/(auto|scroll)/.test(cs.overflowY) && sc.scrollHeight > sc.clientHeight){ el = sc; break; } sc = sc.parentNode; }
       pgm = {el:el, y:(e.touches[0].clientY + e.touches[1].clientY) / 2, t:el.scrollTop}; } }, {passive:true});
     cv.addEventListener("touchmove", function(e){ if(!pgm || e.touches.length !== 2) return; if(e.cancelable) e.preventDefault(); pgm.el.scrollTop = pgm.t - ((e.touches[0].clientY + e.touches[1].clientY) / 2 - pgm.y); }, {passive:false});
     cv.addEventListener("touchend", function(e){ if(e.touches.length < 2) pgm = null; }, {passive:true});
@@ -11268,53 +11384,32 @@ var ST = (function(){
   var colT = null;
   function colAuto(){ clearTimeout(colT); colT = setTimeout(function(){ if(CL && CL.lay) kvSet("col:cur", {key:CL.pg.key, name:CL.pg.name, src:CL.pg.src, layer:CL.lay.toDataURL("image/png")})["catch"](function(){}); }, 800); }
   function colTools(){
-    var bar = CL.bar; kids(bar); bar.className = "dr-bar" + (CL.min ? " min" : "") + (CL.hid ? " min fab" : "");
-    if(CL.hid){ var fb = B("🖍️", "dr-tool on", function(){ CL.hid = false; colTools(); }, "إظهار الأدوات"); bar.appendChild(fb); return; }
-    var r1 = E("div", "dr-row");
-    [["fill", "🪣", "تعبئة"], ["brush", "🖌️", "فرشاة"], ["eraser", "🧽", "ممحاة"]].forEach(function(t){
-      var b = B("", "dr-tool" + (CL.tool === t[0] ? " on" : ""), function(){ CL.tool = t[0]; colTools(); }, t[2]);
-      b.appendChild(E("span", "i", t[1])); b.appendChild(E("span", "l", t[2])); r1.appendChild(b);
-    });
-    var dot = E("span", "dr-cdot"); dot.style.background = CL.col; r1.appendChild(dot);
-    r1.appendChild(E("span", "dr-sep"));
-    r1.appendChild(B("↩", "dr-tool", colUndo, "تراجع")); r1.appendChild(B("↪", "dr-tool", colRedo, "إعادة"));
-    var clr = B("🗑", "dr-tool", null, "مسح الألوان"); clr.onclick = function(){ confirm2(clr, "مسح الألوان؟", function(){ colPush(); CL.lg.fillStyle = "#fff"; CL.lg.fillRect(0, 0, CL.W, CL.H); colDraw(); colAuto(); }); }; r1.appendChild(clr);
-    r1.appendChild(B(CL.min ? "▾" : "▴", "dr-tool", function(){ CL.min = !CL.min; colTools(); }, CL.min ? "إظهار الألوان" : "طيّ الشريط"));
-    r1.appendChild(B("🙈", "dr-tool", function(){ CL.hid = true; colTools(); }, "إخفاء الأدوات"));
-    bar.appendChild(r1);
-    if(CL.min) return;
-    var r2 = E("div", "dr-row dr-st"), sw = E("div", "dr-sw");
-    COL_C.forEach(function(c){ var b = B("", "dr-dot col-dot" + (CL.col === c ? " on" : ""), function(){ CL.col = c; if(CL.tool === "eraser") CL.tool = "fill"; colTools(); }, "اللون"); b.style.background = c; sw.appendChild(b); });
-    sw.appendChild(cpBtn(function(){ return CL.col; }, function(c){ CL.col = c; dot.style.background = c; }, function(){ colTools(); }));
-    r2.appendChild(sw);
-    if(CL.tool !== "fill"){
-      var w = E("label", "dr-sl"), v = E("b", null, String(CL.w)), r = E("input"); r.type = "range"; r.min = 4; r.max = 60; r.step = 1; r.value = CL.w;
-      r.oninput = function(){ CL.w = +r.value; v.textContent = r.value; }; w.appendChild(E("span", null, "الحجم")); w.appendChild(r); w.appendChild(v); r2.appendChild(w);
-    }
-    bar.appendChild(r2);
-    bar.appendChild(E("div", "dr-hint", CL.tool === "fill" ? "🪣 اضغط داخل أي مساحة فتتلوّن، ولا يخرج اللون عن الخطوط." : CL.tool === "brush" ? "🖌️ لوّن بحرية — الخطوط تبقى ظاهرة فوق اللون." : "🧽 امسح اللون، والخطوط لا تُمسح."));
-    tapRow(bar);
+    if(!CL.st) CL.st = {opt:null};
+    fbBuild({el:CL.bar, st:CL.st, cur:CL.tool, dot:CL.tool === "eraser" ? null : CL.col, re:colTools,
+      tools:[["fill", "🪣", "تعبئة"], ["brush", "🖌️", "فرشاة"], ["eraser", "🧽", "ممحاة"]],
+      sel:function(k){ CL.tool = k; },
+      acts:[["↩", "تراجع", colUndo], ["↪", "إعادة", colRedo], ["🗑", "مسح الألوان", function(){ colPush(); CL.lg.fillStyle = "#fff"; CL.lg.fillRect(0, 0, CL.W, CL.H); colDraw(); colAuto(); }, "مسح؟"]],
+      more:[["⬅ الرسومات", "", function(){ colHome(); }], ["💾 حفظ", "حفظ في «أعمالي»", colSave], ["⬇ PNG", "", function(){ colComposite().toBlob(function(b){ dlFile((CL.pg.name || "تلوين") + ".png", b); }, "image/png"); }],
+        ["🖨 طباعة", "طباعة الرسمة ملونة أو فارغة", colPrintDlg], ["🖼 خلفية", "لوّن المساحة حول الرسمة", colBgDlg], ["⛶ ملء الشاشة", "إخفاء شريط المتصفح أو إظهاره", fullTog],
+        [CL.fs ? "▭ عرض عادي" : "⤢ صفحة كاملة", "", function(){ colFs(!CL.fs); }]],
+      opts:function(r2, k, re){
+        if(k !== "eraser") r2.appendChild(colorRow(COL_C, CL.col, function(c){ CL.col = c; }, re));
+        if(k !== "fill") r2.appendChild(slider("الحجم", 4, 60, 1, CL.w, function(x){ return x; }, function(x){ CL.w = x; }));
+        r2.appendChild(E("span", "dr-hint", k === "fill" ? "🪣 اضغط داخل أي مساحة فتتلوّن." : k === "brush" ? "🖌️ الخطوط تبقى ظاهرة فوق اللون." : "🧽 امسح اللون، والخطوط لا تُمسح."));
+      }});
   }
   function colFit(){
     if(!CL || !CL.cv || !CL.W) return;
-    var cv = CL.cv;
-    if(CL.fs){ var W = window.innerWidth - 10, H = window.innerHeight - 10, k = Math.min(W / CL.W, H / CL.H); cv.style.width = Math.floor(CL.W * k) + "px"; cv.style.height = Math.floor(CL.H * k) + "px"; }
+    var cv = CL.cv, st = CL.stageEl;
+    if(CL.fs){ var W = ((st && st.clientWidth) || window.innerWidth) - 10, H = ((st && st.clientHeight) || window.innerHeight) - 10, k = Math.min(W / CL.W, H / CL.H); cv.style.width = Math.floor(CL.W * k) + "px"; cv.style.height = Math.floor(CL.H * k) + "px"; }
     else { cv.style.width = ""; cv.style.height = ""; }
   }
   function colFs(on){
-    CL.fs = on; var r = CL.root; r.className = "col-root" + (on ? " col-fs" : "");
-    try{ if(on){ var rq = r.requestFullscreen || r.webkitRequestFullscreen; if(rq) rq.call(r); } else if(fsEl()) (document.exitFullscreen || document.webkitExitFullscreen).call(document); }catch(e){}
-    CL.min = on ? true : CL.min; colTools(); colFsb(); colFit(); setTimeout(colFit, 250);
+    CL.fs = on; pgMode(CL.root, on);
+    if(CL.zm) CL.zm.reset(); if(CL.st) CL.st.opt = null; colTools(); colFit(); setTimeout(colFit, 250);
   }
-  function colFsb(){
-    var f = CL.fsb; if(!f) return; kids(f); f.className = "bv-fsb" + (CL.fsMin ? " min" : "");
-    if(CL.fsMin){ f.appendChild(B("⋯", "st-btn", function(){ CL.fsMin = false; colFsb(); })); return; }
-    f.appendChild(B("💾 حفظ", "st-btn gl", colSave)); f.appendChild(B("↩", "st-btn", colUndo, "تراجع"));
-    f.appendChild(B("▾", "st-btn", function(){ CL.fsMin = true; colFsb(); }, "إخفاء الشريط"));
-    f.appendChild(B("⛶ خروج", "st-btn gold", function(){ colFs(false); }));
-  }
+  function colFsb(){}
   window.addEventListener("resize", function(){ if(CL && CL.fs) colFit(); });
-  document.addEventListener("fullscreenchange", function(){ if(CL && CL.fs && !fsEl() && CL.fsReal) colFs(false); if(CL) CL.fsReal = !!fsEl(); });
   function colSave(){
     if(!CL || !CL.lay) return;
     var full = colComposite(), t = document.createElement("canvas"), k = 320 / CL.W; t.width = 320; t.height = Math.round(CL.H * k);
@@ -11389,10 +11484,10 @@ var ST = (function(){
   function drawHome(){
     var root = $("drRoot");
     if(CL && CL.open && root.firstChild && /col-root/.test(root.firstChild.className)) return;
-    if(BD && BD.root === root && root.firstChild && root.firstChild.className !== "col-root"){ bdTools(); bdRender(); return; }
+    if(BD && BD.root === root && root.firstChild && root.firstChild.className !== "col-root"){ pgMode(root, !!BD.fs); BD.st0.opt = null; bdTools(); bdRender(); return; }
     kids(root);
     head(root, "🎨", "الرسم", "لوحة رسم وكتابة بكل الأدوات، تُحفظ في جهازك");
-    BD = {root:root, hist:[], fut:[], st0:{min:false}};
+    BD = {root:root, hist:[], fut:[], st0:{min:false, opt:null}, fs:true};
     var top = E("div", "st-bar bd-top");
     top.appendChild(B("🖍️ تلوين", "st-btn gold", function(){ colHome(); }, "رسومات جاهزة للتلوين حسب المرحلة"));
     top.appendChild(B("📄 جديد", "st-btn", function(){ bdSizeDlg(true); }, "لوحة جديدة"));
@@ -11404,12 +11499,14 @@ var ST = (function(){
     BD.nm = E("input", "st-in bd-nm"); BD.nm.maxLength = 60; BD.nm.setAttribute("aria-label", "اسم الرسمة");
     BD.nm.onchange = function(){ BD.b.name = trim(BD.nm.value) || BD.b.name; bdSaveCur(); };
     top.appendChild(BD.nm); root.appendChild(top);
-    BD.bar = E("div", "dr-bar"); root.appendChild(BD.bar);
+    var host = E("div", "fb-host"); BD.bar = E("div", "dr-bar"); host.appendChild(BD.bar);
     var wrap = E("div", "bd-wrap"); BD.frame = E("div", "bd-frame"); BD.svg = svgEl("svg", {"class":"bd-svg"});
-    BD.frame.appendChild(BD.svg); wrap.appendChild(BD.frame); root.appendChild(wrap);
+    BD.frame.appendChild(BD.svg); wrap.appendChild(BD.frame); host.appendChild(wrap); root.appendChild(host); BD.wrapEl = wrap;
     BD.info = E("div", "st-src"); root.appendChild(BD.info);
-    BD.fsb = E("div", "bv-fsb"); root.appendChild(BD.fsb); BD.fsMin = false; bdFsb();
-    bindSurface(BD.frame, {pan2:true, undo:bdUndo, on:function(){ return true; }, svg:function(){ return BD.layer; }, W:function(){ return BD.b.w; }, H:function(){ return BD.b.h; },
+    BD.fsb = null; var zp = zoomPill(function(){ return BD && BD.zm; }); root.appendChild(zp);
+    BD.zm = zoomer(wrap, BD.frame, function(){ return !!(BD && BD.fs); }, zp._lab);
+    pgMode(root, true);
+    bindSurface(BD.frame, {pan2:true, noPan:function(){ return !!(BD && BD.fs); }, undo:bdUndo, on:function(){ return true; }, svg:function(){ return BD.layer; }, W:function(){ return BD.b.w; }, H:function(){ return BD.b.h; },
       list:function(){ return BD.b.items; }, add:bdAdd, remove:bdDel,
       text:function(xy, s){ textDlg(BD.b.w, s, function(r){ if(s){ s.txt = r.txt; s.c = r.c; s.s = r.s; s.b = r.b; bdSaveCur(); bdRender(); } else bdAdd(extend(r, {t:"text", x:xy[0], y:xy[1]})); }, function(){ bdDel(s); }); }});
     if(DT.tool === "note") DT.tool = "pen";
@@ -11558,13 +11655,14 @@ var ST = (function(){
       if(on){ var rq = w.requestFullscreen || w.webkitRequestFullscreen; if(rq) rq.call(w); }
       else if(fsEl()){ (document.exitFullscreen || document.webkitExitFullscreen).call(document); }
     }catch(e){}
-    setTimeout(relayout, 150); setTimeout(relayout, 600);
+    setTimeout(bvTopH, 60); setTimeout(relayout, 150); setTimeout(function(){ bvTopH(); relayout(); }, 600);
   }
+  function bvTopH(){ if(!V || !V.wrap) return; var tp = V.wrap.querySelector(".bv-top"); if(tp) V.wrap.style.setProperty("--bvtop", tp.offsetHeight + "px"); }
+  window.addEventListener("resize", function(){ if(V && V.wrap && V.wrap.className.indexOf(" fs") >= 0) bvTopH(); });
   function fsSync(){
     if(V && V.wrap && !fsEl() && V.wrap.className.indexOf(" fs") >= 0 && V.fsReal){ V.wrap.className = "bv"; fsIdx(false); setTimeout(relayout, 150); }
     if(V) V.fsReal = !!fsEl();
-    if(BD && BD.root && !fsEl() && BD.fs && BD.fsReal) bdFs(false);
-    if(BD) BD.fsReal = !!fsEl();
+    qtop();
   }
   document.addEventListener("fullscreenchange", fsSync); document.addEventListener("webkitfullscreenchange", fsSync);
   function closeViewer(){ if(V && V.pdf){ try{ V.pdf.destroy(); }catch(e){} } V = null; BK.view = null; booksHome(); }
@@ -12346,6 +12444,8 @@ var QZ_INST = (function(){
   show = function(id){ cur = id; _show(id); open(false); var hid = nav.className.indexOf("hidden") >= 0; br.style.display = hid ? "none" : ""; if(!hid) fit(); };
   setTimeout(fit, 0); window.addEventListener("load", fit);
 })();
+/* v56: الصفحة الكاملة للرسم تُلغى عند الانتقال لقسم آخر وتعود عند الرجوع */
+(function(){ var _s = show; show = function(id){ _s(id); if(window.QZPG) window.QZPG(); }; })();
 
 /* =====================================================================
    [إضافة v23] صفحة مدير الموقع + عداد الزوار + الملفات الخاصة
@@ -12358,6 +12458,9 @@ var OWN = (function(){
   var SB = "https://nizbasjavffwffdynghh.supabase.co", KEY = "sb_publishable_nDkF0Bh6pflb1O8hjvDU9Q_hPoBc-qa";
   var SITE = "quiz", BUCKET = "owner-files", sess = null, settings = load("qz_ss", {}), root = null;
   try{ sess = JSON.parse(sessionStorage.getItem("qz_own") || "null"); }catch(e){ sess = null; }
+  /* «تذكّر الدخول على هذا الجهاز»: يبقى الدخول محفوظاً بعد إغلاق المتصفح ليظهر عدد الرسائل الجديدة على 🔐 */
+  function keepOn(){ try{ return localStorage.getItem("qz_own_keep") === "1"; }catch(e){ return false; } }
+  if(!sess && keepOn()){ try{ sess = JSON.parse(localStorage.getItem("qz_own_s") || "null"); }catch(e){ sess = null; } }
 
   /* ---------- اتصال ---------- */
   function hdr(json, auth){
@@ -12381,7 +12484,30 @@ var OWN = (function(){
     });
   }
   function rpc(name, args, auth){ return req("POST", "/rest/v1/rpc/" + name, args || {}, auth); }
-  function saveSess(s){ sess = s; try{ if(s) sessionStorage.setItem("qz_own", JSON.stringify(s)); else sessionStorage.removeItem("qz_own"); }catch(e){} }
+  function saveSess(s){
+    sess = s;
+    try{ if(s) sessionStorage.setItem("qz_own", JSON.stringify(s)); else sessionStorage.removeItem("qz_own"); }catch(e){}
+    try{ if(s && keepOn()) localStorage.setItem("qz_own_s", JSON.stringify(s)); else localStorage.removeItem("qz_own_s"); }catch(e){}
+    if(!s) msgBadge(0);
+  }
+  function setKeep(on){ try{ if(on) localStorage.setItem("qz_own_keep", "1"); else { localStorage.removeItem("qz_own_keep"); localStorage.removeItem("qz_own_s"); } }catch(e){} if(on && sess) saveSess(sess); }
+  /* شارة حمراء على 🔐 بعدد رسائل «راسلني» غير المقروءة (تظهر للمدير المسجّل فقط) */
+  var bdgTold = false;
+  function msgBadge(n){
+    var ab = document.getElementById("btnAdmin"); if(!ab) return;
+    var b = ab.querySelector(".adm-bdg");
+    if(!n){ if(b) ab.removeChild(b); ab.title = "لوحة المشرف"; return; }
+    if(!b){ b = document.createElement("span"); b.className = "adm-bdg"; ab.appendChild(b); }
+    b.textContent = n > 99 ? "99+" : String(n); ab.title = "لوحة المشرف — رسائل جديدة: " + n;
+  }
+  function checkMsgs(){
+    if(!sess) return Promise.resolve();
+    return req("GET", "/rest/v1/site_msgs?site=eq." + SITE + "&is_read=eq.false&select=id&limit=200", undefined, true).then(function(list){
+      var n = (list || []).length; msgBadge(n);
+      if(n && !bdgTold){ bdgTold = true; try{ toast2("📨 لديك " + n + (n === 1 ? " رسالة جديدة" : " رسائل جديدة") + " في «راسلني» — افتح 🔐", 4500); }catch(e){} }
+    }, function(){});
+  }
+  function toast2(t, ms){ var d = document.createElement("div"); d.className = "adm-toast"; d.textContent = t; d.onclick = function(){ if(d.parentNode) d.parentNode.removeChild(d); }; document.body.appendChild(d); setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); }, ms || 4000); }
   function ensure(auth){
     if(!auth || !sess || !sess.expires_at || sess.expires_at * 1000 > Date.now() + 60000) return Promise.resolve();
     return fetch(SB + "/auth/v1/token?grant_type=refresh_token", {method:"POST", headers:hdr(true), body:JSON.stringify({refresh_token:sess.refresh_token})})
@@ -12777,11 +12903,15 @@ var OWN = (function(){
     var em = document.createElement("input"); em.type = "email"; em.autocomplete = "username"; em.dir = "ltr"; c.appendChild(em);
     c.appendChild(el("label", null, "كلمة المرور"));
     var pw = document.createElement("input"); pw.type = "password"; pw.autocomplete = "current-password"; pw.dir = "ltr"; c.appendChild(pw);
+    var kp = el("label", "own-keep"), kc = document.createElement("input"); kc.type = "checkbox"; kc.checked = keepOn();
+    kp.appendChild(kc); kp.appendChild(document.createTextNode(" تذكّر الدخول على هذا الجهاز ليظهر لي عدد الرسائل الجديدة على 🔐 (لجهازك الخاص فقط، لا تفعّله في جهاز المعمل)"));
+    c.appendChild(kp);
     var m = msg(c), row = el("div", "center"); c.appendChild(row);
     var go = btn("دخول", "", function(){
+      setKeep(kc.checked);
       if(!em.value || !pw.value){ m("اكتب البريد وكلمة المرور", true); return; }
       go.disabled = true; m("جارٍ التحقق…");
-      login(em.value.trim(), pw.value).then(function(){ pw.value = ""; renderPanel(); }, function(e){ go.disabled = false; m(e.message === "Failed to fetch" ? "لا يوجد اتصال بالإنترنت" : e.message, true); });
+      login(em.value.trim(), pw.value).then(function(){ pw.value = ""; renderPanel(); checkMsgs(); }, function(e){ go.disabled = false; m(e.message === "Failed to fetch" ? "لا يوجد اتصال بالإنترنت" : e.message, true); });
     });
     pw.onkeydown = function(e){ if((e || window.event).keyCode === 13) go.click(); };
     row.appendChild(go); row.appendChild(btn("رجوع", "alt", function(){ (window.openHome || goHome)(); }));
@@ -12792,7 +12922,7 @@ var OWN = (function(){
     clearKids(root); pending = {}; toggles = []; saveBar = null;
     var top = el("div", "own-top");
     top.appendChild(el("span", null, "👤 " + ((sess.user && sess.user.email) || "مدير الموقع")));
-    top.appendChild(btn("تسجيل الخروج", "small alt", function(){ saveSess(null); renderLogin(); }));
+    top.appendChild(btn("تسجيل الخروج", "small alt", function(){ saveSess(null); setKeep(false); renderLogin(); }));
     root.appendChild(top);
     makeSaveBar();
     /* إعادة قراءة الإعدادات من الخادم حتى تعكس المفاتيح الحالة الحقيقية */
@@ -12815,9 +12945,10 @@ var OWN = (function(){
       clearKids(mTool); setText(mList, "جارٍ التحميل…");
       req("GET", "/rest/v1/site_msgs?site=eq." + SITE + "&select=id,name,role,body,is_read,created_at&order=created_at.desc&limit=300", undefined, true).then(function(list){
         list = list || []; clearKids(mList);
-        var unread = list.filter(function(m){ return !m.is_read; }).length;
+        var unread = list.filter(function(m){ return !m.is_read; }).length; msgBadge(unread);
         mTool.appendChild(el("span", "own-nm", list.length ? ("عدد الرسائل: " + list.length + (unread ? " — غير مقروءة: " + unread : "")) : "لا توجد رسائل بعد."));
         mTool.appendChild(btn("🔄 تحديث", "small alt", drawMsgs));
+        mTool.appendChild(btn(keepOn() ? "📌 الدخول محفوظ في هذا الجهاز — إلغاء" : "📌 تذكّر الدخول في هذا الجهاز", "small alt", function(){ setKeep(!keepOn()); drawMsgs(); }));
         list.forEach(function(m){
           var b = el("div", "own-msg" + (m.is_read ? "" : " new")), hd = el("div", "hd");
           hd.appendChild(el("b", null, m.name || "بدون اسم"));
@@ -13085,6 +13216,7 @@ var OWN = (function(){
     applySettings();
     loadSettings();
     countVisit().then(function(){ stats = null; showCounter(); });
+    setTimeout(checkMsgs, 1500); setInterval(checkMsgs, 5 * 60 * 1000);
   }
   function sendMsg(o){ return rpc("send_msg", {p_site:SITE, p_name:o.name || "", p_role:o.role || "", p_body:o.body || ""}); }
   return {open:open, init:init, checkPanel:checkPanel, makeZip:makeZip, hit:hit, sendMsg:sendMsg, refreshAdminDl:function(){ loadSettings(); drawAdminDl(); }};
