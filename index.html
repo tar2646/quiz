@@ -10535,6 +10535,7 @@ var ST = (function(){
       g = svgEl("text", {x:s.x, y:s.y, fill:s.c, "fill-opacity":s.o, "font-size":s.s, "font-family":"Tahoma, Arial, sans-serif", "font-weight":s.b ? "bold" : "normal", direction:"rtl", "text-anchor":"end"});
       String(s.txt).split("\n").forEach(function(line, i){ var ts = svgEl("tspan", {x:s.x, dy:i ? s.s * 1.25 : 0}); ts.textContent = line || " "; g.appendChild(ts); });
     }
+    if(g && s.r){ var rc = rotC(s); g.setAttribute("transform", "rotate(" + s.r + " " + rc[0] + " " + rc[1] + ")"); }
     return g;
   }
   /* مجسّمات ثلاثية الأبعاد: مكعب، أسطوانة، هرم، كرة — مع ظل، والأحرف المخفية متقطعة إن لم تكن معبأة */
@@ -10633,6 +10634,23 @@ var ST = (function(){
     var t = svgEl("text", {x:m.p[0] + (m.h ? 0 : 18 * u), y:m.p[1] - (m.h ? 16 * u : 0), "font-size":22 * u, "text-anchor":"middle"}); t.textContent = "🧲"; g.appendChild(t);
     return g;
   }
+  /* v65: التدوير — مركز تدوير الأشكال والنصوص */
+  function rotC(s){ return s.t === "text" ? [s.x, s.y] : [(s.x1 + s.x2) / 2, (s.y1 + s.y2) / 2]; }
+  function rotPt(x, y, cx, cy, d){ var a = d * Math.PI / 180, co = Math.cos(a), si = Math.sin(a), dx = x - cx, dy = y - cy; return [Math.round((cx + dx * co - dy * si) * 10) / 10, Math.round((cy + dx * si + dy * co) * 10) / 10]; }
+  function itRotate(s, d, cx, cy){
+    if(s.p){ for(var i = 0; i < s.p.length; i += 2){ var q = rotPt(s.p[i], s.p[i + 1], cx, cy, d); s.p[i] = q[0]; s.p[i + 1] = q[1]; } return; }
+    if(s.t === "line" || s.t === "arrow"){ var a = rotPt(s.x1, s.y1, cx, cy, d), b = rotPt(s.x2, s.y2, cx, cy, d); s.x1 = a[0]; s.y1 = a[1]; s.x2 = b[0]; s.y2 = b[1]; return; }
+    var c0 = rotC(s), c1 = rotPt(c0[0], c0[1], cx, cy, d), ox = c1[0] - c0[0], oy = c1[1] - c0[1];
+    if(s.t === "text"){ s.x += ox; s.y += oy; } else if(s.x1 != null){ s.x1 += ox; s.x2 += ox; s.y1 += oy; s.y2 += oy; }
+    var r = Math.round((((s.r || 0) + d) % 360 + 360) % 360 * 10) / 10; if(r < 0.05 || r > 359.95) delete s.r; else s.r = r;
+  }
+  /* زاوية العنصر الحالية (لجذب المغناطيس عند 0° و90° و180° و270°) */
+  function itAngle(s){
+    if(s.p && s.p.length >= 4){ var n = s.p.length; return Math.atan2(s.p[n - 1] - s.p[1], s.p[n - 2] - s.p[0]) * 180 / Math.PI; }
+    if(s.t === "line" || s.t === "arrow") return Math.atan2(s.y2 - s.y1, s.x2 - s.x1) * 180 / Math.PI;
+    return s.r || 0;
+  }
+  var ROT_CUR = "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24'><path d='M20 12a8 8 0 1 1-2.34-5.66' fill='none' stroke='white' stroke-width='4.5' stroke-linecap='round'/><path d='M20 12a8 8 0 1 1-2.34-5.66' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/><path d='M20 3v5h-5' fill='none' stroke='white' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/><path d='M20 3v5h-5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>\") 14 14, grab";
   /* v64: أداة التحديد — نقل وتكبير وتصغير وحذف ونسخ لعنصر أو عدة عناصر */
   var SEL = null;
   function selClear(){ if(SEL && SEL.g && SEL.g.parentNode) SEL.g.parentNode.removeChild(SEL.g); SEL = null; }
@@ -10643,6 +10661,8 @@ var ST = (function(){
       var n = selNode(c, i), s = L[i], r; if(!n || !s) return;
       try{ r = n.getBBox(); }catch(e){ return; }
       var h = (s.w || 0) / 2, q = [r.x - h, r.y - h, r.x + r.width + h, r.y + r.height + h];
+      if(s.r){ var rc = rotC(s), cs = [[q[0], q[1]], [q[2], q[1]], [q[2], q[3]], [q[0], q[3]]].map(function(z){ return rotPt(z[0], z[1], rc[0], rc[1], s.r); });
+        q = [Math.min.apply(null, cs.map(function(z){ return z[0]; })), Math.min.apply(null, cs.map(function(z){ return z[1]; })), Math.max.apply(null, cs.map(function(z){ return z[0]; })), Math.max.apply(null, cs.map(function(z){ return z[1]; }))]; }
       b = b ? [Math.min(b[0], q[0]), Math.min(b[1], q[1]), Math.max(b[2], q[2]), Math.max(b[3], q[3])] : q;
     });
     return b;
@@ -10656,6 +10676,11 @@ var ST = (function(){
     var u = selU(c, SEL.ov), g = svgEl("g", {"class":"dr-selg"}), pad = 4 * u;
     g.appendChild(svgEl("rect", {x:b[0] - pad, y:b[1] - pad, width:b[2] - b[0] + pad * 2, height:b[3] - b[1] + pad * 2, fill:"rgba(30,136,229,.06)", stroke:"#1e88e5", "stroke-width":1.5 * u, "stroke-dasharray":(6 * u) + " " + (4 * u), "pointer-events":"none"}));
     var hs = 18 * u; g.appendChild(svgEl("rect", {x:b[2] + pad - hs / 2, y:b[3] + pad - hs / 2, width:hs, height:hs, rx:4 * u, fill:"#ffc83d", stroke:"#7a5a00", "stroke-width":u, "data-h":"1", style:"cursor:nwse-resize"}));
+    /* مقبض التدوير: دائرة فوق المربع الذهبي */
+    var rg = svgEl("g", {style:"cursor:" + ROT_CUR, "data-h":"r"}); rg.appendChild(svgEl("title", {})).textContent = "تدوير";
+    rg.appendChild(svgEl("circle", {cx:b[2] + pad, cy:b[1] - pad, r:12 * u, fill:"#1e88e5", stroke:"#fff", "stroke-width":2 * u, "data-h":"r"}));
+    var rt = svgEl("text", {x:b[2] + pad, y:b[1] - pad + 5 * u, "text-anchor":"middle", "font-size":15 * u, fill:"#fff", "pointer-events":"none"}); rt.textContent = "↻"; rg.appendChild(rt);
+    g.appendChild(rg);
     var bw = 34 * u, bh = 28 * u, bx = b[0] - pad, by = b[1] - pad - bh - 6 * u; if(by < 0) by = b[3] + pad + 6 * u;
     [["🗑", "del", "حذف المحدد"], ["⧉", "dup", "نسخ المحدد"]].forEach(function(x, j){
       var a = svgEl("g", {"data-a":x[1], style:"cursor:pointer"}); a.appendChild(svgEl("title", {})).textContent = x[2];
@@ -10688,7 +10713,12 @@ var ST = (function(){
     if(e.key === "Delete" || e.key === "Backspace"){ e.preventDefault(); selDelete(); }
     else if(e.key === "Escape") selClear();
   });
-  function selSetT(on, tr){ if(!SEL) return; SEL.idx.forEach(function(i){ var n = selNode(SEL.c, i); if(n){ if(tr) n.setAttribute("transform", tr); else n.removeAttribute("transform"); } }); if(SEL.g){ if(tr) SEL.g.setAttribute("transform", tr); else SEL.g.removeAttribute("transform"); } }
+  function selSetT(on, tr){
+    if(!SEL) return;
+    SEL.idx.forEach(function(i){ var n = selNode(SEL.c, i); if(!n) return; if(n._t0 === undefined) n._t0 = n.getAttribute("transform") || "";
+      if(tr) n.setAttribute("transform", tr + (n._t0 ? " " + n._t0 : "")); else { if(n._t0) n.setAttribute("transform", n._t0); else n.removeAttribute("transform"); n._t0 = undefined; } });
+    if(SEL.g){ if(tr) SEL.g.setAttribute("transform", tr); else SEL.g.removeAttribute("transform"); }
+  }
   /* ربط الإدخال (قلم، إصبع، فأرة) بسطح رسم.
      c: {on(), svg(), W(), H(), list(), add(s), remove(s), note(xy), text(xy, s?)} */
   function bindSurface(ov, c){
@@ -10727,9 +10757,14 @@ var ST = (function(){
       var xy = pt(e), t = DT.tool, svg = c.svg();
       if(t === "sel"){
         e.preventDefault(); pid = e.pointerId; try{ ov.setPointerCapture(e.pointerId); }catch(er){}
-        var tg = e.target, act = tg && tg.closest ? tg.closest("[data-a]") : null;
+        var tg = e.target, act = tg && tg.closest ? tg.closest("[data-a]") : null, hh = tg && tg.closest ? tg.closest("[data-h]") : null; if(hh) tg = hh;
         if(SEL && SEL.ov !== ov) selClear();
         if(act && SEL){ pid = null; if(act.getAttribute("data-a") === "del") selDelete(); else selDup(); return; }
+        if(SEL && tg && tg.getAttribute && tg.getAttribute("data-h") === "r"){
+          var bR = SEL.box, Lr = c.list(), cxr = (bR[0] + bR[2]) / 2, cyr = (bR[1] + bR[3]) / 2;
+          cur = {sel:"rot", cx:cxr, cy:cyr, a0:Math.atan2(xy[1] - cyr, xy[0] - cxr), d:0, base:SEL.idx.length === 1 ? itAngle(Lr[SEL.idx[0]]) : (SEL.ang || 0)};
+          ov.style.cursor = ROT_CUR; return;
+        }
         if(SEL && tg && tg.getAttribute && tg.getAttribute("data-h")){ var b0 = SEL.box; cur = {sel:"scale", a:xy, ox:b0[0], oy:b0[1], w0:Math.max(1, b0[2] - b0[0]), h0:Math.max(1, b0[3] - b0[1]), k:1}; return; }
         if(SEL && SEL.box && xy[0] >= SEL.box[0] - 6 && xy[0] <= SEL.box[2] + 6 && xy[1] >= SEL.box[1] - 6 && xy[1] <= SEL.box[3] + 6){ cur = {sel:"move", a:xy, dx:0, dy:0}; return; }
         var hi = hitIndex(tg, ov), Lh = c.list();
@@ -10774,6 +10809,17 @@ var ST = (function(){
         e.preventDefault();
         if(cur.sel === "mq"){ cur.b = xy; var mx = Math.min(cur.a[0], xy[0]), my = Math.min(cur.a[1], xy[1]); cur.n.setAttribute("x", mx); cur.n.setAttribute("y", my); cur.n.setAttribute("width", Math.abs(xy[0] - cur.a[0])); cur.n.setAttribute("height", Math.abs(xy[1] - cur.a[1])); return; }
         if(cur.sel === "move"){ cur.dx = xy[0] - cur.a[0]; cur.dy = xy[1] - cur.a[1]; selSetT(true, "translate(" + cur.dx + " " + cur.dy + ")"); return; }
+        if(cur.sel === "rot"){
+          var dd = (Math.atan2(xy[1] - cur.cy, xy[0] - cur.cx) - cur.a0) * 180 / Math.PI, tot = cur.base + dd, nr = Math.round(tot / 90) * 90, snap = Math.abs(tot - nr) <= 1;
+          if(snap){ dd += nr - tot; tot = nr; }
+          cur.d = dd; selSetT(true, "rotate(" + dd + " " + cur.cx + " " + cur.cy + ")");
+          if(cur.hud && cur.hud.parentNode) cur.hud.parentNode.removeChild(cur.hud);
+          var u2 = selU(c, ov), hud = svgEl("g", {"pointer-events":"none"}), sh = ((Math.round(tot) % 360) + 360) % 360;
+          if(snap){ var gl = svgEl("line", {x1:cur.cx - 220 * u2, y1:cur.cy, x2:cur.cx + 220 * u2, y2:cur.cy, stroke:"#e11d48", "stroke-width":1.5 * u2, "stroke-dasharray":(8 * u2) + " " + (6 * u2)}); if(nr % 180 !== 0){ gl.setAttribute("x1", cur.cx); gl.setAttribute("x2", cur.cx); gl.setAttribute("y1", cur.cy - 220 * u2); gl.setAttribute("y2", cur.cy + 220 * u2); } hud.appendChild(gl); }
+          hud.appendChild(svgEl("rect", {x:cur.cx - 40 * u2, y:cur.cy - 16 * u2, width:80 * u2, height:30 * u2, rx:15 * u2, fill:"#04263b", "fill-opacity":0.92}));
+          var ht = svgEl("text", {x:cur.cx, y:cur.cy + 5 * u2, "text-anchor":"middle", "font-size":16 * u2, fill:snap ? "#ffc83d" : "#fff", direction:"ltr"}); ht.textContent = (snap ? "🧲 " : "") + sh + "°"; hud.appendChild(ht);
+          c.svg().appendChild(hud); cur.hud = hud; return;
+        }
         if(cur.sel === "scale"){ cur.k = Math.max(0.1, Math.max((xy[0] - cur.ox) / cur.w0, (xy[1] - cur.oy) / cur.h0)); selSetT(true, "translate(" + cur.ox + " " + cur.oy + ") scale(" + cur.k + ") translate(" + (-cur.ox) + " " + (-cur.oy) + ")"); return; }
         return;
       }
@@ -10799,6 +10845,7 @@ var ST = (function(){
         }
         if(!SEL) return;
         var Ls = c.list(), before = JSON.stringify(Ls);
+        if(q.sel === "rot"){ ov.style.cursor = ""; if(q.hud && q.hud.parentNode) q.hud.parentNode.removeChild(q.hud); selSetT(false); if(Math.abs(q.d) < 0.05) return; SEL.idx.forEach(function(i){ itRotate(Ls[i], q.d, q.cx, q.cy); }); SEL.ang = (SEL.ang || 0) + q.d; c.commit(before); selDraw(); return; }
         if(q.sel === "move"){ selSetT(false); if(Math.abs(q.dx) + Math.abs(q.dy) < 0.5) return; SEL.idx.forEach(function(i){ itMove(Ls[i], q.dx, q.dy); }); }
         else { selSetT(false); if(Math.abs(q.k - 1) < 0.01) return; SEL.idx.forEach(function(i){ itScale(Ls[i], q.ox, q.oy, q.k); }); }
         c.commit(before); selDraw(); return;
