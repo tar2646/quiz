@@ -188,6 +188,13 @@ LEVELS.forEach(function(L){
 });
 var NAMES = {move:"تقدّم", turnR:"استدر يميناً", turnL:"استدر يساراً", mine:"اكسر", rep:"كرّر"};
 var ICONS = {move:"⬆", turnR:"↱", turnL:"↰", mine:"⛏", rep:"↻"};
+/* الحفظ مؤقت: يُمسح التقدّم والحلول إذا مرّت ٥ دقائق بلا نشاط، حتى لا يجد طالب الحصة التالية الحلول جاهزة */
+var KEEP = 5 * 60 * 1000;
+function wipe(){ try{ for(var i = localStorage.length - 1; i >= 0; i--){ var k = localStorage.key(i); if(/^cw_(prog|code_\d+|act)$/.test(k)) localStorage.removeItem(k); } }catch(e){} }
+(function(){ var t = load("cw_act", 0); if(!t || Date.now() - t > KEEP) wipe(); })();
+var lastAct = Date.now(), actSaved = 0;
+function touchAct(){ lastAct = Date.now(); if(lastAct - actSaved > 15000){ actSaved = lastAct; save("cw_act", lastAct); } }
+["pointerdown", "keydown"].forEach(function(ev){ D.addEventListener(ev, touchAct, true); });
 var PROG = load("cw_prog", {});   /* {رقم المرحلة: {s:نجوم, b:كتل, t:ثوان}} */
 
 /* ---------------- الأصوات ---------------- */
@@ -273,7 +280,7 @@ function drawGem(G, gx, gy, t){
 function starsHTML(n){ var s = ""; for(var i = 1; i <= 3; i++) s += '<i class="' + (i <= n ? "on" : "") + '">★</i>'; return s; }
 function renderHome(){
   var tot = 0, done = 0; Object.keys(PROG).forEach(function(k){ tot += PROG[k].s || 0; done++; });
-  $("stat").innerHTML = "<div>النجوم: <b>" + tot + "</b> من " + (LEVELS.length * 3) + "</div><div>المراحل المنجزة: <b>" + done + "</b> من " + LEVELS.length + "</div>";
+  $("stat").innerHTML = "<div>النجوم: <b>" + tot + "</b> من " + (LEVELS.length * 3) + "</div><div>المراحل المنجزة: <b>" + done + "</b> من " + LEVELS.length + "</div><div style=\"font-size:12px;color:#9fb6c6\">⏳ يُمسح التقدّم بعد ٥ دقائق بلا نشاط</div>";
   var box = $("lvBox"); box.innerHTML = "";
   var groups = [["التسلسل", [0,1,2]], ["الأوامر الجديدة", [3]], ["التكرار", [4]]];
   groups.forEach(function(g){
@@ -316,7 +323,7 @@ function openLevel(i){
   buildPalette(); reset(); render(); say("", ""); setStars(-1); idleOn(); window.scrollTo(0, 0);
 }
 function fixIds(a){ a.forEach(function(b){ b.id = ++uid; if(b.t === "rep"){ b.b = b.b || []; fixIds(b.b); } }); }
-function persist(){ var c = JSON.parse(JSON.stringify(prog, function(k, v){ return k === "id" ? undefined : v; })); save("cw_code_" + (LV + 1), c); }
+function persist(){ touchAct(); var c = JSON.parse(JSON.stringify(prog, function(k, v){ return k === "id" ? undefined : v; })); save("cw_code_" + (LV + 1), c); }
 
 function reset(){
   if(anim){ cancelAnimationFrame(anim); anim = null; }
@@ -532,7 +539,7 @@ function win(){
   var n = count(prog), st = n <= L.opt ? 3 : n <= L.opt + 3 ? 2 : 1, old = PROG[LV + 1], t = Math.round(ELAP);
   var rec = {s:st, b:n, t:t};
   if(old){ rec.s = Math.max(old.s, st); rec.b = Math.min(old.b, n); rec.t = Math.min(old.t || t, t); }
-  PROG[LV + 1] = rec; save("cw_prog", PROG);
+  PROG[LV + 1] = rec; save("cw_prog", PROG); touchAct();
   setStars(st); say("وصل المستكشف إلى الجوهرة! ✨", "ok"); draw();
   $("wT").textContent = st === 3 ? "حلّ مثالي!" : "أحسنت!";
   $("wS").innerHTML = starsHTML(st);
@@ -546,6 +553,10 @@ $("wAgain").onclick = function(){ $("ov").classList.add("hidden"); reset(); say(
 D.addEventListener("keydown", function(e){ if(e.key === "Escape" && !$("ov").classList.contains("hidden")) $("wAgain").click(); });
 
 renderHome();
+/* إذا بقيت الصفحة مفتوحة بلا نشاط ٥ دقائق (مثل نهاية الحصة) تبدأ اللعبة من جديد */
+function expire(){ if(Date.now() - lastAct > KEEP && (Object.keys(PROG).length || prog.length)){ wipe(); PROG = {}; prog = []; tgt = null; $("ov").classList.add("hidden"); goHome(); } }
+setInterval(expire, 20000);
+D.addEventListener("visibilitychange", function(){ if(!D.hidden) expire(); });
 })();
 </script>
 </body>
