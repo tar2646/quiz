@@ -5841,8 +5841,8 @@ function carStart(o){
           popups.push({x:laneX(ob.lane), y:ob.y - 10, t:0, s:"+" + cp + (combo > 1 ? " ×" + Math.min(combo, 6) : ""), c:"#ffd700"});
           beep(1000 + Math.min(combo, 8) * 80, 40); objs.splice(i, 1);
         }
-        else if(boost > 0){
-          /* أثناء النيترو: السيارة تحطم الحواجز وتكسب نقاطاً */
+        else if(boost > 0 && ob.k === "cone"){
+          /* أثناء النيترو: تحطّم السيارة المخاريط فقط، أما السيارات والحواجز فتُفقدها نجمة كالمعتاد */
           smashed++; var sp = Math.round(40 * MULT); pick_ += sp; shake = 0.2;
           popups.push({x:laneX(ob.lane), y:ob.y - 30, t:0, s:"تحطيم! +" + sp, c:"#ff9b3d"});
           for(var q = 0; q < 10; q++) popups.push({x:laneX(ob.lane) + rnd(-30, 30), y:ob.y + rnd(-30, 30), t:rnd(0.3, 0.7), s:"✦", c:pick(["#ffc83d","#ff7a3d","#fff"])});
@@ -5929,7 +5929,7 @@ GAMES.push(
  {id:"car", name:"سباق الوقود", tag:"مهارة", icon:ICO.car, sd:"قُد السيارة واجمع الوقود", start:carStart,
   desc:"سيارتك تنطلق على طريق صحراوي: غيّر المسار لتتفادى الحواجز، واجمع الوقود قبل أن ينفد.",
   instr:["طرق كثيرة للقيادة: المس أي مسار على الطريق فتنتقل السيارة إليه مباشرة أينما كانت، أو اسحب إصبعك على الطريق فتتبعه السيارة، أو المس خارج الطريق يميناً أو يساراً لتنتقل مساراً واحداً. ويمكنك أيضاً استخدام عصا التحكم (أو الأسهم) بالإبهام الأيسر، أو السهمين ← → في لوحة المفاتيح.",
-         "النيترو: كل عملة وعلبة وقود ومرور قريب تشحن عداد النيترو. اسحب إصبعك للأعلى، أو اضغط زر «نيترو» بالإبهام الأيمن (أو المسافة / السهم ↑) فتنطلق بسرعة هائلة وتتضاعف نقاط المسافة وتحطّم أي حاجز في طريقك!",
+         "النيترو: كل عملة وعلبة وقود ومرور قريب تشحن عداد النيترو. اسحب إصبعك للأعلى، أو اضغط زر «نيترو» بالإبهام الأيمن (أو المسافة / السهم ↑) فتنطلق بسرعة هائلة وتتضاعف نقاط المسافة وتحطّم المخاريط في طريقك (أما السيارات والحواجز فتُفقدك نجمة حتى مع النيترو)!",
          "مرّ بجانب العوائق مباشرة دون لمسها لتحصل على مكافأة «قريب جداً»، واجمع العملات متتالية لتصنع سلسلة حتى ×6، وكل 500 متر مكافأة.",
          "الفرامل: اضغط مطولاً على الطريق خلف السيارة (أسفل الشاشة)، أو زر «فرامل»، أو السهم ↓، فتبطئ السيارة ما دمت ضاغطاً.",
          "تفادَ السيارات المتوقفة والمخاريط والحواجز: كل اصطدام يُفقدك نجمة من ثلاث.",
@@ -14587,10 +14587,10 @@ function openContact(){
     var lid = new T.Group(); lid.position.set(0, .07, -1.05);
     var shell = new T.Mesh(new T.BoxGeometry(3.2, 2.05, .08), body); shell.position.y = 1.02; lid.add(shell);
     var scr = new T.Mesh(new T.PlaneGeometry(2.95, 1.85), new T.MeshBasicMaterial({map:tex})); scr.position.set(0, 1.02, .045); lid.add(scr);
-    var lc = D.createElement("canvas"); lc.width = 256; lc.height = 160; var lx = lc.getContext("2d");
-    lx.fillStyle = "#e2b54f"; lx.font = "bold 64px sans-serif"; lx.textAlign = "center"; lx.textBaseline = "middle"; lx.fillText("</>", 128, 72);
-    lx.font = "bold 18px sans-serif"; lx.fillStyle = "#c99a2e"; lx.fillText("منصة المهارات الرقمية", 128, 128);
-    var logo = new T.Mesh(new T.PlaneGeometry(1.5, .94), new T.MeshBasicMaterial({map:new T.CanvasTexture(lc), transparent:true}));
+    var lc = D.createElement("canvas"); lc.width = 512; lc.height = 320; var lx = lc.getContext("2d");
+    lx.fillStyle = "#e2b54f"; lx.font = "bold 88px Consolas, 'Courier New', monospace"; lx.textAlign = "center"; lx.textBaseline = "middle"; lx.fillText("</tarek>", 256, 140);
+    lx.font = "bold 34px sans-serif"; lx.fillStyle = "#c99a2e"; lx.fillText("منصة المهارات الرقمية", 256, 252);
+    var logo = new T.Mesh(new T.PlaneGeometry(2.2, 1.375), new T.MeshBasicMaterial({map:new T.CanvasTexture(lc), transparent:true}));
     logo.position.set(0, 1.02, -.045); logo.rotation.y = Math.PI; lid.add(logo);
     lid.rotation.x = -.25; g.add(lid); g.position.y = -.55; cam.position.set(0, 1.6, 6.4); cam.lookAt(0, .1, 0);
     var pg = new T.BufferGeometry(), a = []; for(var i = 0; i < 90; i++){ var r = 2.6 + Math.random() * 1.2, t = Math.random() * 6.283, p = (Math.random() - .5) * 2.6; a.push(r * Math.cos(t), p, r * Math.sin(t)); }

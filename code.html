@@ -126,7 +126,9 @@ pre .k{color:#f3d27a}pre .f{color:#7cc4f5}pre .c{color:#7d93a3}pre .n{color:#ffb
 .certform{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin-bottom:12px}
 .certform input{height:42px;min-width:240px;padding:0 14px;border-radius:999px;border:1px solid rgba(226,181,79,.6);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:16px;text-align:center}
 #cert{position:relative;background:#fffaf0;color:#2b1d02;border-radius:10px;padding:34px 30px;text-align:center;border:10px double #c99a2e;box-shadow:0 20px 50px rgba(0,0,0,.35)}
-#cert .seal{font-size:46px}
+#cert .seal{font:700 34px Consolas,"Courier New",monospace;color:#c99a2e;letter-spacing:1px}
+#cert .vc{margin-top:14px;font-size:12px;color:#8a7a5a}
+#cert .vc b{font-family:Consolas,"Courier New",monospace;color:#0a3552;letter-spacing:1px;direction:ltr;unicode-bidi:embed}
 #cert h2{margin:4px 0;font-size:34px;color:#8a6420;font-family:"Traditional Arabic","Times New Roman",serif}
 #cert .sub{font-size:16px;color:#5c4a2a;margin:2px 0 16px}
 #cert .nm{font-size:32px;font-weight:700;color:#0a3552;border-bottom:2px solid #e2b54f;display:inline-block;padding:0 26px 4px;min-width:260px;min-height:46px}
@@ -238,7 +240,7 @@ pre .k{color:#f3d27a}pre .f{color:#7cc4f5}pre .c{color:#7d93a3}pre .n{color:#ffb
         <button class="pill gold" id="bPrint" type="button">🖨 اطبع الشهادة</button>
       </div>
       <div id="cert">
-        <div class="seal">🎓</div>
+        <div class="seal" dir="ltr">&lt;/tarek&gt;</div>
         <h2>شهادة إتمام ساعة البرمجة</h2>
         <div class="sub">مكعّبات المبرمج — منصة المهارات الرقمية</div>
         <div>تُمنح هذه الشهادة للطالب/ـة</div>
@@ -246,6 +248,7 @@ pre .k{color:#f3d27a}pre .f{color:#7cc4f5}pre .c{color:#7d93a3}pre .n{color:#ffb
         <div class="txt">لإتقانه مراحل البرمجة بالكتل كلها (التسلسل والتكرار والشروط والدوال)، وانتقاله إلى كتابة الكود بلغة بايثون بنجاح.</div>
         <div class="meta"><div>النجوم<b id="cSt"></b></div><div>المراحل المنجزة<b id="cLv"></b></div><div>التاريخ<b id="cDt"></b></div></div>
         <div class="sg">الأستاذ طارق الشمري</div>
+        <div class="vc">رمز التحقّق: <b id="cVc"></b></div>
       </div>
     </div>
   </main>
@@ -938,9 +941,17 @@ function openCert(){
   stopTimer(); stopAnim(); show("scrCert");
   $("cSt").textContent = totalStars() + " ★"; $("cLv").textContent = doneCount() + " من " + LEVELS.length;
   try{ var dd = new Date(); $("cDt").textContent = dd.toLocaleDateString("ar-SA-u-ca-islamic-umalqura", {year:"numeric", month:"long", day:"numeric"}) + " — " + dd.toLocaleDateString("ar-SA-u-ca-gregory", {year:"numeric", month:"long", day:"numeric"}); }catch(e){ $("cDt").textContent = new Date().toLocaleDateString(); }
-  $("cNm").textContent = $("cName").value.trim(); $("cName").focus();
+  $("cNm").textContent = $("cName").value.trim(); certCode(); $("cName").focus();
 }
-$("cName").oninput = function(){ $("cNm").textContent = this.value.trim(); };
+$("cName").oninput = function(){ $("cNm").textContent = this.value.trim(); certCode(); };
+/* رمز تحقّق قصير يُشتق من الاسم والنجوم والمراحل والتاريخ: يتغيّر إذا تغيّر أي منها */
+function certCode(){
+  var d = new Date(), src = $("cName").value.trim() + "|" + totalStars() + "|" + doneCount() + "|" + d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(), h = 2166136261;
+  for(var i = 0; i < src.length; i++){ h ^= src.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  var A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", c = "";
+  for(var k = 0; k < 8; k++){ c += A[h % A.length]; h = Math.floor(h / A.length) ^ (k * 2654435761 >>> 0); h >>>= 0; }
+  $("cVc").textContent = "CW-" + c.slice(0, 4) + "-" + c.slice(4);
+}
 $("bPrint").onclick = function(){ if(!$("cName").value.trim()){ $("cName").focus(); $("cName").placeholder = "اكتب اسمك أولاً"; return; } window.print(); };
 
 /* إذا بقيت الصفحة مفتوحة بلا نشاط ٥ دقائق (مثل نهاية الحصة) تبدأ اللعبة من جديد */
