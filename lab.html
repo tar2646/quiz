@@ -29,6 +29,22 @@
 <meta name="twitter:image" content="https://tar2646.github.io/quiz/og.jpg">
 <title>🧪 نسخة تجريبية — منصة المهارات الرقمية</title>
 <meta name="robots" content="noindex, nofollow">
+<script>
+/* 🧪 الوضع الذكي: يُحسم قبل ظهور الصفحة، فلا يرى الزائر أي تبديل */
+(function(){
+  var d = document.documentElement, set = "auto", learned = null, caps = "lite";
+  try{ set = JSON.parse(localStorage.getItem("lab_mode") || '"auto"') || "auto"; learned = JSON.parse(localStorage.getItem("lab_perf") || "null"); }catch(e){}
+  try{
+    var c = document.createElement("canvas"), gl = !!(window.WebGLRenderingContext && (c.getContext("webgl") || c.getContext("experimental-webgl")));
+    var n = navigator, hc = n.hardwareConcurrency || 2, dm = n.deviceMemory || 4, sd = !!(n.connection && n.connection.saveData);
+    var old = /Windows NT (5\.|6\.0|6\.1)/.test(n.userAgent), rm = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+    caps = (gl && hc >= 4 && dm >= 4 && !sd && !old && !rm) ? "lux" : "lite";
+  }catch(e){}
+  var mode = set !== "auto" ? set : (learned || caps);
+  if(mode !== "lux" && mode !== "lite" && mode !== "orig") mode = "lite";
+  d.className += " m-" + mode; window.LAB_MODE = mode; window.LAB_SET = set; window.LAB_CAPS = caps;
+})();
+</script>
 <!-- مسابقة الثقافة الكبرى
      فكرة الموقع وتصميمه وإعداده ومحتواه: الأستاذ طارق الشمري
      جميع الحقوق محفوظة © 2026. يُمنع نسخ الموقع أو أجزاء منه أو إعادة نشره دون إذن خطي من المالك.
@@ -1170,7 +1186,7 @@ body.qz-full.lab #topBar{position:fixed;left:8px;right:8px;top:6px;margin:0}
 .gn[data-axis=x] .gn-pill{top:6px;bottom:6px;right:6px;width:calc((100% - 12px) / var(--n));transform:translateX(calc(var(--i) * -100%))}
 .gn[data-axis=y] .gn-pill{left:6px;right:6px;top:6px;height:64px;transform:translateY(calc(var(--i) * 100%))}
 body.lab.gnx{padding-bottom:86px}
-body.lab.gny .wrap{padding-left:84px}
+body.lab.gny .wrap{padding-left:104px}
 body.qz-full .gn{opacity:0;pointer-events:none}
 
 /* ٣) زر الكبسولة */
@@ -1274,6 +1290,40 @@ body.lab .own-stat span{font-size:13px;color:#bcd3e2}
 body.lab #topBar .tpick i{display:none}
 body.lab.gnx #zoomCtl{bottom:calc(76px + env(safe-area-inset-bottom))}
 @media(max-width:480px){.lab-ttl b{font-size:14px}.lab-ttl small{font-size:10.5px}body.lab #topBar{padding:0 4px}body.lab #topBar .thome{width:34px}}
+
+/* ===== جولة ٢ ===== */
+/* توحيد القوائم: العلوية للعنوان و🔐 والثيمات فقط، والتنقل كله في القائمة الزجاجية */
+body.lab #topBar{grid-template-columns:1fr auto 1fr}
+body.lab #topBar .tright{justify-self:start}
+body.lab #topBar .tthemes{justify-self:end}
+body.lab #topBar .tright .thome{display:none!important}
+.lab-ttl{grid-column:2}
+/* الآيباد: الصفحات العريضة تحسب مساحة القائمة الجانبية */
+body.lab.gny .xwide{width:min(1200px,calc(96vw - 84px))!important;max-width:none!important;margin-left:calc(50% - min(600px,calc(48vw - 42px)))!important;margin-right:calc(50% - min(600px,calc(48vw - 42px)))!important}
+/* كل الأقسام: بطاقات زجاجية، عناوين في المنتصف، أزرار كبسولة */
+body.lab .card{background:linear-gradient(rgba(255,255,255,.11),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.16);border-radius:22px;box-shadow:0 10px 26px rgba(0,0,0,.18)}
+body.lab .st-head{justify-content:center;text-align:center}
+body.lab .st-head .st-ico{border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.3),rgba(255,255,255,.05));border-color:rgba(226,181,79,.55)}
+body.lab .st-btn,body.lab .st-chip{border-radius:999px}
+body.lab .screen > .st-bar,body.lab .xwide > .st-bar,body.lab #bkRoot > .st-bar{justify-content:center}
+html.m-lux body.lab .screen > h1{background:linear-gradient(90deg,var(--lgold2),var(--lgold) 55%,#fff1c2);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.lab #resScore{font-size:54px;color:#ffd977}
+/* اختيار مظهر الموقع في قائمة ⋯ */
+.navdd .lab-mrow{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:6px 8px}
+.navdd .lab-mrow button{flex:1;min-width:64px;justify-content:center;border-radius:999px!important;border:1px solid rgba(255,255,255,.25)!important}
+.navdd .lab-mrow button.on{background:linear-gradient(135deg,var(--lg2),var(--lg1))!important;box-shadow:inset 0 0 0 1.5px var(--lgold)}
+.navdd .lab-mlab{text-align:center;font-size:13px;color:#bcd3e2;padding:4px 0 0}
+/* الوضع الخفيف: بلا تغبيش ولا مشهد ثلاثي الأبعاد ولا حركات */
+html.m-lite *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.m-lite body.lab #topBar,html.m-lite .gn{background:rgba(6,38,60,.94)!important}
+html.m-lite .gfb{background:rgba(255,255,255,.12);animation:none!important}
+html.m-lite .gfb-shadow{animation:none!important}
+html.m-lite .lab-rv{opacity:1!important;transform:none!important;transition:none!important}
+html.m-lite body.lab #timerBox:after{display:none}
+html.m-lite .lab-hero3d canvas{display:none!important}
+html.m-lite .lab-hero3d svg{display:block!important}
+
+#labModeCard .st-chip.on{color:#fff!important}
 
 </style>
 </head>
@@ -14005,9 +14055,46 @@ function openContact(){
 /* ===== 🧪 صفحة التجربة lab.html — المهارات الجديدة + التصميم الفاخر =====
    كل ما في هذا الملف إضافة فوق الموقع، ولا يغيّر شيئاً في index.html. */
 (function(){
-  var D = document, B = D.body;
+  var D = document, B = D.body, HT = D.documentElement;
+  var MODE = window.LAB_MODE || "lux", SET = window.LAB_SET || "auto";
+  /* لوحة المشرف: مظهر الموقع لهذا الجهاز (يظهر في كل الأوضاع) */
+  function modeCard(){
+    var adm = D.getElementById("screen-admin"); if(!adm || D.getElementById("labModeCard")) return;
+    var c = D.createElement("div"); c.className = "card"; c.id = "labModeCard";
+    var h = D.createElement("h2"); h.textContent = "🎛️ مظهر الموقع — هذا الجهاز"; c.appendChild(h);
+    var m = D.createElement("div"); m.className = "meta"; m.style.textAlign = "center";
+    m.textContent = "تلقائي: يفحص الجهاز ويختار الأنسب. الحالي: " + ({lux:"فاخر", lite:"خفيف", orig:"الشكل الأصلي"})[MODE] + (SET === "auto" ? " (تلقائي)" : ""); c.appendChild(m);
+    var row = D.createElement("div"); row.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px";
+    [["auto", "تلقائي"], ["lux", "فاخر"], ["lite", "خفيف"], ["orig", "الأصلي"]].forEach(function(x){
+      var b = D.createElement("button"); b.type = "button"; b.className = "st-chip" + (SET === x[0] ? " on" : ""); b.textContent = x[1];
+      if(SET === x[0]) b.style.cssText = "background:linear-gradient(135deg,#1f6f9b,#0a3552);box-shadow:inset 0 0 0 1.5px #e2b54f";
+      b.onclick = function(){ setMode(x[0]); }; row.appendChild(b);
+    });
+    c.appendChild(row);
+    var first = adm.querySelector(".card"); adm.insertBefore(c, first || null);
+  }
+  function want(set){ if(set !== "auto") return set; var L = load("lab_perf", null); return L || window.LAB_CAPS || "lite"; }
+  function setMode(set){
+    save("lab_mode", set);
+    var nm = want(set);
+    if(nm === "orig" || MODE === "orig"){ location.reload(); return; }
+    SET = set; window.LAB_SET = set;
+    if(nm !== MODE){ HT.className = HT.className.replace(/\s*m-(lux|lite|orig)\b/g, "") + " m-" + nm; MODE = nm; window.LAB_MODE = nm; if(window.LAB_APPLY) window.LAB_APPLY(); }
+    var old = D.getElementById("labModeCard"); if(old) old.parentNode.removeChild(old); modeCard();
+    var dd = D.querySelector(".navdd .lab-mrow"); if(dd) dd.parentNode.querySelectorAll(".lab-mrow button").forEach(function(b){ b.className = b.getAttribute("data-m") === set ? "on" : ""; });
+  }
+  window.LAB_SETMODE = setMode;
+  if(MODE === "orig"){ modeCard(); return; }
+  try{ run(); }catch(err){
+    /* أي خطأ: رجوع هادئ للشكل الأصلي في هذه الزيارة */
+    B.className = B.className.replace(/\s*\blab\b/g, ""); var g = D.querySelector(".gn"); if(g) g.parentNode.removeChild(g);
+    HT.className = HT.className.replace(/\s*m-(lux|lite)\b/g, "") + " m-orig"; try{ console.warn("lab:", err); }catch(e){}
+  }
+  modeCard();
+  function run(){
   B.className += " lab";
   var RM = false; try{ RM = matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
+  if(window.LAB_MODE === "lite") RM = true;
   var AR = function(n){ return String(n).replace(/\d/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[d]; }); };
   function el(t, c, x){ var e = D.createElement(t); if(c) e.className = c; if(x != null) e.appendChild(D.createTextNode(String(x))); return e; }
   function tab(id){ var T = window.QZ_TABS || []; for(var i = 0; i < T.length; i++) if(T[i][1] === id) return T[i][2]; return null; }
@@ -14124,7 +14211,11 @@ function openContact(){
     box._h = H3 = {on:true, go:function(){ if(!raf && H3.on) raf = requestAnimationFrame(frame); }, stop:function(){ if(raf) cancelAnimationFrame(raf); raf = null; }};
     H3.go();
   }
-  function heroRun(){ if(H3){ H3.on = true; H3.go(); } }
+  function heroRun(){ if(H3 && window.LAB_MODE === "lux"){ H3.on = true; H3.go(); } }
+  window.LAB_APPLY = function(){
+    if(window.LAB_MODE === "lux"){ if(!H3 && heroBox && hasGL() && navigator.onLine !== false) loadThree(function(){ heroBuild(heroBox); }); heroRun(); }
+    else heroStop();
+  };
   function heroStop(){ if(H3){ H3.on = false; H3.stop(); } }
   function enhanceHome(){
     var root = D.getElementById("homeRoot"); if(!root) return;
@@ -14132,7 +14223,7 @@ function openContact(){
     if(hero && !hero.querySelector(".lab-hero3d")){
       if(!heroBox){ heroBox = el("div", "lab-hero3d"); heroBox.innerHTML = SVGF; }
       hero.insertBefore(heroBox, hero.firstChild);
-      if(!H3 && hasGL() && navigator.onLine !== false) loadThree(function(){ heroBuild(heroBox); });
+      if(!H3 && window.LAB_MODE === "lux" && hasGL() && navigator.onLine !== false) loadThree(function(){ heroBuild(heroBox); });
       heroRun();
     }
     /* «تابع من حيث توقفت» بالزر الزجاجي الطافي */
@@ -14173,6 +14264,31 @@ function openContact(){
   window.openHome = function(){ _oh(); enhanceHome(); };
   enhanceHome();
 
+  /* ---------- مفتاح العرض: يحوّل أزرار الاختيار (٢ إلى ٤) إلى كبسولة منزلقة ---------- */
+  function makeVsw(anchor, chips, label, isOn){
+    var sw = el("div", "vsw"); sw.setAttribute("role", "radiogroup"); sw.setAttribute("aria-label", label); sw.style.setProperty("--n", chips.length);
+    sw.appendChild(el("span", "vind")); var on = 0;
+    chips.forEach(function(c, j){
+      if(isOn(c)) on = j;
+      var x = el("button", null, c.textContent); x.type = "button"; x.setAttribute("role", "radio");
+      x.onclick = function(){ if(j === on) return; sw.style.setProperty("--i", j); [].forEach.call(sw.querySelectorAll("button"), function(y, k){ y.setAttribute("aria-checked", k === j ? "true" : "false"); }); setTimeout(function(){ c.click(); }, RM ? 0 : 260); };
+      sw.appendChild(x); c.classList.add("lab-hid");
+    });
+    [].forEach.call(sw.querySelectorAll("button"), function(y, k){ y.setAttribute("aria-checked", k === on ? "true" : "false"); y.tabIndex = k === on ? 0 : -1; });
+    sw.style.setProperty("--i", on);
+    sw.addEventListener("keydown", function(e){ var bs = sw.querySelectorAll("button"), n = bs.length, d = {ArrowLeft:1, ArrowRight:-1}[e.key]; if(!d) return; e.preventDefault(); var t = (on + d + n) % n; bs[t].focus(); bs[t].click(); });
+    anchor.parentNode.insertBefore(sw, anchor);
+    return sw;
+  }
+  function vswTabs(){
+    var t = D.getElementById("tabsStart"); if(!t || t._vsw === t.childNodes.length + ":" + t.textContent) return;
+    var old = t.parentNode.querySelector(".vsw"); if(old) old.parentNode.removeChild(old);
+    var chips = [].slice.call(t.querySelectorAll(".tab")); if(chips.length < 2 || chips.length > 4) return;
+    makeVsw(t, chips, "مستوى لوحة الأبطال", function(c){ return /\bsel\b/.test(c.className); }).style.maxWidth = "420px";
+    t._vsw = t.childNodes.length + ":" + t.textContent;
+  }
+  try{ new MutationObserver(vswTabs).observe(D.getElementById("tabsStart"), {childList:true}); }catch(e){}
+  vswTabs();
   /* ---------- مفتاح العرض: اختيار الصف في «الكتب الدراسية» ---------- */
   function vswBooks(){
     var root = D.getElementById("bkRoot"); if(!root) return;
@@ -14182,21 +14298,7 @@ function openContact(){
       var chips = [].filter.call(b.querySelectorAll(".st-chip"), function(c){ return /متوسط|كتب أخرى/.test(c.textContent); });
       if(chips.length < 2) continue;
       b._vsw = true;
-      var sw = el("div", "vsw"); sw.setAttribute("role", "radiogroup"); sw.setAttribute("aria-label", "الصف الدراسي"); sw.style.setProperty("--n", chips.length);
-      sw.appendChild(el("span", "vind")); var on = 0;
-      chips.forEach(function(c, j){
-        if(/\bon\b/.test(c.className)) on = j;
-        var x = el("button", null, c.textContent); x.type = "button"; x.setAttribute("role", "radio");
-        x.onclick = function(){ if(j === on) return; sw.style.setProperty("--i", j); [].forEach.call(sw.querySelectorAll("button"), function(y, k){ y.setAttribute("aria-checked", k === j ? "true" : "false"); }); setTimeout(function(){ c.click(); }, RM ? 0 : 260); };
-        sw.appendChild(x); c.classList.add("lab-hid");
-      });
-      [].forEach.call(sw.querySelectorAll("button"), function(y, k){ y.setAttribute("aria-checked", k === on ? "true" : "false"); });
-      sw.style.setProperty("--i", on);
-      sw.addEventListener("keydown", function(e){
-        var bs = sw.querySelectorAll("button"), n = bs.length, d = {ArrowLeft:1, ArrowRight:-1}[e.key];
-        if(!d) return; e.preventDefault(); var t = (on + d + n) % n; bs[t].focus(); bs[t].click();
-      });
-      b.parentNode.insertBefore(sw, b);
+      makeVsw(b, chips, "الصف الدراسي", function(c){ return /\bon\b/.test(c.className); });
     }
     reveal();
   }
@@ -14305,7 +14407,36 @@ function openContact(){
     var first = adm.querySelector(".card"); adm.insertBefore(c, first || null);
   })();
 
+  /* ---------- النتيجة: الرقم يعدّ تصاعدياً ---------- */
+  function resCount(){
+    var r = D.getElementById("resScore"); if(!r) return; var t = r.textContent, m = t.match(/\d+/); if(!m || RM) return;
+    var v = +m[0], t0 = performance.now(); (function f(ts){ var k = Math.min(1, (ts - t0) / 1200); r.textContent = t.replace(m[0], Math.round(v * (1 - Math.pow(1 - k, 3)))); if(k < 1) requestAnimationFrame(f); })(t0);
+  }
+  var _s2 = show; show = function(id){ _s2(id); if(id === "screen-result") setTimeout(resCount, 60); };
+
+  /* ---------- قائمة ⋯: اختيار مظهر الموقع للزائر ---------- */
+  var dd = D.querySelector("#topBar .navdd");
+  if(dd) try{ new MutationObserver(function(){
+    if(/hidden/.test(dd.className) || dd.querySelector(".lab-mrow")) return;
+    dd.appendChild(D.createElement("hr")); dd.appendChild(el("div", "lab-mlab", "🎛️ مظهر الموقع"));
+    var row = el("div", "lab-mrow");
+    [["auto", "تلقائي"], ["lux", "فاخر"], ["lite", "خفيف"]].forEach(function(x){
+      var b = el("button", (window.LAB_SET || "auto") === x[0] ? "on" : "", x[1]); b.type = "button"; b.setAttribute("data-m", x[0]);
+      b.onclick = function(ev){ ev.stopPropagation(); setMode(x[0]); }; row.appendChild(b);
+    });
+    dd.appendChild(row);
+  }).observe(dd, {attributes:true, attributeFilter:["class"], childList:true}); }catch(e){}
+
+  /* ---------- التعلّم: قياس سرعة الجهاز في الوضع الفاخر، ويُطبَّق من الزيارة القادمة دون أي تغيير الآن ---------- */
+  if(window.LAB_MODE === "lux" && (window.LAB_SET || "auto") === "auto"){
+    setTimeout(function(){
+      var n = 0, t0 = 0, slow = 0;
+      function f(ts){ if(!t0) t0 = ts; n++; if(ts - t0 < 3000) requestAnimationFrame(f); else { var fps = n * 1000 / (ts - t0); save("lab_perf", fps < 40 ? "lite" : "lux"); } }
+      if(!D.hidden) requestAnimationFrame(f);
+    }, 2500);
+  }
   reveal();
+  } /* run */
 })();
 
 </script>
