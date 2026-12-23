@@ -13,11 +13,11 @@
 html{background:#062a44}
 html,body{margin:0;min-height:100%}
 body{font-family:Tahoma,"Segoe UI",Arial,sans-serif;color:var(--ink);direction:rtl;background:linear-gradient(160deg,#041a2c 0%,#062a44 45%,#0a4d68 100%);background-attachment:fixed;-webkit-tap-highlight-color:transparent}
-button,input{font:inherit;color:inherit}
+button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
-.wrap{max-width:1200px;margin:0 auto;padding:10px 12px 26px}
-.top{position:sticky;top:6px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:54px;padding:4px 8px;border-radius:28px;margin-bottom:10px;background:rgba(6,38,60,.75);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(226,181,79,.25),0 8px 24px rgba(0,0,0,.25);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.wrap{max-width:1320px;margin:0 auto;padding:8px 10px 24px}
+.top{position:sticky;top:6px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;padding:4px 8px;border-radius:28px;margin-bottom:8px;background:rgba(6,38,60,.78);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(226,181,79,.25),0 8px 24px rgba(0,0,0,.25);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .top .r,.top .l{display:flex;align-items:center;gap:6px;min-width:0}
 .ttl{text-align:left;min-width:0}.ttl b{display:block;font-size:15px;color:var(--g1);white-space:nowrap}.ttl small{display:block;font-size:11px;color:var(--mut);white-space:nowrap}
 .ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:0;background:linear-gradient(135deg,var(--b2),var(--b1));box-shadow:inset 0 0 0 1.5px var(--gold);font-size:18px;text-decoration:none;color:#fff;flex:0 0 auto}
@@ -25,35 +25,58 @@ button{cursor:pointer}
 .pill.gold{background:linear-gradient(135deg,var(--g1),var(--g2));color:#2b1d02;box-shadow:0 6px 16px rgba(201,154,46,.35)}
 .pill.gh{background:rgba(255,255,255,.06)}
 .pill.sm{padding:5px 12px;font-size:12px}
-.pill:active,.ic:active,.blk:active{transform:scale(.96)}
+.pill:active,.ic:active,.blk:active,.dp button:active,.act button:active{transform:scale(.95)}
 .card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);box-shadow:inset 0 0 0 1px rgba(226,181,79,.22);border-radius:18px}
 .hud{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:8px}
 .chip{font-size:13px;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(226,181,79,.45);white-space:nowrap}
 .chip b{color:var(--g1)}
-.game{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px}
-@media(max-width:820px){.game{grid-template-columns:1fr}}
-.world{position:relative;border-radius:18px;overflow:hidden;border:1px solid rgba(226,181,79,.5);background:#0a3552}
-.world canvas.v{display:block;width:100%;height:auto;touch-action:manipulation}
-.mm{position:absolute;top:8px;left:8px;width:118px;height:118px;border:1px solid rgba(226,181,79,.7);border-radius:8px;background:#041a2c}
-.cmp{position:absolute;top:8px;right:8px;width:62px;height:62px;border-radius:50%;background:rgba(4,26,44,.82);border:1px solid rgba(226,181,79,.7)}
-.goal{position:absolute;bottom:8px;right:8px;left:8px;padding:6px 12px;border-radius:12px;background:rgba(4,26,44,.8);border:1px solid rgba(226,181,79,.4);font-size:13px;line-height:1.6;text-align:center}
+/* التخطيط: الحاسوب والآيباد بالعرض = عمودان، والجوال والآيباد بالطول = عالم ثم تبويبات */
+.game{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:10px;align-items:start}
+.world{position:relative;border-radius:18px;overflow:hidden;border:1px solid rgba(226,181,79,.5);background:#0a3552;user-select:none;-webkit-user-select:none}
+.world canvas.v{display:block;width:100%;touch-action:none;cursor:grab}
+.world canvas.v.drag{cursor:grabbing}
+.mm{position:absolute;top:8px;left:8px;width:130px;height:130px;border:1px solid rgba(226,181,79,.7);border-radius:8px;background:#041a2c;cursor:pointer;touch-action:none}
+.cmp{position:absolute;top:8px;right:8px;width:62px;height:62px;border-radius:50%;background:rgba(4,26,44,.82);border:1px solid rgba(226,181,79,.7);pointer-events:none}
+.vbtns{position:absolute;right:8px;top:78px;display:flex;flex-direction:column;gap:6px}
+.vbtns button{width:38px;height:38px;border-radius:50%;border:0;background:rgba(4,26,44,.85);box-shadow:inset 0 0 0 1.5px var(--gold);color:#fff;font-size:17px}
+.goal{position:absolute;bottom:8px;right:8px;left:8px;padding:6px 12px;border-radius:12px;background:rgba(4,26,44,.82);border:1px solid rgba(226,181,79,.4);font-size:13px;line-height:1.6;text-align:center;pointer-events:none}
 .goal b{color:var(--g1)}
 .msg{text-align:center;min-height:24px;margin:8px 6px 0;font-size:15px;line-height:1.6}
 .msg.ok{color:var(--g1)}.msg.bad{color:#ffb4a0}.msg.hint{color:#bfe6ff}
 .side{display:flex;flex-direction:column;gap:10px;min-width:0}
+.tabs{display:none;gap:6px;justify-content:center}
+.tabs button{flex:1;border:0;border-radius:999px;padding:8px 6px;font-weight:700;font-size:14px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(226,181,79,.45);color:#cfe3f1}
+.tabs button[aria-selected=true]{background:linear-gradient(135deg,var(--b2),var(--b1));box-shadow:inset 0 0 0 1.5px var(--gold);color:#fff}
 .pan{padding:10px}
 .pt{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:14px;color:var(--g1);margin:0 0 8px;font-weight:700}
 .pt small{color:var(--mut);font-weight:400}
+/* لوحة التحكم المباشر */
+.ctl{display:flex;align-items:center;justify-content:space-around;gap:10px;flex-wrap:wrap}
+.dp{position:relative;width:150px;height:150px;flex:0 0 auto}
+.dp .rot{position:absolute;inset:12px;transform:rotate(45deg);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:4px}
+.dp button{border:0;border-radius:12px;background:linear-gradient(135deg,var(--b2),var(--b1));box-shadow:inset 0 0 0 1.5px var(--gold);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;padding:0}
+.dp button span{transform:rotate(-45deg);display:block;line-height:1.1;text-align:center}
+.dp button i{font-style:normal;font-size:18px;display:block}
+.dp .c{background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.15);font-size:18px}
+.act{display:grid;grid-template-columns:repeat(3,auto);gap:6px}
+.act button{border:0;border-radius:12px;padding:8px 10px;font-size:13px;font-weight:700;color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.22);min-width:78px}
+.kb{font-size:12px;color:var(--mut);text-align:center;margin:6px 0 0;line-height:1.7}
+/* البرنامج */
 .pal{display:flex;flex-wrap:wrap;gap:6px}
 .blk{display:inline-flex;align-items:center;gap:5px;border:0;border-radius:10px;padding:7px 11px;font-size:13.5px;font-weight:700;color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.22)}
-.b-mv{background:#1f6f9b}.b-tn{background:#534ab7}.b-ac{background:#a8461f}.b-it{background:#7a5a1e}.b-rd{background:#2f7f8a}
-.prog{min-height:120px;max-height:260px;overflow:auto;border-radius:12px;padding:6px;border:1.5px dashed rgba(255,255,255,.25)}
+.b-mv{background:#1f6f9b}.b-tn{background:#534ab7}.b-ac{background:#a8461f}.b-it{background:#7a5a1e}.b-rd{background:#2f7f8a}.b-rp{background:#a87a1e}
+.blk.lock{background:#2a3b4a;color:#7f95a6}
+.prog{min-height:120px;max-height:300px;overflow:auto;border-radius:12px;padding:6px;border:1.5px dashed rgba(255,255,255,.25)}
+.prog.tg{border-color:var(--gold)}
 .row{display:flex;align-items:center;gap:6px;margin:4px 0}
-.row.cur .blk{outline:3px solid #fff3c4;outline-offset:1px}
+.row.cur>.blk,.rep.cur>.row>.blk{outline:3px solid #fff3c4;outline-offset:1px}
 .row select{height:30px;font-size:13px;background:var(--b1);color:#fff;border:1px solid var(--gold);border-radius:8px;padding:0 4px}
-.row .mvu{border:0;background:none;color:var(--mut);font-size:14px;padding:2px 4px}
+.rep{border-right:5px solid var(--gold);background:rgba(168,122,30,.16);border-radius:0 0 0 10px;padding:3px 6px 3px 4px;margin:4px 0}
+.rep.tg{box-shadow:inset 0 0 0 2px var(--g1)}
+.rin{min-height:28px;padding-right:12px}
 .x{border:0;background:none;color:var(--mut);font-size:15px;padding:2px 6px}
 .empty{font-size:12px;color:var(--mut);padding:6px}
+.cap{font-size:12px;color:var(--mut)}.cap b{color:var(--g1)}.cap.full b{color:#ffb4a0}
 .bar{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px}
 pre{direction:ltr;text-align:left;margin:8px 0 0;padding:10px;border-radius:12px;background:#041c2e;color:#cfe3f1;font:13px/1.6 Consolas,"Courier New",monospace;white-space:pre-wrap;border:1px solid rgba(226,181,79,.3);max-height:200px;overflow:auto}
 .bag{display:flex;gap:6px;flex-wrap:wrap}
@@ -61,19 +84,70 @@ pre{direction:ltr;text-align:left;margin:8px 0 0;padding:10px;border-radius:12px
 .papers{display:flex;gap:6px;flex-wrap:wrap}
 .papers button{border:0;border-radius:8px;padding:6px 10px;font-size:13px;background:#f6e7c1;color:#3a2a10;box-shadow:inset 0 0 0 1px #c99a2e}
 .papers button.new{box-shadow:0 0 0 2px var(--g1)}
-/* الورقة */
-.ov{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(2,14,24,.6);padding:16px}
-.sheet{width:min(380px,100%);background:#f6e7c1;background:linear-gradient(170deg,#fbefcf,#ecd9a8);color:#3a2a10;border-radius:8px;padding:22px 18px;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.45);border:1px solid #c99a2e;line-height:1.9;font-size:16px;position:relative}
+.ov{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(2,14,24,.6);padding:16px}
+.sheet{width:min(390px,100%);background:linear-gradient(170deg,#fbefcf,#ecd9a8);color:#3a2a10;border-radius:8px;padding:22px 18px;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.45);border:1px solid #c99a2e;line-height:1.9;font-size:16px;position:relative}
 .sheet:before{content:"";position:absolute;inset:6px;border:1px dashed rgba(138,100,32,.45);border-radius:6px;pointer-events:none}
 .sheet h3{margin:0 0 6px;color:#8a6420;font-size:19px}
 .sheet .c{direction:ltr;unicode-bidi:embed;font:700 18px Consolas,"Courier New",monospace;color:#0a3552}
-.sheet .bar{margin-top:12px}
 .start{max-width:560px;margin:8px auto;text-align:center;padding:18px}
 .start h1{margin:4px 0;font-size:30px;background:linear-gradient(135deg,#fff3c4,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .start p{color:#cfe3f1;line-height:1.8;margin:6px 0 12px}
 .start input{height:40px;width:170px;text-align:center;border-radius:999px;border:1px solid rgba(226,181,79,.6);background:rgba(255,255,255,.08);color:#fff;direction:ltr;letter-spacing:1px}
 .start .mc{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}
-@media(max-width:560px){.ttl small{display:none}.mm{width:92px;height:92px}.cmp{width:52px;height:52px}.goal{font-size:12px}}
+/* ===== ملء الشاشة: الخريطة تملأ الشاشة، والأدوات زجاجية طافية في الزوايا ===== */
+.fsonly{display:none!important}
+body.trfs{overflow:hidden}
+body.trfs .top{display:none}
+body.trfs .world{position:fixed;inset:0;z-index:50;border-radius:0;border:0}
+body.trfs .fsonly{display:grid!important}
+body.trfs .hud{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:62;margin:0;flex-wrap:nowrap;gap:4px;max-width:calc(100vw - 300px);overflow-x:auto;scrollbar-width:none;padding:4px;border-radius:999px;background:rgba(6,38,60,.32);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.22)}
+body.trfs .hud .chip{background:transparent;border-color:rgba(226,181,79,.35)}
+body.trfs #msg{position:fixed;top:56px;left:50%;transform:translateX(-50%);z-index:62;width:max-content;max-width:min(560px,calc(100vw - 260px));padding:6px 14px;border-radius:14px;background:rgba(6,38,60,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);margin:0;font-size:14px}
+body.trfs #msg:empty{display:none}
+body.trfs .goal{left:50%;right:auto;transform:translateX(-50%);bottom:12px;width:max-content;max-width:calc(100vw - 440px);background:rgba(4,26,44,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-color:rgba(255,255,255,.22)}
+body.trfs .mm{opacity:.9}
+body.trfs .vbtns button{background:rgba(4,26,44,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.fsL{position:absolute;left:10px;bottom:10px;z-index:3}
+.fsR{position:absolute;right:10px;bottom:10px;z-index:3}
+body.trfs .fsL .dp{width:150px;height:150px}
+body.trfs .fsL .dp button{background:rgba(31,111,155,.32);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1.5px rgba(226,181,79,.75)}
+body.trfs .fsL .dp .c{background:rgba(255,255,255,.08)}
+body.trfs .fsR .act{grid-template-columns:repeat(3,58px);gap:8px}
+body.trfs .fsR .act button{min-width:0;width:58px;height:58px;border-radius:50%;padding:0;font-size:11px;line-height:1.25;background:rgba(6,38,60,.34)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1.5px rgba(226,181,79,.7)}
+body.trfs .side{position:fixed;top:0;bottom:0;right:0;width:min(390px,90vw);z-index:70;padding:10px;overflow:auto;background:rgba(4,26,44,.74);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-left:1px solid rgba(226,181,79,.4);transform:translateX(105%);transition:transform .25s ease}
+body.trfs .side.open{transform:none}
+body.trfs .tabs{display:flex}
+body.trfs .tabs button[data-t=tCtl]{display:none}
+body.trfs .side .tab{display:none}body.trfs .side .tab.on{display:block}
+.dclose{display:none}
+body.trfs .dclose{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;color:var(--g1);font-weight:700}
+@media(max-width:700px){
+  body.trfs .hud{max-width:calc(100vw - 200px)}
+  body.trfs .hud .chip:nth-child(1),body.trfs .hud .chip:nth-child(5){display:none}
+  body.trfs .goal{top:48px;bottom:auto;max-width:calc(100vw - 240px)}
+  body.trfs #msg{top:auto;bottom:178px;max-width:calc(100vw - 24px)}
+  body.trfs .fsL .dp{width:128px;height:128px}
+  body.trfs .fsR .act{grid-template-columns:repeat(2,52px);gap:6px}
+  body.trfs .fsR .act button{width:52px;height:52px}
+}
+@media(max-height:520px){
+  body.trfs #zIn,body.trfs #zOut{display:none}
+  body.trfs .mm{width:96px;height:96px}
+  body.trfs .vbtns{top:66px}body.trfs .vbtns button{width:34px;height:34px;font-size:15px}
+  body.trfs .hud{max-width:calc(100vw - 260px)}
+  body.trfs .hud .chip:nth-child(1),body.trfs .hud .chip:nth-child(5){display:none}
+  body.trfs .fsL .dp{width:124px;height:124px}
+  body.trfs .goal{max-width:calc(100vw - 420px);font-size:12px}
+}
+@media(max-width:980px){
+  .game{grid-template-columns:1fr}
+  .tabs{display:flex}
+  .side .tab{display:none}.side .tab.on{display:block}
+}
+@media(max-width:560px){
+  .ttl small{display:none}.mm{width:96px;height:96px}.cmp{width:52px;height:52px}.vbtns{top:66px}.vbtns button{width:34px;height:34px;font-size:15px}.goal{font-size:12px}.chip{font-size:12px;padding:3px 9px}
+  .dp{width:136px;height:136px}.act button{min-width:70px;padding:8px 6px}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -94,7 +168,7 @@ pre{direction:ltr;text-align:left;margin:8px 0 0;padding:10px;border-radius:12px
   <section id="scrStart" class="card start hidden">
     <div style="font-size:46px">🧭</div>
     <h1>رحلة البحث عن الكنز</h1>
-    <p>الكنز مخفي في مكان ما على الخريطة! برمج المستكشف ليزيح الحجارة ويحفر ويجمع الحطب ويعبر البحيرة، واتبع الأوراق دليلاً بعد دليل حتى تجده.</p>
+    <p>الكنز مخفي في مكان ما! حرّك المستكشف بالأزرار أو باللمس، وازِح الحجارة واحفر واجمع الحطب، وحين تصل إلى <b>الحجارة السحرية</b> فلن تعبرها إلا ببرنامج من الكتل.</p>
     <div class="mc"><button class="pill gold" id="bGo" type="button">🗺️ رحلة جديدة</button><button class="pill hidden" id="bResume" type="button">▶ أكمل رحلتي</button></div>
     <div class="mc" style="margin-top:14px"><label for="codeIn" style="align-self:center;font-size:14px;color:var(--mut)">أو اكتب رمز خريطة صديقك:</label><input id="codeIn" placeholder="KENZ-0000" maxlength="12"><button class="pill sm" id="bCode" type="button">افتح</button></div>
     <p class="msg" id="startMsg" aria-live="polite"></p>
@@ -110,38 +184,64 @@ pre{direction:ltr;text-align:left;margin:8px 0 0;padding:10px;border-radius:12px
     </div>
     <div class="game">
       <div>
-        <div class="world">
-          <canvas class="v" id="cv" width="760" height="500" role="img" aria-label="عالم الرحلة حول المستكشف"></canvas>
-          <canvas class="mm" id="mm" width="160" height="160" aria-hidden="true"></canvas>
+        <div class="world" id="world">
+          <canvas class="v" id="cv" role="img" aria-label="عالم الرحلة. اسحب لتحريك الخريطة، والمس مكاناً ليمشي إليه المستكشف"></canvas>
+          <canvas class="mm" id="mm" width="160" height="160" aria-label="الخريطة المصغّرة: المس مكاناً لتنظر إليه"></canvas>
           <canvas class="cmp" id="cmp" width="124" height="124" aria-hidden="true"></canvas>
+          <div class="vbtns"><button type="button" id="bFs" aria-label="ملء الشاشة">⛶</button><button type="button" id="bProgFs" class="fsonly" aria-label="الكتل والبرنامج" style="place-items:center">🧩</button><button type="button" id="bBagFs" class="fsonly" aria-label="الحقيبة والأوراق" style="place-items:center">🎒</button><button type="button" id="zIn" aria-label="تكبير">＋</button><button type="button" id="zOut" aria-label="تصغير">－</button><button type="button" id="zMe" aria-label="العودة إلى المستكشف">🎯</button></div>
           <div class="goal" id="goal"></div>
+          <div class="fsL" id="fsL"></div><div class="fsR" id="fsR"></div>
         </div>
         <p class="msg" id="msg" aria-live="polite" aria-atomic="true"></p>
       </div>
-      <div class="side">
-        <div class="card pan">
-          <p class="pt">الأوامر <small>اضغط لتضيفها إلى برنامجك</small></p>
-          <div class="pal" id="pal"></div>
+      <div class="side" id="side">
+        <div class="dclose"><span>رحلة البحث عن الكنز</span><button type="button" class="ic" id="bSideX" aria-label="إغلاق" style="width:34px;height:34px;font-size:15px">✕</button></div>
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" data-t="tCtl" aria-selected="true">🎮 التحكم</button>
+          <button type="button" role="tab" data-t="tProg" aria-selected="false">🧩 البرنامج</button>
+          <button type="button" role="tab" data-t="tBag" aria-selected="false">🎒 الحقيبة</button>
         </div>
-        <div class="card pan">
-          <p class="pt">برنامجك <small>يكمل من حيث وقف المستكشف</small></p>
-          <div class="prog" id="prog"></div>
+        <section class="card pan tab on" id="tCtl">
+          <p class="pt">🎮 التحكم المباشر <small>أو المس الخريطة ليمشي</small></p>
+          <div class="ctl">
+            <div class="dp" aria-label="أسهم الحركة">
+              <div class="rot">
+                <span></span><button type="button" data-d="0" aria-label="شمال"><span><i>⬆</i>ش</span></button><span></span>
+                <button type="button" data-d="3" aria-label="غرب"><span><i>⬅</i>غ</span></button><button type="button" class="c" id="dCenter" aria-label="العودة إلى المستكشف"><span>🎯</span></button><button type="button" data-d="1" aria-label="شرق"><span><i>➡</i>ق</span></button>
+                <span></span><button type="button" data-d="2" aria-label="جنوب"><span><i>⬇</i>ج</span></button><span></span>
+              </div>
+            </div>
+            <div class="act">
+              <button type="button" class="b-ac" data-a="push">✋ ادفع</button>
+              <button type="button" class="b-ac" data-a="dig">⛏ احفر</button>
+              <button type="button" class="b-rd" data-a="read">📜 اقرأ</button>
+              <button type="button" class="b-it" data-a="pick">🤲 التقط</button>
+              <button type="button" class="b-it" data-a="drop">📦 ضع</button>
+            </div>
+          </div>
+          <p class="kb">على الحاسوب: الأسهم للحركة · <b dir="ltr">Space</b> للحفر · <b dir="ltr">Enter</b> لتشغيل البرنامج</p>
+        </section>
+        <section class="card pan tab" id="tProg">
+          <p class="pt">🧩 الكتل <small>اضغط لتضيفها</small></p>
+          <div class="pal" id="pal"></div>
+          <p class="pt" style="margin-top:10px">برنامجك <span class="cap" id="cap"></span></p>
+          <div class="prog tg" id="prog"></div>
           <div class="bar"><button class="pill gold" id="bRun" type="button">▶ شغّل</button><button class="pill gh" id="bClr" type="button">امسح</button><button class="pill gh" id="bPy" type="button">بايثون</button></div>
           <pre id="py" class="hidden"></pre>
-        </div>
-        <div class="card pan">
+        </section>
+        <section class="card pan tab" id="tBag">
           <p class="pt">🎒 الحقيبة</p>
           <div class="bag" id="bag"></div>
           <p class="pt" style="margin-top:10px">📜 الأوراق <small>اضغط لتقرأها من جديد</small></p>
           <div class="papers" id="papers"></div>
-        </div>
+        </section>
       </div>
     </div>
   </main>
 </div>
 
 <div class="ov hidden" id="ov" role="dialog" aria-modal="true" aria-labelledby="sT">
-  <div class="sheet"><h3 id="sT"></h3><div id="sB"></div><div class="bar" id="sBar"><button class="pill gold" id="sOk" type="button">فهمت</button></div></div>
+  <div class="sheet"><h3 id="sT"></h3><div id="sB"></div><div class="bar"><button class="pill gold" id="sOk" type="button">فهمت</button></div></div>
 </div>
 
 <script>
@@ -151,95 +251,97 @@ var D = document, $ = function(id){ return D.getElementById(id); };
 function load(k, d){ try{ var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } }
 function save(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 var RM = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
-function esc(s){ return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
 
 /* ================= الخريطة =================
-   أنواع المربعات:
-   0 رمل · 1 ماء · 2 شجرة · 3 صخرة ثابتة · 4 حجر غريب (يُدفع) · 5 حطب (يُلتقط) · 6 حجر صغير (يُلتقط)
-   7 جذع قديم · 8 صندوق على الشاطئ · 9 جسر خشبي (يُمشى عليه) · 10 غصن معترض · 11 سلّة الثقل */
-var N = 40, WALK = {0:1, 9:1};
+   0 رمل · 1 ماء · 2 شجرة · 3 صخرة ثابتة · 4 حجر غريب (يُدفع) · 5 حطب · 6 حجر صغير · 7 جذع قديم
+   8 صندوق على الشاطئ · 9 جسر خشبي · 10 غصن معترض · 11 سلّة الثقل · 12 حجر سحري (لا يُعبر إلا ببرنامج) */
+var N = 40, WALK = {0:1, 9:1}, MAXB = 8;
 var DIRS = [[0,-1],[1,0],[0,1],[-1,0]], DN = ["الشمال","الشرق","الجنوب","الغرب"], DK = ["north","east","south","west"];
 function rng(s){ return function(){ s |= 0; s = s + 0x6D2B79F5 | 0; var t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 var A32 = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
 function codeOf(seed){ var s = "", n = seed; for(var i = 0; i < 5; i++){ s = A32[n % 32] + s; n = Math.floor(n / 32); } return "KENZ-" + s; }
 function seedOf(code){ var m = String(code || "").toUpperCase().replace(/\s/g, "").replace(/^KENZ-?/, ""); if(!/^[0-9A-HJKMNP-TV-Z]{1,5}$/.test(m)) return -1; var n = 0; for(var i = 0; i < m.length; i++) n = n * 32 + A32.indexOf(m[i]); return n; }
 function ok(x, y){ return x >= 0 && y >= 0 && x < N && y < N; }
-function bfs(M, sx, sy, extra){
+function bfs(M, sx, sy){
   var Dd = new Int16Array(N * N).fill(-1), q = [sx, sy], h = 0; Dd[sy * N + sx] = 0;
   while(h < q.length){ var x = q[h++], y = q[h++];
-    for(var k = 0; k < 4; k++){ var a = x + DIRS[k][0], b = y + DIRS[k][1]; if(!ok(a, b) || Dd[b * N + a] >= 0) continue; var v = M[b][a]; if(!(WALK[v] || (extra && extra[a + "," + b]))) continue; Dd[b * N + a] = Dd[y * N + x] + 1; q.push(a, b); } }
+    for(var k = 0; k < 4; k++){ var a = x + DIRS[k][0], b = y + DIRS[k][1]; if(!ok(a, b) || Dd[b * N + a] >= 0 || !WALK[M[b][a]]) continue; Dd[b * N + a] = Dd[y * N + x] + 1; q.push(a, b); } }
   return Dd;
 }
 function near(Dd, x, y){ for(var k = 0; k < 4; k++){ var a = x + DIRS[k][0], b = y + DIRS[k][1]; if(ok(a, b) && Dd[b * N + a] >= 0) return true; } return false; }
 function at(Dd, x, y){ return ok(x, y) && Dd[y * N + x] >= 0; }
 
-/* توليد خريطة قابلة للحل من الرمز: إن فشلت المحاولة يجرّب البذرة التالية (فالرمز نفسه يعطي الخريطة نفسها دائماً) */
-function generate(seed0){
-  for(var t = 0; t < 200; t++){ var g = tryGen(seed0 + t * 7919); if(g) return g; }
-  return null;
-}
+function generate(seed0){ for(var t = 0; t < 300; t++){ var g = tryGen(seed0 + t * 7919); if(g) return g; } return null; }
 function tryGen(seed){
-  var R = rng(seed), ri = function(a, b){ return a + Math.floor(R() * (b - a + 1)); }, M = [], x, y, i;
+  var R = rng(seed), ri = function(a, b){ return a + Math.floor(R() * (b - a + 1)); }, M = [], x, y, i, k;
   for(y = 0; y < N; y++){ M.push([]); for(x = 0; x < N; x++) M[y].push(0); }
-  var y0 = ri(16, 21);                                     /* البحيرة الكبرى تقطع الخريطة */
+  var y0 = ri(17, 21);
   for(x = 0; x < N; x++) for(y = y0; y < y0 + 3; y++) M[y][x] = 1;
   for(i = 0; i < 6; i++){ var lx = ri(0, N - 1), ly = ri(0, N - 1), lr = 1.5 + R() * 3; if(Math.abs(ly - y0) < 5) continue;
     for(y = 0; y < N; y++) for(x = 0; x < N; x++) if(Math.hypot(x - lx, (y - ly) * 1.15) + R() < lr) M[y][x] = 1; }
   for(i = 0; i < 300; i++){ x = ri(0, N - 1); y = ri(0, N - 1); if(!M[y][x]) M[y][x] = R() < .78 ? 2 : 3; }
-  /* المعبر: صندوق على الشاطئ الشمالي، والجسر يُبنى عموده عبر البحيرة */
   var cx = ri(4, N - 5);
   for(y = y0 - 3; y <= y0 - 1; y++) for(x = cx - 1; x <= cx + 1; x++) M[y][x] = 0;
   for(y = y0 + 3; y <= y0 + 5; y++) for(x = cx - 1; x <= cx + 1; x++) M[y][x] = 0;
   M[y0 - 1][cx] = 8;
-  /* الدائرة المحيطة بالكنز في الجنوب: أشجار، ومدخلها غصن معترض، وبجانبه سلّة الثقل */
   var ex = ri(5, N - 6), ey = ri(y0 + 10, N - 5);
   for(y = ey - 4; y <= ey + 3; y++) for(x = ex - 3; x <= ex + 3; x++) if(ok(x, y)) M[y][x] = 0;
   for(y = ey - 2; y <= ey + 2; y++) for(x = ex - 2; x <= ex + 2; x++) if(Math.max(Math.abs(x - ex), Math.abs(y - ey)) === 2) M[y][x] = 2;
   M[ey - 2][ex] = 10; M[ey - 3][ex + 2] = 11;
   var chest = {x:ex + ri(-1, 1), y:ey + ri(0, 1)};
-  /* نقطة البداية في الشمال */
-  var sx = ri(4, N - 5), sy = ri(3, y0 - 7);
+  var sx = ri(4, N - 5), sy = ri(3, y0 - 10);
   for(y = sy - 1; y <= sy + 1; y++) for(x = sx - 1; x <= sx + 1; x++) M[y][x] = 0;
-  var Dd = bfs(M, sx, sy), cells = [];
-  for(y = 0; y < y0 - 1; y++) for(x = 0; x < N; x++) if(at(Dd, x, y)) cells.push([x, y, Dd[y * N + x]]);
+  var Dd = bfs(M, sx, sy), cells;
+  function scan(){ cells = []; for(var yy = 0; yy < y0 - 1; yy++) for(var xx = 0; xx < N; xx++) if(at(Dd, xx, yy) && M[yy][xx] === 0) cells.push([xx, yy, Dd[yy * N + xx]]); }
   function pickCell(f){ var c = cells.filter(f); return c.length ? c[ri(0, c.length - 1)] : null; }
+  scan();
   /* ١) الحجر الغريب */
-  var st = pickCell(function(c){ return c[2] >= 5 && c[2] <= 10; }); if(!st) return null;
+  var st = pickCell(function(c){ return c[2] >= 4 && c[2] <= 9; }); if(!st) return null;
   M[st[1]][st[0]] = 4; var stone = {x:st[0], y:st[1]};
-  Dd = bfs(M, sx, sy); cells = []; for(y = 0; y < y0 - 1; y++) for(x = 0; x < N; x++) if(at(Dd, x, y) && M[y][x] === 0) cells.push([x, y, Dd[y * N + x]]);
-  /* ٢) الحفرة الأولى */
-  var d1 = pickCell(function(c){ var m = Math.abs(c[0] - stone.x) + Math.abs(c[1] - stone.y); return m >= 7 && m <= 15 && !(c[0] === sx && c[1] === sy); }); if(!d1) return null;
-  /* ٣) الحفرة الثانية: خط مستقيم من الأولى بطول يكتب كحاصل ضرب */
-  var LENS = [[2,3],[2,4],[3,3],[2,5],[3,4],[2,6],[4,3]], d2 = null;
-  for(i = 0; i < 40 && !d2; i++){ var k = ri(0, 3), pr = LENS[ri(0, LENS.length - 1)], L = pr[0] * pr[1], good = true;
-    for(var s = 1; s <= L; s++){ var qx = d1[0] + DIRS[k][0] * s, qy = d1[1] + DIRS[k][1] * s; if(!ok(qx, qy) || qy >= y0 - 1 || M[qy][qx] !== 0 || !at(Dd, qx, qy)){ good = false; break; } }
-    if(good) d2 = {x:d1[0] + DIRS[k][0] * L, y:d1[1] + DIRS[k][1] * L, k:k, a:pr[0], b:pr[1]}; }
-  if(!d2) return null;
+  Dd = bfs(M, sx, sy); scan();
+  /* ٢) الحفرة الأولى، و٣) الجزيرة: درج من حجارة سحرية فوق الماء يبدأ بجانب الحفرة */
+  var d1 = null, isl = null;
+  for(i = 0; i < 80 && !isl; i++){
+    var c = pickCell(function(c){ var m = Math.abs(c[0] - stone.x) + Math.abs(c[1] - stone.y); return m >= 6 && m <= 14; }); if(!c) break;
+    var ddx = R() < .5 ? 1 : -1, ddy = R() < .5 ? 1 : -1, kk = ri(3, 5), x1 = c[0] + ddx, x2 = c[0] + ddx * (kk + 2), y1 = c[1] - ddy, y2 = c[1] + ddy * (kk + 2), good = true;
+    var xa = Math.min(x1, x2), xb = Math.max(x1, x2), ya = Math.min(y1, y2), yb = Math.max(y1, y2);
+    if(xa < 0 || xb >= N || ya < 0 || yb > y0 - 3) good = false;
+    if(good) for(y = ya; y <= yb && good; y++) for(x = xa; x <= xb; x++){ if(Math.abs(x - sx) <= 1 && Math.abs(y - sy) <= 1){ good = false; break; } if(x === stone.x && y === stone.y){ good = false; break; } }
+    if(!good) continue;
+    var back = []; for(y = ya; y <= yb; y++) for(x = xa; x <= xb; x++) back.push([x, y, M[y][x]]);
+    for(y = ya; y <= yb; y++) for(x = xa; x <= xb; x++) M[y][x] = 1;
+    for(var s = 0; s < kk; s++){ M[c[1] + ddy * s][c[0] + ddx * (s + 1)] = 12; M[c[1] + ddy * (s + 1)][c[0] + ddx * (s + 1)] = 12; }
+    var exx = c[0] + ddx * kk, eyy = c[1] + ddy * kk;
+    for(y = eyy - 1; y <= eyy + 1; y++) for(x = exx - 1; x <= exx + 1; x++) M[y][x] = 0;
+    Dd = bfs(M, sx, sy);
+    if(!at(Dd, c[0], c[1]) || !at(Dd, stone.x - 1, stone.y) && !at(Dd, stone.x + 1, stone.y) && !at(Dd, stone.x, stone.y - 1) && !at(Dd, stone.x, stone.y + 1) || at(Dd, exx, eyy)){
+      back.forEach(function(b){ M[b[1]][b[0]] = b[2]; }); Dd = bfs(M, sx, sy); continue; }
+    d1 = {x:c[0], y:c[1]}; isl = {k:kk, dx:ddx, dy:ddy, x:exx, y:eyy, box:[xa, ya, xb, yb]};
+  }
+  if(!isl) return null;
+  scan();
+  function inBox(x, y){ var b = isl.box; return x >= b[0] - 1 && x <= b[2] + 1 && y >= b[1] - 1 && y <= b[3] + 1; }
   /* ٤) الجذع والحطب */
-  var stp = pickCell(function(c){ return Math.abs(c[0] - d2.x) + Math.abs(c[1] - d2.y) >= 7 && !(c[0] === d1[0] && c[1] === d1[1]); }); if(!stp) return null;
+  var stp = pickCell(function(c){ return Math.abs(c[0] - d1.x) + Math.abs(c[1] - d1.y) >= 6 && !inBox(c[0], c[1]); }); if(!stp) return null;
   M[stp[1]][stp[0]] = 7; var stump = {x:stp[0], y:stp[1]}, logs = [];
-  for(i = 0; i < 80 && logs.length < 3; i++){ var lc = pickCell(function(c){ return Math.abs(c[0] - stump.x) + Math.abs(c[1] - stump.y) <= 8 && Math.abs(c[0] - stump.x) + Math.abs(c[1] - stump.y) >= 2 && M[c[1]][c[0]] === 0 && !(c[0] === d1[0] && c[1] === d1[1]) && !(c[0] === d2.x && c[1] === d2.y) && !(c[0] === sx && c[1] === sy); });
-    if(lc){ M[lc[1]][lc[0]] = 5; logs.push({x:lc[0], y:lc[1]}); } }
+  function free(c){ return M[c[1]][c[0]] === 0 && !(c[0] === d1.x && c[1] === d1.y) && !(Math.abs(c[0] - sx) <= 1 && Math.abs(c[1] - sy) <= 1) && !inBox(c[0], c[1]); }
+  for(i = 0; i < 80 && logs.length < 3; i++){ var lc = pickCell(function(c){ var m = Math.abs(c[0] - stump.x) + Math.abs(c[1] - stump.y); return m <= 8 && m >= 2 && free(c); }); if(lc){ M[lc[1]][lc[0]] = 5; logs.push({x:lc[0], y:lc[1]}); } }
   if(logs.length < 3) return null;
-  /* ٥) حجر صغير قرب الصندوق، وآخر في الجنوب قرب السلّة */
-  var s1 = pickCell(function(c){ var m = Math.abs(c[0] - cx) + Math.abs(c[1] - (y0 - 1)); return m >= 2 && m <= 7 && M[c[1]][c[0]] === 0 && !(c[0] === cx && c[1] === y0 - 2) && !(c[0] === d1[0] && c[1] === d1[1]) && !(c[0] === d2.x && c[1] === d2.y); });
+  var s1 = pickCell(function(c){ var m = Math.abs(c[0] - cx) + Math.abs(c[1] - (y0 - 1)); return m >= 2 && m <= 7 && free(c) && !(c[0] === cx && c[1] === y0 - 2); });
   if(!s1) return null; M[s1[1]][s1[0]] = 6;
-  /* التحقق في الشمال: كل هدف يمكن الوصول إلى جانبه */
   Dd = bfs(M, sx, sy);
   function northOk(Dd){
-    if(!at(Dd, d1[0], d1[1]) || !at(Dd, d2.x, d2.y) || !near(Dd, stump.x, stump.y) || !near(Dd, s1[0], s1[1]) || !at(Dd, cx, y0 - 2)) return false;
+    if(!at(Dd, d1.x, d1.y) || !near(Dd, stump.x, stump.y) || !near(Dd, s1[0], s1[1]) || !at(Dd, cx, y0 - 2)) return false;
     for(var j = 0; j < logs.length; j++) if(!near(Dd, logs[j].x, logs[j].y)) return false;
     return true;
   }
   if(!northOk(Dd)) return null;
-  /* جهات الدفع المقبولة: الحجر ينتقل إلى المربع خلفه، ويجب ألا يسدّ الطريق بعدها */
   var sides = [];
   for(k = 0; k < 4; k++){ var ax = stone.x - DIRS[k][0], ay = stone.y - DIRS[k][1], bx = stone.x + DIRS[k][0], by = stone.y + DIRS[k][1];
-    if(!at(Dd, ax, ay) || !ok(bx, by) || M[by][bx] !== 0 || (bx === d1[0] && by === d1[1]) || (bx === d2.x && by === d2.y) || (bx === cx && by === y0 - 2)) continue;
+    if(!at(Dd, ax, ay) || !ok(bx, by) || M[by][bx] !== 0 || (bx === d1.x && by === d1.y) || (bx === cx && by === y0 - 2)) continue;
     M[stone.y][stone.x] = 0; M[by][bx] = 3; var D2 = bfs(M, sx, sy), fine = northOk(D2); M[by][bx] = 0; M[stone.y][stone.x] = 4;
     if(fine) sides.push(k); }
   if(!sides.length) return null;
-  /* الجنوب: بعد الجسر */
   var lx0 = cx, ly0 = y0 + 3, DS = bfs(M, lx0, ly0), cellsS = [];
   for(y = y0 + 3; y < N; y++) for(x = 0; x < N; x++) if(at(DS, x, y) && M[y][x] === 0) cellsS.push([x, y]);
   var s2c = cellsS.filter(function(c){ var m = Math.abs(c[0] - ex) + Math.abs(c[1] - (ey - 3)); return m >= 3 && m <= 9 && !(c[0] === ex && c[1] === ey - 3) && !(c[0] === ex + 1 && c[1] === ey - 3) && !(c[0] === lx0 && c[1] === ly0); });
@@ -248,33 +350,34 @@ function tryGen(seed){
   if(!near(DS, s2[0], s2[1]) || !at(DS, ex, ey - 3) || !at(DS, ex + 1, ey - 3)) return null;
   M[ey - 2][ex] = 0; var DS2 = bfs(M, lx0, ly0); M[ey - 2][ex] = 10;
   if(!at(DS2, chest.x, chest.y)) return null;
-  return {seed:seed, M:M, start:{x:sx, y:sy}, y0:y0, cross:{x:cx, y:y0 - 1}, stone:stone, sides:sides, d1:{x:d1[0], y:d1[1]}, d2:d2, stump:stump,
-          branch:{x:ex, y:ey - 2}, basket:{x:ex + 2, y:ey - 3}, chest:chest};
+  var EXPR = {3:["٦ ÷ ٢","١ + ٢","٩ ÷ ٣"], 4:["٢ × ٢","٨ ÷ ٢","١٢ ÷ ٣"], 5:["١٠ ÷ ٢","٢ + ٣","١٥ ÷ ٣"]};
+  isl.expr = EXPR[isl.k][ri(0, 2)];
+  return {seed:seed, M:M, start:{x:sx, y:sy}, y0:y0, cross:{x:cx, y:y0 - 1}, stone:stone, sides:sides, d1:d1, isl:isl, stump:stump, branch:{x:ex, y:ey - 2}, basket:{x:ex + 2, y:ey - 3}, chest:chest};
 }
 
-/* ================= الأوراق (الأدلة) ================= */
+/* ================= الأدلة ================= */
 function paperText(n){
-  var G = W.G;
-  if(n === 1) return {t:"الورقة الأولى", b:'وجدت هذه الورقة تحت الحجر:<br>«احفر عند الموقع»<div class="c">(' + G.d1.x + ', ' + G.d1.y + ')</div><small>انظر إلى «الموقع» في الأعلى، وإلى العلامة ✕ على الخريطة الصغيرة.</small>'};
-  if(n === 2) return {t:"الورقة الثانية", b:'«من هذه الحفرة، اتجه نحو <b>' + DN[G.d2.k] + '</b><br>وامشِ عدداً من الخطوات يساوي:<div class="c">' + G.d2.a + ' × ' + G.d2.b + '</div>ثم احفر.»'};
-  if(n === 3) return {t:"الورقة الثالثة", b:'«الطائر الذهبي جائع للدفء…<br>اجمع <b>٣ قطع حطب</b> 🪵 وضعها في <b>الجذع القديم</b> عند:<div class="c">(' + G.stump.x + ', ' + G.stump.y + ')</div>واستخدم «التقط» ثم «ضع».»'};
-  if(n === 4) return {t:"ورقة الطائر", b:'أسقط الطائر هذه الورقة:<br>«عند البحيرة الكبرى صندوق خشبي عند:<div class="c">(' + G.cross.x + ', ' + G.cross.y + ')</div>ضع فيه <b>حجراً صغيراً</b> 🪨 ليثبت، فيصير جسراً تعبر عليه.»'};
-  if(n === 5) return {t:"ورقة الجسر", b:'وجدت في الصندوق ورقة:<br>«في الجنوب غصن معترض يسدّ طريق الكنز عند:<div class="c">(' + G.branch.x + ', ' + G.branch.y + ')</div>ضع <b>حجراً صغيراً</b> في <b>السلّة</b> بجانبه، فيثقل الحبل ويرتفع الغصن.»'};
+  var G = W.G, I = G.isl;
+  if(n === 1) return {t:"الورقة الأولى", b:'وجدت هذه الورقة تحت الحجر:<br>«احفر عند الموقع»<div class="c">(' + G.d1.x + ', ' + G.d1.y + ')</div><small>تابع «الموقع» في الأعلى، والعلامة ✕ على الخريطة الصغيرة.</small>'};
+  if(n === 2) return {t:"الورقة الثانية + كتلة سحرية", b:'في الحفرة ورقة، ومعها كتلة سحرية: <b>«🔁 كرّر»</b> — أُضيفت إلى كتلك!<br>«أمامك جزيرة صغيرة. للوصول إليها درج من <b>حجارة سحرية</b> لا تظهر إلا والبرنامج يعمل.<br>كل درجة: خطوة نحو <b>' + DN[I.dx > 0 ? 1 : 3] + '</b> ثم خطوة نحو <b>' + DN[I.dy > 0 ? 2 : 0] + '</b>.<br>عدد الدرجات = <span class="c">' + I.expr + '</span><br>ثم احفر في وسط الجزيرة.»<br><small>برنامجك يتسع لـ ' + MAXB + ' كتل فقط… فكّر في «كرّر»!</small>'};
+  if(n === 3) return {t:"الورقة الثالثة", b:'«الطائر الذهبي يحب الدفء…<br>اجمع <b>٣ قطع حطب</b> 🪵 وضعها في <b>الجذع القديم</b> عند:<div class="c">(' + G.stump.x + ', ' + G.stump.y + ')</div>استخدم «التقط» ثم «ضع».»<br><small>تذكّر: لتخرج من الجزيرة تحتاج برنامجاً أيضاً!</small>'};
+  if(n === 4) return {t:"ورقة الطائر", b:'أسقط الطائر هذه الورقة:<br>«عند البحيرة الكبرى صندوق خشبي عند:<div class="c">(' + G.cross.x + ', ' + G.cross.y + ')</div>ضع فيه <b>حجراً صغيراً</b> 🪨 ليثبت، فيصير جسراً.»'};
+  if(n === 5) return {t:"ورقة الجسر", b:'وجدت في الصندوق ورقة:<br>«في الجنوب غصن معترض يسدّ طريق الكنز عند:<div class="c">(' + G.branch.x + ', ' + G.branch.y + ')</div>ضع <b>حجراً صغيراً</b> في <b>السلّة</b> بجانبه، فيرتفع الغصن.»'};
   if(n === 6){ var dx = G.chest.x - G.branch.x, dy = G.chest.y - G.branch.y; return {t:"النقش على الغصن", b:'ارتفع الغصن، وعليه نقش:<br>«الكنز داخل الدائرة.<br>x الكنز = x الغصن ' + (dx < 0 ? "− " + (-dx) : "+ " + dx) + '<br>y الكنز = y الغصن + ' + dy + '<br>ثم احفر!»<div class="c">x = ' + G.branch.x + ' , y = ' + G.branch.y + '</div>'}; }
   return {t:"", b:""};
 }
-var GOALS = ["ابحث عن <b>حجر غريب فيه شقّ</b>، قِف أمامه وادفعه.", "اقرأ الورقة، ثم امشِ إلى الموقع واحفر.", "حل المسألة، وامشِ عدد الخطوات ثم احفر.", "اجمع ٣ قطع حطب وضعها في الجذع القديم.", "خذ حجراً صغيراً وضعه في الصندوق عند البحيرة.", "اعبر الجسر، وضع حجراً في السلّة بجانب الغصن.", "ادخل الدائرة واحفر في مكان الكنز!", "🏆 وجدت الكنز!"];
+var GOALS = ["ابحث عن <b>حجر غريب فيه شقّ</b>، قِف أمامه وادفعه.", "اقرأ الورقة، ثم امشِ إلى الموقع واحفر.", "اعبر <b>الدرج السحري</b> إلى الجزيرة ببرنامج، ثم احفر في وسطها.", "اجمع ٣ قطع حطب وضعها في الجذع القديم.", "خذ حجراً صغيراً وضعه في الصندوق عند البحيرة.", "اعبر الجسر، وضع حجراً في السلّة بجانب الغصن.", "ادخل الدائرة واحفر في مكان الكنز!", "🏆 وجدت الكنز!"];
 
 /* ================= حالة الرحلة ================= */
-var W = null;   /* {G, M, x, y, d, bag:{wood,rock}, stage, papers:[], dug:{}, seen:{}, steps, runs, t, logsIn, done} */
+var W = null;
 function newTrip(seed){
   var G = generate(seed); if(!G) return false;
-  W = {code:codeOf(seed), G:G, M:G.M.map(function(r){ return r.slice(); }), x:G.start.x, y:G.start.y, d:2, bag:{wood:0, rock:0}, stage:0, papers:[], dug:{}, seen:{}, steps:0, runs:0, t:0, logsIn:0, done:false, unread:{}};
+  W = {code:codeOf(seed), G:G, M:G.M.map(function(r){ return r.slice(); }), x:G.start.x, y:G.start.y, d:2, bag:{wood:0, rock:0}, stage:0, papers:[], dug:{}, seen:{}, steps:0, runs:0, t:0, logsIn:0, done:false, unread:{}, rep:false};
   reveal(); persist(); return true;
 }
-function persist(){ if(!W) return; var c = {}; for(var k in W) if(k !== "G") c[k] = W[k]; c.M = W.M.map(function(r){ return r.map(function(v){ return v.toString(36); }).join(""); }); save("tr_trip", c); }
+function persist(){ if(!W) return; var c = {}; for(var k in W) if(k !== "G") c[k] = W[k]; c.M = W.M.map(function(r){ return r.map(function(v){ return v.toString(36); }).join(""); }); save("tr_trip2", c); }
 function restore(){
-  var c = load("tr_trip", null); if(!c || !c.code) return false;
+  var c = load("tr_trip2", null); if(!c || !c.code) return false;
   var seed = seedOf(c.code); if(seed < 0) return false; var G = generate(seed); if(!G) return false;
   c.G = G; c.M = c.M.map(function(r){ return r.split("").map(function(ch){ return parseInt(ch, 36); }); }); W = c; return true;
 }
@@ -283,53 +386,65 @@ function reveal(){ for(var a = -5; a <= 5; a++) for(var b = -5; b <= 5; b++) if(
 /* ================= الأصوات ================= */
 var SND = load("tr_snd", true), AC = null;
 function tone(f, d, t){ if(!SND) return; try{ AC = AC || new (window.AudioContext || window.webkitAudioContext)(); var o = AC.createOscillator(), g = AC.createGain(); o.type = t || "triangle"; o.frequency.value = f; g.gain.setValueAtTime(.07, AC.currentTime); g.gain.exponentialRampToValueAtTime(.0001, AC.currentTime + d); o.connect(g); g.connect(AC.destination); o.start(); o.stop(AC.currentTime + d); }catch(e){} }
-function sStep(){ tone(520, .06); } function sBad(){ tone(180, .3, "sawtooth"); } function sDig(){ tone(150, .14, "square"); } function sItem(){ tone(760, .1); setTimeout(function(){ tone(980, .1); }, 80); }
+function sStep(){ tone(520, .05); } function sBad(){ tone(180, .3, "sawtooth"); } function sDig(){ tone(150, .14, "square"); } function sItem(){ tone(760, .1); setTimeout(function(){ tone(980, .1); }, 80); }
+function sMagic(){ [660, 880, 1100].forEach(function(f, i){ setTimeout(function(){ tone(f, .12, "sine"); }, i * 70); }); }
 function sWin(){ [523, 659, 784, 1046, 1318].forEach(function(f, i){ setTimeout(function(){ tone(f, .2); }, i * 120); }); }
 $("bSnd").onclick = function(){ SND = !SND; save("tr_snd", SND); this.textContent = SND ? "🔊" : "🔈"; }; $("bSnd").textContent = SND ? "🔊" : "🔈";
 
 /* ================= الرسم ================= */
 var cv = $("cv"), x = cv.getContext("2d"), mm = $("mm"), mx = mm.getContext("2d"), cp = $("cmp"), cx = cp.getContext("2d");
-var CAM = {x:0, y:0, z:0}, VW = 760, VH = 500, TW = 52, TH = 26, BIRD = null, FX = [];
-function fit(){ var dpr = Math.min(2, window.devicePixelRatio || 1), w = cv.clientWidth || 760; if(cv._w === w) return; cv._w = w; VW = w; VH = Math.round(w * (w < 560 ? 1 : 500 / 760)); cv.style.height = VH + "px"; cv.width = Math.round(VW * dpr); cv.height = Math.round(VH * dpr); x.setTransform(dpr, 0, 0, dpr, 0, 0); TW = Math.max(38, Math.min(60, VW / 14)); TH = TW / 2; }
-window.addEventListener("resize", function(){ cv._w = 0; draw(); });
-function P(i, j, z){ var a = i - CAM.x, b = j - CAM.y; return [VW / 2 + (a - b) * TW / 2, VH * .44 + (a + b) * TH / 2 - z * TH]; }
+var FS = false, CAM = {x:0, y:0, follow:true}, VW = 760, VH = 500, BASE = 52, ZOOM = 1, TW = 52, TH = 26, BIRD = null, FX = [], RUNPROG = false;
+var HERO = {px:0, py:0, z:0, bob:0};
+function fit(){
+  var dpr = Math.min(2, window.devicePixelRatio || 1), w = cv.clientWidth || 760, wide = window.innerWidth > 980;
+  if(FS){ w = window.innerWidth; }
+  var h = FS ? window.innerHeight : wide ? Math.min(Math.round(w * .66), Math.max(380, window.innerHeight - 190)) : Math.min(Math.round(w * (w < 560 ? 1.05 : .78)), Math.round(window.innerHeight * .62));
+  if(cv._w === w && cv._h === h) return; cv._w = w; cv._h = h; VW = w; VH = h; cv.style.height = h + "px";
+  cv.width = Math.round(VW * dpr); cv.height = Math.round(VH * dpr); x.setTransform(dpr, 0, 0, dpr, 0, 0);
+  BASE = Math.max(40, Math.min(62, VW / 13)); setZoom(ZOOM);
+}
+function setZoom(z){ ZOOM = Math.max(.3, Math.min(1.6, z)); TW = BASE * ZOOM; TH = TW / 2; }
+window.addEventListener("resize", function(){ cv._w = 0; fit(); });
+function P(i, j, z){ var a = i - CAM.x, b = j - CAM.y; return [VW / 2 + (a - b) * TW / 2, VH * .46 + (a + b) * TH / 2 - z * TH]; }
+function S2T(sx, sy){ var u = (sx - VW / 2) / (TW / 2), v = (sy - VH * .46) / (TH / 2); return {x:Math.floor((u + v) / 2 + CAM.x + .5), y:Math.floor((v - u) / 2 + CAM.y + .5)}; }
 function quad(p, c){ x.beginPath(); x.moveTo(p[0][0], p[0][1]); for(var i = 1; i < p.length; i++) x.lineTo(p[i][0], p[i][1]); x.closePath(); x.fillStyle = c; x.fill(); }
 function box(i, j, z, s, h, t, l, r, sy){ sy = sy || s; var ox = (1 - s) / 2, oy = (1 - sy) / 2, a = P(i + ox, j + oy, z + h), b = P(i + ox + s, j + oy, z + h), c = P(i + ox + s, j + oy + sy, z + h), d = P(i + ox, j + oy + sy, z + h), c0 = P(i + ox + s, j + oy + sy, z), d0 = P(i + ox, j + oy + sy, z), b0 = P(i + ox + s, j + oy, z); quad([d, c, c0, d0], l); quad([c, b, b0, c0], r); quad([a, b, c, d], t); }
-var HERO = {px:0, py:0, z:0, bob:0};
 function draw(t){
   if(!W) return; fit(); t = t || performance.now();
   x.fillStyle = "#0a3552"; x.fillRect(0, 0, VW, VH);
-  var R = Math.ceil(Math.max(VW / TW, VH / TH)) + 1, M = W.M, G = W.G, hx = Math.round(HERO.px), hy = Math.round(HERO.py);
+  var R = Math.min(60, Math.ceil(Math.max(VW / TW, VH / TH)) + 3), M = W.M, G = W.G, hx = Math.round(HERO.px), hy = Math.round(HERO.py), small = TW < 26;
   var cxr = Math.round(CAM.x), cyr = Math.round(CAM.y);
   for(var s = -R; s <= R; s++) for(var i = -R; i <= R; i++){
     var j = s - i, gx = cxr + i, gy = cyr + j; if(!ok(gx, gy)) continue;
     var p = P(gx + .5, gy + .5, 0); if(p[0] < -TW || p[0] > VW + TW || p[1] < -TH * 4 || p[1] > VH + TH * 3) continue;
     var v = M[gy][gx], key = gx + "," + gy;
-    if(v === 1){ box(gx, gy, -.32 + (RM ? 0 : Math.sin(t / 700 + gx * .9 + gy) * .03), 1, .3, "#2a7fb5", "#1b5f8a", "#174f74"); }
+    if(v === 1 || v === 12){ box(gx, gy, -.32 + (RM || small ? 0 : Math.sin(t / 700 + gx * .9 + gy) * .03), 1, .3, "#2a7fb5", "#1b5f8a", "#174f74");
+      if(v === 12){ if(RUNPROG) box(gx, gy, -.1, .78, .16, "#9fd8ff", "#5aa9e6", "#3b8fc4"); else { x.globalAlpha = .35 + .2 * Math.sin(t / 300 + gx + gy); box(gx, gy, -.1, .7, .1, "#bfe6ff", "#7cc4f5", "#5aa9e6"); x.globalAlpha = 1; } } }
     else if(v === 9){ box(gx, gy, -.32, 1, .3, "#2a7fb5", "#1b5f8a", "#174f74"); box(gx, gy, -.08, .9, .12, "#b7864a", "#8a6232", "#77552b", .9); }
     else { var dug = W.dug[key]; box(gx, gy, -.5, 1, .5, dug ? "#c9a96e" : ((gx + gy) % 2 ? "#e9cf8f" : "#e3c784"), "#b6965a", "#9c7f48");
-      if(dug){ var hp = P(gx + .5, gy + .5, 0); x.fillStyle = "rgba(90,60,25,.55)"; x.beginPath(); x.ellipse(hp[0], hp[1], TW * .18, TH * .18, 0, 0, 7); x.fill(); } }
-    if(v === 2){ box(gx, gy, 0, .2, .5, "#8a5a2b", "#6e4521", "#5a381b"); box(gx, gy, .5, .82, .7, "#e0a046", "#b97a2c", "#9c6522"); box(gx, gy, 1.2, .5, .45, "#f0b85a", "#c98a34", "#ab742a"); }
+      if(dug && !small){ var hp = P(gx + .5, gy + .5, 0); x.fillStyle = "rgba(90,60,25,.55)"; x.beginPath(); x.ellipse(hp[0], hp[1], TW * .18, TH * .18, 0, 0, 7); x.fill(); } }
+    if(v === 2){ box(gx, gy, 0, .2, .5, "#8a5a2b", "#6e4521", "#5a381b"); box(gx, gy, .5, .82, .7, "#e0a046", "#b97a2c", "#9c6522"); if(!small) box(gx, gy, 1.2, .5, .45, "#f0b85a", "#c98a34", "#ab742a"); }
     if(v === 3) box(gx, gy, 0, .76, .55, "#a9b4bd", "#7d8891", "#68737c");
-    if(v === 4){ box(gx, gy, 0, .7, .62, "#c8d1d8", "#929da6", "#7b8690"); var q = P(gx + .5, gy + .5, .62); x.strokeStyle = "#3f4a54"; x.lineWidth = 2; x.beginPath(); x.moveTo(q[0] - 7, q[1] - 3); x.lineTo(q[0] - 1, q[1] + 2); x.lineTo(q[0] + 5, q[1] - 3); x.stroke(); }
+    if(v === 4){ box(gx, gy, 0, .7, .62, "#c8d1d8", "#929da6", "#7b8690"); var q = P(gx + .5, gy + .5, .62); x.strokeStyle = "#3f4a54"; x.lineWidth = 2; x.beginPath(); x.moveTo(q[0] - TW * .13, q[1] - 3); x.lineTo(q[0] - 1, q[1] + 2); x.lineTo(q[0] + TW * .1, q[1] - 3); x.stroke(); }
     if(v === 5){ box(gx, gy, 0, .72, .22, "#c7914f", "#9a6a35", "#86592b", .26); box(gx, gy, 0, .26, .22, "#e3b06d", "#9a6a35", "#86592b", .7); }
     if(v === 6) box(gx, gy, 0, .34, .26, "#b8c2ca", "#8a959e", "#76818a");
-    if(v === 7){ box(gx, gy, 0, .62, .34, "#a8733d", "#7a522a", "#684523"); var tp = P(gx + .5, gy + .5, .34); x.strokeStyle = "#e3b06d"; x.lineWidth = 1.5; x.beginPath(); x.ellipse(tp[0], tp[1], TW * .16, TH * .16, 0, 0, 7); x.stroke();
-      for(var w = 0; w < W.logsIn; w++) box(gx, gy, .34 + w * .12, .5, .1, "#c7914f", "#9a6a35", "#86592b", .18); }
+    if(v === 7){ box(gx, gy, 0, .62, .34, "#a8733d", "#7a522a", "#684523"); for(var w = 0; w < W.logsIn; w++) box(gx, gy, .34 + w * .12, .5, .1, "#c7914f", "#9a6a35", "#86592b", .18); }
     if(v === 8){ box(gx, gy, 0, .78, .45, "#6e4a24", "#a8733d", "#8c5e31"); box(gx, gy, .38, .62, .07, "#3d2810", "#3d2810", "#3d2810"); }
     if(v === 10){ box(gx, gy, .35, 1, .26, "#9a6a35", "#7a522a", "#684523", .26); box(gx + .3, gy, .55, .22, .3, "#e0a046", "#b97a2c", "#9c6522"); }
-    if(v === 11 || (G.basket.x === gx && G.basket.y === gy)){ var full = W.stage >= 6, bz = full ? 0 : .5; var ra = P(gx + .5, gy + .5, bz + .5), rb = P(gx + .5, gy + .5, 2.4); x.strokeStyle = "#e9d6a8"; x.lineWidth = 1.5; x.beginPath(); x.moveTo(ra[0], ra[1]); x.lineTo(rb[0], rb[1]); x.stroke(); box(gx, gy, bz, .5, .4, "#c7914f", "#9a6a35", "#86592b"); if(full) box(gx, gy, bz + .4, .26, .12, "#b8c2ca", "#8a959e", "#76818a"); }
+    if(G.basket.x === gx && G.basket.y === gy){ var full = W.stage >= 6, bz = full ? 0 : .5; var ra = P(gx + .5, gy + .5, bz + .5), rb = P(gx + .5, gy + .5, 2.4); x.strokeStyle = "#e9d6a8"; x.lineWidth = 1.5; x.beginPath(); x.moveTo(ra[0], ra[1]); x.lineTo(rb[0], rb[1]); x.stroke(); box(gx, gy, bz, .5, .4, "#c7914f", "#9a6a35", "#86592b"); if(full) box(gx, gy, bz + .4, .26, .12, "#b8c2ca", "#8a959e", "#76818a"); }
     if(W.stage >= 6 && gx === G.branch.x && gy === G.branch.y) box(gx + .38, gy, 0, .24, 1.6, "#9a6a35", "#7a522a", "#684523", .24);
     if(W.done && gx === G.chest.x && gy === G.chest.y){ box(gx, gy, -.1, .7, .42, "#a8662b", "#7a4a1e", "#653d18"); box(gx, gy, .32, .7, .12, "#f3d27a", "#c99a2e", "#b08423"); var cp2 = P(gx + .5, gy + .5, .6); x.fillStyle = "rgba(255,230,150," + (.35 + .25 * Math.sin(t / 200)) + ")"; x.beginPath(); x.arc(cp2[0], cp2[1], TW * .5, 0, 7); x.fill(); }
+    if(TAP && TAP.x === gx && TAP.y === gy){ var tp = P(gx + .5, gy + .5, 0); x.strokeStyle = "rgba(243,210,122," + Math.max(0, 1 - (t - TAP.t) / 900) + ")"; x.lineWidth = 2.5; x.beginPath(); x.ellipse(tp[0], tp[1], TW * .4, TH * .4, 0, 0, 7); x.stroke(); }
     if(gx === hx && gy === hy) hero();
   }
   drawBird(t); drawFx(t); mini(); compass();
 }
+var TAP = null;
 function hero(){
   var i = HERO.px, j = HERO.py, z = HERO.z + HERO.bob;
   box(i, j, z, .44, .42, "#2a86bf", "#1f6f9b", "#185a80"); box(i, j, z + .42, .4, .34, "#f1d2ad", "#d9b48c", "#c79f78"); box(i, j, z + .76, .46, .08, "#f3d27a", "#c99a2e", "#b08423");
-  if(W.bag.wood){ box(i - .26, j, z + .2, .14, .3, "#c7914f", "#9a6a35", "#86592b"); }
-  var d = DIRS[W.d], p = P(i + .5 + d[0] * .25, j + .5 + d[1] * .25, z + .82); x.fillStyle = "#fff6d0"; x.beginPath(); x.arc(p[0], p[1], 3, 0, 7); x.fill();
+  if(W.bag.wood) box(i - .26, j, z + .2, .14, .3, "#c7914f", "#9a6a35", "#86592b");
+  var d = DIRS[W.d], p = P(i + .5 + d[0] * .25, j + .5 + d[1] * .25, z + .82); x.fillStyle = "#fff6d0"; x.beginPath(); x.arc(p[0], p[1], Math.max(2, TW * .055), 0, 7); x.fill();
 }
 function drawBird(t){
   if(!BIRD) return; var p = Math.min(1, (t - BIRD.t0) / BIRD.dur), tgt = P(BIRD.x + .5, BIRD.y + .5, 1.2), sx0 = -40, sy0 = 30;
@@ -340,24 +455,64 @@ function drawBird(t){
   if(!BIRD.dropped){ x.fillStyle = "#f6e7c1"; x.fillRect(bx - 5, by + 4, 10, 8); }
   if(p >= 1) BIRD = null;
 }
-function drawFx(t){ FX = FX.filter(function(f){ var p = (t - f.t0) / 900; if(p >= 1) return false; var q = P(f.x + .5, f.y + .5, 1 + p * 1.5); x.globalAlpha = 1 - p; x.font = "bold " + Math.round(TW * .38) + "px Tahoma"; x.textAlign = "center"; x.fillStyle = "#f3d27a"; x.fillText(f.s, q[0], q[1]); x.globalAlpha = 1; return true; }); }
+function drawFx(t){ FX = FX.filter(function(f){ var p = (t - f.t0) / 900; if(p >= 1) return false; var q = P(f.x + .5, f.y + .5, 1 + p * 1.5); x.globalAlpha = 1 - p; x.font = "bold " + Math.round(Math.max(14, TW * .38)) + "px Tahoma"; x.textAlign = "center"; x.fillStyle = "#f3d27a"; x.fillText(f.s, q[0], q[1]); x.globalAlpha = 1; return true; }); }
+function target(){ var G = W.G; return W.stage === 1 ? G.d1 : W.stage === 2 ? {x:G.isl.x, y:G.isl.y} : W.stage === 3 ? G.stump : W.stage === 4 ? G.cross : W.stage === 5 ? G.branch : null; }
 function mini(){
   var s = 160 / N; mx.fillStyle = "#041a2c"; mx.fillRect(0, 0, 160, 160);
   for(var k in W.seen){ var c = k.split(","), a = +c[0], b = +c[1], v = W.M[b][a];
-    mx.fillStyle = v === 1 ? "#2a7fb5" : v === 9 ? "#b7864a" : v === 2 ? "#c98a34" : v === 3 || v === 4 || v === 6 ? "#8d98a1" : v === 7 || v === 8 || v === 10 || v === 11 || v === 5 ? "#8a5a2b" : "#e9cf8f"; mx.fillRect(a * s, b * s, s + .4, s + .4); }
-  var G = W.G, tg = null;
-  if(W.stage === 1) tg = G.d1; else if(W.stage === 3) tg = G.stump; else if(W.stage === 4) tg = G.cross; else if(W.stage === 5) tg = G.branch;
+    mx.fillStyle = v === 1 ? "#2a7fb5" : v === 12 ? "#7cc4f5" : v === 9 ? "#b7864a" : v === 2 ? "#c98a34" : v === 3 || v === 4 || v === 6 ? "#8d98a1" : v === 7 || v === 8 || v === 10 || v === 11 || v === 5 ? "#8a5a2b" : "#e9cf8f"; mx.fillRect(a * s, b * s, s + .4, s + .4); }
+  var tg = target();
   if(tg){ mx.strokeStyle = "#ff6b5b"; mx.lineWidth = 2; var a2 = tg.x * s + s / 2, b2 = tg.y * s + s / 2; mx.beginPath(); mx.moveTo(a2 - 4, b2 - 4); mx.lineTo(a2 + 4, b2 + 4); mx.moveTo(a2 + 4, b2 - 4); mx.lineTo(a2 - 4, b2 + 4); mx.stroke(); }
+  /* إطار ما تعرضه الشاشة الآن */
+  var c1 = S2T(0, 0), c2 = S2T(VW, 0), c3 = S2T(VW, VH), c4 = S2T(0, VH);
+  mx.save(); mx.beginPath(); mx.rect(0, 0, 160, 160); mx.clip();
+  mx.strokeStyle = "rgba(243,210,122,.6)"; mx.lineWidth = 1.2; mx.beginPath(); [c1, c2, c3, c4, c1].forEach(function(c, i){ var X = c.x * s, Y = c.y * s; if(i) mx.lineTo(X, Y); else mx.moveTo(X, Y); }); mx.stroke(); mx.restore();
   mx.fillStyle = "#fff3c4"; mx.beginPath(); mx.arc(HERO.px * s + s / 2, HERO.py * s + s / 2, 3, 0, 7); mx.fill();
-  mx.strokeStyle = "rgba(255,243,196,.6)"; mx.lineWidth = 1; mx.strokeRect(.5, .5, 159, 159);
 }
 function compass(){
   cx.clearRect(0, 0, 124, 124); cx.font = "bold 15px Tahoma"; cx.textAlign = "center"; cx.textBaseline = "middle";
-  [["ش", 62, 15], ["ق", 109, 62], ["ج", 62, 109], ["غ", 15, 62]].forEach(function(l, k){ cx.fillStyle = k === W.d ? "#f3d27a" : "#9fb6c6"; cx.fillText(l[0], l[1], l[2]); });
-  var d = DIRS[W.d]; cx.strokeStyle = "#f3d27a"; cx.lineWidth = 5; cx.lineCap = "round"; cx.beginPath(); cx.moveTo(62, 62); cx.lineTo(62 + d[0] * 30, 62 + d[1] * 30); cx.stroke();
+  /* الشمال في الرسم المائل يقع أعلى اليمين */
+  [["ش", 98, 26], ["ق", 98, 98], ["ج", 26, 98], ["غ", 26, 26]].forEach(function(l, k){ cx.fillStyle = k === W.d ? "#f3d27a" : "#9fb6c6"; cx.fillText(l[0], l[1], l[2]); });
+  var V = [[1, -1], [1, 1], [-1, 1], [-1, -1]][W.d]; cx.strokeStyle = "#f3d27a"; cx.lineWidth = 5; cx.lineCap = "round"; cx.beginPath(); cx.moveTo(62, 62); cx.lineTo(62 + V[0] * 22, 62 + V[1] * 22); cx.stroke();
   cx.fillStyle = "#f3d27a"; cx.beginPath(); cx.arc(62, 62, 4, 0, 7); cx.fill();
 }
-function loop(t){ if(!$("scrPlay").classList.contains("hidden")){ CAM.x += (HERO.px - CAM.x) * .2; CAM.y += (HERO.py - CAM.y) * .2; draw(t); } requestAnimationFrame(loop); }
+function loop(t){ if(W && !$("scrPlay").classList.contains("hidden")){ if(CAM.follow){ CAM.x += (HERO.px - CAM.x) * .18; CAM.y += (HERO.py - CAM.y) * .18; } draw(t); } requestAnimationFrame(loop); }
+
+/* ----- تحريك الخريطة: سحب بالفأرة أو الإصبع، وتكبير بالعجلة أو بإصبعين ----- */
+var PT = {}, drag = null, pinch = null;
+cv.addEventListener("pointerdown", function(e){ if(!FS){ setFS(true); e.preventDefault(); return; } PT[e.pointerId] = {x:e.clientX, y:e.clientY}; try{ cv.setPointerCapture(e.pointerId); }catch(er){}
+  var ids = Object.keys(PT); if(ids.length === 2){ var a = PT[ids[0]], b = PT[ids[1]]; pinch = {d:Math.hypot(a.x - b.x, a.y - b.y), z:ZOOM}; drag = null; return; }
+  drag = {x:e.clientX, y:e.clientY, cx:CAM.x, cy:CAM.y, moved:false}; });
+cv.addEventListener("pointermove", function(e){ if(!PT[e.pointerId]) return; PT[e.pointerId] = {x:e.clientX, y:e.clientY};
+  if(pinch){ var ids = Object.keys(PT); if(ids.length < 2) return; var a = PT[ids[0]], b = PT[ids[1]]; setZoom(pinch.z * Math.hypot(a.x - b.x, a.y - b.y) / pinch.d); return; }
+  if(!drag) return; var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if(!drag.moved && Math.abs(dx) + Math.abs(dy) > 8){ drag.moved = true; CAM.follow = false; cv.classList.add("drag"); }
+  if(drag.moved){ var u = dx / (TW / 2), v = dy / (TH / 2); CAM.x = drag.cx - (u + v) / 2; CAM.y = drag.cy - (v - u) / 2; clampCam(); } });
+function endPtr(e){ delete PT[e.pointerId]; if(pinch){ if(Object.keys(PT).length < 2) pinch = null; drag = null; return; }
+  if(drag && !drag.moved && e.type === "pointerup"){ var r = cv.getBoundingClientRect(); tapTile(S2T(e.clientX - r.left, e.clientY - r.top)); }
+  drag = null; cv.classList.remove("drag"); }
+cv.addEventListener("pointerup", endPtr); cv.addEventListener("pointercancel", endPtr);
+cv.addEventListener("wheel", function(e){ e.preventDefault(); setZoom(ZOOM * (e.deltaY < 0 ? 1.12 : 1 / 1.12)); }, {passive:false});
+function clampCam(){ CAM.x = Math.max(-2, Math.min(N + 1, CAM.x)); CAM.y = Math.max(-2, Math.min(N + 1, CAM.y)); }
+$("zIn").onclick = function(){ setZoom(ZOOM * 1.25); }; $("zOut").onclick = function(){ setZoom(ZOOM / 1.25); };
+$("zMe").onclick = $("dCenter").onclick = function(){ CAM.follow = true; };
+mm.addEventListener("pointerdown", function(e){ var r = mm.getBoundingClientRect(); CAM.x = (e.clientX - r.left) / r.width * N; CAM.y = (e.clientY - r.top) / r.height * N; CAM.follow = false; });
+
+/* ----- ملء الشاشة ----- */
+var dpEl = D.querySelector(".dp"), actEl = D.querySelector(".act"), ctlEl = D.querySelector(".ctl");
+function setFS(on){
+  if(FS === on) return; FS = on;
+  D.body.classList.toggle("trfs", on); $("bFs").textContent = on ? "✕" : "⛶"; $("bFs").setAttribute("aria-label", on ? "الخروج من ملء الشاشة" : "ملء الشاشة");
+  if(on){ $("fsL").appendChild(dpEl); $("fsR").appendChild(actEl); tab("tProg"); try{ var r = D.documentElement; (r.requestFullscreen || r.webkitRequestFullscreen || function(){}).call(r); }catch(e){} }
+  else { ctlEl.insertBefore(dpEl, ctlEl.firstChild); ctlEl.appendChild(actEl); $("side").classList.remove("open"); tab("tCtl"); try{ if(D.fullscreenElement || D.webkitFullscreenElement) (D.exitFullscreen || D.webkitExitFullscreen).call(D); }catch(e){} }
+  cv._w = 0; fit(); CAM.follow = true;
+}
+function onFsChange(){ if(FS && !(D.fullscreenElement || D.webkitFullscreenElement) && FSREQ) setFS(false); FSREQ = !!(D.fullscreenElement || D.webkitFullscreenElement); }
+var FSREQ = false; D.addEventListener("fullscreenchange", onFsChange); D.addEventListener("webkitfullscreenchange", onFsChange);
+$("bFs").onclick = function(){ setFS(!FS); };
+function drawer(id){ var sd = $("side"); if(sd.classList.contains("open") && D.querySelector(".side .tab.on").id === id){ sd.classList.remove("open"); return; } tab(id); sd.classList.add("open"); }
+$("bProgFs").onclick = function(){ drawer("tProg"); }; $("bBagFs").onclick = function(){ drawer("tBag"); };
+$("bSideX").onclick = function(){ $("side").classList.remove("open"); };
 
 /* ================= الواجهة ================= */
 function fmt(s){ s = Math.floor(s); return ("0" + Math.floor(s / 60)).slice(-2) + ":" + ("0" + s % 60).slice(-2); }
@@ -367,152 +522,231 @@ function stopClock(){ if(TT){ clearInterval(TT); TT = null; } }
 function hud(){
   $("hCode").textContent = W.code; $("hPos").textContent = "(" + W.x + ", " + W.y + ")"; $("hDir").textContent = DN[W.d]; $("hSteps").textContent = W.steps; $("hTime").textContent = fmt(W.t);
   $("goal").innerHTML = "🎯 " + GOALS[Math.min(W.stage, GOALS.length - 1)];
-  $("bag").innerHTML = "<span>🪵 حطب: <b>" + W.bag.wood + "</b></span><span>🪨 حجارة: <b>" + W.bag.rock + "</b></span>" + (W.stage >= 3 && W.stage < 4 ? "<span>في الجذع: <b>" + W.logsIn + "/٣</b></span>" : "");
+  $("bag").innerHTML = "<span>🪵 حطب: <b>" + W.bag.wood + "</b></span><span>🪨 حجارة: <b>" + W.bag.rock + "</b></span>" + (W.stage === 3 ? "<span>في الجذع: <b>" + W.logsIn + "/٣</b></span>" : "") + (W.rep ? "<span>🧩 كتلة «كرّر»</span>" : "");
   var pb = $("papers"); pb.innerHTML = "";
   if(!W.papers.length) pb.innerHTML = '<span class="empty">لم تجد أوراقاً بعد.</span>';
   W.papers.forEach(function(n){ var b = D.createElement("button"); b.type = "button"; b.textContent = "📜 " + paperText(n).t; if(W.unread[n]) b.className = "new"; b.onclick = function(){ showPaper(n); }; pb.appendChild(b); });
 }
 function say(t, k){ var m = $("msg"); m.textContent = t; m.className = "msg" + (k ? " " + k : ""); }
-function showPaper(n, extra){
-  var p = paperText(n); $("sT").textContent = p.t; $("sB").innerHTML = p.b + (extra || "");
-  $("ov").classList.remove("hidden"); $("sOk").focus(); delete W.unread[n]; persist(); hud();
-}
+function showPaper(n){ var p = paperText(n); $("sT").textContent = p.t; $("sB").innerHTML = p.b; $("ov").classList.remove("hidden"); $("sOk").focus(); delete W.unread[n]; persist(); hud(); }
 $("sOk").onclick = function(){ $("ov").classList.add("hidden"); };
-D.addEventListener("keydown", function(e){ if(e.key === "Escape") $("ov").classList.add("hidden"); });
 function addPaper(n){ if(W.papers.indexOf(n) < 0){ W.papers.push(n); W.unread[n] = 1; } }
+/* التبويبات على الجوال والآيباد بالطول */
+[].forEach.call(D.querySelectorAll(".tabs button"), function(b){ b.onclick = function(){ tab(b.getAttribute("data-t")); }; });
+function tab(id){ [].forEach.call(D.querySelectorAll(".tabs button"), function(b){ b.setAttribute("aria-selected", b.getAttribute("data-t") === id ? "true" : "false"); }); [].forEach.call(D.querySelectorAll(".side .tab"), function(s){ s.classList.toggle("on", s.id === id); }); }
 
-/* ----- الأوامر ----- */
-var BL = [["move","⬆ تقدّم","mv"],["turnR","↱ استدر يميناً","tn"],["turnL","↰ استدر يساراً","tn"],["north","⬆ اتجه شمالاً","tn"],["east","➡ اتجه شرقاً","tn"],["south","⬇ اتجه جنوباً","tn"],["west","⬅ اتجه غرباً","tn"],
-          ["push","✋ ادفع","ac"],["dig","⛏ احفر","ac"],["pick","🤲 التقط","it"],["drop","📦 ضع","it"],["read","📜 اقرأ","rd"]];
-var NM = {}; BL.forEach(function(b){ NM[b[0]] = b; });
-var prog = load("tr_prog", []), busy = false, curRow = -1, pyOn = false;
-BL.forEach(function(b){ var e = D.createElement("button"); e.type = "button"; e.className = "blk b-" + b[2]; e.textContent = b[1]; e.onclick = function(){ if(busy) return; prog.push({t:b[0], n:1}); renderProg(); }; $("pal").appendChild(e); });
-function renderProg(){
-  save("tr_prog", prog);
-  var p = $("prog"); p.innerHTML = "";
-  if(!prog.length){ p.innerHTML = '<div class="empty">اضغط الأوامر لتضيفها هنا. «تقدّم» تختار عدد خطواتها.</div>'; }
-  prog.forEach(function(b, i){
-    var r = D.createElement("div"); r.className = "row" + (i === curRow ? " cur" : "");
-    var s = D.createElement("span"); s.className = "blk b-" + NM[b.t][2]; s.textContent = NM[b.t][1]; r.appendChild(s);
-    if(b.t === "move"){ var sel = D.createElement("select"); sel.setAttribute("aria-label", "عدد الخطوات"); for(var k = 1; k <= 15; k++){ var o = D.createElement("option"); o.value = k; o.textContent = "× " + k; if(k === b.n) o.selected = true; sel.appendChild(o); } sel.onchange = function(){ b.n = +sel.value; renderProg(); }; r.appendChild(sel); }
-    if(i > 0){ var up = D.createElement("button"); up.type = "button"; up.className = "mvu"; up.textContent = "▲"; up.setAttribute("aria-label", "انقل للأعلى"); up.onclick = function(){ if(busy) return; var t = prog[i - 1]; prog[i - 1] = prog[i]; prog[i] = t; renderProg(); }; r.appendChild(up); }
-    var d = D.createElement("button"); d.type = "button"; d.className = "x"; d.textContent = "✕"; d.setAttribute("aria-label", "احذف"); d.onclick = function(){ if(busy) return; prog.splice(i, 1); renderProg(); }; r.appendChild(d);
-    p.appendChild(r);
-  });
-  showPy();
-}
-var PYN = {move:"move()", turnR:"turn_right()", turnL:"turn_left()", north:'face("north")', east:'face("east")', south:'face("south")', west:'face("west")', push:"push()", dig:"dig()", pick:"pick()", drop:"drop()", read:"read()"};
-function showPy(){ $("py").classList.toggle("hidden", !pyOn); $("bPy").textContent = pyOn ? "أخفِ بايثون" : "بايثون"; if(pyOn) $("py").textContent = prog.length ? prog.map(function(b){ return b.t === "move" && b.n > 1 ? "for i in range(" + b.n + "):\n    move()" : PYN[b.t]; }).join("\n") : "# أضف أوامر لترى الكود"; }
-$("bPy").onclick = function(){ pyOn = !pyOn; showPy(); };
-$("bClr").onclick = function(){ if(busy) return; prog = []; renderProg(); };
-
+/* ================= التنفيذ: أمر واحد (من الأزرار أو من البرنامج) ================= */
+var busy = false;
 function tween(ms, f, done){ if(RM){ f(1); done(); return; } var t0 = performance.now(); (function s(t){ var p = Math.min(1, (t - t0) / ms); f(p); if(p < 1) requestAnimationFrame(s); else done(); })(t0); }
 function ahead(){ return {x:W.x + DIRS[W.d][0], y:W.y + DIRS[W.d][1]}; }
 function vAt(p){ return ok(p.x, p.y) ? W.M[p.y][p.x] : -1; }
-function stop(m, k){ busy = false; curRow = -1; renderProg(); if(m) say(m, k || "bad"); if(k !== "ok" && k !== "hint" && m) sBad(); persist(); hud(); }
+function blockedMsg(v){ return v < 0 ? "هذه حافة الخريطة!" : v === 1 ? "أمامك ماء!" : v === 12 ? "حجارة سحرية! لا تظهر إلا والبرنامج يعمل… استخدم الكتل في تبويب 🧩." : v === 2 ? "شجرة تسدّ الطريق." : v === 3 ? "صخرة كبيرة ثابتة." : v === 4 ? "حجر غريب فيه شقّ… جرّب «ادفع»!" : v === 5 ? "قطعة حطب أمامك! «التقط»." : v === 6 ? "حجر صغير أمامك! «التقط»." : v === 7 ? "الجذع القديم أمامك." : v === 8 ? "صندوق خشبي على الشاطئ." : v === 10 ? "غصن معترض يسدّ الطريق!" : v === 11 ? "سلّة معلّقة بحبل." : "لا يمكنك المرور."; }
+/* done(ok, msg, kind) */
+function act(t, prog, done){
+  if(t === "turnR" || t === "turnL" || DK.indexOf(t) >= 0){
+    W.d = t === "turnR" ? (W.d + 1) % 4 : t === "turnL" ? (W.d + 3) % 4 : DK.indexOf(t); hud(); tween(110, function(p){ HERO.bob = Math.sin(p * Math.PI) * .05; }, function(){ HERO.bob = 0; done(true); }); return; }
+  var f = ahead(), v = vAt(f), G = W.G;
+  if(t === "move"){
+    if(!(WALK[v] || (prog && v === 12))) return done(false, blockedMsg(v), v === 12 ? "hint" : "bad");
+    var ox = W.x, oy = W.y; W.x = f.x; W.y = f.y; W.steps++; sStep(); if(v === 12) tone(900, .05, "sine");
+    CAM.follow = true;
+    tween(prog ? 170 : 140, function(p){ HERO.px = ox + (f.x - ox) * p; HERO.py = oy + (f.y - oy) * p; HERO.bob = Math.sin(p * Math.PI) * .1; }, function(){ HERO.bob = 0; reveal(); hud(); done(true); }); return;
+  }
+  if(t === "push"){
+    if(v !== 4) return done(false, "لا يوجد أمامك حجر يمكن دفعه.");
+    var b = {x:f.x + DIRS[W.d][0], y:f.y + DIRS[W.d][1]};
+    if(G.sides.indexOf(W.d) < 0 || vAt(b) !== 0) return done(false, "الحجر عالق من هذه الجهة! ادفعه من جهة أخرى.");
+    W.M[f.y][f.x] = 0; W.M[b.y][b.x] = 3; tone(120, .25, "square");
+    if(W.stage === 0){ W.stage = 1; addPaper(1); FX.push({x:f.x, y:f.y, s:"📜", t0:performance.now()}); sItem(); hud(); persist(); return done(true, "تحرّك الحجر… ووجدت تحته ورقة! اضغط «اقرأ».", "ok"); }
+    hud(); return setTimeout(function(){ done(true); }, 150);
+  }
+  if(t === "dig"){
+    var key = W.x + "," + W.y; sDig();
+    if(W.dug[key]) return done(true, "حفرت هنا من قبل.", "hint");
+    W.dug[key] = 1;
+    if(W.stage === 1 && W.x === G.d1.x && W.y === G.d1.y){ W.stage = 2; W.rep = true; addPaper(2); FX.push({x:W.x, y:W.y, s:"🧩📜", t0:performance.now()}); sMagic(); buildPal(); hud(); persist(); return done(true, "وجدت ورقة… وكتلة سحرية «كرّر»! اضغط «اقرأ».", "ok"); }
+    if(W.stage === 2 && W.x === G.isl.x && W.y === G.isl.y){ W.stage = 3; addPaper(3); FX.push({x:W.x, y:W.y, s:"📜", t0:performance.now()}); sItem(); hud(); persist(); return done(true, "وصلت الجزيرة ووجدت ورقة! اضغط «اقرأ».", "ok"); }
+    if(W.stage === 6 && W.x === G.chest.x && W.y === G.chest.y){ W.stage = 7; W.done = true; stopClock(); sWin(); hud(); persist(); winBox(); return done(false, "🏆 وجدت الكنز!", "ok"); }
+    hud(); return done(true, "لا شيء هنا… مجرد رمل.", "hint");
+  }
+  if(t === "pick"){
+    if(v === 5){ W.M[f.y][f.x] = 0; W.bag.wood++; sItem(); FX.push({x:f.x, y:f.y, s:"+🪵", t0:performance.now()}); hud(); persist(); return done(true); }
+    if(v === 6){ W.M[f.y][f.x] = 0; W.bag.rock++; sItem(); FX.push({x:f.x, y:f.y, s:"+🪨", t0:performance.now()}); hud(); persist(); return done(true); }
+    return done(false, "لا يوجد أمامك شيء يمكن التقاطه.");
+  }
+  if(t === "drop"){
+    if(v === 7){
+      if(!W.bag.wood) return done(false, "ليس معك حطب لتضعه.");
+      if(W.stage < 3) return done(false, "الجذع لا يحتاج شيئاً الآن… اتبع الأوراق.", "hint");
+      if(W.logsIn >= 3) return done(true, "الجذع ممتلئ.", "hint");
+      W.bag.wood--; W.logsIn++; sItem(); hud(); persist();
+      if(W.logsIn >= 3 && W.stage === 3){
+        BIRD = {t0:performance.now(), dur:RM ? 10 : 2600, x:G.stump.x, y:G.stump.y, cb:function(){ W.stage = 4; addPaper(4); FX.push({x:G.stump.x, y:G.stump.y, s:"📜", t0:performance.now()}); persist(); hud(); say("أسقط الطائر ورقة! اضغط «اقرأ».", "ok"); }};
+        say("اشتعل الجذع بالدفء… وها هو الطائر الذهبي قادم! 🐦", "ok");
+        return setTimeout(function(){ done(true); }, RM ? 50 : 2700);
+      }
+      return done(true);
+    }
+    if(v === 8){
+      if(!W.bag.rock) return done(false, "ليس معك حجر صغير لتضعه.");
+      if(W.stage < 4) return done(false, "الصندوق يطفو ويهتز… ستعرف ماذا تفعل به لاحقاً.", "hint");
+      W.bag.rock--; W.M[f.y][f.x] = 9; var bx = G.cross.x, rows = [G.y0, G.y0 + 1, G.y0 + 2], k2 = 0; tone(300, .2, "square");
+      (function plank(){ if(k2 < rows.length){ W.M[rows[k2]][bx] = 9; k2++; tone(360 + k2 * 60, .1); setTimeout(plank, RM ? 0 : 220); }
+        else { W.stage = 5; addPaper(5); FX.push({x:bx, y:G.cross.y, s:"📜", t0:performance.now()}); sItem(); hud(); persist(); done(true, "ثبت الصندوق وصار جسراً! ووجدت فيه ورقة. اضغط «اقرأ».", "ok"); } })();
+      return;
+    }
+    if(v === 11){
+      if(!W.bag.rock) return done(false, "ليس معك حجر صغير لتضعه في السلّة.");
+      if(W.stage < 5) return done(false, "السلّة فارغة… لا تعرف بعد لماذا هي هنا.", "hint");
+      W.bag.rock--; W.M[G.branch.y][G.branch.x] = 0; W.stage = 6; addPaper(6); tone(220, .3, "square"); setTimeout(sItem, 300);
+      FX.push({x:G.branch.x, y:G.branch.y, s:"📜", t0:performance.now()}); hud(); persist(); return done(true, "نزلت السلّة بالثقل… وارتفع الغصن! وعليه نقش. اضغط «اقرأ».", "ok");
+    }
+    return done(false, "لا يوجد أمامك مكان تضع فيه شيئاً.");
+  }
+  if(t === "read"){
+    var n = 0; for(var q = W.papers.length - 1; q >= 0; q--) if(W.unread[W.papers[q]]){ n = W.papers[q]; break; }
+    if(!n && W.papers.length) n = W.papers[W.papers.length - 1];
+    if(!n) return done(false, "لا توجد ورقة لتقرأها بعد.", "hint");
+    showPaper(n); return done(true);
+  }
+  done(true);
+}
+
+/* ----- التحكم المباشر: الأزرار، ولوحة المفاتيح، ولمس الخريطة ----- */
+function manual(list){
+  if(busy || !W || W.done) return; busy = true; startClock(); var i = 0;
+  (function nx(){ if(i >= list.length){ busy = false; persist(); return; } var t = list[i++];
+    act(t, false, function(okk, m, k){ if(m) say(m, k || (okk ? "" : "bad")); if(!okk){ if(k !== "hint" && k !== "ok") sBad(); busy = false; persist(); return; } nx(); }); })();
+}
+[].forEach.call(D.querySelectorAll(".dp button[data-d]"), function(b){ b.onclick = function(){ var d = +b.getAttribute("data-d"); manual(W.d === d ? ["move"] : [DK[d], "move"]); }; });
+[].forEach.call(D.querySelectorAll(".act button"), function(b){ b.onclick = function(){ manual([b.getAttribute("data-a")]); }; });
+D.addEventListener("keydown", function(e){
+  if($("scrPlay").classList.contains("hidden") || !$("ov").classList.contains("hidden")){ if(e.key === "Escape") $("ov").classList.add("hidden"); return; }
+  if(e.key === "Escape" && FS){ if($("side").classList.contains("open")) $("side").classList.remove("open"); else setFS(false); return; }
+  if(e.target && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+  var m = {ArrowUp:0, ArrowRight:1, ArrowDown:2, ArrowLeft:3}[e.key];
+  if(m !== undefined){ e.preventDefault(); manual(W.d === m ? ["move"] : [DK[m], "move"]); return; }
+  if(e.key === " "){ e.preventDefault(); manual(["dig"]); }
+  if(e.key === "Enter"){ e.preventDefault(); $("bRun").click(); }
+});
+/* لمس مربع: يمشي المستكشف إليه بأقصر طريق، وإن كان شيئاً (حجر، جذع…) يقف بجانبه ويتجه إليه */
+function tapTile(t){
+  if(!W || busy || !ok(t.x, t.y)) return; TAP = {x:t.x, y:t.y, t:performance.now()};
+  var v = W.M[t.y][t.x], goal = [];
+  if(WALK[v]) goal.push([t.x, t.y, -1]); else for(var k = 0; k < 4; k++){ var a = t.x - DIRS[k][0], b = t.y - DIRS[k][1]; if(ok(a, b) && WALK[W.M[b][a]]) goal.push([a, b, k]); }
+  if(!goal.length){ say(v === 12 ? blockedMsg(12) : "لا يمكن الوصول إلى هناك مشياً.", "hint"); return; }
+  var prev = {}, q = [[W.x, W.y]], k0 = W.x + "," + W.y, found = null; prev[k0] = null;
+  while(q.length && !found){ var c = q.shift();
+    for(var g = 0; g < goal.length; g++) if(goal[g][0] === c[0] && goal[g][1] === c[1]){ found = goal[g]; break; }
+    if(found) break;
+    for(var d = 0; d < 4; d++){ var nx = c[0] + DIRS[d][0], ny = c[1] + DIRS[d][1], kk = nx + "," + ny; if(!ok(nx, ny) || kk in prev || !WALK[W.M[ny][nx]]) continue; prev[kk] = [c[0], c[1], d]; q.push([nx, ny]); } }
+  if(!found){ say("لا يوجد طريق مشي إلى هناك… ربما تحتاج جسراً أو برنامجاً!", "hint"); return; }
+  var ks = [], cur = found[0] + "," + found[1]; while(prev[cur]){ ks.unshift(prev[cur][2]); cur = prev[cur][0] + "," + prev[cur][1]; }
+  var list = []; ks.forEach(function(d){ list.push(DK[d], "move"); }); if(found[2] >= 0) list.push(DK[found[2]]);
+  CAM.follow = true; manual(list);
+}
+
+/* ================= البرنامج (الكتل) ================= */
+var BL = [["move","⬆ تقدّم","mv"],["north","↗ اتجه شمالاً","tn"],["east","↘ اتجه شرقاً","tn"],["south","↙ اتجه جنوباً","tn"],["west","↖ اتجه غرباً","tn"],["turnR","↱ استدر يميناً","tn"],["turnL","↰ استدر يساراً","tn"],
+          ["rep","🔁 كرّر","rp"],["push","✋ ادفع","ac"],["dig","⛏ احفر","ac"],["pick","🤲 التقط","it"],["drop","📦 ضع","it"]];
+var NM = {}; BL.forEach(function(b){ NM[b[0]] = b; });
+var prog = load("tr_prog2", []), tgt = null, uid = 0, pyOn = false;
+function fix(a){ a.forEach(function(b){ b.id = ++uid; if(b.t === "rep"){ b.b = b.b || []; fix(b.b); } }); } fix(prog);
+function count(a){ var n = 0; a.forEach(function(b){ n++; if(b.b) n += count(b.b); }); return n; }
+function find(id, a){ a = a || prog; for(var i = 0; i < a.length; i++){ if(a[i].id === id) return {arr:a, i:i, node:a[i]}; if(a[i].b){ var r = find(id, a[i].b); if(r) return r; } } return null; }
+function buildPal(){
+  var p = $("pal"); p.innerHTML = "";
+  BL.forEach(function(b){ var e = D.createElement("button"); e.type = "button";
+    var locked = b[0] === "rep" && !(W && W.rep);
+    e.className = "blk b-" + b[2] + (locked ? " lock" : ""); e.textContent = locked ? "🔒 كرّر" : b[1];
+    e.onclick = function(){ if(busy) return; if(locked){ say("كتلة «كرّر» مدفونة في مكان ما… اتبع الأوراق لتجدها!", "hint"); return; }
+      if(count(prog) >= MAXB){ say("برنامجك ممتلئ (" + MAXB + " كتل). اختصره بـ «كرّر».", "bad"); return; }
+      var n = {t:b[0], id:++uid}; if(b[0] === "move") n.n = 1; if(b[0] === "rep"){ n.n = 3; n.b = []; }
+      var f = tgt && find(tgt); (f ? f.node.b : prog).push(n); if(b[0] === "rep") tgt = n.id; renderProg(); };
+    p.appendChild(e); });
+}
+function strip(a){ return JSON.parse(JSON.stringify(a, function(k, v){ return k === "id" ? undefined : v; })); }
+function renderProg(){
+  save("tr_prog2", strip(prog));
+  var box = $("prog"); box.innerHTML = ""; box.classList.toggle("tg", !tgt);
+  if(!prog.length) box.innerHTML = '<div class="empty">اضغط الكتل لتضيفها. «تقدّم» تختار عدد خطواتها، و«كرّر» تضع الكتل داخلها.</div>';
+  build(prog, box);
+  var n = count(prog), c = $("cap"); c.innerHTML = "الكتل: <b>" + n + "/" + MAXB + "</b>"; c.className = "cap" + (n >= MAXB ? " full" : "");
+  showPy();
+}
+function selCount(b, max){ var s = D.createElement("select"); s.setAttribute("aria-label", "العدد"); for(var k = 1; k <= max; k++){ var o = D.createElement("option"); o.value = k; o.textContent = "× " + k; if(k === b.n) o.selected = true; s.appendChild(o); } s.onclick = function(e){ e.stopPropagation(); }; s.onchange = function(){ b.n = +s.value; renderProg(); }; return s; }
+function delBtn(b){ var d = D.createElement("button"); d.type = "button"; d.className = "x"; d.textContent = "✕"; d.setAttribute("aria-label", "احذف"); d.onclick = function(e){ e.stopPropagation(); if(busy) return; var f = find(b.id); if(f){ f.arr.splice(f.i, 1); if(tgt && !find(tgt)) tgt = null; renderProg(); } }; return d; }
+function build(arr, box){
+  arr.forEach(function(b){
+    if(b.t === "rep"){
+      var r = D.createElement("div"); r.className = "rep" + (tgt === b.id ? " tg" : ""); r.setAttribute("data-id", b.id);
+      var h = D.createElement("div"); h.className = "row"; var s = D.createElement("span"); s.className = "blk b-rp"; s.textContent = "🔁 كرّر"; h.appendChild(s); h.appendChild(selCount(b, 9)); h.appendChild(D.createTextNode(" مرات")); h.appendChild(delBtn(b)); r.appendChild(h);
+      var inn = D.createElement("div"); inn.className = "rin"; if(!b.b.length) inn.innerHTML = '<div class="empty">اضغط الكتل لتضعها داخل «كرّر»</div>'; build(b.b, inn); r.appendChild(inn);
+      r.onclick = function(e){ e.stopPropagation(); if(busy) return; tgt = b.id; renderProg(); };
+      box.appendChild(r);
+    } else {
+      var row = D.createElement("div"); row.className = "row"; row.setAttribute("data-id", b.id);
+      var sp = D.createElement("span"); sp.className = "blk b-" + NM[b.t][2]; sp.textContent = NM[b.t][1]; row.appendChild(sp);
+      if(b.t === "move") row.appendChild(selCount(b, 9));
+      row.appendChild(delBtn(b)); box.appendChild(row);
+    }
+  });
+}
+$("prog").onclick = function(){ if(busy) return; tgt = null; renderProg(); };
+var PYN = {move:"move()", turnR:"turn_right()", turnL:"turn_left()", north:'face("north")', east:'face("east")', south:'face("south")', west:'face("west")', push:"push()", dig:"dig()", pick:"pick()", drop:"drop()"};
+function pyL(a, ind){ if(!a.length) return ind + "pass"; return a.map(function(b){ if(b.t === "rep") return ind + "for i in range(" + b.n + "):\n" + pyL(b.b, ind + "    "); if(b.t === "move" && b.n > 1) return ind + "for s in range(" + b.n + "):\n" + ind + "    move()"; return ind + PYN[b.t]; }).join("\n"); }
+function showPy(){ $("py").classList.toggle("hidden", !pyOn); $("bPy").textContent = pyOn ? "أخفِ بايثون" : "بايثون"; if(pyOn) $("py").textContent = prog.length ? pyL(prog, "") : "# أضف كتلاً لترى الكود"; }
+$("bPy").onclick = function(){ pyOn = !pyOn; showPy(); };
+$("bClr").onclick = function(){ if(busy) return; prog = []; tgt = null; renderProg(); };
+function markRow(id){ [].forEach.call(D.querySelectorAll("#prog .cur"), function(e){ e.classList.remove("cur"); }); if(id){ var e = D.querySelector('#prog [data-id="' + id + '"]'); if(e) e.classList.add("cur"); } }
+function flat(a, o){ a.forEach(function(b){ if(b.t === "rep"){ for(var i = 0; i < b.n; i++) flat(b.b, o); } else { var c = b.t === "move" ? b.n : 1; for(var k = 0; k < c; k++) o.push([b.t, b.id]); } }); return o; }
 $("bRun").onclick = function(){
   if(busy || !W) return; if(W.done){ say("وجدت الكنز! ابدأ رحلة جديدة 🗺️", "ok"); return; }
-  if(!prog.length){ say("أضف أوامر إلى برنامجك أولاً.", "bad"); return; }
-  busy = true; W.runs++; startClock(); say("", "");
-  var st = []; prog.forEach(function(b, i){ for(var k = 0; k < (b.t === "move" ? b.n : 1); k++) st.push([b.t, i]); });
-  var i = 0;
+  if(!prog.length){ say("أضف كتلاً إلى برنامجك أولاً.", "bad"); tab("tProg"); return; }
+  var st = flat(prog, []); if(st.length > 400){ say("البرنامج طويل جداً.", "bad"); return; }
+  busy = true; RUNPROG = true; W.runs++; startClock(); say("يعمل البرنامج… ✨", ""); if(FS) $("side").classList.remove("open");
+  var sx0 = W.x, sy0 = W.y, i = 0;
+  function finish(m, k){
+    RUNPROG = false; markRow(null);
+    if(W.M[W.y][W.x] === 12){
+      var fx = W.x, fy = W.y; say("انتهى البرنامج والمستكشف فوق حجر سحري… فاختفى الحجر! عاد إلى حيث بدأ.", "bad"); sBad();
+      tween(380, function(p){ HERO.z = -p * 1.2; }, function(){ W.x = sx0; W.y = sy0; HERO.px = sx0; HERO.py = sy0; HERO.z = 0; hud(); busy = false; persist(); });
+      return; }
+    busy = false; persist(); if(m) say(m, k);
+  }
   (function nx(){
-    if(i >= st.length){ stop("", ""); return; }
-    var s = st[i++], t = s[0]; curRow = s[1]; renderProg();
-    if(t === "turnR" || t === "turnL" || DK.indexOf(t) >= 0){
-      W.d = t === "turnR" ? (W.d + 1) % 4 : t === "turnL" ? (W.d + 3) % 4 : DK.indexOf(t); hud(); tween(150, function(p){ HERO.bob = Math.sin(p * Math.PI) * .06; }, function(){ HERO.bob = 0; nx(); }); return; }
-    var f = ahead(), v = vAt(f);
-    if(t === "move"){
-      if(v < 0) return stop("هذه حافة الخريطة!");
-      if(!WALK[v]) return stop(v === 1 ? "أمامك ماء! ابحث عن طريق آخر." : v === 2 ? "شجرة تسدّ الطريق." : v === 3 ? "صخرة كبيرة ثابتة." : v === 4 ? "حجر غريب فيه شقّ… جرّب «ادفع»!" : v === 5 ? "قطعة حطب أمامك! استخدم «التقط»." : v === 6 ? "حجر صغير أمامك! استخدم «التقط»." : v === 7 ? "الجذع القديم أمامك. استخدم «ضع» إن كان معك حطب." : v === 8 ? "صندوق خشبي على الشاطئ. «ضع» فيه حجراً صغيراً." : v === 10 ? "غصن معترض يسدّ الطريق!" : v === 11 ? "سلّة معلّقة بحبل." : "لا يمكنك المرور.");
-      var ox = W.x, oy = W.y; W.x = f.x; W.y = f.y; W.steps++; sStep();
-      tween(170, function(p){ HERO.px = ox + (f.x - ox) * p; HERO.py = oy + (f.y - oy) * p; HERO.bob = Math.sin(p * Math.PI) * .1; }, function(){ HERO.bob = 0; reveal(); hud(); nx(); }); return;
-    }
-    if(t === "push"){
-      if(v !== 4) return stop("لا يوجد أمامك حجر يمكن دفعه.");
-      var b = {x:f.x + DIRS[W.d][0], y:f.y + DIRS[W.d][1]};
-      if(W.G.sides.indexOf(W.d) < 0 || vAt(b) !== 0) return stop("الحجر عالق من هذه الجهة! جرّب أن تدفعه من جهة أخرى.");
-      W.M[f.y][f.x] = 0; W.M[b.y][b.x] = 3; tone(120, .25, "square");
-      if(W.stage === 0){ W.stage = 1; addPaper(1); FX.push({x:f.x, y:f.y, s:"📜", t0:performance.now()}); sItem(); say("تحرّك الحجر… ووجدت تحته ورقة! أضف «اقرأ».", "ok"); }
-      hud(); setTimeout(nx, 220); return;
-    }
-    if(t === "dig"){
-      var key = W.x + "," + W.y; sDig();
-      if(W.dug[key]){ say("حفرت هنا من قبل.", "hint"); setTimeout(nx, 200); return; }
-      W.dug[key] = 1; var G = W.G, found = false;
-      if(W.stage === 1 && W.x === G.d1.x && W.y === G.d1.y){ W.stage = 2; addPaper(2); found = true; }
-      else if(W.stage === 2 && W.x === G.d2.x && W.y === G.d2.y){ W.stage = 3; addPaper(3); found = true; }
-      else if(W.stage === 6 && W.x === G.chest.x && W.y === G.chest.y){ W.stage = 7; W.done = true; stopClock(); sWin(); persist(); hud(); busy = false; curRow = -1; renderProg(); winBox(); return; }
-      if(found){ FX.push({x:W.x, y:W.y, s:"📜", t0:performance.now()}); sItem(); say("وجدت في الحفرة ورقة! أضف «اقرأ».", "ok"); }
-      else say("لا شيء هنا… مجرد رمل.", "hint");
-      hud(); setTimeout(nx, 240); return;
-    }
-    if(t === "pick"){
-      if(v === 5){ W.M[f.y][f.x] = 0; W.bag.wood++; sItem(); FX.push({x:f.x, y:f.y, s:"+🪵", t0:performance.now()}); hud(); setTimeout(nx, 200); return; }
-      if(v === 6){ W.M[f.y][f.x] = 0; W.bag.rock++; sItem(); FX.push({x:f.x, y:f.y, s:"+🪨", t0:performance.now()}); hud(); setTimeout(nx, 200); return; }
-      return stop("لا يوجد أمامك شيء يمكن التقاطه.");
-    }
-    if(t === "drop"){
-      var G2 = W.G;
-      if(v === 7){
-        if(!W.bag.wood) return stop("ليس معك حطب لتضعه.");
-        if(W.stage < 3) return stop("الجذع لا يحتاج شيئاً الآن… اتبع الأوراق.", "hint");
-        if(W.logsIn >= 3){ say("الجذع ممتلئ.", "hint"); setTimeout(nx, 150); return; }
-        W.bag.wood--; W.logsIn++; sItem(); hud();
-        if(W.logsIn >= 3 && W.stage === 3){
-          say("اشتعل الجذع بالدفء… وها هو الطائر الذهبي قادم! 🐦", "ok");
-          BIRD = {t0:performance.now(), dur:RM ? 10 : 2600, x:G2.stump.x, y:G2.stump.y, cb:function(){ W.stage = 4; addPaper(4); FX.push({x:G2.stump.x, y:G2.stump.y, s:"📜", t0:performance.now()}); persist(); hud(); say("أسقط الطائر ورقة! أضف «اقرأ».", "ok"); }};
-          setTimeout(nx, RM ? 50 : 2700); return;
-        }
-        setTimeout(nx, 200); return;
-      }
-      if(v === 8){
-        if(!W.bag.rock) return stop("ليس معك حجر صغير لتضعه.");
-        if(W.stage < 4) return stop("الصندوق يطفو ويهتز… ستعرف ماذا تفعل به لاحقاً.", "hint");
-        W.bag.rock--; W.M[f.y][f.x] = 9; var bx = G2.cross.x; tone(300, .2, "square");
-        var rows = [G2.y0, G2.y0 + 1, G2.y0 + 2], k2 = 0;
-        (function plank(){ if(k2 < rows.length){ W.M[rows[k2]][bx] = 9; k2++; tone(360 + k2 * 60, .1); setTimeout(plank, RM ? 0 : 220); }
-          else { W.stage = 5; addPaper(5); FX.push({x:bx, y:G2.cross.y, s:"📜", t0:performance.now()}); sItem(); hud(); persist(); say("ثبت الصندوق وصار جسراً! ووجدت فيه ورقة. أضف «اقرأ».", "ok"); setTimeout(nx, 200); } })();
-        return;
-      }
-      if(v === 11){
-        if(!W.bag.rock) return stop("ليس معك حجر صغير لتضعه في السلّة.");
-        if(W.stage < 5) return stop("السلّة فارغة… لا تعرف بعد لماذا هي هنا.", "hint");
-        W.bag.rock--; W.M[G2.branch.y][G2.branch.x] = 0; W.stage = 6; addPaper(6); tone(220, .3, "square"); setTimeout(sItem, 300);
-        FX.push({x:G2.branch.x, y:G2.branch.y, s:"📜", t0:performance.now()}); hud(); persist(); say("نزلت السلّة بالثقل… وارتفع الغصن! وعليه نقش. أضف «اقرأ».", "ok"); setTimeout(nx, 300); return;
-      }
-      return stop("لا يوجد أمامك مكان تضع فيه شيئاً.");
-    }
-    if(t === "read"){
-      var n = 0; for(var q = W.papers.length - 1; q >= 0; q--) if(W.unread[W.papers[q]]){ n = W.papers[q]; break; }
-      if(!n && W.papers.length) n = W.papers[W.papers.length - 1];
-      if(!n) return stop("لا توجد ورقة لتقرأها بعد.", "hint");
-      showPaper(n); stop("", ""); return;
-    }
-    nx();
+    if(i >= st.length) return finish("", "");
+    var s = st[i++]; markRow(s[1]);
+    act(s[0], true, function(okk, m, k){
+      if(!okk){ if(k !== "ok" && k !== "hint") sBad(); return finish(m, k || "bad"); }
+      if(m) say(m, k);
+      nx();
+    });
   })();
 };
 function winBox(){
   $("sT").textContent = "🏆 وجدت الكنز!";
-  $("sB").innerHTML = '<div style="font-size:48px">💰</div>أحسنت يا مستكشف!<br>الخطوات: <b>' + W.steps + '</b> · مرات التشغيل: <b>' + W.runs + '</b> · الوقت: <b>' + fmt(W.t) + '</b><br><small>رمز خريطتك <b dir="ltr">' + W.code + '</b> — أرسله لصديقك ليجرّب الرحلة نفسها!</small>';
+  $("sB").innerHTML = '<div style="font-size:48px">💰</div>أحسنت يا مستكشف!<br>الخطوات: <b>' + W.steps + '</b> · مرات تشغيل البرنامج: <b>' + W.runs + '</b> · الوقت: <b>' + fmt(W.t) + '</b><br><small>رمز خريطتك <b dir="ltr">' + W.code + '</b> — أرسله لصديقك ليجرّب الرحلة نفسها!</small>';
   $("ov").classList.remove("hidden"); say("🏆 وجدت الكنز! ابدأ رحلة جديدة من زر 🗺️", "ok");
-  var best = load("tr_best", {}); if(!best[W.code] || W.steps < best[W.code]) best[W.code] = W.steps; save("tr_best", best);
 }
-$("bHint").onclick = function(){ if(!W || $("scrPlay").classList.contains("hidden")) return; say("🐦 " + GOALS[Math.min(W.stage, GOALS.length - 1)].replace(/<[^>]+>/g, "") + (W.stage === 0 ? " الحجر الغريب لونه أفتح وفيه شقّ، وهو قريب منك." : W.stage === 1 || W.stage === 3 || W.stage === 4 || W.stage === 5 ? " العلامة ✕ الحمراء على الخريطة الصغيرة تدلّك." : ""), "hint"); };
+$("bHint").onclick = function(){ if(!W || $("scrPlay").classList.contains("hidden")) return;
+  var extra = W.stage === 0 ? " الحجر الغريب لونه أفتح وفيه شقّ، وهو قريب منك." : W.stage === 2 ? " ضع داخل «كرّر» أربع كتل: اتجه، تقدّم، اتجه، تقدّم. وتذكّر أن تبدأ من الحفرة." : W.stage >= 1 && W.stage <= 5 ? " العلامة ✕ الحمراء على الخريطة الصغيرة تدلّك." : "";
+  say("🐦 " + GOALS[Math.min(W.stage, GOALS.length - 1)].replace(/<[^>]+>/g, "") + extra, "hint"); };
 
 /* ----- الشاشات ----- */
 function showPlay(){
   $("scrStart").classList.add("hidden"); $("scrPlay").classList.remove("hidden");
-  HERO.px = CAM.x = W.x; HERO.py = CAM.y = W.y; cv._w = 0; renderProg(); hud(); draw();
-  say(W.stage === 0 ? "ابحث عن حجر غريب فيه شقّ قريب منك. ادفعه لتجد أول ورقة!" : "أكمل رحلتك من حيث توقفت.", "hint");
+  HERO.px = CAM.x = W.x; HERO.py = CAM.y = W.y; CAM.follow = true; cv._w = 0; buildPal(); renderProg(); hud(); fit(); draw();
+  say(W.stage === 0 ? "حرّك المستكشف بالأسهم أو المس الخريطة. ابحث عن حجر غريب فيه شقّ وادفعه!" : "أكمل رحلتك من حيث توقفت.", "hint");
 }
-function showStart(){ stopClock(); $("scrPlay").classList.add("hidden"); $("scrStart").classList.remove("hidden"); $("bResume").classList.toggle("hidden", !(load("tr_trip", null) && !(load("tr_trip", {}).done))); }
-$("bGo").onclick = function(){ var seed = Math.floor(Math.random() * 30000000); if(newTrip(seed)){ prog = []; showPlay(); } };
+function showStart(){ stopClock(); $("scrPlay").classList.add("hidden"); $("scrStart").classList.remove("hidden"); var c = load("tr_trip2", null); $("bResume").classList.toggle("hidden", !(c && !c.done)); }
+function begin(seed){ if(newTrip(seed)){ prog = []; tgt = null; showPlay(); } else $("startMsg").textContent = "تعذّر إنشاء الخريطة، جرّب رمزاً آخر."; }
+$("bGo").onclick = function(){ begin(Math.floor(Math.random() * 30000000)); };
 $("bResume").onclick = function(){ if(restore()) showPlay(); };
-$("bCode").onclick = function(){ var s = seedOf($("codeIn").value); if(s < 0){ $("startMsg").textContent = "الرمز غير صحيح. مثال: KENZ-1A2B3"; return; } if(newTrip(s)){ prog = []; showPlay(); } };
-$("bNew").onclick = function(){ if(busy) return; showStart(); };
+$("bCode").onclick = function(){ var s = seedOf($("codeIn").value); if(s < 0){ $("startMsg").textContent = "الرمز غير صحيح. مثال: KENZ-1A2B3"; return; } begin(s); };
+$("bNew").onclick = function(){ if(busy) return; setFS(false); showStart(); };
 
-window.TR_TEST = {generate:generate, codeOf:codeOf, seedOf:seedOf, get W(){ return W; }, setProg:function(a){ prog = a; renderProg(); }, get busy(){ return busy; }};
+window.TR_TEST = {generate:generate, codeOf:codeOf, get W(){ return W; }, get busy(){ return busy; }, setProg:function(a){ prog = a; fix(prog); tgt = null; renderProg(); }, tap:tapTile, manual:manual, setFS:setFS};
 showStart(); requestAnimationFrame(loop);
 })();
 </script>
