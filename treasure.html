@@ -305,11 +305,11 @@ var N = 40, WALK = {0:1, 9:1}, MAXB = 8;
 var DIRS = [[0,-1],[1,0],[0,1],[-1,0]], DN = ["الشمال","الشرق","الجنوب","الغرب"], DK = ["north","east","south","west"];
 /* الأنماط: أ) سهل ومتوسط وصعب، ب) الخريطة الكبرى، ج) الجزر الأربع */
 var MODES = {
-  E:{n:"واحة الصحراء", grp:"أ", N:30, chain:["stone","dig","wood","treasure"], spread:[5,11], lakes:3, mins:15, icon:"🏜️", sub:"نخيل وكثبان", trees:.12},
-  M:{n:"الغابة الكثيفة", grp:"أ", N:60, chain:["stone","dig","stairs","wood","raft","branch","treasure"], spread:[8,18], lakes:9, mins:30, icon:"🌲", sub:"أشجار وأنهار", trees:.25},
-  H:{n:"الجبال الثلجية", grp:"أ", N:100, chain:["stone","dig","stairs","wood","lock","raft","branch","treasure"], spread:[12,26], lakes:22, mins:45, icon:"🏔️", math:true, sub:"ثلج وصنوبر", trees:.17},
-  B:{n:"الخريطة الكبرى", grp:"ب", N:100, chain:["stone","dig","stairs","wood","lock","raft","dig","branch","treasure"], spread:[18,40], lakes:26, mins:60, icon:"🗺️", math:true},
-  I:{n:"الجزر الأربع", grp:"ج", N:53, chain:["stone","dig","wood","lock","dig","stairs","branch","treasure"], isl:[0,0,1,1,2,2,3,3], spread:[6,16], lakes:4, mins:40, icon:"🏝️"}
+  E:{n:"واحة الصحراء", grp:"أ", N:30, chain:["stone","dig","stairs","wood","treasure"], bridge:"line", spread:[5,11], lakes:3, mins:15, icon:"🏜️", sub:"نخيل وكثبان", trees:.12},
+  M:{n:"الغابة الكثيفة", grp:"أ", N:60, chain:["stone","dig","stairs","wood","raft","branch","treasure"], bridge:"L", spread:[8,18], lakes:9, mins:30, icon:"🌲", sub:"أشجار وأنهار", trees:.25},
+  H:{n:"الجبال الثلجية", grp:"أ", N:100, chain:["stone","dig","stairs","wood","lock","raft","branch","treasure"], bridge:"dash", spread:[12,26], lakes:22, mins:45, icon:"🏔️", math:true, sub:"ثلج وصنوبر", trees:.17},
+  B:{n:"الخريطة الكبرى", grp:"ب", N:100, chain:["stone","dig","stairs","wood","lock","raft","dig","branch","treasure"], bridge:"dash", spread:[18,40], lakes:26, mins:60, icon:"🗺️", math:true},
+  I:{n:"الجزر الأربع", grp:"ج", N:53, chain:["stone","dig","wood","lock","dig","stairs","branch","treasure"], isl:[0,0,1,1,2,2,3,3], bridge:"L", spread:[6,16], lakes:4, mins:40, icon:"🏝️"}
 };
 function rng(s){ return function(){ s |= 0; s = s + 0x6D2B79F5 | 0; var t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 var A32 = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
@@ -398,20 +398,27 @@ function tryGen(mode, seed){
       if(type === "treasure"){ st.ex = ri(2, 9); st.ey = ri(2, 9); }
     }
     else if(type === "stairs"){
-      var d = S[si - 1], placed = false;
-      for(var tr = 0; tr < 20 && !placed; tr++){
-        var ddx = R() < .5 ? 1 : -1, ddy = R() < .5 ? 1 : -1, kk = ri(3, 5), x1 = d.x + ddx, x2 = d.x + ddx * (kk + 2), y1 = d.y - ddy, y2 = d.y + ddy * (kk + 2);
-        var xa = Math.min(x1, x2), xb = Math.max(x1, x2), ya = Math.min(y1, y2), yb = Math.max(y1, y2), good2 = true;
-        for(y = ya; y <= yb && good2; y++) for(x = xa; x <= xb; x++){ if(!ok(x, y) || x < 1 || y < 1 || x > N - 2 || y > N - 2 || regionOf(x, y) !== r){ good2 = false; break; } for(var q = 0; q < reserved.length; q++){ var rv = reserved[q]; if(Math.abs(rv[0] - x) <= Math.max(0, rv[2] - 1) && Math.abs(rv[1] - y) <= Math.max(0, rv[2] - 1) && !(rv[0] === d.x && rv[1] === d.y)){ good2 = false; break; } } if(!good2) break; }
+      /* الجسر السحري بثلاثة أشكال: مستقيم (الصحراء)، حرف L (الغابة والجزر)، متقطّع بجزر صغيرة يُحفر فيها (الجبال والكبرى) */
+      var d = S[si - 1], placed = false, shp = C.bridge || "L";
+      var EXPR = {3:["٦ ÷ ٢","١ + ٢","٩ ÷ ٣"], 4:["٢ × ٢","٨ ÷ ٢","١٢ ÷ ٣"], 5:["١٠ ÷ ٢","٢ + ٣","١٥ ÷ ٣"], 6:["٣ × ٢","١٢ ÷ ٢","٢ + ٤"]};
+      for(var tr = 0; tr < 30 && !placed; tr++){
+        var d0 = ri(0, 3), dv = DIRS[d0], turn = R() < .5 ? 1 : 3, d1 = (d0 + turn) % 4, dv2 = DIRS[d1], path = [], dots = [], ex, ey, kk = 0, a1 = 0, b1 = 0, q2;
+        if(shp === "line"){ kk = ri(3, 5); for(q2 = 1; q2 <= kk; q2++) path.push([d.x + dv[0] * q2, d.y + dv[1] * q2]); ex = d.x + dv[0] * (kk + 1); ey = d.y + dv[1] * (kk + 1); kk++; }
+        else if(shp === "dash"){ kk = ri(5, 6); for(q2 = 1; q2 <= kk * 2; q2++){ var cc = [d.x + dv[0] * q2, d.y + dv[1] * q2]; if(q2 % 2) path.push(cc); else dots.push(cc); } ex = dots[dots.length - 1][0]; ey = dots[dots.length - 1][1]; }
+        else { a1 = ri(2, 4); b1 = ri(2, 3); for(q2 = 1; q2 <= a1; q2++) path.push([d.x + dv[0] * q2, d.y + dv[1] * q2]); var ccx = d.x + dv[0] * a1, ccy = d.y + dv[1] * a1; for(q2 = 1; q2 < b1; q2++) path.push([ccx + dv2[0] * q2, ccy + dv2[1] * q2]); ex = ccx + dv2[0] * b1; ey = ccy + dv2[1] * b1; }
+        var allc = path.concat(dots, [[ex, ey]]), wat = {}, good2 = true;
+        allc.forEach(function(c){ for(var oy = -1; oy <= 1; oy++) for(var ox = -1; ox <= 1; ox++){ var wx = c[0] + ox, wy = c[1] + oy; if((wx - d.x) * dv[0] + (wy - d.y) * dv[1] <= 0) continue; wat[wx + "," + wy] = [wx, wy]; } });
+        var cells = Object.keys(wat).map(function(k2){ return wat[k2]; });
+        for(var ci = 0; ci < cells.length && good2; ci++){ x = cells[ci][0]; y = cells[ci][1];
+          if(!ok(x, y) || x < 1 || y < 1 || x > N - 2 || y > N - 2 || regionOf(x, y) !== r){ good2 = false; break; }
+          for(var q = 0; q < reserved.length; q++){ var rv = reserved[q]; if(Math.abs(rv[0] - x) <= Math.max(0, rv[2] - 1) && Math.abs(rv[1] - y) <= Math.max(0, rv[2] - 1) && !(rv[0] === d.x && rv[1] === d.y)){ good2 = false; break; } } }
         if(!good2) continue;
-        var back = []; for(y = ya; y <= yb; y++) for(x = xa; x <= xb; x++) back.push([x, y, M[y][x]]);
-        for(y = ya; y <= yb; y++) for(x = xa; x <= xb; x++) M[y][x] = 1;
-        for(var s2 = 0; s2 < kk; s2++){ M[d.y + ddy * s2][d.x + ddx * (s2 + 1)] = 12; M[d.y + ddy * (s2 + 1)][d.x + ddx * (s2 + 1)] = 12; }
-        var exx = d.x + ddx * kk, eyy = d.y + ddy * kk; clr(exx, eyy, 1);
+        var back = cells.map(function(c){ return [c[0], c[1], M[c[1]][c[0]]]; });
+        cells.forEach(function(c){ M[c[1]][c[0]] = 1; }); path.forEach(function(c){ M[c[1]][c[0]] = 12; }); dots.forEach(function(c){ M[c[1]][c[0]] = 0; }); M[ey][ex] = 0;
         var Dd2 = bfs(M, entries[r].x, entries[r].y);
-        if(!at(Dd2, d.x, d.y) || at(Dd2, exx, eyy)){ back.forEach(function(b){ M[b[1]][b[0]] = b[2]; }); continue; }
-        st.x = exx; st.y = eyy; st.isl = {k:kk, dx:ddx, dy:ddy, box:[xa, ya, xb, yb]}; for(y = ya; y <= yb; y++) for(x = xa; x <= xb; x++) reserve(x, y, 1); placed = true;
-        var EXPR = {3:["٦ ÷ ٢","١ + ٢","٩ ÷ ٣"], 4:["٢ × ٢","٨ ÷ ٢","١٢ ÷ ٣"], 5:["١٠ ÷ ٢","٢ + ٣","١٥ ÷ ٣"]}; st.isl.expr = EXPR[kk][ri(0, 2)];
+        if(!at(Dd2, d.x, d.y) || at(Dd2, ex, ey)){ back.forEach(function(b2){ M[b2[1]][b2[0]] = b2[2]; }); continue; }
+        st.x = ex; st.y = ey; st.isl = {shape:shp, d0:d0, turn:turn, k:kk, a:a1, b:b1, dots:dots, path:path}; cells.forEach(function(c){ reserve(c[0], c[1], 1); }); placed = true;
+        var num = shp === "L" ? a1 : kk; st.isl.expr = C.math && EXPR[num] ? EXPR[num][ri(0, 2)] : AR(num);
       }
       if(!placed) return null;
     }
@@ -466,7 +473,10 @@ function describe(i){
   var G = W.G, s = G.S[i], from = i > 0 ? G.S[i - 1] : null, h = "";
   if(from && from.r !== s.r) h += '<div style="color:#0a3552;font-weight:700">🌉 ظهر جسر إلى الجزيرة التالية!</div>';
   if(s.type === "dig") h += "«احفر عند الموقع»" + coordTxt(s.x, s.y) + '<small>تابع «الموقع» في الأعلى، والعلامة ✕ على الخريطة الصغيرة.</small>';
-  else if(s.type === "stairs"){ var I = s.isl; h += 'ومعها كتلة سحرية <b>«🔁 كرّر»</b> أُضيفت إلى كتلك!<br>«أمامك جزيرة صغيرة يصل إليها درج من <b>حجارة سحرية</b> لا تظهر إلا والبرنامج يعمل.<br>كل درجة: خطوة نحو <b>' + DN[I.dx > 0 ? 1 : 3] + '</b> ثم خطوة نحو <b>' + DN[I.dy > 0 ? 2 : 0] + '</b>.<br>عدد الدرجات = <span class="c">' + I.expr + '</span><br>ثم احفر في وسط الجزيرة.»<br><small>ابدأ من مكان هذه الحفرة. برنامجك يتسع لـ ' + MAXB + ' كتل فقط… فكّر في «كرّر»!</small>'; }
+  else if(s.type === "stairs"){ var I = s.isl, TS = I.turn === 1 ? "يميناً" : "يساراً";
+    if(I.shape === "line") h += '«أمامك جزيرة صغيرة يصل إليها جسر من <b>حجارة سحرية</b> لا تظهر إلا والبرنامج يعمل.<br>من مكان هذه الحفرة، عدد الخطوات حتى الجزيرة = <span class="c">' + I.expr + '</span>»<br><small>قِف في الحفرة وشغّل برنامجك من 🧩، وسينظر المستكشف نحو الجسر وحده.</small>';
+    else if(I.shape === "dash") h += 'ومعها كتلة سحرية <b>«🔁 كرّر»</b> أُضيفت إلى كتلك!<br>«أمامك جسر طويل: <b>حجر سحري</b> ثم <b>جزيرة صغيرة</b> مدفونة فيها قطعة من الخريطة، وهكذا.<br>عدد الجزر = <span class="c">' + I.expr + '</span>. احفر في كل جزيرة.»<br><small>قِف في الحفرة، والمستكشف سينظر نحو الجسر وحده. برنامجك يتسع لـ ' + MAXB + ' كتل فقط… فكّر في «كرّر»!</small>';
+    else h += '«أمامك ممر من <b>حجارة سحرية</b> ينعطف مرة واحدة.<br>امشِ <span class="c">' + I.expr + '</span> خطوات، ثم استدر <b>' + TS + '</b>، ثم امشِ ' + AR(I.b) + ' خطوات لتصل إلى الجزيرة.»<br><small>قِف في الحفرة وشغّل برنامجك من 🧩، وسينظر المستكشف نحو الممر وحده.</small>'; }
   else if(s.type === "wood") h += '«الطائر الذهبي يحب الدفء…<br>اجمع <b>٣ قطع حطب</b> 🪵 وضعها في <b>الجذع القديم</b> عند:' + coordTxt(s.x, s.y) + 'استخدم «التقط» ثم «ضع».»';
   else if(s.type === "lock") h += '«<b>صندوق الأرقام</b> 🔢 عند:' + coordTxt(s.x, s.y) + 'قِف أمامه واضغط «افتح»، ورمزه:<div class="c">' + s.expr + '</div>»';
   else if(s.type === "raft") h += '«عند البحيرة الكبرى صندوق خشبي عند:' + coordTxt(s.x, s.y) + 'ضع فيه <b>حجراً صغيراً</b> 🪨 ليثبت، فيصير جسراً.»';
@@ -480,7 +490,7 @@ function describe(i){
 function paperText(n){ /* الورقة n تصف المحطة n */
   var from = W.G.S[n - 1]; return {t:"الورقة " + AR(n), b:(SRC[from.type] || "") + "<br>" + describe(n)};
 }
-var GOALT = {stone:"ابحث عن <b>حجر غريب فيه شقّ</b>، قِف أمامه وادفعه.", dig:"اقرأ الورقة، وامشِ إلى الموقع واحفر.", stairs:"اعبر <b>الدرج السحري</b> ببرنامج، واحفر في وسط الجزيرة.", wood:"اجمع ٣ قطع حطب وضعها في الجذع القديم.", lock:"افتح <b>صندوق الأرقام</b> بالرمز الصحيح.", raft:"خذ حجراً صغيراً وضعه في الصندوق عند البحيرة.", branch:"خذ حجراً صغيراً وضعه في السلّة بجانب الغصن.", treasure:"احفر في مكان الكنز!"};
+var GOALT = {stone:"ابحث عن <b>حجر غريب فيه شقّ</b>، قِف أمامه وادفعه.", dig:"اقرأ الورقة، وامشِ إلى الموقع واحفر.", stairs:"اعبر <b>الجسر السحري</b> ببرنامج من 🧩 يبدأ من الحفرة.", wood:"اجمع ٣ قطع حطب وضعها في الجذع القديم.", lock:"افتح <b>صندوق الأرقام</b> بالرمز الصحيح.", raft:"خذ حجراً صغيراً وضعه في الصندوق عند البحيرة.", branch:"خذ حجراً صغيراً وضعه في السلّة بجانب الغصن.", treasure:"احفر في مكان الكنز!"};
 function goalText(){ if(W.done) return "🏆 وجدت الكنز!"; var s = W.G.S[W.stage]; return (MODES[W.G.mode].isl ? "🏝️ " + AR(s.r + 1) + " · " : "") + GOALT[s.type]; }
 function cur(){ return W.G.S[W.stage]; }
 
@@ -491,9 +501,9 @@ function newTrip(mode, seed){
   W = {mode:mode, code:codeOf(mode, seed), G:G, M:G.M.map(function(r){ return r.slice(); }), x:G.start.x, y:G.start.y, d:2, bag:{wood:0, rock:0}, stage:0, papers:[], dug:{}, seen:{}, steps:0, runs:0, t:0, logsIn:0, done:false, unread:{}, rep:false};
   reveal(); persist(); return true;
 }
-function persist(){ if(!W) return; var c = {}; for(var k in W) if(k !== "G") c[k] = W[k]; c.M = W.M.map(function(r){ return r.map(function(v){ return v.toString(36); }).join(""); }); save("tr_trip3", c); }
+function persist(){ if(!W) return; var c = {}; for(var k in W) if(k !== "G") c[k] = W[k]; c.M = W.M.map(function(r){ return r.map(function(v){ return v.toString(36); }).join(""); }); save("tr_trip4", c); }
 function restore(){
-  var c = load("tr_trip3", null); if(!c || !c.code) return false;
+  var c = load("tr_trip4", null); if(!c || !c.code) return false;
   var p = parseCode(c.code); if(!p) return false; var G = generate(p.mode, p.seed); if(!G) return false; N = G.N;
   c.G = G; c.M = c.M.map(function(r){ return r.split("").map(function(ch){ return parseInt(ch, 36); }); }); W = c; return true;
 }
@@ -550,7 +560,8 @@ function draw(t){
     var p = P(gx + .5, gy + .5, 0); if(p[0] < -TW || p[0] > VW + TW || p[1] < -TH * 4 || p[1] > VH + TH * 3) continue;
     var v = M[gy][gx], key = gx + "," + gy;
     if(v === 1 || v === 12){ box(gx, gy, -.32 + (RM || small ? 0 : Math.sin(t / 700 + gx * .9 + gy) * .03), 1, .3, THM.w[0], THM.w[1], THM.w[2]);
-      if(v === 12){ if(RUNPROG) box(gx, gy, -.1, .78, .16, "#9fd8ff", "#5aa9e6", "#3b8fc4"); else { x.globalAlpha = .35 + .2 * Math.sin(t / 300 + gx + gy); box(gx, gy, -.1, .7, .1, "#bfe6ff", "#7cc4f5", "#5aa9e6"); x.globalAlpha = 1; } } }
+      if(v === 12){ var MG = THM.t === "snow" ? ["#f3d27a", "#d9b04a", "#c09434"] : ["#bfe6ff", "#7cc4f5", "#5aa9e6"]; /* في الثلج تتوهج الحجارة السحرية بالذهبي لتظهر فوق الماء الجليدي */
+        if(RUNPROG) box(gx, gy, -.1, .78, .16, MG[0], MG[1], MG[2]); else { x.globalAlpha = (THM.t === "snow" ? .55 : .35) + .2 * Math.sin(t / 300 + gx + gy); box(gx, gy, -.1, .7, .1, MG[0], MG[1], MG[2]); x.globalAlpha = 1; } } }
     else if(v === 9){ box(gx, gy, -.32, 1, .3, "#2a7fb5", "#1b5f8a", "#174f74"); box(gx, gy, -.08, .9, .12, "#b7864a", "#8a6232", "#77552b", .9); }
     else { var dug = W.dug[key]; box(gx, gy, -.5, 1, .5, dug ? THM.dug : ((gx + gy) % 2 ? THM.g[0] : THM.g[1]), THM.s[0], THM.s[1]);
       if(dug && !small){ var hp = P(gx + .5, gy + .5, 0); x.fillStyle = "rgba(90,60,25,.55)"; x.beginPath(); x.ellipse(hp[0], hp[1], TW * .18, TH * .18, 0, 0, 7); x.fill(); } }
@@ -569,6 +580,7 @@ function draw(t){
     if(TAP && TAP.x === gx && TAP.y === gy){ var tp = P(gx + .5, gy + .5, 0); x.strokeStyle = "rgba(243,210,122," + Math.max(0, 1 - (t - TAP.t) / 900) + ")"; x.lineWidth = 2.5; x.beginPath(); x.ellipse(tp[0], tp[1], TW * .4, TH * .4, 0, 0, 7); x.stroke(); }
     if(gx === hx && gy === hy) hero();
   }
+  var vn0 = tv(DIRS[W.d][0], DIRS[W.d][1]); if(vn0[0] + vn0[1] > 0) heroArrow();
   drawMarks(); drawBeacons(t); drawBird(t); drawFx(t); mini(); compass();
 }
 /* ترتيب رسم الخلايا من الخلف إلى الأمام. في الوضع الثابت يُحفظ، وأثناء الدوران يُرتّب حسب العمق */
@@ -628,12 +640,35 @@ function drawTree(gx, gy, small, hx, hy){
   x.globalAlpha = 1;
 }
 function G_last(){ return W.G.S[W.G.S.length - 1]; }
+/* المستكشف: عينان وابتسامة على وجهه، يدان تتأرجحان مع المشي، حقيبة ظهر، قبعة حافتها للأمام، وسهم صغير على الأرض */
 function hero(){
-  var i = HERO.px, j = HERO.py, z = HERO.z + HERO.bob;
-  box(i, j, z, .44, .42, "#2a86bf", "#1f6f9b", "#185a80"); box(i, j, z + .42, .4, .34, "#f1d2ad", "#d9b48c", "#c79f78"); box(i, j, z + .76, .46, .08, "#f3d27a", "#c99a2e", "#b08423");
-  if(W.bag.wood) box(i - .26, j, z + .2, .14, .3, "#c7914f", "#9a6a35", "#86592b");
-  var d = DIRS[W.d], p = P(i + .5 + d[0] * .25, j + .5 + d[1] * .25, z + .82); x.fillStyle = "#fff6d0"; x.beginPath(); x.arc(p[0], p[1], Math.max(2, TW * .055), 0, 7); x.fill();
+  var i = HERO.px, j = HERO.py, z = HERO.z + HERO.bob, n = DIRS[W.d], tg = [-n[1], n[0]], vn = tv(n[0], n[1]), front = vn[0] + vn[1] > 0;
+  var moving = Math.abs(HERO.px - W.x) + Math.abs(HERO.py - W.y) > .01, sw = moving && !RM ? Math.sin(performance.now() / 70) * .1 : 0, small = TW < 26;
+  function bx(dx, dy, zz, sx, h, t, l, r, sy){ box(i + dx, j + dy, zz, sx, h, t, l, r, sy); }
+  function dep(dx, dy){ var v = tv(dx, dy); return v[0] + v[1]; }
+  if(!front) heroArrow();
+  var parts = [];
+  [1, -1].forEach(function(k){ var hx = tg[0] * k * .29 + n[0] * sw * k, hy = tg[1] * k * .29 + n[1] * sw * k;
+    parts.push({d:dep(hx, hy), f:function(){ bx(hx, hy, z + .16, .12, .22, "#f1d2ad", "#d9b48c", "#c79f78"); }}); });
+  var px = -n[0] * .27, py = -n[1] * .27;
+  parts.push({d:dep(px, py), f:function(){ bx(px, py, z + .1, n[0] ? .1 : .3, .28, "#c4462a", "#a33a22", "#8a311d", n[0] ? .3 : .1); }});
+  if(W.bag.wood) parts.push({d:dep(-tg[0] * .3, -tg[1] * .3) + .01, f:function(){ bx(-tg[0] * .36, -tg[1] * .36, z + .2, .14, .3, "#c7914f", "#9a6a35", "#86592b"); }});
+  parts.push({d:0, f:function(){
+    bx(0, 0, z, .44, .42, "#2a86bf", "#1f6f9b", "#185a80"); bx(0, 0, z + .42, .4, .34, "#f1d2ad", "#d9b48c", "#c79f78");
+    if(!front) bx(-n[0] * .15, -n[1] * .15, z + .5, n[0] ? .12 : .4, .26, "#5a3a1e", "#4a2e16", "#3d2612", n[0] ? .4 : .12); /* الشعر من الخلف */
+    bx(0, 0, z + .76, .46, .08, "#c9a35c", "#a8833f", "#946f30"); bx(0, 0, z + .84, .3, .1, "#b8904a", "#9a7636", "#86652c");
+    bx(n[0] * .22, n[1] * .22, z + .76, n[0] ? .2 : .46, .05, "#d8b46c", "#b08a47", "#9c7a3c", n[0] ? .46 : .2); /* حافة القبعة نحو الأمام */
+    if(front && !small){ var er = Math.max(1.6, TW * .045);
+      [.09, -.09].forEach(function(u){ var e = P(i + .5 + n[0] * .205 + tg[0] * u, j + .5 + n[1] * .205 + tg[1] * u, z + .62); x.fillStyle = "#fff"; x.beginPath(); x.ellipse(e[0], e[1], er, er * 1.3, 0, 0, 7); x.fill();
+        var q = P(i + .5 + n[0] * .21 + tg[0] * u, j + .5 + n[1] * .21 + tg[1] * u, .6 + z); x.fillStyle = "#1b2a38"; x.beginPath(); x.arc(q[0], q[1], er * .65, 0, 7); x.fill(); });
+      var m = P(i + .5 + n[0] * .205, j + .5 + n[1] * .205, z + .5); x.strokeStyle = "#a0522d"; x.lineWidth = Math.max(1, TW * .025); x.beginPath(); x.arc(m[0], m[1] - er * .8, er, .35, 2.8); x.stroke(); }
+  }});
+  parts.sort(function(p, q){ return p.d - q.d; }).forEach(function(p){ p.f(); });
 }
+/* السهم الذهبي على الأرض أمام المستكشف: يُرسم بعد الخلايا إذا كان أمامه نحو الشاشة، وإلا مع المستكشف */
+function heroArrow(){ if(TW < 26 || RUNPROG || !W) return; var i = HERO.px, j = HERO.py, n = DIRS[W.d], tg = [-n[1], n[0]];
+  function q(a, b){ return P(i + .5 + n[0] * a + tg[0] * b, j + .5 + n[1] * a + tg[1] * b, .02); }
+  var pts = [q(.82, 0), q(.56, .18), q(.63, 0), q(.56, -.18)]; quad(pts, "rgba(10,53,82,.82)"); x.strokeStyle = "#f3d27a"; x.lineWidth = Math.max(1.2, TW * .025); x.lineJoin = "round"; x.stroke(); }
 function drawBird(t){
   if(!BIRD) return; var p = Math.min(1, (t - BIRD.t0) / BIRD.dur), tgt = P(BIRD.x + .5, BIRD.y + .5, 1.2), sx0 = -40, sy0 = 30;
   var q = p < .6 ? p / .6 : 1, bx = sx0 + (tgt[0] - sx0) * q, by = sy0 + (tgt[1] - sy0) * q - Math.sin(q * Math.PI) * 40;
@@ -764,9 +799,12 @@ function blockedMsg(v){ return v < 0 ? "هذه حافة الخريطة!" : v ===
 function complete(i, cell, msg, done){
   var G = W.G; W.stage = i + 1; addPaper(W.stage);
   var next = G.S[W.stage], from = G.S[i];
-  if(next && next.type === "stairs" && !W.rep){ W.rep = true; buildPal(); sMagic(); msg = msg.replace("ورقة!", "ورقة… وكتلة سحرية «كرّر»!"); }
+  if(next && next.type === "stairs" && next.isl.shape === "dash" && !W.rep){ W.rep = true; buildPal(); sMagic(); msg = msg.replace("ورقة!", "ورقة… وكتلة سحرية «كرّر»!"); }
   else sItem();
-  FX.push({x:cell.x, y:cell.y, s:"📜", t0:performance.now()}); hud(); persist();
+  FX.push({x:cell.x, y:cell.y, s:"📜", t0:performance.now()});
+  /* بعد عبور الجسر السحري يثبت ويصير جسراً خشبياً، فيرجع المستكشف بالأسهم */
+  if(from.type === "stairs" && from.isl.path){ from.isl.path.forEach(function(c){ W.M[c[1]][c[0]] = 9; }); msg += " 🌉 وثبت الجسر، فارجع بالأسهم."; }
+  hud(); persist();
   if(next && next.r !== from.r && G.bridges.length){
     var br = G.bridges[from.r], k = 0;
     (function plank(){ if(k < br.cells.length){ var c = br.cells[k++]; W.M[c[1]][c[0]] = 9; W.seen[c[0] + "," + c[1]] = 1; tone(360 + k * 60, .1); setTimeout(plank, RM ? 0 : 240); } else { persist(); done(true, msg + " 🌉 وظهر جسر إلى الجزيرة التالية!", "ok"); } })();
@@ -811,6 +849,10 @@ function act(t, prog, done){
     var key = W.x + "," + W.y, s = cur(); sDig();
     if(W.dug[key]) return done(true, "حفرت هنا من قبل.", "hint");
     W.dug[key] = 1;
+    if(!W.done && s && s.type === "stairs" && s.isl.shape === "dash"){ var DT2 = s.isl.dots, got = DT2.filter(function(c){ return W.dug[c[0] + "," + c[1]]; }).length, here = DT2.some(function(c){ return c[0] === W.x && c[1] === W.y; });
+      if(here){ FX.push({x:W.x, y:W.y, s:AR(got) + "/" + AR(DT2.length), t0:performance.now()}); sItem();
+        if(got === DT2.length) return complete(W.stage, {x:W.x, y:W.y}, "جمعت كل القطع ووجدت ورقة! اضغط «اقرأ».", done);
+        hud(); return done(true, "وجدت قطعة من الخريطة! (" + AR(got) + " من " + AR(DT2.length) + ")", ""); } }
     if(!W.done && s && W.x === s.x && W.y === s.y){
       if(s.type === "treasure"){ W.stage = G.S.length; W.done = true; stopClock(); sWin(); hud(); persist(); winBox(); return done(false, "🏆 وجدت الكنز!", "ok"); }
       if(s.type === "dig" || s.type === "stairs") return complete(W.stage, {x:W.x, y:W.y}, s.type === "stairs" ? "وصلت الجزيرة ووجدت ورقة! اضغط «اقرأ»." : "وجدت في الحفرة ورقة! اضغط «اقرأ».", done);
@@ -927,6 +969,8 @@ function tapTile(t){
 /* ================= البرنامج (الكتل) ================= */
 var BL = [["move","⬆ تقدّم","mv"],["north","↗ اتجه شمالاً","tn"],["east","↘ اتجه شرقاً","tn"],["south","↙ اتجه جنوباً","tn"],["west","↖ اتجه غرباً","tn"],["turnR","↱ استدر يميناً","tn"],["turnL","↰ استدر يساراً","tn"],
           ["rep","🔁 كرّر","rp"],["push","✋ ادفع","ac"],["dig","⛏ احفر","ac"],["pick","🤲 التقط","it"],["drop","📦 ضع","it"]];
+/* كتل الجهات الأربع مخفية: الكتل نسبةً إلى المستكشف (تقدّم، استدر يميناً، استدر يساراً) */
+var HIDEB = {north:1, east:1, south:1, west:1};
 var NM = {}; BL.forEach(function(b){ NM[b[0]] = b; });
 var prog = load("tr_prog2", []), tgt = null, uid = 0, pyOn = false;
 function fix(a){ a.forEach(function(b){ b.id = ++uid; if(b.t === "rep"){ b.b = b.b || []; fix(b.b); } }); } fix(prog);
@@ -934,7 +978,7 @@ function count(a){ var n = 0; a.forEach(function(b){ n++; if(b.b) n += count(b.b
 function find(id, a){ a = a || prog; for(var i = 0; i < a.length; i++){ if(a[i].id === id) return {arr:a, i:i, node:a[i]}; if(a[i].b){ var r = find(id, a[i].b); if(r) return r; } } return null; }
 function buildPal(){
   var p = $("pal"); p.innerHTML = "";
-  BL.forEach(function(b){ var e = D.createElement("button"); e.type = "button";
+  BL.forEach(function(b){ if(HIDEB[b[0]]) return; var e = D.createElement("button"); e.type = "button";
     var locked = b[0] === "rep" && !(W && W.rep);
     e.className = "blk b-" + b[2] + (locked ? " lock" : ""); e.textContent = locked ? "🔒 كرّر" : b[1];
     e.onclick = function(){ if(busy) return; if(locked){ say("كتلة «كرّر» مدفونة في مكان ما… اتبع الأوراق لتجدها!", "hint"); return; }
@@ -983,9 +1027,17 @@ $("bRun").onclick = function(){
   if(!prog.length){ say("أضف كتلاً إلى برنامجك أولاً.", "bad"); tab("tProg"); return; }
   var st = flat(prog, []); if(st.length > 400){ say("البرنامج طويل جداً.", "bad"); return; }
   busy = true; RUNPROG = true; W.runs++; startClock(); say("يعمل البرنامج… ✨", ""); if(FS) $("side").classList.remove("open");
-  var sx0 = W.x, sy0 = W.y, i = 0;
+  var sx0 = W.x, sy0 = W.y, i = 0, S4 = !W.done && cur();
+  /* عند بدء البرنامج من حفرة الجسر ينظر المستكشف نحو الجسر وحده */
+  if(S4 && S4.type === "stairs"){ var P4 = W.G.S[W.stage - 1]; if(W.x === P4.x && W.y === P4.y) W.d = S4.isl.d0; }
   function finish(m, k){
     RUNPROG = false; markRow(null);
+    var S3 = !W.done && cur();
+    if(S3 && S3.type === "stairs" && S3.isl.shape !== "dash" && W.x === S3.x && W.y === S3.y){
+      complete(W.stage, {x:W.x, y:W.y}, "وصلت الجزيرة ووجدت ورقة! اضغط «اقرأ».", function(o, m2, k2){ busy = false; persist(); say(m2, k2 || "ok"); }); return; }
+    if(S3 && S3.type === "stairs" && W.M[W.y][W.x] !== 12 && (W.x !== sx0 || W.y !== sy0) && (S3.isl.dots.some(function(c){ return c[0] === W.x && c[1] === W.y; }))){
+      say("لم تجمع كل القطع بعد… عاد المستكشف إلى الحفرة ليحاول من جديد.", "hint"); sBad();
+      tween(380, function(p){ HERO.z = -p * 1.2; }, function(){ W.x = sx0; W.y = sy0; HERO.px = sx0; HERO.py = sy0; HERO.z = 0; hud(); busy = false; persist(); }); return; }
     if(W.M[W.y][W.x] === 12){
       var fx = W.x, fy = W.y; say("انتهى البرنامج والمستكشف فوق حجر سحري… فاختفى الحجر! عاد إلى حيث بدأ.", "bad"); sBad();
       tween(380, function(p){ HERO.z = -p * 1.2; }, function(){ W.x = sx0; W.y = sy0; HERO.px = sx0; HERO.py = sy0; HERO.z = 0; hud(); busy = false; persist(); });
@@ -1022,10 +1074,11 @@ function hintFor(lv){
     h.b = lv === 1 ? "اقرأ آخر ورقة من 🎒، وقارن «الموقع» في الأعلى بالموقع المكتوب فيها." : "المكان المطلوب: <b dir='ltr'>(" + s.x + ", " + s.y + ")</b><br>" + rel(s.x, s.y) + "<br>قِف فوقه تماماً ثم «احفر».";
     if(lv >= 3) h.beacon = [[s.x, s.y]];
   } else if(s.type === "stairs"){
-    var I = s.isl, hx = I.dx > 0 ? "east" : "west", vy = I.dy > 0 ? "south" : "north", dd = G.S[W.stage - 1];
-    h.b = lv === 1 ? "الحجارة السحرية لا تُعبر بالأزرار. ابنِ برنامجاً من 🧩 يبدأ من مكان الحفرة." : "قِف على مكان الحفرة <b dir='ltr'>(" + dd.x + ", " + dd.y + ")</b> ثم ابنِ:<br><b>🔁 كرّر ×" + AR(I.k) + "</b><br>&nbsp;&nbsp;اتجه " + DN[I.dx > 0 ? 1 : 3] + "اً · تقدّم ×١ · اتجه " + DN[I.dy > 0 ? 2 : 0] + "اً · تقدّم ×١<br>ثم «احفر» بعد «كرّر».";
-    h.b = h.b.replace("الشرقاً", "شرقاً").replace("الغرباً", "غرباً").replace("الجنوباً", "جنوباً").replace("الشمالاً", "شمالاً");
-    if(lv >= 3){ h.beacon = [[dd.x, dd.y], [s.x, s.y]]; h.sol = [{t:"rep", n:I.k, b:[{t:hx}, {t:"move", n:1}, {t:vy}, {t:"move", n:1}]}, {t:"dig"}]; }
+    var I = s.isl, dd = G.S[W.stage - 1], TS2 = I.turn === 1 ? "turnR" : "turnL", TT = I.turn === 1 ? "استدر يميناً" : "استدر يساراً";
+    var SOL = I.shape === "line" ? [{t:"move", n:I.k}] : I.shape === "dash" ? [{t:"rep", n:I.k, b:[{t:"move", n:2}, {t:"dig"}]}] : [{t:"move", n:I.a}, {t:TS2}, {t:"move", n:I.b}];
+    var TXT = I.shape === "line" ? "⬆ تقدّم ×" + AR(I.k) : I.shape === "dash" ? "🔁 كرّر ×" + AR(I.k) + "<br>&nbsp;&nbsp;⬆ تقدّم ×٢ · ⛏ احفر" : "⬆ تقدّم ×" + AR(I.a) + " · " + TT + " · ⬆ تقدّم ×" + AR(I.b);
+    h.b = lv === 1 ? "الحجارة السحرية لا تُعبر بالأسهم. افتح 🧩 وابنِ برنامجاً، ثم شغّله وأنت واقف في الحفرة." : "قِف في الحفرة <b dir='ltr'>(" + dd.x + ", " + dd.y + ")</b>، فينظر المستكشف نحو الجسر وحده، ثم ابنِ:<br><b>" + TXT + "</b>";
+    if(lv >= 3){ h.beacon = [[dd.x, dd.y], [s.x, s.y]]; h.sol = SOL; }
   } else if(s.type === "wood"){
     var logs = itemsOf(5), need = 3 - W.logsIn - W.bag.wood, nl = nearestOf(logs);
     h.b = lv === 1 ? "قطع الحطب البنية الصغيرة قريبة من الجذع. قِف أمام القطعة واضغط «التقط»." : (need > 0 && nl ? "تحتاج " + AR(need) + " قطع أخرى. أقرب قطعة: " + rel(nl[0], nl[1]) : "معك الحطب! الجذع: " + rel(s.x, s.y) + " قِف أمامه واضغط «ضع» حتى يمتلئ.");
@@ -1058,7 +1111,7 @@ function showPlay(){
   HERO.px = CAM.x = W.x; HERO.py = CAM.y = W.y; CAM.follow = true; cv._w = 0; buildPal(); renderProg(); hud(); fit(); draw();
   say(W.stage === 0 ? "حرّك المستكشف بالأسهم أو المس الخريطة. ابحث عن حجر غريب فيه شقّ وادفعه!" : "أكمل رحلتك من حيث توقفت.", "hint");
 }
-function showStart(){ stopClock(); $("lvls").classList.add("hidden"); $("doors").classList.remove("hidden"); var ld = D.querySelector("#scrStart > .lead"); if(ld) ld.classList.remove("hidden"); $("scrPlay").classList.add("hidden"); $("scrStart").classList.remove("hidden"); var c = load("tr_trip3", null); $("bResume").classList.toggle("hidden", !(c && !c.done)); if(c && !c.done){ var pc = parseCode(c.code); if(pc) $("bResume").textContent = "▶ أكمل رحلتي (" + MODES[pc.mode].n + ")"; } }
+function showStart(){ stopClock(); $("lvls").classList.add("hidden"); $("doors").classList.remove("hidden"); var ld = D.querySelector("#scrStart > .lead"); if(ld) ld.classList.remove("hidden"); $("scrPlay").classList.add("hidden"); $("scrStart").classList.remove("hidden"); var c = load("tr_trip4", null); $("bResume").classList.toggle("hidden", !(c && !c.done)); if(c && !c.done){ var pc = parseCode(c.code); if(pc) $("bResume").textContent = "▶ أكمل رحلتي (" + MODES[pc.mode].n + ")"; } }
 function begin(mode, seed){ $("startMsg").textContent = "⏳ أرسم الخريطة…"; setTimeout(function(){ if(newTrip(mode, seed)){ $("startMsg").textContent = ""; prog = []; tgt = null; showPlay(); } else $("startMsg").textContent = "تعذّر إنشاء الخريطة، جرّب رمزاً آخر."; }, 30); }
 (function(){
   var g = $("lgrid"), ST = {E:"★☆☆", M:"★★☆", H:"★★★"}, BGW = {E:"linear-gradient(180deg,#e0b35a,#9c6a22)", M:"linear-gradient(180deg,#3c8f47,#1d5427)", H:"linear-gradient(180deg,#9fd3f5,#3b6f96)"};
