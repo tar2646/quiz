@@ -25,7 +25,7 @@ button{cursor:pointer}
 .pill.gold{background:linear-gradient(135deg,var(--g1),var(--g2));color:#2b1d02;box-shadow:0 6px 16px rgba(201,154,46,.35)}
 .pill.gh{background:rgba(255,255,255,.06)}
 .pill.sm{padding:5px 12px;font-size:12px}
-.pill:active,.ic:active,.blk:active,.dp button:active,.act button:active{transform:scale(.95)}
+.pill:active,.ic:active,.blk:active,.act button:active{transform:scale(.95)}
 .card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);box-shadow:inset 0 0 0 1px rgba(226,181,79,.22);border-radius:18px}
 .hud{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:8px}
 .chip{font-size:13px;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(226,181,79,.45);white-space:nowrap}
@@ -52,12 +52,18 @@ button{cursor:pointer}
 .pt small{color:var(--mut);font-weight:400}
 /* لوحة التحكم المباشر */
 .ctl{display:flex;align-items:center;justify-content:space-around;gap:10px;flex-wrap:wrap}
-.dp{position:relative;width:150px;height:150px;flex:0 0 auto}
-.dp .rot{position:absolute;inset:12px;transform:rotate(45deg);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:4px}
-.dp button{border:0;border-radius:12px;background:linear-gradient(135deg,var(--b2),var(--b1));box-shadow:inset 0 0 0 1.5px var(--gold);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;padding:0}
-.dp button span{transform:rotate(-45deg);display:block;line-height:1.1;text-align:center}
-.dp button i{font-style:normal;font-size:18px;display:block}
-.dp .c{background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.15);font-size:18px}
+/* صليب التحكم مثل يد الألعاب: ▲ ▶ ▼ ◀ */
+.dp{position:relative;width:150px;height:150px;flex:0 0 auto;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);direction:ltr}
+.dp button,.dp .m{border:0;padding:0;background:linear-gradient(180deg,#1b5a82,#0a3552);color:#f3d27a;font-size:22px;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px rgba(226,181,79,.75)}
+.dp .u{grid-area:1/2;border-radius:12px 12px 0 0}.dp .d{grid-area:3/2;border-radius:0 0 12px 12px}
+.dp .l{grid-area:2/1;border-radius:12px 0 0 12px}.dp .r{grid-area:2/3;border-radius:0 12px 12px 0}
+.dp .m{grid-area:2/2;box-shadow:inset 0 1.5px 0 rgba(226,181,79,.75),inset 0 -1.5px 0 rgba(226,181,79,.75)}
+.dp .m:after{content:"";width:34%;height:34%;border-radius:50%;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(226,181,79,.4)}
+.dp .u,.dp .d{box-shadow:inset 1.5px 0 0 rgba(226,181,79,.75),inset -1.5px 0 0 rgba(226,181,79,.75),inset 0 1.5px 0 rgba(226,181,79,.75)}
+.dp .d{box-shadow:inset 1.5px 0 0 rgba(226,181,79,.75),inset -1.5px 0 0 rgba(226,181,79,.75),inset 0 -1.5px 0 rgba(226,181,79,.75)}
+.dp .l{box-shadow:inset 0 1.5px 0 rgba(226,181,79,.75),inset 0 -1.5px 0 rgba(226,181,79,.75),inset 1.5px 0 0 rgba(226,181,79,.75)}
+.dp .r{box-shadow:inset 0 1.5px 0 rgba(226,181,79,.75),inset 0 -1.5px 0 rgba(226,181,79,.75),inset -1.5px 0 0 rgba(226,181,79,.75)}
+.dp button:active,.dp button.on{background:linear-gradient(180deg,#f3d27a,#c99a2e);color:#2b1d02;transform:none}
 .act{display:grid;grid-template-columns:repeat(3,auto);gap:6px}
 .act button{border:0;border-radius:12px;padding:8px 10px;font-size:13px;font-weight:700;color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.22);min-width:78px}
 .kb{font-size:12px;color:var(--mut);text-align:center;margin:6px 0 0;line-height:1.7}
@@ -93,6 +99,12 @@ pre{direction:ltr;text-align:left;margin:8px 0 0;padding:10px;border-radius:12px
 .start h1{margin:4px 0;font-size:30px;background:linear-gradient(135deg,#fff3c4,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .start p{color:#cfe3f1;line-height:1.8;margin:6px 0 12px}
 .start input{height:40px;width:170px;text-align:center;border-radius:999px;border:1px solid rgba(226,181,79,.6);background:rgba(255,255,255,.08);color:#fff;direction:ltr;letter-spacing:1px}
+.start{max-width:760px}
+.mgrp{margin:14px 0 6px;font-size:15px;color:var(--g1);font-weight:700;text-align:right;border-bottom:1px solid rgba(226,181,79,.35);padding-bottom:4px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.mcard{border:0;border-radius:16px;padding:12px 8px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(226,181,79,.4);color:#fff;display:flex;flex-direction:column;align-items:center;gap:3px}
+.mcard:hover{box-shadow:inset 0 0 0 2px var(--g1)}
+.mcard .i{font-size:30px}.mcard b{color:var(--g1);font-size:16px}.mcard small{color:#cfe3f1;font-size:12px;line-height:1.6}
 .start .mc{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}
 /* ===== ملء الشاشة: الخريطة تملأ الشاشة، والأدوات زجاجية طافية في الزوايا ===== */
 .fsonly{display:none!important}
@@ -110,8 +122,7 @@ body.trfs .vbtns button{background:rgba(4,26,44,.42);-webkit-backdrop-filter:blu
 .fsL{position:absolute;left:10px;bottom:10px;z-index:3}
 .fsR{position:absolute;right:10px;bottom:10px;z-index:3}
 body.trfs .fsL .dp{width:150px;height:150px}
-body.trfs .fsL .dp button{background:rgba(31,111,155,.32);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1.5px rgba(226,181,79,.75)}
-body.trfs .fsL .dp .c{background:rgba(255,255,255,.08)}
+body.trfs .fsL .dp button,body.trfs .fsL .dp .m{background:rgba(10,53,82,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 body.trfs .fsR .act{grid-template-columns:repeat(3,58px);gap:8px}
 body.trfs .fsR .act button{min-width:0;width:58px;height:58px;border-radius:50%;padding:0;font-size:11px;line-height:1.25;background:rgba(6,38,60,.34)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1.5px rgba(226,181,79,.7)}
 body.trfs .side{position:fixed;top:0;bottom:0;right:0;width:min(390px,90vw);z-index:70;padding:10px;overflow:auto;background:rgba(4,26,44,.74);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-left:1px solid rgba(226,181,79,.4);transform:translateX(105%);transition:transform .25s ease}
@@ -132,6 +143,7 @@ body.trfs .dclose{display:flex;justify-content:space-between;align-items:center;
 }
 @media(max-height:520px){
   body.trfs #zIn,body.trfs #zOut{display:none}
+  body.trfs .vbtns{max-height:160px;flex-wrap:wrap;align-content:flex-end;width:auto}
   body.trfs .mm{width:96px;height:96px}
   body.trfs .vbtns{top:66px}body.trfs .vbtns button{width:34px;height:34px;font-size:15px}
   body.trfs .hud{max-width:calc(100vw - 260px)}
@@ -169,8 +181,9 @@ body.trfs .dclose{display:flex;justify-content:space-between;align-items:center;
     <div style="font-size:46px">🧭</div>
     <h1>رحلة البحث عن الكنز</h1>
     <p>الكنز مخفي في مكان ما! حرّك المستكشف بالأزرار أو باللمس، وازِح الحجارة واحفر واجمع الحطب، وحين تصل إلى <b>الحجارة السحرية</b> فلن تعبرها إلا ببرنامج من الكتل.</p>
-    <div class="mc"><button class="pill gold" id="bGo" type="button">🗺️ رحلة جديدة</button><button class="pill hidden" id="bResume" type="button">▶ أكمل رحلتي</button></div>
-    <div class="mc" style="margin-top:14px"><label for="codeIn" style="align-self:center;font-size:14px;color:var(--mut)">أو اكتب رمز خريطة صديقك:</label><input id="codeIn" placeholder="KENZ-0000" maxlength="12"><button class="pill sm" id="bCode" type="button">افتح</button></div>
+    <div class="mc"><button class="pill gold hidden" id="bResume" type="button">▶ أكمل رحلتي</button></div>
+    <div id="modes"></div>
+    <div class="mc" style="margin-top:14px"><label for="codeIn" style="align-self:center;font-size:14px;color:var(--mut)">أو اكتب رمز خريطة صديقك:</label><input id="codeIn" placeholder="KENZ-M0000" maxlength="13"><button class="pill sm" id="bCode" type="button">افتح</button></div>
     <p class="msg" id="startMsg" aria-live="polite"></p>
   </section>
 
@@ -188,7 +201,7 @@ body.trfs .dclose{display:flex;justify-content:space-between;align-items:center;
           <canvas class="v" id="cv" role="img" aria-label="عالم الرحلة. اسحب لتحريك الخريطة، والمس مكاناً ليمشي إليه المستكشف"></canvas>
           <canvas class="mm" id="mm" width="160" height="160" aria-label="الخريطة المصغّرة: المس مكاناً لتنظر إليه"></canvas>
           <canvas class="cmp" id="cmp" width="124" height="124" aria-hidden="true"></canvas>
-          <div class="vbtns"><button type="button" id="bFs" aria-label="ملء الشاشة">⛶</button><button type="button" id="bProgFs" class="fsonly" aria-label="الكتل والبرنامج" style="place-items:center">🧩</button><button type="button" id="bBagFs" class="fsonly" aria-label="الحقيبة والأوراق" style="place-items:center">🎒</button><button type="button" id="zIn" aria-label="تكبير">＋</button><button type="button" id="zOut" aria-label="تصغير">－</button><button type="button" id="zMe" aria-label="العودة إلى المستكشف">🎯</button></div>
+          <div class="vbtns"><button type="button" id="rotR" aria-label="تدوير الخريطة">⟳</button><button type="button" id="rotL" aria-label="تدوير الخريطة عكسياً">⟲</button><button type="button" id="bFs" aria-label="ملء الشاشة">⛶</button><button type="button" id="bProgFs" class="fsonly" aria-label="الكتل والبرنامج" style="place-items:center">🧩</button><button type="button" id="bBagFs" class="fsonly" aria-label="الحقيبة والأوراق" style="place-items:center">🎒</button><button type="button" id="bHintFs" class="fsonly" aria-label="تلميح الطائر" style="place-items:center">🐦</button><button type="button" id="zIn" aria-label="تكبير">＋</button><button type="button" id="zOut" aria-label="تصغير">－</button><button type="button" id="zMe" aria-label="العودة إلى المستكشف">🎯</button></div>
           <div class="goal" id="goal"></div>
           <div class="fsL" id="fsL"></div><div class="fsR" id="fsR"></div>
         </div>
@@ -204,12 +217,8 @@ body.trfs .dclose{display:flex;justify-content:space-between;align-items:center;
         <section class="card pan tab on" id="tCtl">
           <p class="pt">🎮 التحكم المباشر <small>أو المس الخريطة ليمشي</small></p>
           <div class="ctl">
-            <div class="dp" aria-label="أسهم الحركة">
-              <div class="rot">
-                <span></span><button type="button" data-d="0" aria-label="شمال"><span><i>⬆</i>ش</span></button><span></span>
-                <button type="button" data-d="3" aria-label="غرب"><span><i>⬅</i>غ</span></button><button type="button" class="c" id="dCenter" aria-label="العودة إلى المستكشف"><span>🎯</span></button><button type="button" data-d="1" aria-label="شرق"><span><i>➡</i>ق</span></button>
-                <span></span><button type="button" data-d="2" aria-label="جنوب"><span><i>⬇</i>ج</span></button><span></span>
-              </div>
+            <div class="dp" role="group" aria-label="أسهم الحركة">
+              <button type="button" class="u" data-k="0" aria-label="أعلى">▲</button><button type="button" class="l" data-k="3" aria-label="يسار">◀</button><span class="m" aria-hidden="true"></span><button type="button" class="r" data-k="1" aria-label="يمين">▶</button><button type="button" class="d" data-k="2" aria-label="أسفل">▼</button>
             </div>
             <div class="act">
               <button type="button" class="b-ac" data-a="push">✋ ادفع</button>
@@ -217,9 +226,10 @@ body.trfs .dclose{display:flex;justify-content:space-between;align-items:center;
               <button type="button" class="b-rd" data-a="read">📜 اقرأ</button>
               <button type="button" class="b-it" data-a="pick">🤲 التقط</button>
               <button type="button" class="b-it" data-a="drop">📦 ضع</button>
+              <button type="button" class="b-rd" data-a="open">🔢 افتح</button>
             </div>
           </div>
-          <p class="kb">على الحاسوب: الأسهم للحركة · <b dir="ltr">Space</b> للحفر · <b dir="ltr">Enter</b> لتشغيل البرنامج</p>
+          <p class="kb">▲ ▶ ▼ ◀ تحرّك المستكشف على الشاشة، والعلامات حوله تبيّن الاتجاه · ⟳ يدير الخريطة<br>على الحاسوب: الأسهم للحركة · <b dir="ltr">Space</b> للحفر · <b dir="ltr">Enter</b> لتشغيل البرنامج</p>
         </section>
         <section class="card pan tab" id="tProg">
           <p class="pt">🧩 الكتل <small>اضغط لتضيفها</small></p>
@@ -254,13 +264,21 @@ var RM = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").
 
 /* ================= الخريطة =================
    0 رمل · 1 ماء · 2 شجرة · 3 صخرة ثابتة · 4 حجر غريب (يُدفع) · 5 حطب · 6 حجر صغير · 7 جذع قديم
-   8 صندوق على الشاطئ · 9 جسر خشبي · 10 غصن معترض · 11 سلّة الثقل · 12 حجر سحري (لا يُعبر إلا ببرنامج) */
+   8 صندوق على الشاطئ · 9 جسر خشبي · 10 غصن معترض · 11 سلّة الثقل · 12 حجر سحري (لا يُعبر إلا ببرنامج) · 13 صندوق الأرقام */
 var N = 40, WALK = {0:1, 9:1}, MAXB = 8;
 var DIRS = [[0,-1],[1,0],[0,1],[-1,0]], DN = ["الشمال","الشرق","الجنوب","الغرب"], DK = ["north","east","south","west"];
+/* الأنماط: أ) سهل ومتوسط وصعب، ب) الخريطة الكبرى، ج) الجزر الأربع */
+var MODES = {
+  E:{n:"سهل", grp:"أ", N:30, chain:["stone","dig","wood","treasure"], spread:[5,11], lakes:3, mins:15, icon:"🌱"},
+  M:{n:"متوسط", grp:"أ", N:60, chain:["stone","dig","stairs","wood","raft","branch","treasure"], spread:[8,18], lakes:9, mins:30, icon:"🌿"},
+  H:{n:"صعب", grp:"أ", N:100, chain:["stone","dig","stairs","wood","lock","raft","branch","treasure"], spread:[12,26], lakes:22, mins:45, icon:"🌳", math:true},
+  B:{n:"الخريطة الكبرى", grp:"ب", N:100, chain:["stone","dig","stairs","wood","lock","raft","dig","branch","treasure"], spread:[18,40], lakes:26, mins:60, icon:"🗺️", math:true},
+  I:{n:"الجزر الأربع", grp:"ج", N:53, chain:["stone","dig","wood","lock","dig","stairs","branch","treasure"], isl:[0,0,1,1,2,2,3,3], spread:[6,16], lakes:4, mins:40, icon:"🏝️"}
+};
 function rng(s){ return function(){ s |= 0; s = s + 0x6D2B79F5 | 0; var t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 var A32 = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
-function codeOf(seed){ var s = "", n = seed; for(var i = 0; i < 5; i++){ s = A32[n % 32] + s; n = Math.floor(n / 32); } return "KENZ-" + s; }
-function seedOf(code){ var m = String(code || "").toUpperCase().replace(/\s/g, "").replace(/^KENZ-?/, ""); if(!/^[0-9A-HJKMNP-TV-Z]{1,5}$/.test(m)) return -1; var n = 0; for(var i = 0; i < m.length; i++) n = n * 32 + A32.indexOf(m[i]); return n; }
+function codeOf(mode, seed){ var s = "", n = seed; for(var i = 0; i < 5; i++){ s = A32[n % 32] + s; n = Math.floor(n / 32); } return "KENZ-" + mode + s; }
+function parseCode(code){ var m = String(code || "").toUpperCase().replace(/\s/g, "").replace(/^KENZ-?/, ""); var md = m.charAt(0); if(!MODES[md]) return null; m = m.slice(1); if(!/^[0-9A-HJKMNP-TV-Z]{1,5}$/.test(m)) return null; var n = 0; for(var i = 0; i < m.length; i++) n = n * 32 + A32.indexOf(m[i]); return {mode:md, seed:n}; }
 function ok(x, y){ return x >= 0 && y >= 0 && x < N && y < N; }
 function bfs(M, sx, sy){
   var Dd = new Int16Array(N * N).fill(-1), q = [sx, sy], h = 0; Dd[sy * N + sx] = 0;
@@ -270,115 +288,177 @@ function bfs(M, sx, sy){
 }
 function near(Dd, x, y){ for(var k = 0; k < 4; k++){ var a = x + DIRS[k][0], b = y + DIRS[k][1]; if(ok(a, b) && Dd[b * N + a] >= 0) return true; } return false; }
 function at(Dd, x, y){ return ok(x, y) && Dd[y * N + x] >= 0; }
+var AR = function(n){ return String(n).replace(/\d/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[d]; }); };
 
-function generate(seed0){ for(var t = 0; t < 300; t++){ var g = tryGen(seed0 + t * 7919); if(g) return g; } return null; }
-function tryGen(seed){
-  var R = rng(seed), ri = function(a, b){ return a + Math.floor(R() * (b - a + 1)); }, M = [], x, y, i, k;
+function generate(mode, seed0){ N = MODES[mode].N; for(var t = 0; t < 400; t++){ var g = tryGen(mode, seed0 + t * 7919); if(g) return g; } return null; }
+function tryGen(mode, seed){
+  var C = MODES[mode], R = rng(seed), ri = function(a, b){ return a + Math.floor(R() * (b - a + 1)); }, M = [], x, y, i, k;
+  N = C.N;
   for(y = 0; y < N; y++){ M.push([]); for(x = 0; x < N; x++) M[y].push(0); }
-  var y0 = ri(17, 21);
-  for(x = 0; x < N; x++) for(y = y0; y < y0 + 3; y++) M[y][x] = 1;
-  for(i = 0; i < 6; i++){ var lx = ri(0, N - 1), ly = ri(0, N - 1), lr = 1.5 + R() * 3; if(Math.abs(ly - y0) < 5) continue;
-    for(y = 0; y < N; y++) for(x = 0; x < N; x++) if(Math.hypot(x - lx, (y - ly) * 1.15) + R() < lr) M[y][x] = 1; }
-  for(i = 0; i < 300; i++){ x = ri(0, N - 1); y = ri(0, N - 1); if(!M[y][x]) M[y][x] = R() < .78 ? 2 : 3; }
-  var cx = ri(4, N - 5);
-  for(y = y0 - 3; y <= y0 - 1; y++) for(x = cx - 1; x <= cx + 1; x++) M[y][x] = 0;
-  for(y = y0 + 3; y <= y0 + 5; y++) for(x = cx - 1; x <= cx + 1; x++) M[y][x] = 0;
-  M[y0 - 1][cx] = 8;
-  var ex = ri(5, N - 6), ey = ri(y0 + 10, N - 5);
-  for(y = ey - 4; y <= ey + 3; y++) for(x = ex - 3; x <= ex + 3; x++) if(ok(x, y)) M[y][x] = 0;
-  for(y = ey - 2; y <= ey + 2; y++) for(x = ex - 2; x <= ex + 2; x++) if(Math.max(Math.abs(x - ex), Math.abs(y - ey)) === 2) M[y][x] = 2;
-  M[ey - 2][ex] = 10; M[ey - 3][ex + 2] = 11;
-  var chest = {x:ex + ri(-1, 1), y:ey + ri(0, 1)};
-  var sx = ri(4, N - 5), sy = ri(3, y0 - 10);
-  for(y = sy - 1; y <= sy + 1; y++) for(x = sx - 1; x <= sx + 1; x++) M[y][x] = 0;
-  var Dd = bfs(M, sx, sy), cells;
-  function scan(){ cells = []; for(var yy = 0; yy < y0 - 1; yy++) for(var xx = 0; xx < N; xx++) if(at(Dd, xx, yy) && M[yy][xx] === 0) cells.push([xx, yy, Dd[yy * N + xx]]); }
-  function pickCell(f){ var c = cells.filter(f); return c.length ? c[ri(0, c.length - 1)] : null; }
-  scan();
-  /* ١) الحجر الغريب */
-  var st = pickCell(function(c){ return c[2] >= 4 && c[2] <= 9; }); if(!st) return null;
-  M[st[1]][st[0]] = 4; var stone = {x:st[0], y:st[1]};
-  Dd = bfs(M, sx, sy); scan();
-  /* ٢) الحفرة الأولى، و٣) الجزيرة: درج من حجارة سحرية فوق الماء يبدأ بجانب الحفرة */
-  var d1 = null, isl = null;
-  for(i = 0; i < 80 && !isl; i++){
-    var c = pickCell(function(c){ var m = Math.abs(c[0] - stone.x) + Math.abs(c[1] - stone.y); return m >= 6 && m <= 14; }); if(!c) break;
-    var ddx = R() < .5 ? 1 : -1, ddy = R() < .5 ? 1 : -1, kk = ri(3, 5), x1 = c[0] + ddx, x2 = c[0] + ddx * (kk + 2), y1 = c[1] - ddy, y2 = c[1] + ddy * (kk + 2), good = true;
-    var xa = Math.min(x1, x2), xb = Math.max(x1, x2), ya = Math.min(y1, y2), yb = Math.max(y1, y2);
-    if(xa < 0 || xb >= N || ya < 0 || yb > y0 - 3) good = false;
-    if(good) for(y = ya; y <= yb && good; y++) for(x = xa; x <= xb; x++){ if(Math.abs(x - sx) <= 1 && Math.abs(y - sy) <= 1){ good = false; break; } if(x === stone.x && y === stone.y){ good = false; break; } }
-    if(!good) continue;
-    var back = []; for(y = ya; y <= yb; y++) for(x = xa; x <= xb; x++) back.push([x, y, M[y][x]]);
-    for(y = ya; y <= yb; y++) for(x = xa; x <= xb; x++) M[y][x] = 1;
-    for(var s = 0; s < kk; s++){ M[c[1] + ddy * s][c[0] + ddx * (s + 1)] = 12; M[c[1] + ddy * (s + 1)][c[0] + ddx * (s + 1)] = 12; }
-    var exx = c[0] + ddx * kk, eyy = c[1] + ddy * kk;
-    for(y = eyy - 1; y <= eyy + 1; y++) for(x = exx - 1; x <= exx + 1; x++) M[y][x] = 0;
-    Dd = bfs(M, sx, sy);
-    if(!at(Dd, c[0], c[1]) || !at(Dd, stone.x - 1, stone.y) && !at(Dd, stone.x + 1, stone.y) && !at(Dd, stone.x, stone.y - 1) && !at(Dd, stone.x, stone.y + 1) || at(Dd, exx, eyy)){
-      back.forEach(function(b){ M[b[1]][b[0]] = b[2]; }); Dd = bfs(M, sx, sy); continue; }
-    d1 = {x:c[0], y:c[1]}; isl = {k:kk, dx:ddx, dy:ddy, x:exx, y:eyy, box:[xa, ya, xb, yb]};
+  var chain = C.chain, hasRaft = chain.indexOf("raft") >= 0, hasBranch = chain.indexOf("branch") >= 0;
+  var regionOf, entries = [], bridges = [], y0 = -1, cross = null, vx = -1, hy = -1, reserved = [];
+  function reserve(x, y, r){ reserved.push([x, y, r || 2]); }
+  function isRes(x, y){ for(var j = 0; j < reserved.length; j++) if(Math.abs(reserved[j][0] - x) <= reserved[j][2] && Math.abs(reserved[j][1] - y) <= reserved[j][2]) return true; return false; }
+  function clr(cx, cy, r){ for(var b = cy - r; b <= cy + r; b++) for(var a = cx - r; a <= cx + r; a++) if(ok(a, b)) M[b][a] = 0; }
+  /* البنية: بحيرة كبرى تقسم الخريطة، أو قنوات بين أربع جزر */
+  if(mode === "I"){
+    vx = Math.floor(N / 2) - 1; hy = Math.floor(N / 2) - 1;
+    regionOf = function(x, y){ if(x >= vx && x <= vx + 2 || y >= hy && y <= hy + 2) return -1; return (y < hy ? (x < vx ? 0 : 1) : (x > vx + 2 ? 2 : 3)); };
+  } else if(hasRaft){
+    y0 = ri(Math.floor(N * .42), Math.floor(N * .52));
+    regionOf = function(x, y){ return y < y0 ? 0 : y > y0 + 2 ? 1 : -1; };
+  } else regionOf = function(){ return 0; };
+  /* التضاريس */
+  for(i = 0; i < C.lakes; i++){ var lx = ri(0, N - 1), ly = ri(0, N - 1), lr = 1.5 + R() * 3;
+    for(y = Math.max(0, ly - 6); y < Math.min(N, ly + 7); y++) for(x = Math.max(0, lx - 6); x < Math.min(N, lx + 7); x++) if(Math.hypot(x - lx, (y - ly) * 1.15) + R() < lr) M[y][x] = 1; }
+  var nT = Math.round(N * N * .19); for(i = 0; i < nT; i++){ x = ri(0, N - 1); y = ri(0, N - 1); if(!M[y][x]) M[y][x] = R() < .78 ? 2 : 3; }
+  if(mode === "I"){
+    for(y = 0; y < N; y++) for(x = 0; x < N; x++) if(regionOf(x, y) < 0 || x === 0 || y === 0 || x === N - 1 || y === N - 1) M[y][x] = 1;
+    var r1 = ri(4, hy - 5), c2 = ri(vx + 6, N - 6), r3 = ri(hy + 6, N - 6);
+    bridges = [{cells:[[vx, r1],[vx + 1, r1],[vx + 2, r1]]}, {cells:[[c2, hy],[c2, hy + 1],[c2, hy + 2]]}, {cells:[[vx + 2, r3],[vx + 1, r3],[vx, r3]]}];
+    clr(vx - 2, r1, 1); clr(vx + 4, r1, 1); clr(c2, hy - 2, 1); clr(c2, hy + 4, 1); clr(vx + 4, r3, 1); clr(vx - 2, r3, 1);
+    bridges.forEach(function(b){ b.cells.forEach(function(c){ M[c[1]][c[0]] = 1; }); });
+    entries = [null, {x:vx + 3, y:r1}, {x:c2, y:hy + 3}, {x:vx - 1, y:r3}];
+    reserve(vx - 1, r1); reserve(vx + 3, r1); reserve(c2, hy - 1); reserve(c2, hy + 3); reserve(vx + 3, r3); reserve(vx - 1, r3);
   }
-  if(!isl) return null;
-  scan();
-  function inBox(x, y){ var b = isl.box; return x >= b[0] - 1 && x <= b[2] + 1 && y >= b[1] - 1 && y <= b[3] + 1; }
-  /* ٤) الجذع والحطب */
-  var stp = pickCell(function(c){ return Math.abs(c[0] - d1.x) + Math.abs(c[1] - d1.y) >= 6 && !inBox(c[0], c[1]); }); if(!stp) return null;
-  M[stp[1]][stp[0]] = 7; var stump = {x:stp[0], y:stp[1]}, logs = [];
-  function free(c){ return M[c[1]][c[0]] === 0 && !(c[0] === d1.x && c[1] === d1.y) && !(Math.abs(c[0] - sx) <= 1 && Math.abs(c[1] - sy) <= 1) && !inBox(c[0], c[1]); }
-  for(i = 0; i < 80 && logs.length < 3; i++){ var lc = pickCell(function(c){ var m = Math.abs(c[0] - stump.x) + Math.abs(c[1] - stump.y); return m <= 8 && m >= 2 && free(c); }); if(lc){ M[lc[1]][lc[0]] = 5; logs.push({x:lc[0], y:lc[1]}); } }
-  if(logs.length < 3) return null;
-  var s1 = pickCell(function(c){ var m = Math.abs(c[0] - cx) + Math.abs(c[1] - (y0 - 1)); return m >= 2 && m <= 7 && free(c) && !(c[0] === cx && c[1] === y0 - 2); });
-  if(!s1) return null; M[s1[1]][s1[0]] = 6;
-  Dd = bfs(M, sx, sy);
-  function northOk(Dd){
-    if(!at(Dd, d1.x, d1.y) || !near(Dd, stump.x, stump.y) || !near(Dd, s1[0], s1[1]) || !at(Dd, cx, y0 - 2)) return false;
-    for(var j = 0; j < logs.length; j++) if(!near(Dd, logs[j].x, logs[j].y)) return false;
+  if(hasRaft){
+    for(x = 0; x < N; x++) for(y = y0; y < y0 + 3; y++) M[y][x] = 1;
+    var cx = ri(4, N - 5); cross = {x:cx, y:y0 - 1};
+    for(y = y0 - 3; y <= y0 - 1; y++) for(x = cx - 1; x <= cx + 1; x++) M[y][x] = 0;
+    for(y = y0 + 3; y <= y0 + 5; y++) for(x = cx - 1; x <= cx + 1; x++) M[y][x] = 0;
+    M[y0 - 1][cx] = 8; reserve(cx, y0 - 2, 2); reserve(cx, y0 + 4, 2);
+    entries = [null, {x:cx, y:y0 + 3}];
+  }
+  /* الدائرة حول الكنز في المنطقة الأخيرة */
+  var lastR = mode === "I" ? 3 : hasRaft ? 1 : 0, encl = null;
+  if(hasBranch){
+    for(i = 0; i < 60 && !encl; i++){ var ex = ri(5, N - 6), ey = ri(5, N - 5); var good = true;
+      for(y = ey - 4; y <= ey + 3 && good; y++) for(x = ex - 3; x <= ex + 3; x++) if(!ok(x, y) || regionOf(x, y) !== lastR || x < 2 || y < 2 || x > N - 3 || y > N - 3){ good = false; break; }
+      if(good && entries[lastR] && Math.abs(ex - entries[lastR].x) + Math.abs(ey - entries[lastR].y) < 8) good = false;
+      if(good && isRes(ex, ey)) good = false;
+      if(good) encl = {x:ex, y:ey}; }
+    if(!encl) return null;
+    var ex2 = encl.x, ey2 = encl.y;
+    for(y = ey2 - 4; y <= ey2 + 3; y++) for(x = ex2 - 3; x <= ex2 + 3; x++) M[y][x] = 0;
+    for(y = ey2 - 2; y <= ey2 + 2; y++) for(x = ex2 - 2; x <= ex2 + 2; x++) if(Math.max(Math.abs(x - ex2), Math.abs(y - ey2)) === 2) M[y][x] = 2;
+    M[ey2 - 2][ex2] = 10; M[ey2 - 3][ex2 + 2] = 11; reserve(ex2, ey2, 5);
+  }
+  /* نقطة البداية */
+  var sx, sy, st0 = null;
+  for(i = 0; i < 80 && !st0; i++){ x = ri(3, N - 4); y = ri(3, N - 4); if(regionOf(x, y) === 0 && regionOf(x - 1, y - 1) === 0 && regionOf(x + 1, y + 1) === 0 && !isRes(x, y) && (!hasRaft || y < y0 - 6)) st0 = [x, y]; }
+  if(!st0) return null; sx = st0[0]; sy = st0[1]; clr(sx, sy, 1); reserve(sx, sy, 1);
+  entries[0] = {x:sx, y:sy};
+  /* المحطات بالترتيب: كل محطة في منطقتها، وعلى بعد مناسب من سابقتها */
+  var S = [], anchor = {x:sx, y:sy}, items = [];
+  function regOfStation(idx){ if(C.isl) return C.isl[idx]; if(!hasRaft) return 0; return idx <= chain.indexOf("raft") ? 0 : 1; }
+  function cellsIn(r){ var e = entries[r], Dd = bfs(M, e.x, e.y), out = []; for(var yy = 1; yy < N - 1; yy++) for(var xx = 1; xx < N - 1; xx++) if(M[yy][xx] === 0 && regionOf(xx, yy) === r && at(Dd, xx, yy)) out.push([xx, yy]); return out; }
+  function pickNear(r, a, mn, mx2, extra){ var cs = cellsIn(r).filter(function(c){ var m = Math.abs(c[0] - a.x) + Math.abs(c[1] - a.y); return m >= mn && m <= mx2 && !isRes(c[0], c[1]) && (!extra || extra(c)); }); return cs.length ? cs[ri(0, cs.length - 1)] : null; }
+  for(var si = 0; si < chain.length; si++){
+    var type = chain[si], r = regOfStation(si), st = {type:type, r:r}, sp = C.spread, c;
+    if(r !== regOfStation(si - 1 < 0 ? 0 : si - 1) && entries[r]) anchor = entries[r];
+    if(type === "stone"){ c = pickNear(r, anchor, 4, 9); if(!c) return null; M[c[1]][c[0]] = 4; st.x = c[0]; st.y = c[1]; reserve(c[0], c[1], 1); }
+    else if(type === "dig" || (type === "treasure" && !hasBranch)){
+      c = pickNear(r, anchor, sp[0], sp[1]); if(!c) return null; st.x = c[0]; st.y = c[1]; reserve(c[0], c[1], 1);
+      if(type === "treasure"){ st.ex = ri(2, 9); st.ey = ri(2, 9); }
+    }
+    else if(type === "stairs"){
+      var d = S[si - 1], placed = false;
+      for(var tr = 0; tr < 20 && !placed; tr++){
+        var ddx = R() < .5 ? 1 : -1, ddy = R() < .5 ? 1 : -1, kk = ri(3, 5), x1 = d.x + ddx, x2 = d.x + ddx * (kk + 2), y1 = d.y - ddy, y2 = d.y + ddy * (kk + 2);
+        var xa = Math.min(x1, x2), xb = Math.max(x1, x2), ya = Math.min(y1, y2), yb = Math.max(y1, y2), good2 = true;
+        for(y = ya; y <= yb && good2; y++) for(x = xa; x <= xb; x++){ if(!ok(x, y) || x < 1 || y < 1 || x > N - 2 || y > N - 2 || regionOf(x, y) !== r){ good2 = false; break; } for(var q = 0; q < reserved.length; q++){ var rv = reserved[q]; if(Math.abs(rv[0] - x) <= Math.max(0, rv[2] - 1) && Math.abs(rv[1] - y) <= Math.max(0, rv[2] - 1) && !(rv[0] === d.x && rv[1] === d.y)){ good2 = false; break; } } if(!good2) break; }
+        if(!good2) continue;
+        var back = []; for(y = ya; y <= yb; y++) for(x = xa; x <= xb; x++) back.push([x, y, M[y][x]]);
+        for(y = ya; y <= yb; y++) for(x = xa; x <= xb; x++) M[y][x] = 1;
+        for(var s2 = 0; s2 < kk; s2++){ M[d.y + ddy * s2][d.x + ddx * (s2 + 1)] = 12; M[d.y + ddy * (s2 + 1)][d.x + ddx * (s2 + 1)] = 12; }
+        var exx = d.x + ddx * kk, eyy = d.y + ddy * kk; clr(exx, eyy, 1);
+        var Dd2 = bfs(M, entries[r].x, entries[r].y);
+        if(!at(Dd2, d.x, d.y) || at(Dd2, exx, eyy)){ back.forEach(function(b){ M[b[1]][b[0]] = b[2]; }); continue; }
+        st.x = exx; st.y = eyy; st.isl = {k:kk, dx:ddx, dy:ddy, box:[xa, ya, xb, yb]}; for(y = ya; y <= yb; y++) for(x = xa; x <= xb; x++) reserve(x, y, 1); placed = true;
+        var EXPR = {3:["٦ ÷ ٢","١ + ٢","٩ ÷ ٣"], 4:["٢ × ٢","٨ ÷ ٢","١٢ ÷ ٣"], 5:["١٠ ÷ ٢","٢ + ٣","١٥ ÷ ٣"]}; st.isl.expr = EXPR[kk][ri(0, 2)];
+      }
+      if(!placed) return null;
+    }
+    else if(type === "wood"){
+      c = pickNear(r, anchor, sp[0], sp[1]); if(!c) return null; M[c[1]][c[0]] = 7; st.x = c[0]; st.y = c[1]; reserve(c[0], c[1], 1); st.logs = [];
+      for(i = 0; i < 80 && st.logs.length < 3; i++){ var lc = pickNear(r, st, 2, 8); if(lc){ M[lc[1]][lc[0]] = 5; st.logs.push({x:lc[0], y:lc[1]}); reserve(lc[0], lc[1], 0); } }
+      if(st.logs.length < 3) return null;
+    }
+    else if(type === "lock"){ c = pickNear(r, anchor, sp[0], sp[1]); if(!c) return null; M[c[1]][c[0]] = 13; st.x = c[0]; st.y = c[1]; reserve(c[0], c[1], 1); var a = ri(3, 9), b2 = ri(3, 9), cc = ri(1, 9); st.code = a * b2 + cc; st.expr = AR(a) + " × " + AR(b2) + " + " + AR(cc); }
+    else if(type === "raft"){ st.x = cross.x; st.y = cross.y; var s1 = pickNear(r, cross, 2, 8, function(c){ return !(c[0] === cross.x && c[1] === cross.y - 1); }); if(!s1) return null; M[s1[1]][s1[0]] = 6; reserve(s1[0], s1[1], 0); st.rock = {x:s1[0], y:s1[1]}; }
+    else if(type === "branch"){ st.x = encl.x; st.y = encl.y - 2; st.basket = {x:encl.x + 2, y:encl.y - 3};
+      var bs = pickNear(r, {x:encl.x, y:encl.y - 3}, 3, 10, function(c){ return Math.abs(c[0] - encl.x) > 3 || Math.abs(c[1] - encl.y) > 4; }); if(!bs) return null; M[bs[1]][bs[0]] = 6; reserve(bs[0], bs[1], 0); st.rock = {x:bs[0], y:bs[1]}; }
+    else if(type === "treasure"){ st.x = encl.x + ri(-1, 1); st.y = encl.y + ri(0, 1); }
+    S.push(st); if(st.x !== undefined) anchor = {x:st.x, y:st.y};
+  }
+  /* التحقق: كل محطة يمكن بلوغها (أو بلوغ جانبها) من مدخل منطقتها */
+  function check(){
+    var cache = {};
+    function D_(r){ return cache[r] || (cache[r] = bfs(M, entries[r].x, entries[r].y)); }
+    for(var j = 0; j < S.length; j++){ var s = S[j], Dd = D_(s.r);
+      if(s.type === "stone"){ if(!near(Dd, s.x, s.y)) return false; }
+      else if(s.type === "dig"){ if(!at(Dd, s.x, s.y)) return false; }
+      else if(s.type === "stairs"){ var p = S[j - 1]; if(!at(Dd, p.x, p.y)) return false; }
+      else if(s.type === "wood"){ if(!near(Dd, s.x, s.y)) return false; for(var l = 0; l < 3; l++) if(!near(Dd, s.logs[l].x, s.logs[l].y)) return false; }
+      else if(s.type === "lock"){ if(!near(Dd, s.x, s.y)) return false; }
+      else if(s.type === "raft"){ if(!at(Dd, cross.x, cross.y - 1) || !near(Dd, s.rock.x, s.rock.y)) return false; }
+      else if(s.type === "branch"){ if(!near(Dd, s.rock.x, s.rock.y) || !at(Dd, s.x, s.y - 1) || !at(Dd, s.basket.x - 1, s.basket.y)) return false; }
+      else if(s.type === "treasure"){ if(hasBranch){ M[S[j - 1].y][S[j - 1].x] = 0; var D3 = bfs(M, entries[s.r].x, entries[s.r].y); M[S[j - 1].y][S[j - 1].x] = 10; if(!at(D3, s.x, s.y)) return false; } else if(!at(Dd, s.x, s.y)) return false; }
+    }
     return true;
   }
-  if(!northOk(Dd)) return null;
-  var sides = [];
-  for(k = 0; k < 4; k++){ var ax = stone.x - DIRS[k][0], ay = stone.y - DIRS[k][1], bx = stone.x + DIRS[k][0], by = stone.y + DIRS[k][1];
-    if(!at(Dd, ax, ay) || !ok(bx, by) || M[by][bx] !== 0 || (bx === d1.x && by === d1.y) || (bx === cx && by === y0 - 2)) continue;
-    M[stone.y][stone.x] = 0; M[by][bx] = 3; var D2 = bfs(M, sx, sy), fine = northOk(D2); M[by][bx] = 0; M[stone.y][stone.x] = 4;
-    if(fine) sides.push(k); }
-  if(!sides.length) return null;
-  var lx0 = cx, ly0 = y0 + 3, DS = bfs(M, lx0, ly0), cellsS = [];
-  for(y = y0 + 3; y < N; y++) for(x = 0; x < N; x++) if(at(DS, x, y) && M[y][x] === 0) cellsS.push([x, y]);
-  var s2c = cellsS.filter(function(c){ var m = Math.abs(c[0] - ex) + Math.abs(c[1] - (ey - 3)); return m >= 3 && m <= 9 && !(c[0] === ex && c[1] === ey - 3) && !(c[0] === ex + 1 && c[1] === ey - 3) && !(c[0] === lx0 && c[1] === ly0); });
-  if(!s2c.length) return null; var s2 = s2c[ri(0, s2c.length - 1)]; M[s2[1]][s2[0]] = 6;
-  DS = bfs(M, lx0, ly0);
-  if(!near(DS, s2[0], s2[1]) || !at(DS, ex, ey - 3) || !at(DS, ex + 1, ey - 3)) return null;
-  M[ey - 2][ex] = 0; var DS2 = bfs(M, lx0, ly0); M[ey - 2][ex] = 10;
-  if(!at(DS2, chest.x, chest.y)) return null;
-  var EXPR = {3:["٦ ÷ ٢","١ + ٢","٩ ÷ ٣"], 4:["٢ × ٢","٨ ÷ ٢","١٢ ÷ ٣"], 5:["١٠ ÷ ٢","٢ + ٣","١٥ ÷ ٣"]};
-  isl.expr = EXPR[isl.k][ri(0, 2)];
-  return {seed:seed, M:M, start:{x:sx, y:sy}, y0:y0, cross:{x:cx, y:y0 - 1}, stone:stone, sides:sides, d1:d1, isl:isl, stump:stump, branch:{x:ex, y:ey - 2}, basket:{x:ex + 2, y:ey - 3}, chest:chest};
+  if(!check()) return null;
+  /* جهات دفع الحجر الصالحة: لا تسدّ طريقاً بعد الدفع */
+  var stn = S[0], D0 = bfs(M, sx, sy); stn.sides = [];
+  for(k = 0; k < 4; k++){ var ax = stn.x - DIRS[k][0], ay = stn.y - DIRS[k][1], bx = stn.x + DIRS[k][0], by = stn.y + DIRS[k][1];
+    if(!at(D0, ax, ay) || !ok(bx, by) || M[by][bx] !== 0 || isRes(bx, by) && !(Math.abs(bx - stn.x) + Math.abs(by - stn.y) <= 1 && !S.some(function(s){ return s.x === bx && s.y === by; }))) continue;
+    if(S.some(function(s){ return s.x === bx && s.y === by; })) continue;
+    M[stn.y][stn.x] = 0; M[by][bx] = 3; var fine = check(); M[by][bx] = 0; M[stn.y][stn.x] = 4;
+    if(fine) stn.sides.push(k); }
+  if(!stn.sides.length) return null;
+  return {mode:mode, seed:seed, N:N, M:M, start:{x:sx, y:sy}, y0:y0, cross:cross, S:S, bridges:bridges};
 }
 
 /* ================= الأدلة ================= */
-function paperText(n){
-  var G = W.G, I = G.isl;
-  if(n === 1) return {t:"الورقة الأولى", b:'وجدت هذه الورقة تحت الحجر:<br>«احفر عند الموقع»<div class="c">(' + G.d1.x + ', ' + G.d1.y + ')</div><small>تابع «الموقع» في الأعلى، والعلامة ✕ على الخريطة الصغيرة.</small>'};
-  if(n === 2) return {t:"الورقة الثانية + كتلة سحرية", b:'في الحفرة ورقة، ومعها كتلة سحرية: <b>«🔁 كرّر»</b> — أُضيفت إلى كتلك!<br>«أمامك جزيرة صغيرة. للوصول إليها درج من <b>حجارة سحرية</b> لا تظهر إلا والبرنامج يعمل.<br>كل درجة: خطوة نحو <b>' + DN[I.dx > 0 ? 1 : 3] + '</b> ثم خطوة نحو <b>' + DN[I.dy > 0 ? 2 : 0] + '</b>.<br>عدد الدرجات = <span class="c">' + I.expr + '</span><br>ثم احفر في وسط الجزيرة.»<br><small>برنامجك يتسع لـ ' + MAXB + ' كتل فقط… فكّر في «كرّر»!</small>'};
-  if(n === 3) return {t:"الورقة الثالثة", b:'«الطائر الذهبي يحب الدفء…<br>اجمع <b>٣ قطع حطب</b> 🪵 وضعها في <b>الجذع القديم</b> عند:<div class="c">(' + G.stump.x + ', ' + G.stump.y + ')</div>استخدم «التقط» ثم «ضع».»<br><small>تذكّر: لتخرج من الجزيرة تحتاج برنامجاً أيضاً!</small>'};
-  if(n === 4) return {t:"ورقة الطائر", b:'أسقط الطائر هذه الورقة:<br>«عند البحيرة الكبرى صندوق خشبي عند:<div class="c">(' + G.cross.x + ', ' + G.cross.y + ')</div>ضع فيه <b>حجراً صغيراً</b> 🪨 ليثبت، فيصير جسراً.»'};
-  if(n === 5) return {t:"ورقة الجسر", b:'وجدت في الصندوق ورقة:<br>«في الجنوب غصن معترض يسدّ طريق الكنز عند:<div class="c">(' + G.branch.x + ', ' + G.branch.y + ')</div>ضع <b>حجراً صغيراً</b> في <b>السلّة</b> بجانبه، فيرتفع الغصن.»'};
-  if(n === 6){ var dx = G.chest.x - G.branch.x, dy = G.chest.y - G.branch.y; return {t:"النقش على الغصن", b:'ارتفع الغصن، وعليه نقش:<br>«الكنز داخل الدائرة.<br>x الكنز = x الغصن ' + (dx < 0 ? "− " + (-dx) : "+ " + dx) + '<br>y الكنز = y الغصن + ' + dy + '<br>ثم احفر!»<div class="c">x = ' + G.branch.x + ' , y = ' + G.branch.y + '</div>'}; }
-  return {t:"", b:""};
+var SRC = {stone:"وجدت تحت الحجر ورقة:", dig:"وجدت في الحفرة ورقة:", stairs:"وجدت في وسط الجزيرة ورقة:", wood:"أسقط الطائر الذهبي ورقة:", lock:"انفتح صندوق الأرقام، وفيه ورقة:", raft:"ثبت الصندوق وصار جسراً، وفيه ورقة:", branch:"ارتفع الغصن، وعليه نقش:"};
+function coordTxt(x, y){
+  if(!MODES[W.G.mode].math) return '<div class="c">(' + x + ', ' + y + ')</div>';
+  var a = Math.max(1, x - 7 - (x % 5)), b = Math.max(1, y - 4 - (y % 3));
+  return '<div class="c">x = ' + a + ' + ' + (x - a) + '<br>y = ' + b + ' + ' + (y - b) + '</div><small>احسبهما أولاً!</small>';
 }
-var GOALS = ["ابحث عن <b>حجر غريب فيه شقّ</b>، قِف أمامه وادفعه.", "اقرأ الورقة، ثم امشِ إلى الموقع واحفر.", "اعبر <b>الدرج السحري</b> إلى الجزيرة ببرنامج، ثم احفر في وسطها.", "اجمع ٣ قطع حطب وضعها في الجذع القديم.", "خذ حجراً صغيراً وضعه في الصندوق عند البحيرة.", "اعبر الجسر، وضع حجراً في السلّة بجانب الغصن.", "ادخل الدائرة واحفر في مكان الكنز!", "🏆 وجدت الكنز!"];
+function describe(i){
+  var G = W.G, s = G.S[i], from = i > 0 ? G.S[i - 1] : null, h = "";
+  if(from && from.r !== s.r) h += '<div style="color:#0a3552;font-weight:700">🌉 ظهر جسر إلى الجزيرة التالية!</div>';
+  if(s.type === "dig") h += "«احفر عند الموقع»" + coordTxt(s.x, s.y) + '<small>تابع «الموقع» في الأعلى، والعلامة ✕ على الخريطة الصغيرة.</small>';
+  else if(s.type === "stairs"){ var I = s.isl; h += 'ومعها كتلة سحرية <b>«🔁 كرّر»</b> أُضيفت إلى كتلك!<br>«أمامك جزيرة صغيرة يصل إليها درج من <b>حجارة سحرية</b> لا تظهر إلا والبرنامج يعمل.<br>كل درجة: خطوة نحو <b>' + DN[I.dx > 0 ? 1 : 3] + '</b> ثم خطوة نحو <b>' + DN[I.dy > 0 ? 2 : 0] + '</b>.<br>عدد الدرجات = <span class="c">' + I.expr + '</span><br>ثم احفر في وسط الجزيرة.»<br><small>ابدأ من مكان هذه الحفرة. برنامجك يتسع لـ ' + MAXB + ' كتل فقط… فكّر في «كرّر»!</small>'; }
+  else if(s.type === "wood") h += '«الطائر الذهبي يحب الدفء…<br>اجمع <b>٣ قطع حطب</b> 🪵 وضعها في <b>الجذع القديم</b> عند:' + coordTxt(s.x, s.y) + 'استخدم «التقط» ثم «ضع».»';
+  else if(s.type === "lock") h += '«<b>صندوق الأرقام</b> 🔢 عند:' + coordTxt(s.x, s.y) + 'قِف أمامه واضغط «افتح»، ورمزه:<div class="c">' + s.expr + '</div>»';
+  else if(s.type === "raft") h += '«عند البحيرة الكبرى صندوق خشبي عند:' + coordTxt(s.x, s.y) + 'ضع فيه <b>حجراً صغيراً</b> 🪨 ليثبت، فيصير جسراً.»';
+  else if(s.type === "branch") h += '«غصن معترض يسدّ طريق الكنز عند:' + coordTxt(s.x, s.y) + 'ضع <b>حجراً صغيراً</b> في <b>السلّة</b> بجانبه، فيرتفع الغصن.»';
+  else if(s.type === "treasure"){
+    if(from && from.type === "branch"){ var dx = s.x - from.x, dy = s.y - from.y; h += '«الكنز داخل الدائرة.<br>x الكنز = x الغصن ' + (dx < 0 ? "− " + (-dx) : "+ " + dx) + '<br>y الكنز = y الغصن + ' + dy + '<br>ثم احفر!»<div class="c">x = ' + from.x + ' , y = ' + from.y + '</div>'; }
+    else h += '«الكنز مدفون عند:»' + coordTxt(s.x, s.y) + 'احفر هناك!';
+  }
+  return h;
+}
+function paperText(n){ /* الورقة n تصف المحطة n */
+  var from = W.G.S[n - 1]; return {t:"الورقة " + AR(n), b:(SRC[from.type] || "") + "<br>" + describe(n)};
+}
+var GOALT = {stone:"ابحث عن <b>حجر غريب فيه شقّ</b>، قِف أمامه وادفعه.", dig:"اقرأ الورقة، وامشِ إلى الموقع واحفر.", stairs:"اعبر <b>الدرج السحري</b> ببرنامج، واحفر في وسط الجزيرة.", wood:"اجمع ٣ قطع حطب وضعها في الجذع القديم.", lock:"افتح <b>صندوق الأرقام</b> بالرمز الصحيح.", raft:"خذ حجراً صغيراً وضعه في الصندوق عند البحيرة.", branch:"خذ حجراً صغيراً وضعه في السلّة بجانب الغصن.", treasure:"احفر في مكان الكنز!"};
+function goalText(){ if(W.done) return "🏆 وجدت الكنز!"; var s = W.G.S[W.stage]; return (MODES[W.G.mode].isl ? "🏝️ " + AR(s.r + 1) + " · " : "") + GOALT[s.type]; }
+function cur(){ return W.G.S[W.stage]; }
 
 /* ================= حالة الرحلة ================= */
 var W = null;
-function newTrip(seed){
-  var G = generate(seed); if(!G) return false;
-  W = {code:codeOf(seed), G:G, M:G.M.map(function(r){ return r.slice(); }), x:G.start.x, y:G.start.y, d:2, bag:{wood:0, rock:0}, stage:0, papers:[], dug:{}, seen:{}, steps:0, runs:0, t:0, logsIn:0, done:false, unread:{}, rep:false};
+function newTrip(mode, seed){
+  var G = generate(mode, seed); if(!G) return false; N = G.N;
+  W = {mode:mode, code:codeOf(mode, seed), G:G, M:G.M.map(function(r){ return r.slice(); }), x:G.start.x, y:G.start.y, d:2, bag:{wood:0, rock:0}, stage:0, papers:[], dug:{}, seen:{}, steps:0, runs:0, t:0, logsIn:0, done:false, unread:{}, rep:false};
   reveal(); persist(); return true;
 }
-function persist(){ if(!W) return; var c = {}; for(var k in W) if(k !== "G") c[k] = W[k]; c.M = W.M.map(function(r){ return r.map(function(v){ return v.toString(36); }).join(""); }); save("tr_trip2", c); }
+function persist(){ if(!W) return; var c = {}; for(var k in W) if(k !== "G") c[k] = W[k]; c.M = W.M.map(function(r){ return r.map(function(v){ return v.toString(36); }).join(""); }); save("tr_trip3", c); }
 function restore(){
-  var c = load("tr_trip2", null); if(!c || !c.code) return false;
-  var seed = seedOf(c.code); if(seed < 0) return false; var G = generate(seed); if(!G) return false;
+  var c = load("tr_trip3", null); if(!c || !c.code) return false;
+  var p = parseCode(c.code); if(!p) return false; var G = generate(p.mode, p.seed); if(!G) return false; N = G.N;
   c.G = G; c.M = c.M.map(function(r){ return r.split("").map(function(ch){ return parseInt(ch, 36); }); }); W = c; return true;
 }
 function reveal(){ for(var a = -5; a <= 5; a++) for(var b = -5; b <= 5; b++) if(a * a + b * b <= 28 && ok(W.x + a, W.y + b)) W.seen[(W.x + a) + "," + (W.y + b)] = 1; }
@@ -405,17 +485,26 @@ function fit(){
 }
 function setZoom(z){ ZOOM = Math.max(.3, Math.min(1.6, z)); TW = BASE * ZOOM; TH = TW / 2; }
 window.addEventListener("resize", function(){ cv._w = 0; fit(); });
-function P(i, j, z){ var a = i - CAM.x, b = j - CAM.y; return [VW / 2 + (a - b) * TW / 2, VH * .46 + (a + b) * TH / 2 - z * TH]; }
-function S2T(sx, sy){ var u = (sx - VW / 2) / (TW / 2), v = (sy - VH * .46) / (TH / 2); return {x:Math.floor((u + v) / 2 + CAM.x + .5), y:Math.floor((v - u) / 2 + CAM.y + .5)}; }
+/* تدوير الخريطة ربع دورة: ROT من ٠ إلى ٣. tv يحوّل من الخريطة إلى المنظور، و fv يعكسه */
+var ROT = 0;
+function tv(a, b){ for(var k = 0; k < ROT; k++){ var t = a; a = -b; b = t; } return [a, b]; }
+function fv(a, b){ for(var k = 0; k < ROT; k++){ var t = a; a = b; b = -t; } return [a, b]; }
+function PV(a, b, z){ return [VW / 2 + (a - b) * TW / 2, VH * .46 + (a + b) * TH / 2 - z * TH]; }
+function P(i, j, z){ var v = tv(i - CAM.x, j - CAM.y); return PV(v[0], v[1], z); }
+function S2T(sx, sy){ var u = (sx - VW / 2) / (TW / 2), v = (sy - VH * .46) / (TH / 2), w = fv((u + v) / 2, (v - u) / 2); return {x:Math.floor(w[0] + CAM.x), y:Math.floor(w[1] + CAM.y)}; }
 function quad(p, c){ x.beginPath(); x.moveTo(p[0][0], p[0][1]); for(var i = 1; i < p.length; i++) x.lineTo(p[i][0], p[i][1]); x.closePath(); x.fillStyle = c; x.fill(); }
-function box(i, j, z, s, h, t, l, r, sy){ sy = sy || s; var ox = (1 - s) / 2, oy = (1 - sy) / 2, a = P(i + ox, j + oy, z + h), b = P(i + ox + s, j + oy, z + h), c = P(i + ox + s, j + oy + sy, z + h), d = P(i + ox, j + oy + sy, z + h), c0 = P(i + ox + s, j + oy + sy, z), d0 = P(i + ox, j + oy + sy, z), b0 = P(i + ox + s, j + oy, z); quad([d, c, c0, d0], l); quad([c, b, b0, c0], r); quad([a, b, c, d], t); }
+function box(i, j, z, s, h, t, l, r, sy){ sy = sy || s; var ox = (1 - s) / 2, oy = (1 - sy) / 2,
+  p1 = tv(i + ox - CAM.x, j + oy - CAM.y), p2 = tv(i + ox + s - CAM.x, j + oy + sy - CAM.y), a0 = Math.min(p1[0], p2[0]), a1 = Math.max(p1[0], p2[0]), b0 = Math.min(p1[1], p2[1]), b1 = Math.max(p1[1], p2[1]);
+  var a = PV(a0, b0, z + h), b = PV(a1, b0, z + h), c = PV(a1, b1, z + h), d = PV(a0, b1, z + h), c0 = PV(a1, b1, z), d0 = PV(a0, b1, z), b0p = PV(a1, b0, z);
+  quad([d, c, c0, d0], l); quad([c, b, b0p, c0], r); quad([a, b, c, d], t); }
 function draw(t){
   if(!W) return; fit(); t = t || performance.now();
   x.fillStyle = "#0a3552"; x.fillRect(0, 0, VW, VH);
+  var BRI = -1, BR = null, TRS = G_last(); W.G.S.forEach(function(st, ii){ if(st.type === "branch"){ BR = st; BRI = ii; } });
   var R = Math.min(60, Math.ceil(Math.max(VW / TW, VH / TH)) + 3), M = W.M, G = W.G, hx = Math.round(HERO.px), hy = Math.round(HERO.py), small = TW < 26;
   var cxr = Math.round(CAM.x), cyr = Math.round(CAM.y);
   for(var s = -R; s <= R; s++) for(var i = -R; i <= R; i++){
-    var j = s - i, gx = cxr + i, gy = cyr + j; if(!ok(gx, gy)) continue;
+    var wo = fv(i, s - i), gx = cxr + wo[0], gy = cyr + wo[1]; if(!ok(gx, gy)) continue;
     var p = P(gx + .5, gy + .5, 0); if(p[0] < -TW || p[0] > VW + TW || p[1] < -TH * 4 || p[1] > VH + TH * 3) continue;
     var v = M[gy][gx], key = gx + "," + gy;
     if(v === 1 || v === 12){ box(gx, gy, -.32 + (RM || small ? 0 : Math.sin(t / 700 + gx * .9 + gy) * .03), 1, .3, "#2a7fb5", "#1b5f8a", "#174f74");
@@ -423,7 +512,7 @@ function draw(t){
     else if(v === 9){ box(gx, gy, -.32, 1, .3, "#2a7fb5", "#1b5f8a", "#174f74"); box(gx, gy, -.08, .9, .12, "#b7864a", "#8a6232", "#77552b", .9); }
     else { var dug = W.dug[key]; box(gx, gy, -.5, 1, .5, dug ? "#c9a96e" : ((gx + gy) % 2 ? "#e9cf8f" : "#e3c784"), "#b6965a", "#9c7f48");
       if(dug && !small){ var hp = P(gx + .5, gy + .5, 0); x.fillStyle = "rgba(90,60,25,.55)"; x.beginPath(); x.ellipse(hp[0], hp[1], TW * .18, TH * .18, 0, 0, 7); x.fill(); } }
-    if(v === 2){ box(gx, gy, 0, .2, .5, "#8a5a2b", "#6e4521", "#5a381b"); box(gx, gy, .5, .82, .7, "#e0a046", "#b97a2c", "#9c6522"); if(!small) box(gx, gy, 1.2, .5, .45, "#f0b85a", "#c98a34", "#ab742a"); }
+    if(v === 2) drawTree(gx, gy, small, hx, hy);
     if(v === 3) box(gx, gy, 0, .76, .55, "#a9b4bd", "#7d8891", "#68737c");
     if(v === 4){ box(gx, gy, 0, .7, .62, "#c8d1d8", "#929da6", "#7b8690"); var q = P(gx + .5, gy + .5, .62); x.strokeStyle = "#3f4a54"; x.lineWidth = 2; x.beginPath(); x.moveTo(q[0] - TW * .13, q[1] - 3); x.lineTo(q[0] - 1, q[1] + 2); x.lineTo(q[0] + TW * .1, q[1] - 3); x.stroke(); }
     if(v === 5){ box(gx, gy, 0, .72, .22, "#c7914f", "#9a6a35", "#86592b", .26); box(gx, gy, 0, .26, .22, "#e3b06d", "#9a6a35", "#86592b", .7); }
@@ -431,15 +520,35 @@ function draw(t){
     if(v === 7){ box(gx, gy, 0, .62, .34, "#a8733d", "#7a522a", "#684523"); for(var w = 0; w < W.logsIn; w++) box(gx, gy, .34 + w * .12, .5, .1, "#c7914f", "#9a6a35", "#86592b", .18); }
     if(v === 8){ box(gx, gy, 0, .78, .45, "#6e4a24", "#a8733d", "#8c5e31"); box(gx, gy, .38, .62, .07, "#3d2810", "#3d2810", "#3d2810"); }
     if(v === 10){ box(gx, gy, .35, 1, .26, "#9a6a35", "#7a522a", "#684523", .26); box(gx + .3, gy, .55, .22, .3, "#e0a046", "#b97a2c", "#9c6522"); }
-    if(G.basket.x === gx && G.basket.y === gy){ var full = W.stage >= 6, bz = full ? 0 : .5; var ra = P(gx + .5, gy + .5, bz + .5), rb = P(gx + .5, gy + .5, 2.4); x.strokeStyle = "#e9d6a8"; x.lineWidth = 1.5; x.beginPath(); x.moveTo(ra[0], ra[1]); x.lineTo(rb[0], rb[1]); x.stroke(); box(gx, gy, bz, .5, .4, "#c7914f", "#9a6a35", "#86592b"); if(full) box(gx, gy, bz + .4, .26, .12, "#b8c2ca", "#8a959e", "#76818a"); }
-    if(W.stage >= 6 && gx === G.branch.x && gy === G.branch.y) box(gx + .38, gy, 0, .24, 1.6, "#9a6a35", "#7a522a", "#684523", .24);
-    if(W.done && gx === G.chest.x && gy === G.chest.y){ box(gx, gy, -.1, .7, .42, "#a8662b", "#7a4a1e", "#653d18"); box(gx, gy, .32, .7, .12, "#f3d27a", "#c99a2e", "#b08423"); var cp2 = P(gx + .5, gy + .5, .6); x.fillStyle = "rgba(255,230,150," + (.35 + .25 * Math.sin(t / 200)) + ")"; x.beginPath(); x.arc(cp2[0], cp2[1], TW * .5, 0, 7); x.fill(); }
+    if(v === 13){ var opn = W.lockOpen && W.lockOpen[key]; box(gx, gy, 0, .72, .46, "#5b7d96", "#3f5d74", "#34506a"); box(gx, gy, .46, .72, .08, opn ? "#2a3b4a" : "#f3d27a", "#c99a2e", "#b08423"); if(!opn && !small){ var lp = P(gx + .5, gy + .5, .3); x.fillStyle = "#f3d27a"; x.font = "bold " + Math.round(TW * .2) + "px Tahoma"; x.textAlign = "center"; x.fillText("123", lp[0], lp[1] + TW * .1); } }
+    if(BR && BR.basket.x === gx && BR.basket.y === gy){ var full = W.stage > BRI, bz = full ? 0 : .5; var ra = P(gx + .5, gy + .5, bz + .5), rb = P(gx + .5, gy + .5, 2.4); x.strokeStyle = "#e9d6a8"; x.lineWidth = 1.5; x.beginPath(); x.moveTo(ra[0], ra[1]); x.lineTo(rb[0], rb[1]); x.stroke(); box(gx, gy, bz, .5, .4, "#c7914f", "#9a6a35", "#86592b"); if(full) box(gx, gy, bz + .4, .26, .12, "#b8c2ca", "#8a959e", "#76818a"); }
+    if(BR && W.stage > BRI && gx === BR.x && gy === BR.y) box(gx + .38, gy, 0, .24, 1.6, "#9a6a35", "#7a522a", "#684523", .24);
+    if(W.done && gx === TRS.x && gy === TRS.y){ box(gx, gy, -.1, .7, .42, "#a8662b", "#7a4a1e", "#653d18"); box(gx, gy, .32, .7, .12, "#f3d27a", "#c99a2e", "#b08423"); var cp2 = P(gx + .5, gy + .5, .6); x.fillStyle = "rgba(255,230,150," + (.35 + .25 * Math.sin(t / 200)) + ")"; x.beginPath(); x.arc(cp2[0], cp2[1], TW * .5, 0, 7); x.fill(); }
     if(TAP && TAP.x === gx && TAP.y === gy){ var tp = P(gx + .5, gy + .5, 0); x.strokeStyle = "rgba(243,210,122," + Math.max(0, 1 - (t - TAP.t) / 900) + ")"; x.lineWidth = 2.5; x.beginPath(); x.ellipse(tp[0], tp[1], TW * .4, TH * .4, 0, 0, 7); x.stroke(); }
     if(gx === hx && gy === hy) hero();
   }
-  drawBird(t); drawFx(t); mini(); compass();
+  drawMarks(); drawBeacons(t); drawBird(t); drawFx(t); mini(); compass();
 }
-var TAP = null;
+var TAP = null, HOV = null;
+/* الأشجار: خمسة أنواع خضراء متفاوتة، والكبيرة الطويلة تشف إذا وقف المستكشف خلفها أو مرّ المؤشر عليها */
+var TREE = [
+  {l:[["#2f7d3b","#246530","#1d5427",.82,.7],["#3c8f47","#2c7238","#245e2e",.5,.45]], tall:false},          /* أخضر داكن */
+  {l:[["#6fbf4f","#56a33d","#4a8c34",.82,.7],["#8fd468","#71b84f","#5fa042",.5,.45]], tall:false},          /* أخضر فاتح */
+  {l:[["#2f7d3b","#246530","#1d5427",.86,.55],["#6fbf4f","#56a33d","#4a8c34",.64,.5],["#a6dc7a","#86c25c","#72aa4c",.36,.36]], tall:false}, /* مختلط */
+  {l:[["#4f9e44","#3f8636","#36742f",.82,.7],["#d8d24a","#bfb636","#a89f2c",.5,.42]], tall:false},          /* أخضر بأطراف صفراء */
+  {l:[["#2a6f35","#1f5a2a","#194a23",.92,.8],["#3f8f45","#2f7436","#28622e",.74,.75],["#5aa64f","#47893f","#3c7536",.5,.6],["#8fd468","#71b84f","#5fa042",.26,.4]], tall:true} /* كبيرة طويلة */
+];
+function treeKind(x, y){ var h = (x * 73856093) ^ (y * 19349663) ^ ((W && W.G.seed) || 0); h = (h ^ (h >>> 13)) >>> 0; return h % 11 < 2 ? 4 : h % 4; }
+function drawTree(gx, gy, small, hx, hy){
+  var T = TREE[treeKind(gx, gy)], fade = false, vv = tv(gx - hx, gy - hy), dx = vv[0], dy = vv[1], reach = T.tall ? 3 : 2;
+  if(dx >= 0 && dy >= 0 && dx + dy >= 1 && dx + dy <= reach && Math.abs(dx - dy) <= 1) fade = true;
+  if(HOV && Math.abs(HOV.x - gx) <= 1 && Math.abs(HOV.y - gy) <= 1 && T.tall) fade = true;
+  if(fade) x.globalAlpha = .32;
+  var trunk = T.tall ? .9 : .5; box(gx, gy, 0, T.tall ? .24 : .2, trunk, "#8a5a2b", "#6e4521", "#5a381b");
+  var z = trunk; T.l.forEach(function(L, i){ if(small && i > 1) return; box(gx, gy, z, L[3], L[4], L[0], L[1], L[2]); z += L[4] * (i === 0 ? .85 : .9); });
+  x.globalAlpha = 1;
+}
+function G_last(){ return W.G.S[W.G.S.length - 1]; }
 function hero(){
   var i = HERO.px, j = HERO.py, z = HERO.z + HERO.bob;
   box(i, j, z, .44, .42, "#2a86bf", "#1f6f9b", "#185a80"); box(i, j, z + .42, .4, .34, "#f1d2ad", "#d9b48c", "#c79f78"); box(i, j, z + .76, .46, .08, "#f3d27a", "#c99a2e", "#b08423");
@@ -455,12 +564,14 @@ function drawBird(t){
   if(!BIRD.dropped){ x.fillStyle = "#f6e7c1"; x.fillRect(bx - 5, by + 4, 10, 8); }
   if(p >= 1) BIRD = null;
 }
+/* منارة ضوئية فوق الأهداف في التلميح القوي */
+function drawBeacons(t){ if(!W.beacon || W.beacon.st !== W.stage) return; W.beacon.c.forEach(function(c){ var a = P(c[0] + .5, c[1] + .5, 0), b = P(c[0] + .5, c[1] + .5, 4); var g = x.createLinearGradient(0, a[1], 0, b[1]); g.addColorStop(0, "rgba(255,230,150," + (.55 + .2 * Math.sin(t / 250)) + ")"); g.addColorStop(1, "rgba(255,230,150,0)"); x.fillStyle = g; x.fillRect(a[0] - TW * .14, b[1], TW * .28, a[1] - b[1]); x.strokeStyle = "rgba(255,230,150,.9)"; x.lineWidth = 2.5; x.beginPath(); x.ellipse(a[0], a[1], TW * .42, TH * .42, 0, 0, 7); x.stroke(); }); }
 function drawFx(t){ FX = FX.filter(function(f){ var p = (t - f.t0) / 900; if(p >= 1) return false; var q = P(f.x + .5, f.y + .5, 1 + p * 1.5); x.globalAlpha = 1 - p; x.font = "bold " + Math.round(Math.max(14, TW * .38)) + "px Tahoma"; x.textAlign = "center"; x.fillStyle = "#f3d27a"; x.fillText(f.s, q[0], q[1]); x.globalAlpha = 1; return true; }); }
-function target(){ var G = W.G; return W.stage === 1 ? G.d1 : W.stage === 2 ? {x:G.isl.x, y:G.isl.y} : W.stage === 3 ? G.stump : W.stage === 4 ? G.cross : W.stage === 5 ? G.branch : null; }
+function target(){ if(W.done || W.stage === 0) return null; var s = cur(); return (s.type === "treasure" && MODES[W.G.mode].math && !W.G.S.some(function(q){ return q.type === "branch"; })) ? null : {x:s.x, y:s.y}; }
 function mini(){
   var s = 160 / N; mx.fillStyle = "#041a2c"; mx.fillRect(0, 0, 160, 160);
   for(var k in W.seen){ var c = k.split(","), a = +c[0], b = +c[1], v = W.M[b][a];
-    mx.fillStyle = v === 1 ? "#2a7fb5" : v === 12 ? "#7cc4f5" : v === 9 ? "#b7864a" : v === 2 ? "#c98a34" : v === 3 || v === 4 || v === 6 ? "#8d98a1" : v === 7 || v === 8 || v === 10 || v === 11 || v === 5 ? "#8a5a2b" : "#e9cf8f"; mx.fillRect(a * s, b * s, s + .4, s + .4); }
+    mx.fillStyle = v === 1 ? "#2a7fb5" : v === 12 ? "#7cc4f5" : v === 9 ? "#b7864a" : v === 2 ? "#3c8f47" : v === 3 || v === 4 || v === 6 ? "#8d98a1" : v === 13 ? "#5b7d96" : v === 7 || v === 8 || v === 10 || v === 11 || v === 5 ? "#8a5a2b" : "#e9cf8f"; mx.fillRect(a * s, b * s, s + .4, s + .4); }
   var tg = target();
   if(tg){ mx.strokeStyle = "#ff6b5b"; mx.lineWidth = 2; var a2 = tg.x * s + s / 2, b2 = tg.y * s + s / 2; mx.beginPath(); mx.moveTo(a2 - 4, b2 - 4); mx.lineTo(a2 + 4, b2 + 4); mx.moveTo(a2 + 4, b2 - 4); mx.lineTo(a2 - 4, b2 + 4); mx.stroke(); }
   /* إطار ما تعرضه الشاشة الآن */
@@ -469,12 +580,23 @@ function mini(){
   mx.strokeStyle = "rgba(243,210,122,.6)"; mx.lineWidth = 1.2; mx.beginPath(); [c1, c2, c3, c4, c1].forEach(function(c, i){ var X = c.x * s, Y = c.y * s; if(i) mx.lineTo(X, Y); else mx.moveTo(X, Y); }); mx.stroke(); mx.restore();
   mx.fillStyle = "#fff3c4"; mx.beginPath(); mx.arc(HERO.px * s + s / 2, HERO.py * s + s / 2, 3, 0, 7); mx.fill();
 }
+function scrDir(w){ var v = tv(DIRS[w][0], DIRS[w][1]), sx = v[0] - v[1], sy = (v[0] + v[1]) / 2, L = Math.hypot(sx, sy); return [sx / L, sy / L]; }
 function compass(){
-  cx.clearRect(0, 0, 124, 124); cx.font = "bold 15px Tahoma"; cx.textAlign = "center"; cx.textBaseline = "middle";
-  /* الشمال في الرسم المائل يقع أعلى اليمين */
-  [["ش", 98, 26], ["ق", 98, 98], ["ج", 26, 98], ["غ", 26, 26]].forEach(function(l, k){ cx.fillStyle = k === W.d ? "#f3d27a" : "#9fb6c6"; cx.fillText(l[0], l[1], l[2]); });
-  var V = [[1, -1], [1, 1], [-1, 1], [-1, -1]][W.d]; cx.strokeStyle = "#f3d27a"; cx.lineWidth = 5; cx.lineCap = "round"; cx.beginPath(); cx.moveTo(62, 62); cx.lineTo(62 + V[0] * 22, 62 + V[1] * 22); cx.stroke();
+  cx.clearRect(0, 0, 124, 124); cx.textAlign = "center"; cx.textBaseline = "middle";
+  ["ش","ق","ج","غ"].forEach(function(l, k){ var d = scrDir(k); cx.font = (k === 0 ? "bold 17px" : "bold 14px") + " Tahoma"; cx.fillStyle = k === 0 ? "#ff8a7a" : k === W.d ? "#f3d27a" : "#9fb6c6"; cx.fillText(l, 62 + d[0] * 44, 62 + d[1] * 44); });
+  var n = scrDir(0); cx.strokeStyle = "#ff8a7a"; cx.lineWidth = 4; cx.lineCap = "round"; cx.beginPath(); cx.moveTo(62, 62); cx.lineTo(62 + n[0] * 26, 62 + n[1] * 26); cx.stroke();
+  var h = scrDir(W.d); cx.strokeStyle = "#f3d27a"; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(62, 62); cx.lineTo(62 + h[0] * 18, 62 + h[1] * 18); cx.stroke();
   cx.fillStyle = "#f3d27a"; cx.beginPath(); cx.arc(62, 62, 4, 0, 7); cx.fill();
+}
+/* أسهم الشاشة: ▲ أعلى ▶ يمين ▼ أسفل ◀ يسار، تُحوَّل إلى جهة حقيقية حسب تدوير الخريطة */
+var SCRV = [[0,-1],[1,0],[0,1],[-1,0]];
+function screenToWorld(k){ var w = fv(SCRV[k][0], SCRV[k][1]); for(var d = 0; d < 4; d++) if(DIRS[d][0] === w[0] && DIRS[d][1] === w[1]) return d; return 0; }
+/* علامات على الأرض حول المستكشف تبيّن إلى أين يذهب كل سهم */
+function drawMarks(){
+  if(busy || RUNPROG || TW < 26) return; var G4 = ["▲","▶","▼","◀"];
+  x.font = "bold " + Math.round(TW * .32) + "px Tahoma"; x.textAlign = "center"; x.textBaseline = "middle";
+  for(var k = 0; k < 4; k++){ var w = screenToWorld(k), cx2 = W.x + DIRS[w][0], cy2 = W.y + DIRS[w][1]; if(!ok(cx2, cy2)) continue;
+    var p = P(cx2 + .5, cy2 + .5, .02), can = WALK[W.M[cy2][cx2]]; x.globalAlpha = can ? .85 : .3; x.fillStyle = "rgba(4,26,44,.55)"; x.beginPath(); x.ellipse(p[0], p[1], TW * .2, TH * .28, 0, 0, 7); x.fill(); x.fillStyle = "#f3d27a"; x.fillText(G4[k], p[0], p[1]); x.globalAlpha = 1; }
 }
 function loop(t){ if(W && !$("scrPlay").classList.contains("hidden")){ if(CAM.follow){ CAM.x += (HERO.px - CAM.x) * .18; CAM.y += (HERO.py - CAM.y) * .18; } draw(t); } requestAnimationFrame(loop); }
 
@@ -487,15 +609,17 @@ cv.addEventListener("pointermove", function(e){ if(!PT[e.pointerId]) return; PT[
   if(pinch){ var ids = Object.keys(PT); if(ids.length < 2) return; var a = PT[ids[0]], b = PT[ids[1]]; setZoom(pinch.z * Math.hypot(a.x - b.x, a.y - b.y) / pinch.d); return; }
   if(!drag) return; var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
   if(!drag.moved && Math.abs(dx) + Math.abs(dy) > 8){ drag.moved = true; CAM.follow = false; cv.classList.add("drag"); }
-  if(drag.moved){ var u = dx / (TW / 2), v = dy / (TH / 2); CAM.x = drag.cx - (u + v) / 2; CAM.y = drag.cy - (v - u) / 2; clampCam(); } });
+  if(drag.moved){ var u = dx / (TW / 2), v = dy / (TH / 2), w = fv((u + v) / 2, (v - u) / 2); CAM.x = drag.cx - w[0]; CAM.y = drag.cy - w[1]; clampCam(); } });
 function endPtr(e){ delete PT[e.pointerId]; if(pinch){ if(Object.keys(PT).length < 2) pinch = null; drag = null; return; }
   if(drag && !drag.moved && e.type === "pointerup"){ var r = cv.getBoundingClientRect(); tapTile(S2T(e.clientX - r.left, e.clientY - r.top)); }
   drag = null; cv.classList.remove("drag"); }
 cv.addEventListener("pointerup", endPtr); cv.addEventListener("pointercancel", endPtr);
+cv.addEventListener("mousemove", function(e){ var r = cv.getBoundingClientRect(); HOV = S2T(e.clientX - r.left, e.clientY - r.top); });
+cv.addEventListener("mouseleave", function(){ HOV = null; });
 cv.addEventListener("wheel", function(e){ e.preventDefault(); setZoom(ZOOM * (e.deltaY < 0 ? 1.12 : 1 / 1.12)); }, {passive:false});
 function clampCam(){ CAM.x = Math.max(-2, Math.min(N + 1, CAM.x)); CAM.y = Math.max(-2, Math.min(N + 1, CAM.y)); }
 $("zIn").onclick = function(){ setZoom(ZOOM * 1.25); }; $("zOut").onclick = function(){ setZoom(ZOOM / 1.25); };
-$("zMe").onclick = $("dCenter").onclick = function(){ CAM.follow = true; };
+$("zMe").onclick = function(){ CAM.follow = true; };
 mm.addEventListener("pointerdown", function(e){ var r = mm.getBoundingClientRect(); CAM.x = (e.clientX - r.left) / r.width * N; CAM.y = (e.clientY - r.top) / r.height * N; CAM.follow = false; });
 
 /* ----- ملء الشاشة ----- */
@@ -511,7 +635,7 @@ function onFsChange(){ if(FS && !(D.fullscreenElement || D.webkitFullscreenEleme
 var FSREQ = false; D.addEventListener("fullscreenchange", onFsChange); D.addEventListener("webkitfullscreenchange", onFsChange);
 $("bFs").onclick = function(){ setFS(!FS); };
 function drawer(id){ var sd = $("side"); if(sd.classList.contains("open") && D.querySelector(".side .tab.on").id === id){ sd.classList.remove("open"); return; } tab(id); sd.classList.add("open"); }
-$("bProgFs").onclick = function(){ drawer("tProg"); }; $("bBagFs").onclick = function(){ drawer("tBag"); };
+$("bProgFs").onclick = function(){ drawer("tProg"); }; $("bHintFs").onclick = function(){ $("bHint").onclick(); }; $("bBagFs").onclick = function(){ drawer("tBag"); };
 $("bSideX").onclick = function(){ $("side").classList.remove("open"); };
 
 /* ================= الواجهة ================= */
@@ -521,15 +645,15 @@ function startClock(){ if(TT || W.done) return; T0 = Date.now() - W.t * 1000; TT
 function stopClock(){ if(TT){ clearInterval(TT); TT = null; } }
 function hud(){
   $("hCode").textContent = W.code; $("hPos").textContent = "(" + W.x + ", " + W.y + ")"; $("hDir").textContent = DN[W.d]; $("hSteps").textContent = W.steps; $("hTime").textContent = fmt(W.t);
-  $("goal").innerHTML = "🎯 " + GOALS[Math.min(W.stage, GOALS.length - 1)];
-  $("bag").innerHTML = "<span>🪵 حطب: <b>" + W.bag.wood + "</b></span><span>🪨 حجارة: <b>" + W.bag.rock + "</b></span>" + (W.stage === 3 ? "<span>في الجذع: <b>" + W.logsIn + "/٣</b></span>" : "") + (W.rep ? "<span>🧩 كتلة «كرّر»</span>" : "");
+  $("goal").innerHTML = "🎯 " + goalText();
+  $("bag").innerHTML = "<span>🗺️ " + MODES[W.G.mode].n + " · الدليل <b>" + AR(Math.min(W.stage + 1, W.G.S.length)) + "/" + AR(W.G.S.length) + "</b></span><span>🪵 حطب: <b>" + W.bag.wood + "</b></span><span>🪨 حجارة: <b>" + W.bag.rock + "</b></span>" + (!W.done && cur().type === "wood" ? "<span>في الجذع: <b>" + W.logsIn + "/٣</b></span>" : "") + (W.rep ? "<span>🧩 كتلة «كرّر»</span>" : "");
   var pb = $("papers"); pb.innerHTML = "";
   if(!W.papers.length) pb.innerHTML = '<span class="empty">لم تجد أوراقاً بعد.</span>';
   W.papers.forEach(function(n){ var b = D.createElement("button"); b.type = "button"; b.textContent = "📜 " + paperText(n).t; if(W.unread[n]) b.className = "new"; b.onclick = function(){ showPaper(n); }; pb.appendChild(b); });
 }
 function say(t, k){ var m = $("msg"); m.textContent = t; m.className = "msg" + (k ? " " + k : ""); }
 function showPaper(n){ var p = paperText(n); $("sT").textContent = p.t; $("sB").innerHTML = p.b; $("ov").classList.remove("hidden"); $("sOk").focus(); delete W.unread[n]; persist(); hud(); }
-$("sOk").onclick = function(){ $("ov").classList.add("hidden"); };
+$("sOk").onclick = function(){ if(codeCb){ var e = $("codeNum"); closeCode(e && e.value !== "" ? +e.value : null); return; } $("ov").classList.add("hidden"); };
 function addPaper(n){ if(W.papers.indexOf(n) < 0){ W.papers.push(n); W.unread[n] = 1; } }
 /* التبويبات على الجوال والآيباد بالطول */
 [].forEach.call(D.querySelectorAll(".tabs button"), function(b){ b.onclick = function(){ tab(b.getAttribute("data-t")); }; });
@@ -540,7 +664,29 @@ var busy = false;
 function tween(ms, f, done){ if(RM){ f(1); done(); return; } var t0 = performance.now(); (function s(t){ var p = Math.min(1, (t - t0) / ms); f(p); if(p < 1) requestAnimationFrame(s); else done(); })(t0); }
 function ahead(){ return {x:W.x + DIRS[W.d][0], y:W.y + DIRS[W.d][1]}; }
 function vAt(p){ return ok(p.x, p.y) ? W.M[p.y][p.x] : -1; }
-function blockedMsg(v){ return v < 0 ? "هذه حافة الخريطة!" : v === 1 ? "أمامك ماء!" : v === 12 ? "حجارة سحرية! لا تظهر إلا والبرنامج يعمل… استخدم الكتل في تبويب 🧩." : v === 2 ? "شجرة تسدّ الطريق." : v === 3 ? "صخرة كبيرة ثابتة." : v === 4 ? "حجر غريب فيه شقّ… جرّب «ادفع»!" : v === 5 ? "قطعة حطب أمامك! «التقط»." : v === 6 ? "حجر صغير أمامك! «التقط»." : v === 7 ? "الجذع القديم أمامك." : v === 8 ? "صندوق خشبي على الشاطئ." : v === 10 ? "غصن معترض يسدّ الطريق!" : v === 11 ? "سلّة معلّقة بحبل." : "لا يمكنك المرور."; }
+function blockedMsg(v){ return v < 0 ? "هذه حافة الخريطة!" : v === 1 ? "أمامك ماء!" : v === 12 ? "حجارة سحرية! لا تظهر إلا والبرنامج يعمل… استخدم الكتل في تبويب 🧩." : v === 2 ? "شجرة تسدّ الطريق." : v === 3 ? "صخرة كبيرة ثابتة." : v === 4 ? "حجر غريب فيه شقّ… جرّب «ادفع»!" : v === 5 ? "قطعة حطب أمامك! «التقط»." : v === 6 ? "حجر صغير أمامك! «التقط»." : v === 7 ? "الجذع القديم أمامك." : v === 8 ? "صندوق خشبي على الشاطئ." : v === 10 ? "غصن معترض يسدّ الطريق!" : v === 11 ? "سلّة معلّقة بحبل." : v === 13 ? "صندوق الأرقام أمامك! «افتح»." : "لا يمكنك المرور."; }
+/* إتمام المحطة i: تظهر الورقة التالية، وتُفتح «كرّر» قبل الدرج، ويُبنى جسر إن كانت المحطة التالية في جزيرة أخرى */
+function complete(i, cell, msg, done){
+  var G = W.G; W.stage = i + 1; addPaper(W.stage);
+  var next = G.S[W.stage], from = G.S[i];
+  if(next && next.type === "stairs" && !W.rep){ W.rep = true; buildPal(); sMagic(); msg = msg.replace("ورقة!", "ورقة… وكتلة سحرية «كرّر»!"); }
+  else sItem();
+  FX.push({x:cell.x, y:cell.y, s:"📜", t0:performance.now()}); hud(); persist();
+  if(next && next.r !== from.r && G.bridges.length){
+    var br = G.bridges[from.r], k = 0;
+    (function plank(){ if(k < br.cells.length){ var c = br.cells[k++]; W.M[c[1]][c[0]] = 9; W.seen[c[0] + "," + c[1]] = 1; tone(360 + k * 60, .1); setTimeout(plank, RM ? 0 : 240); } else { persist(); done(true, msg + " 🌉 وظهر جسر إلى الجزيرة التالية!", "ok"); } })();
+    return;
+  }
+  done(true, msg, "ok");
+}
+var codeCb = null;
+function askCode(cb){
+  codeCb = cb; $("sT").textContent = "🔢 صندوق الأرقام";
+  $("sB").innerHTML = 'اكتب الرمز الذي حسبته من الورقة:<div style="margin-top:8px"><input id="codeNum" type="number" inputmode="numeric" style="width:130px;height:44px;text-align:center;font-size:22px;border-radius:12px;border:1px solid #c99a2e;background:#fffaf0;color:#0a3552" aria-label="الرمز"></div><div class="bar"><button class="pill gh" type="button" id="codeNo" style="color:#3a2a10">إلغاء</button></div>';
+  $("sOk").textContent = "افتح"; $("ov").classList.remove("hidden"); setTimeout(function(){ var e = $("codeNum"); if(e) e.focus(); }, 50);
+  $("codeNo").onclick = function(){ closeCode(null); };
+}
+function closeCode(v){ $("ov").classList.add("hidden"); $("sOk").textContent = "فهمت"; var cb = codeCb; codeCb = null; if(cb) cb(v); }
 /* done(ok, msg, kind) */
 function act(t, prog, done){
   if(t === "turnR" || t === "turnL" || DK.indexOf(t) >= 0){
@@ -555,18 +701,19 @@ function act(t, prog, done){
   if(t === "push"){
     if(v !== 4) return done(false, "لا يوجد أمامك حجر يمكن دفعه.");
     var b = {x:f.x + DIRS[W.d][0], y:f.y + DIRS[W.d][1]};
-    if(G.sides.indexOf(W.d) < 0 || vAt(b) !== 0) return done(false, "الحجر عالق من هذه الجهة! ادفعه من جهة أخرى.");
+    if(G.S[0].sides.indexOf(W.d) < 0 || vAt(b) !== 0) return done(false, "الحجر عالق من هذه الجهة! ادفعه من جهة أخرى.");
     W.M[f.y][f.x] = 0; W.M[b.y][b.x] = 3; tone(120, .25, "square");
-    if(W.stage === 0){ W.stage = 1; addPaper(1); FX.push({x:f.x, y:f.y, s:"📜", t0:performance.now()}); sItem(); hud(); persist(); return done(true, "تحرّك الحجر… ووجدت تحته ورقة! اضغط «اقرأ».", "ok"); }
+    if(W.stage === 0) return complete(0, f, "تحرّك الحجر… ووجدت تحته ورقة! اضغط «اقرأ».", done);
     hud(); return setTimeout(function(){ done(true); }, 150);
   }
   if(t === "dig"){
-    var key = W.x + "," + W.y; sDig();
+    var key = W.x + "," + W.y, s = cur(); sDig();
     if(W.dug[key]) return done(true, "حفرت هنا من قبل.", "hint");
     W.dug[key] = 1;
-    if(W.stage === 1 && W.x === G.d1.x && W.y === G.d1.y){ W.stage = 2; W.rep = true; addPaper(2); FX.push({x:W.x, y:W.y, s:"🧩📜", t0:performance.now()}); sMagic(); buildPal(); hud(); persist(); return done(true, "وجدت ورقة… وكتلة سحرية «كرّر»! اضغط «اقرأ».", "ok"); }
-    if(W.stage === 2 && W.x === G.isl.x && W.y === G.isl.y){ W.stage = 3; addPaper(3); FX.push({x:W.x, y:W.y, s:"📜", t0:performance.now()}); sItem(); hud(); persist(); return done(true, "وصلت الجزيرة ووجدت ورقة! اضغط «اقرأ».", "ok"); }
-    if(W.stage === 6 && W.x === G.chest.x && W.y === G.chest.y){ W.stage = 7; W.done = true; stopClock(); sWin(); hud(); persist(); winBox(); return done(false, "🏆 وجدت الكنز!", "ok"); }
+    if(!W.done && s && W.x === s.x && W.y === s.y){
+      if(s.type === "treasure"){ W.stage = G.S.length; W.done = true; stopClock(); sWin(); hud(); persist(); winBox(); return done(false, "🏆 وجدت الكنز!", "ok"); }
+      if(s.type === "dig" || s.type === "stairs") return complete(W.stage, {x:W.x, y:W.y}, s.type === "stairs" ? "وصلت الجزيرة ووجدت ورقة! اضغط «اقرأ»." : "وجدت في الحفرة ورقة! اضغط «اقرأ».", done);
+    }
     hud(); return done(true, "لا شيء هنا… مجرد رمل.", "hint");
   }
   if(t === "pick"){
@@ -575,33 +722,42 @@ function act(t, prog, done){
     return done(false, "لا يوجد أمامك شيء يمكن التقاطه.");
   }
   if(t === "drop"){
+    var s3 = W.done ? null : cur();
     if(v === 7){
       if(!W.bag.wood) return done(false, "ليس معك حطب لتضعه.");
-      if(W.stage < 3) return done(false, "الجذع لا يحتاج شيئاً الآن… اتبع الأوراق.", "hint");
+      if(!s3 || s3.type !== "wood" || s3.x !== f.x || s3.y !== f.y) return done(false, "الجذع لا يحتاج شيئاً الآن… اتبع الأوراق.", "hint");
       if(W.logsIn >= 3) return done(true, "الجذع ممتلئ.", "hint");
       W.bag.wood--; W.logsIn++; sItem(); hud(); persist();
-      if(W.logsIn >= 3 && W.stage === 3){
-        BIRD = {t0:performance.now(), dur:RM ? 10 : 2600, x:G.stump.x, y:G.stump.y, cb:function(){ W.stage = 4; addPaper(4); FX.push({x:G.stump.x, y:G.stump.y, s:"📜", t0:performance.now()}); persist(); hud(); say("أسقط الطائر ورقة! اضغط «اقرأ».", "ok"); }};
-        say("اشتعل الجذع بالدفء… وها هو الطائر الذهبي قادم! 🐦", "ok");
-        return setTimeout(function(){ done(true); }, RM ? 50 : 2700);
+      if(W.logsIn >= 3){
+        var idx = W.stage; say("اشتعل الجذع بالدفء… وها هو الطائر الذهبي قادم! 🐦", "ok");
+        BIRD = {t0:performance.now(), dur:RM ? 10 : 2600, x:s3.x, y:s3.y, cb:function(){ complete(idx, s3, "أسقط الطائر ورقة! اضغط «اقرأ».", function(){}); }};
+        return setTimeout(function(){ done(true); }, RM ? 80 : 2700);
       }
       return done(true);
     }
     if(v === 8){
       if(!W.bag.rock) return done(false, "ليس معك حجر صغير لتضعه.");
-      if(W.stage < 4) return done(false, "الصندوق يطفو ويهتز… ستعرف ماذا تفعل به لاحقاً.", "hint");
+      if(!s3 || s3.type !== "raft") return done(false, "الصندوق يطفو ويهتز… ستعرف ماذا تفعل به لاحقاً.", "hint");
       W.bag.rock--; W.M[f.y][f.x] = 9; var bx = G.cross.x, rows = [G.y0, G.y0 + 1, G.y0 + 2], k2 = 0; tone(300, .2, "square");
       (function plank(){ if(k2 < rows.length){ W.M[rows[k2]][bx] = 9; k2++; tone(360 + k2 * 60, .1); setTimeout(plank, RM ? 0 : 220); }
-        else { W.stage = 5; addPaper(5); FX.push({x:bx, y:G.cross.y, s:"📜", t0:performance.now()}); sItem(); hud(); persist(); done(true, "ثبت الصندوق وصار جسراً! ووجدت فيه ورقة. اضغط «اقرأ».", "ok"); } })();
+        else complete(W.stage, {x:bx, y:G.cross.y}, "ثبت الصندوق وصار جسراً! ووجدت فيه ورقة. اضغط «اقرأ».", done); })();
       return;
     }
     if(v === 11){
       if(!W.bag.rock) return done(false, "ليس معك حجر صغير لتضعه في السلّة.");
-      if(W.stage < 5) return done(false, "السلّة فارغة… لا تعرف بعد لماذا هي هنا.", "hint");
-      W.bag.rock--; W.M[G.branch.y][G.branch.x] = 0; W.stage = 6; addPaper(6); tone(220, .3, "square"); setTimeout(sItem, 300);
-      FX.push({x:G.branch.x, y:G.branch.y, s:"📜", t0:performance.now()}); hud(); persist(); return done(true, "نزلت السلّة بالثقل… وارتفع الغصن! وعليه نقش. اضغط «اقرأ».", "ok");
+      if(!s3 || s3.type !== "branch") return done(false, "السلّة فارغة… لا تعرف بعد لماذا هي هنا.", "hint");
+      W.bag.rock--; W.M[s3.y][s3.x] = 0; tone(220, .3, "square");
+      return complete(W.stage, s3, "نزلت السلّة بالثقل… وارتفع الغصن! وعليه نقش. اضغط «اقرأ».", done);
     }
     return done(false, "لا يوجد أمامك مكان تضع فيه شيئاً.");
+  }
+  if(t === "open"){
+    if(v !== 13) return done(false, "لا يوجد أمامك صندوق أرقام.");
+    var s4 = W.done ? null : cur(), lk = f.x + "," + f.y;
+    if(W.lockOpen && W.lockOpen[lk]) return done(true, "الصندوق مفتوح.", "hint");
+    if(!s4 || s4.type !== "lock") return done(false, "الصندوق مقفل بأرقام… ستجد رمزه في ورقة لاحقاً.", "hint");
+    askCode(function(n){ if(n === s4.code){ W.lockOpen = W.lockOpen || {}; W.lockOpen[lk] = 1; sItem(); complete(W.stage, s4, "انفتح الصندوق! وفيه ورقة. اضغط «اقرأ».", done); } else { sBad(); done(false, n === null ? "" : "الرمز غير صحيح… احسب من جديد.", "bad"); } });
+    return;
   }
   if(t === "read"){
     var n = 0; for(var q = W.papers.length - 1; q >= 0; q--) if(W.unread[W.papers[q]]){ n = W.papers[q]; break; }
@@ -618,14 +774,17 @@ function manual(list){
   (function nx(){ if(i >= list.length){ busy = false; persist(); return; } var t = list[i++];
     act(t, false, function(okk, m, k){ if(m) say(m, k || (okk ? "" : "bad")); if(!okk){ if(k !== "hint" && k !== "ok") sBad(); busy = false; persist(); return; } nx(); }); })();
 }
-[].forEach.call(D.querySelectorAll(".dp button[data-d]"), function(b){ b.onclick = function(){ var d = +b.getAttribute("data-d"); manual(W.d === d ? ["move"] : [DK[d], "move"]); }; });
+[].forEach.call(D.querySelectorAll(".dp button[data-k]"), function(b){ b.onclick = function(){ var d = screenToWorld(+b.getAttribute("data-k")); manual(W.d === d ? ["move"] : [DK[d], "move"]); }; });
+function rotate(n){ ROT = (ROT + n + 4) % 4; save("tr_rot", ROT); say("دارت الخريطة. الشمال الآن نحو " + ["أعلى اليمين","أسفل اليمين","أسفل اليسار","أعلى اليسار"][ROT] + " — انظر البوصلة.", "hint"); }
+ROT = load("tr_rot", 0) | 0;
+$("rotR").onclick = function(){ rotate(1); }; $("rotL").onclick = function(){ rotate(-1); };
 [].forEach.call(D.querySelectorAll(".act button"), function(b){ b.onclick = function(){ manual([b.getAttribute("data-a")]); }; });
 D.addEventListener("keydown", function(e){
   if($("scrPlay").classList.contains("hidden") || !$("ov").classList.contains("hidden")){ if(e.key === "Escape") $("ov").classList.add("hidden"); return; }
   if(e.key === "Escape" && FS){ if($("side").classList.contains("open")) $("side").classList.remove("open"); else setFS(false); return; }
   if(e.target && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
   var m = {ArrowUp:0, ArrowRight:1, ArrowDown:2, ArrowLeft:3}[e.key];
-  if(m !== undefined){ e.preventDefault(); manual(W.d === m ? ["move"] : [DK[m], "move"]); return; }
+  if(m !== undefined){ e.preventDefault(); var wd = screenToWorld(m); manual(W.d === wd ? ["move"] : [DK[wd], "move"]); return; }
   if(e.key === " "){ e.preventDefault(); manual(["dig"]); }
   if(e.key === "Enter"){ e.preventDefault(); $("bRun").click(); }
 });
@@ -729,9 +888,50 @@ function winBox(){
   $("sB").innerHTML = '<div style="font-size:48px">💰</div>أحسنت يا مستكشف!<br>الخطوات: <b>' + W.steps + '</b> · مرات تشغيل البرنامج: <b>' + W.runs + '</b> · الوقت: <b>' + fmt(W.t) + '</b><br><small>رمز خريطتك <b dir="ltr">' + W.code + '</b> — أرسله لصديقك ليجرّب الرحلة نفسها!</small>';
   $("ov").classList.remove("hidden"); say("🏆 وجدت الكنز! ابدأ رحلة جديدة من زر 🗺️", "ok");
 }
-$("bHint").onclick = function(){ if(!W || $("scrPlay").classList.contains("hidden")) return;
-  var extra = W.stage === 0 ? " الحجر الغريب لونه أفتح وفيه شقّ، وهو قريب منك." : W.stage === 2 ? " ضع داخل «كرّر» أربع كتل: اتجه، تقدّم، اتجه، تقدّم. وتذكّر أن تبدأ من الحفرة." : W.stage >= 1 && W.stage <= 5 ? " العلامة ✕ الحمراء على الخريطة الصغيرة تدلّك." : "";
-  say("🐦 " + GOALS[Math.min(W.stage, GOALS.length - 1)].replace(/<[^>]+>/g, "") + extra, "hint"); };
+/* ----- تلميحات الطائر بثلاث درجات: إشارة، ثم تلميح قوي بالأرقام، ثم منارة على الهدف أو الحل نفسه ----- */
+function rel(tx, ty){ var dx = tx - W.x, dy = ty - W.y, p = [];
+  if(dy < 0) p.push(AR(-dy) + " نحو الشمال"); if(dy > 0) p.push(AR(dy) + " نحو الجنوب"); if(dx > 0) p.push(AR(dx) + " نحو الشرق"); if(dx < 0) p.push(AR(-dx) + " نحو الغرب");
+  return p.length ? "من مكانك: " + p.join("، ثم ") + " تقريباً." : "أنت فوقه تماماً!"; }
+function nearestOf(list){ var best = null, bd = 1e9; list.forEach(function(c){ var d = Math.abs(c[0] - W.x) + Math.abs(c[1] - W.y); if(d < bd){ bd = d; best = c; } }); return best; }
+function itemsOf(v, r){ var out = []; for(var y = 0; y < N; y++) for(var x2 = 0; x2 < N; x2++) if(W.M[y][x2] === v) out.push([x2, y]); return out; }
+function hintFor(lv){
+  var s = cur(), G = W.G, h = {t:"", b:"", beacon:null, sol:null};
+  if(s.type === "stone"){
+    h.b = lv === 1 ? "الحجر الغريب لونه أفتح من الصخور، وعليه شقّ أسود. ابحث قريباً من نقطة البداية." : rel(s.x, s.y) + "<br>قِف بجانبه، واتجه إليه، ثم «ادفع».";
+    if(lv >= 3){ h.beacon = [[s.x, s.y]]; h.b += "<br>✨ وضعت منارة ضوئية فوقه. المسه ليمشي المستكشف إلى جانبه، ثم ادفعه من الجهة " + DN[s.sides[0]] + "ية."; }
+  } else if(s.type === "dig" || s.type === "treasure"){
+    h.b = lv === 1 ? "اقرأ آخر ورقة من 🎒، وقارن «الموقع» في الأعلى بالموقع المكتوب فيها." : "المكان المطلوب: <b dir='ltr'>(" + s.x + ", " + s.y + ")</b><br>" + rel(s.x, s.y) + "<br>قِف فوقه تماماً ثم «احفر».";
+    if(lv >= 3) h.beacon = [[s.x, s.y]];
+  } else if(s.type === "stairs"){
+    var I = s.isl, hx = I.dx > 0 ? "east" : "west", vy = I.dy > 0 ? "south" : "north", dd = G.S[W.stage - 1];
+    h.b = lv === 1 ? "الحجارة السحرية لا تُعبر بالأزرار. ابنِ برنامجاً من 🧩 يبدأ من مكان الحفرة." : "قِف على مكان الحفرة <b dir='ltr'>(" + dd.x + ", " + dd.y + ")</b> ثم ابنِ:<br><b>🔁 كرّر ×" + AR(I.k) + "</b><br>&nbsp;&nbsp;اتجه " + DN[I.dx > 0 ? 1 : 3] + "اً · تقدّم ×١ · اتجه " + DN[I.dy > 0 ? 2 : 0] + "اً · تقدّم ×١<br>ثم «احفر» بعد «كرّر».";
+    h.b = h.b.replace("الشرقاً", "شرقاً").replace("الغرباً", "غرباً").replace("الجنوباً", "جنوباً").replace("الشمالاً", "شمالاً");
+    if(lv >= 3){ h.beacon = [[dd.x, dd.y], [s.x, s.y]]; h.sol = [{t:"rep", n:I.k, b:[{t:hx}, {t:"move", n:1}, {t:vy}, {t:"move", n:1}]}, {t:"dig"}]; }
+  } else if(s.type === "wood"){
+    var logs = itemsOf(5), need = 3 - W.logsIn - W.bag.wood, nl = nearestOf(logs);
+    h.b = lv === 1 ? "قطع الحطب البنية الصغيرة قريبة من الجذع. قِف أمام القطعة واضغط «التقط»." : (need > 0 && nl ? "تحتاج " + AR(need) + " قطع أخرى. أقرب قطعة: " + rel(nl[0], nl[1]) : "معك الحطب! الجذع: " + rel(s.x, s.y) + " قِف أمامه واضغط «ضع» حتى يمتلئ.");
+    if(lv >= 3) h.beacon = (need > 0 ? logs.slice(0) : []).concat([[s.x, s.y]]);
+  } else if(s.type === "lock"){
+    var m = s.expr.match(/[٠-٩]+/g).map(function(q){ return +q.replace(/[٠-٩]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }); });
+    h.b = lv === 1 ? "احسب الضرب أولاً، ثم أضف الرقم الأخير. ثم قِف أمام الصندوق واضغط «افتح»." : "الضرب: " + AR(m[0]) + " × " + AR(m[1]) + " = " + AR(m[0] * m[1]) + (lv >= 3 ? "<br>ثم: " + AR(m[0] * m[1]) + " + " + AR(m[2]) + " = <b>" + AR(s.code) + "</b>" : "<br>والآن أضف " + AR(m[2]) + " بنفسك!") + "<br>الصندوق: " + rel(s.x, s.y);
+    if(lv >= 3) h.beacon = [[s.x, s.y]];
+  } else if(s.type === "raft" || s.type === "branch"){
+    var rocks = itemsOf(6), nr = nearestOf(rocks), tgtC = s.type === "raft" ? [G.cross.x, G.cross.y] : [s.basket.x, s.basket.y];
+    h.b = lv === 1 ? (s.type === "raft" ? "تحتاج حجراً صغيراً رمادياً تلتقطه، ثم تضعه في الصندوق الخشبي على شاطئ البحيرة." : "تحتاج حجراً صغيراً تضعه في السلّة المعلّقة بجانب الغصن.") : (W.bag.rock ? "معك حجر! " + (s.type === "raft" ? "الصندوق: " : "السلّة: ") + rel(tgtC[0], tgtC[1]) + " قِف أمامه واضغط «ضع»." : (nr ? "أقرب حجر صغير: " + rel(nr[0], nr[1]) : ""));
+    if(lv >= 3) h.beacon = (W.bag.rock ? [] : (nr ? [nr] : [])).concat([tgtC]);
+  }
+  return h;
+}
+$("bHint").onclick = function(){ if(!W || W.done || $("scrPlay").classList.contains("hidden")) return;
+  if(!W.hint || W.hint.st !== W.stage) W.hint = {st:W.stage, lv:0};
+  W.hint.lv = Math.min(3, W.hint.lv + 1); var lv = W.hint.lv, h = hintFor(lv);
+  if(h.beacon){ W.beacon = {st:W.stage, c:h.beacon}; }
+  $("sT").textContent = "🐦 تلميح الطائر " + ["", "١: إشارة", "٢: تلميح قوي", "٣: الحل"][lv];
+  $("sB").innerHTML = '<div style="font-size:15px">' + goalText() + '</div><hr style="border:0;border-top:1px dashed rgba(138,100,32,.5);margin:8px 0">' + h.b + (lv < 3 ? '<div style="margin-top:8px;font-size:13px;color:#7a6a4a">اضغط 🐦 مرة أخرى لتلميح أقوى.</div>' : "") + (h.sol ? '<div class="bar"><button class="pill" type="button" id="putSol">🧩 ضع هذا البرنامج</button></div>' : "");
+  $("ov").classList.remove("hidden");
+  if(h.sol) $("putSol").onclick = function(){ prog = JSON.parse(JSON.stringify(h.sol)); fix(prog); tgt = null; renderProg(); $("ov").classList.add("hidden"); if(FS) drawer("tProg"); else tab("tProg"); say("وضعت البرنامج في 🧩. قِف على مكان الحفرة ثم اضغط «شغّل».", "hint"); };
+  persist();
+};
 
 /* ----- الشاشات ----- */
 function showPlay(){
@@ -739,14 +939,20 @@ function showPlay(){
   HERO.px = CAM.x = W.x; HERO.py = CAM.y = W.y; CAM.follow = true; cv._w = 0; buildPal(); renderProg(); hud(); fit(); draw();
   say(W.stage === 0 ? "حرّك المستكشف بالأسهم أو المس الخريطة. ابحث عن حجر غريب فيه شقّ وادفعه!" : "أكمل رحلتك من حيث توقفت.", "hint");
 }
-function showStart(){ stopClock(); $("scrPlay").classList.add("hidden"); $("scrStart").classList.remove("hidden"); var c = load("tr_trip2", null); $("bResume").classList.toggle("hidden", !(c && !c.done)); }
-function begin(seed){ if(newTrip(seed)){ prog = []; tgt = null; showPlay(); } else $("startMsg").textContent = "تعذّر إنشاء الخريطة، جرّب رمزاً آخر."; }
-$("bGo").onclick = function(){ begin(Math.floor(Math.random() * 30000000)); };
+function showStart(){ stopClock(); $("scrPlay").classList.add("hidden"); $("scrStart").classList.remove("hidden"); var c = load("tr_trip3", null); $("bResume").classList.toggle("hidden", !(c && !c.done)); if(c && !c.done){ var pc = parseCode(c.code); if(pc) $("bResume").textContent = "▶ أكمل رحلتي (" + MODES[pc.mode].n + ")"; } }
+function begin(mode, seed){ $("startMsg").textContent = "⏳ أرسم الخريطة…"; setTimeout(function(){ if(newTrip(mode, seed)){ $("startMsg").textContent = ""; prog = []; tgt = null; showPlay(); } else $("startMsg").textContent = "تعذّر إنشاء الخريطة، جرّب رمزاً آخر."; }, 30); }
+(function(){
+  var box = $("modes"), G = [["أ: المستويات", ["E","M","H"]], ["ب: الخريطة الكبرى", ["B"]], ["ج: الجزر الأربع", ["I"]]];
+  G.forEach(function(g){ var h = D.createElement("div"); h.className = "mgrp"; h.textContent = g[0]; box.appendChild(h); var grid = D.createElement("div"); grid.className = "mgrid"; box.appendChild(grid);
+    g[1].forEach(function(m){ var C = MODES[m], b = D.createElement("button"); b.type = "button"; b.className = "mcard";
+      b.innerHTML = '<span class="i">' + C.icon + '</span><b>' + C.n + '</b><small>' + (m === "I" ? "٤ جزر · كل جزيرة دليلان" : AR(C.N) + " × " + AR(C.N)) + '<br>' + AR(C.chain.length) + ' أدلة · نحو ' + AR(C.mins) + ' دقيقة</small>';
+      b.onclick = function(){ begin(m, Math.floor(Math.random() * 30000000)); }; grid.appendChild(b); }); });
+})();
 $("bResume").onclick = function(){ if(restore()) showPlay(); };
-$("bCode").onclick = function(){ var s = seedOf($("codeIn").value); if(s < 0){ $("startMsg").textContent = "الرمز غير صحيح. مثال: KENZ-1A2B3"; return; } begin(s); };
+$("bCode").onclick = function(){ var p = parseCode($("codeIn").value); if(!p){ $("startMsg").textContent = "الرمز غير صحيح. مثال: KENZ-M1A2B3"; return; } begin(p.mode, p.seed); };
 $("bNew").onclick = function(){ if(busy) return; setFS(false); showStart(); };
 
-window.TR_TEST = {generate:generate, codeOf:codeOf, get W(){ return W; }, get busy(){ return busy; }, setProg:function(a){ prog = a; fix(prog); tgt = null; renderProg(); }, tap:tapTile, manual:manual, setFS:setFS};
+window.TR_TEST = {P:function(i,j,z){ return P(i,j,z); }, rot:function(n){ ROT = n; }, get ROT(){ return ROT; }, screenToWorld:function(k){ return screenToWorld(k); },generate:generate, codeOf:codeOf, MODES:MODES, get W(){ return W; }, get busy(){ return busy; }, setProg:function(a){ prog = a; fix(prog); tgt = null; renderProg(); }, tap:tapTile, manual:manual, setFS:setFS};
 showStart(); requestAnimationFrame(loop);
 })();
 </script>
