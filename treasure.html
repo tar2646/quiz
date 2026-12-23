@@ -55,6 +55,9 @@ button{cursor:pointer}
 /* لوحة التحكم المباشر */
 .ctl{display:flex;align-items:center;justify-content:space-around;gap:10px;flex-wrap:wrap}
 /* صليب التحكم مثل يد الألعاب: حدّ واحد يحيط بالشكل كله */
+/* أزرار اللعبة: لا تكبير بالضغط المزدوج ولا تحديد للنص ولا قائمة الضغط المطوّل */
+.dp,.dp button,.act button,.vbtns button,.fsonly,#cv,.ic,.pill{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.dp{touch-action:none}
 .dp{position:relative;width:150px;height:150px;flex:0 0 auto;direction:ltr}
 .dp svg{position:absolute;inset:0;width:100%;height:100%}
 .dp svg path{fill:rgba(10,53,82,.88);stroke:#e2b54f;stroke-width:2.2;stroke-linejoin:round}
@@ -874,7 +877,19 @@ function manual(list){
 }
 /* الأسهم نسبةً إلى المستكشف: ▲ أمام، ▶ يستدير يميناً ويمشي، ◀ يستدير يساراً ويمشي، ▼ يتراجع دون أن يدور */
 function relMove(k){ if(k === "fwd") manual(["move"]); else if(k === "right") manual(["turnR", "move"]); else if(k === "left") manual(["turnL", "move"]); else if(k === "back") manual(["back"]); }
-[].forEach.call(D.querySelectorAll(".dp button[data-k]"), function(b){ b.onclick = function(){ relMove(b.getAttribute("data-k")); }; });
+/* الضغط المطوّل على السهم: خطوة فوراً، ثم يتكرر المشي حتى يُرفع الإصبع. مع اليمين واليسار يستدير مرة ثم يكمل للأمام */
+var HOLD = null;
+function holdStop(){ if(!HOLD) return; clearTimeout(HOLD.t); clearInterval(HOLD.iv); if(HOLD.b) HOLD.b.classList.remove("on"); HOLD = null; }
+[].forEach.call(D.querySelectorAll(".dp button[data-k]"), function(b){
+  var k = b.getAttribute("data-k");
+  b.addEventListener("pointerdown", function(e){ e.preventDefault(); holdStop(); try{ b.setPointerCapture(e.pointerId); }catch(er){} b.classList.add("on"); relMove(k);
+    HOLD = {b:b, t:setTimeout(function(){ if(!HOLD) return; HOLD.iv = setInterval(function(){ if(!busy) relMove(k === "back" ? "back" : "fwd"); }, 60); }, 380)}; });
+  ["pointerup", "pointercancel", "lostpointercapture"].forEach(function(ev){ b.addEventListener(ev, holdStop); });
+  b.addEventListener("click", function(e){ if(e.detail === 0) relMove(k); }); /* لوحة المفاتيح وقارئ الشاشة */
+  b.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+});
+D.querySelector(".dp").addEventListener("dblclick", function(e){ e.preventDefault(); });
+window.addEventListener("blur", holdStop);
 /* الدوران الناعم: حقيقي في نصف ثانية، أو دوران الصورة إذا كان الجهاز بطيئاً (رسم الإطار أبطأ من ٢٥ جزءاً من الألف) */
 function rotate(n){ if(!W || ROTA) return; if(RM){ applyRot(n); return; }
   ROTA = {n:n, t0:performance.now(), c:DT > 25};
