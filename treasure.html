@@ -40,7 +40,13 @@ button{cursor:pointer}
 .mm{position:absolute;top:8px;left:8px;width:130px;height:130px;border:1px solid rgba(226,181,79,.7);border-radius:8px;background:#041a2c;cursor:pointer;touch-action:none}
 .cmp{position:absolute;top:8px;right:8px;width:62px;height:62px;border-radius:50%;background:rgba(4,26,44,.82);border:1px solid rgba(226,181,79,.7);pointer-events:none}
 .vbtns{position:absolute;right:8px;top:78px;display:flex;flex-direction:column;gap:6px}
-.vbtns button{width:38px;height:38px;border-radius:50%;border:0;background:rgba(4,26,44,.85);box-shadow:inset 0 0 0 1.5px var(--gold);color:#fff;font-size:17px}
+.vbtns>button,.vmw>button{width:38px;height:38px;border-radius:50%;border:0;background:rgba(4,26,44,.85);box-shadow:inset 0 0 0 1.5px var(--gold);color:#fff;font-size:17px}
+.vmw{position:relative}.vmw>button[aria-expanded="true"]{background:var(--gold);color:#062a44}
+/* القائمة المنسدلة للأوامر الأقل استعمالاً */
+.vmenu{position:absolute;right:46px;top:0;display:flex;flex-direction:column;gap:4px;padding:8px;border-radius:16px;background:rgba(6,38,60,.82);box-shadow:inset 0 0 0 1.5px rgba(226,181,79,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);z-index:70;direction:rtl}
+.vmenu button{display:flex;align-items:center;gap:8px;border:0;background:transparent;color:#fff;font-size:13px;font-weight:700;padding:5px 8px;border-radius:10px;white-space:nowrap;width:auto;height:auto;box-shadow:none}
+.vmenu button:hover,.vmenu button:focus-visible{background:rgba(255,255,255,.12)}
+.vmenu b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px rgba(226,181,79,.7);color:#f3d27a;font-size:14px}
 .goal{position:absolute;bottom:8px;right:8px;left:8px;padding:6px 12px;border-radius:12px;background:rgba(4,26,44,.82);border:1px solid rgba(226,181,79,.4);font-size:13px;line-height:1.6;text-align:center;pointer-events:none}
 .goal b{color:var(--g1)}
 .msg{text-align:center;min-height:24px;margin:8px 6px 0;font-size:15px;line-height:1.6}
@@ -163,7 +169,7 @@ body.trfs #msg{position:fixed;top:56px;left:50%;transform:translateX(-50%);z-ind
 body.trfs #msg:empty{display:none}
 body.trfs .goal{left:50%;right:auto;transform:translateX(-50%);bottom:12px;width:max-content;max-width:calc(100vw - 440px);background:rgba(4,26,44,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-color:rgba(255,255,255,.22)}
 body.trfs .mm{opacity:.9}
-body.trfs .vbtns button{background:rgba(4,26,44,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+body.trfs .vbtns>button,body.trfs .vmw>button{background:rgba(4,26,44,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .fsL{position:absolute;left:10px;bottom:28px;z-index:3}
 .fsR{position:absolute;right:10px;bottom:28px;z-index:3}
 body.trfs .fsL .dp{width:150px;height:150px}
@@ -190,7 +196,7 @@ body.trfs .dclose{display:flex;justify-content:space-between;align-items:center;
   body.trfs #zIn,body.trfs #zOut{display:none}
   body.trfs .vbtns{max-height:160px;flex-wrap:wrap;align-content:flex-end;width:auto}
   body.trfs .mm{width:96px;height:96px}
-  body.trfs .vbtns{top:66px}body.trfs .vbtns button{width:34px;height:34px;font-size:15px}
+  body.trfs .vbtns{top:66px}body.trfs .vbtns>button,body.trfs .vmw>button{width:34px;height:34px;font-size:15px}
   body.trfs .hud{max-width:calc(100vw - 260px)}
   body.trfs .hud .chip:nth-child(1),body.trfs .hud .chip:nth-child(5){display:none}
   body.trfs .fsL .dp,body.trfs .fsR .act{width:124px;height:124px}
@@ -202,7 +208,7 @@ body.trfs .dclose{display:flex;justify-content:space-between;align-items:center;
   .side .tab{display:none}.side .tab.on{display:block}
 }
 @media(max-width:560px){
-  .ttl small{display:none}.mm{width:96px;height:96px}.cmp{width:52px;height:52px}.vbtns{top:66px}.vbtns button{width:34px;height:34px;font-size:15px}.goal{font-size:12px}.chip{font-size:12px;padding:3px 9px}
+  .ttl small{display:none}.mm{width:96px;height:96px}.cmp{width:52px;height:52px}.vbtns{top:66px}.vbtns>button,.vmw>button{width:34px;height:34px;font-size:15px}.goal{font-size:12px}.chip{font-size:12px;padding:3px 9px}
   .dp,.act{width:136px;height:136px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -254,7 +260,9 @@ body.trfs .dclose{display:flex;justify-content:space-between;align-items:center;
           <canvas class="v" id="cv" role="img" aria-label="عالم الرحلة. اسحب لتحريك الخريطة، والمس مكاناً ليمشي إليه المستكشف"></canvas>
           <canvas class="mm" id="mm" width="160" height="160" aria-label="الخريطة المصغّرة: المس مكاناً لتنظر إليه"></canvas>
           <canvas class="cmp" id="cmp" width="124" height="124" aria-hidden="true"></canvas>
-          <div class="vbtns"><button type="button" id="rotR" aria-label="تدوير الخريطة">⟳</button><button type="button" id="rotL" aria-label="تدوير الخريطة عكسياً">⟲</button><button type="button" id="bFs" aria-label="ملء الشاشة">⛶</button><button type="button" id="bProgFs" class="fsonly" aria-label="الكتل والبرنامج" style="place-items:center">🧩</button><button type="button" id="bBagFs" class="fsonly" aria-label="الحقيبة والأوراق" style="place-items:center">🎒</button><button type="button" id="bHintFs" class="fsonly glow" aria-label="المصباح: تلميح" style="place-items:center">💡</button><button type="button" id="zIn" aria-label="تكبير">＋</button><button type="button" id="zOut" aria-label="تصغير">－</button><button type="button" id="zMe" aria-label="العودة إلى المستكشف">🎯</button></div>
+          <div class="vbtns"><button type="button" id="bHintFs" class="fsonly glow" aria-label="المصباح: تلميح" style="place-items:center">💡</button><button type="button" id="bProgFs" class="fsonly" aria-label="الكتل والبرنامج" style="place-items:center">🧩</button><button type="button" id="bBagFs" class="fsonly" aria-label="الحقيبة والأوراق" style="place-items:center">🎒</button><button type="button" id="zMe" aria-label="العودة إلى المستكشف">🎯</button>
+            <div class="vmw"><button type="button" id="bMore" aria-label="المزيد" aria-expanded="false" aria-controls="vmenu">⋯</button>
+              <div class="vmenu hidden" id="vmenu" role="menu"><button type="button" role="menuitem" id="rotR"><b>⟳</b>تدوير يميناً</button><button type="button" role="menuitem" id="rotL"><b>⟲</b>تدوير يساراً</button><button type="button" role="menuitem" id="zIn"><b>＋</b>تكبير</button><button type="button" role="menuitem" id="zOut"><b>－</b>تصغير</button><button type="button" role="menuitem" id="bFs"><b>⛶</b><span id="bFsT">ملء الشاشة</span></button></div></div></div>
           <div class="goal" id="goal"></div>
           <div class="fsL" id="fsL"></div><div class="fsR" id="fsR"></div>
         </div>
@@ -595,6 +603,7 @@ function draw(t){
     if(TAP && TAP.x === gx && TAP.y === gy){ var tp = P(gx + .5, gy + .5, 0); x.strokeStyle = "rgba(243,210,122," + Math.max(0, 1 - (t - TAP.t) / 900) + ")"; x.lineWidth = 2.5; x.beginPath(); x.ellipse(tp[0], tp[1], TW * .4, TH * .4, 0, 0, 7); x.stroke(); }
     if(gx === hx && gy === hy) hero();
   }
+  northEdge();
   var vn0 = tv(DIRS[W.d][0], DIRS[W.d][1]); if(vn0[0] + vn0[1] > 0) heroArrow();
   drawMarks(); drawBeacons(t); drawBird(t); drawFx(t); mini(); compass();
 }
@@ -681,6 +690,10 @@ function hero(){
   parts.sort(function(p, q){ return p.d - q.d; }).forEach(function(p){ p.f(); });
 }
 /* السهم الذهبي على الأرض أمام المستكشف: يُرسم بعد الخلايا إذا كان أمامه نحو الشاشة، وإلا مع المستكشف */
+/* خط أحمر على حافة الخريطة الشمالية وعلامة «ش»، يدوران مع الخريطة */
+function northEdge(){ var a = P(0, 0, 0), b = P(N, 0, 0); x.strokeStyle = "#e8554a"; x.lineWidth = Math.max(2.5, TW * .06); x.lineCap = "round"; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke();
+  var cx0 = Math.max(1, Math.min(N - 1, CAM.x)), m = P(cx0, -.9, 0), r = Math.max(8, TW * .2); x.fillStyle = "#e8554a"; x.beginPath(); x.arc(m[0], m[1], r, 0, 7); x.fill();
+  x.fillStyle = "#fff"; x.font = "bold " + Math.round(r * 1.2) + "px Tahoma"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("ش", m[0], m[1] + 1); }
 function heroArrow(){ if(TW < 26 || RUNPROG || !W) return; var i = HERO.px, j = HERO.py, n = DIRS[W.d], tg = [-n[1], n[0]];
   function q(a, b){ return P(i + .5 + n[0] * a + tg[0] * b, j + .5 + n[1] * a + tg[1] * b, .02); }
   var pts = [q(.82, 0), q(.56, .18), q(.63, 0), q(.56, -.18)]; quad(pts, "rgba(10,53,82,.82)"); x.strokeStyle = "#f3d27a"; x.lineWidth = Math.max(1.2, TW * .025); x.lineJoin = "round"; x.stroke(); }
@@ -712,7 +725,11 @@ function mini(){
 function scrDir(w){ var v = tv(DIRS[w][0], DIRS[w][1]), sx = v[0] - v[1], sy = (v[0] + v[1]) / 2, L = Math.hypot(sx, sy); return [sx / L, sy / L]; }
 function compass(){
   cx.clearRect(0, 0, 124, 124); cx.textAlign = "center"; cx.textBaseline = "middle";
-  ["ش","ق","ج","غ"].forEach(function(l, k){ var d = scrDir(k); cx.font = (k === 0 ? "bold 17px" : "bold 14px") + " Tahoma"; cx.fillStyle = k === 0 ? "#ff8a7a" : k === W.d ? "#f3d27a" : "#9fb6c6"; cx.fillText(l, 62 + d[0] * 44, 62 + d[1] * 44); });
+  /* ربع الشمال بحد أحمر، وحرف «ش» أبيض على دائرة حمراء */
+  var n0 = scrDir(0), na = Math.atan2(n0[1], n0[0]); cx.strokeStyle = "#e8554a"; cx.lineWidth = 6; cx.lineCap = "round"; cx.beginPath(); cx.arc(62, 62, 57, na - .62, na + .62); cx.stroke();
+  ["ش","ق","ج","غ"].forEach(function(l, k){ var d = scrDir(k), px = 62 + d[0] * 44, py = 62 + d[1] * 44;
+    if(k === 0){ cx.fillStyle = "#e8554a"; cx.beginPath(); cx.arc(px, py, 12, 0, 7); cx.fill(); }
+    cx.font = (k === 0 ? "bold 16px" : "bold 14px") + " Tahoma"; cx.fillStyle = k === 0 ? "#fff" : k === W.d ? "#f3d27a" : "#9fb6c6"; cx.fillText(l, px, py + 1); });
   var n = scrDir(0); cx.strokeStyle = "#ff8a7a"; cx.lineWidth = 4; cx.lineCap = "round"; cx.beginPath(); cx.moveTo(62, 62); cx.lineTo(62 + n[0] * 26, 62 + n[1] * 26); cx.stroke();
   var h = scrDir(W.d); cx.strokeStyle = "#f3d27a"; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(62, 62); cx.lineTo(62 + h[0] * 18, 62 + h[1] * 18); cx.stroke();
   cx.fillStyle = "#f3d27a"; cx.beginPath(); cx.arc(62, 62, 4, 0, 7); cx.fill();
@@ -771,7 +788,7 @@ mm.addEventListener("pointerdown", function(e){ var r = mm.getBoundingClientRect
 var dpEl = D.querySelector(".dp"), actEl = D.querySelector(".act"), ctlEl = D.querySelector(".ctl");
 function setFS(on){
   if(FS === on) return; FS = on;
-  D.body.classList.toggle("trfs", on); $("bFs").textContent = on ? "✕" : "⛶"; $("bFs").setAttribute("aria-label", on ? "الخروج من ملء الشاشة" : "ملء الشاشة");
+  D.body.classList.toggle("trfs", on); $("bFs").innerHTML = on ? "<b>✕</b>خروج من ملء الشاشة" : "<b>⛶</b>ملء الشاشة"; $("bFs").setAttribute("aria-label", on ? "الخروج من ملء الشاشة" : "ملء الشاشة");
   if(on){ $("fsL").appendChild(dpEl); $("fsR").appendChild(actEl); tab("tProg"); try{ var r = D.documentElement; (r.requestFullscreen || r.webkitRequestFullscreen || function(){}).call(r); }catch(e){} }
   else { ctlEl.insertBefore(dpEl, ctlEl.firstChild); ctlEl.appendChild(actEl); $("side").classList.remove("open"); tab("tCtl"); try{ if(D.fullscreenElement || D.webkitFullscreenElement) (D.exitFullscreen || D.webkitExitFullscreen).call(D); }catch(e){} }
   cv._w = 0; fit(); CAM.follow = true;
@@ -779,6 +796,12 @@ function setFS(on){
 function onFsChange(){ if(FS && !(D.fullscreenElement || D.webkitFullscreenElement) && FSREQ) setFS(false); FSREQ = !!(D.fullscreenElement || D.webkitFullscreenElement); }
 var FSREQ = false; D.addEventListener("fullscreenchange", onFsChange); D.addEventListener("webkitfullscreenchange", onFsChange);
 $("bFs").onclick = function(){ setFS(!FS); };
+/* زر ⋯: يفتح القائمة ويغلقها، وتُغلق بعد اختيار أمر أو بلمس الخريطة أو بزر Esc */
+function moreMenu(open){ $("vmenu").classList.toggle("hidden", !open); $("bMore").setAttribute("aria-expanded", open ? "true" : "false"); }
+$("bMore").onclick = function(e){ e.stopPropagation(); moreMenu($("vmenu").classList.contains("hidden")); };
+$("vmenu").addEventListener("click", function(){ setTimeout(function(){ moreMenu(false); }, 0); });
+cv.addEventListener("pointerdown", function(){ moreMenu(false); });
+D.addEventListener("keydown", function(e){ if(e.key === "Escape") moreMenu(false); });
 function drawer(id){ var sd = $("side"); if(sd.classList.contains("open") && D.querySelector(".side .tab.on").id === id){ sd.classList.remove("open"); return; } tab(id); sd.classList.add("open"); }
 $("bProgFs").onclick = function(){ drawer("tProg"); }; $("bHintFs").onclick = function(){ $("bHint").onclick(); }; $("bBagFs").onclick = function(){ drawer("tBag"); };
 $("bSideX").onclick = function(){ $("side").classList.remove("open"); };
