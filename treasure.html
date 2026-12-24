@@ -16,6 +16,11 @@ body{font-family:Tahoma,"Segoe UI",Arial,sans-serif;color:var(--ink);direction:r
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
+.win{text-align:center}.wst{font-size:40px;letter-spacing:4px;line-height:1}.wst span{color:rgba(138,100,32,.25)}.wst span.on{color:#e2a72e;text-shadow:0 2px 0 #9a6a1e}
+.wmsg{margin:6px 0 10px;font-size:15px}.wstat{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.wstat span{display:flex;flex-direction:column;align-items:center;min-width:76px;padding:6px 8px;border-radius:12px;background:rgba(138,100,32,.1)}.wstat small{font-size:11px;opacity:.75}
+.wtip{font-size:13px;margin:10px 0 6px}.wcode{font-size:13px;padding:8px;border-radius:12px;border:1px dashed rgba(138,100,32,.5);display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}.wcode small{flex-basis:100%;opacity:.8}
+.wnext{font-weight:700;margin:12px 0 6px}.wbtns{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 @keyframes lampGlow{0%,100%{box-shadow:inset 0 0 0 1.5px var(--gold),0 0 6px rgba(255,214,102,.35)}50%{box-shadow:inset 0 0 0 1.5px var(--gold),0 0 20px rgba(255,214,102,.9)}}
 .glow{animation:lampGlow 1.8s ease-in-out infinite}
 .wrap{max-width:1320px;margin:0 auto;padding:8px 10px 24px}
@@ -59,7 +64,7 @@ button{cursor:pointer}
 .pt{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:14px;color:var(--g1);margin:0 0 8px;font-weight:700}
 .pt small{color:var(--mut);font-weight:400}
 /* لوحة التحكم المباشر */
-.ctl{display:flex;align-items:flex-end;justify-content:space-around;gap:10px;flex-wrap:wrap}
+.ctl{display:flex;align-items:center;justify-content:space-around;gap:10px;flex-wrap:wrap}
 /* صليب التحكم مثل يد الألعاب: حدّ واحد يحيط بالشكل كله */
 /* أزرار اللعبة: لا تكبير بالضغط المزدوج ولا تحديد للنص ولا قائمة الضغط المطوّل */
 .dp,.dp button,.act button,.vbtns button,.fsonly,#cv,.ic,.pill{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
@@ -72,14 +77,14 @@ button{cursor:pointer}
 .dp .m{position:absolute;left:50%;top:50%;width:18%;height:18%;margin:-9%;border-radius:50%;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(226,181,79,.45);pointer-events:none}
 
 /* صليب الأوامر: بشكل صليب الأسهم ومقاسه، أيقونات مرسومة بخط، والأسماء تلميحات شفافة خارجه */
-.act{position:relative;width:150px;height:150px;flex:0 0 auto;direction:ltr;margin:48px 46px 0}
+.act{position:relative;width:150px;height:150px;flex:0 0 auto;direction:ltr;margin:48px 46px 24px}
 .act>svg{position:absolute;inset:0;width:100%;height:100%}
 .act>svg path{fill:rgba(10,53,82,.88);stroke:#e2b54f;stroke-width:2.2;stroke-linejoin:round}
 .act button{position:absolute;width:33.4%;height:33.4%;border:0;padding:0;background:transparent;color:#f3d27a;display:grid;place-items:center;border-radius:10px}
 .act .u{left:33.3%;top:0}.act .d{left:33.3%;bottom:0}.act .l{left:0;top:33.3%}.act .r{right:0;top:33.3%}
 .act .m{position:absolute;left:50%;top:50%;width:18%;height:18%;margin:-9%;border-radius:50%;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(226,181,79,.45);pointer-events:none}
 .act button svg{width:46%;height:46%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;transition:transform .08s}
-.act .rc{width:27%;height:27%;border-radius:50%;background:rgba(10,53,82,.92);box-shadow:inset 0 0 0 2px #e2b54f,0 4px 0 rgba(0,0,0,.28);top:-30%}
+.act .rc{width:27%;height:27%;border-radius:50%;background:rgba(10,53,82,.92);box-shadow:inset 0 0 0 2px #e2b54f;top:-30%;transition:background .08s}
 .act .rr{right:-6%}.act .rl{left:-6%}
 .act .rc svg{width:56%;height:56%}
 .tp{position:absolute;font-size:11px;font-weight:700;color:#fff;background:rgba(6,38,60,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:999px;padding:2px 8px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .3s;direction:rtl}
@@ -88,10 +93,14 @@ button{cursor:pointer}
 .act .rc .tp{bottom:100%;left:50%;transform:translate(-50%,-5px)}
 body.tips .act .tp,.act button.say .tp{opacity:1}
 /* الضغط: الزر ينغمس للأسفل ويختفي ظله */
-.dp,.act{filter:drop-shadow(0 4px 0 rgba(0,0,0,.28))}
-.dp button,.act button:not(.rc){box-shadow:inset 0 -4px 0 rgba(0,0,0,.22);transition:transform .08s,box-shadow .08s,background .08s}
-.dp button:active,.dp button.on,.act button:not(.rc):active,.act button:not(.rc).on{transform:translateY(3px);box-shadow:inset 0 2px 5px rgba(0,0,0,.45);background:rgba(0,0,0,.18);color:#fff3c4}
-.act .rc:active,.act .rc.on{transform:translateY(3px);box-shadow:inset 0 0 0 2px #e2b54f,0 1px 0 rgba(0,0,0,.28)}
+/* الصليب جسم واحد بظل واحد وفواصل رفيعة؛ عند الضغط تضيء الذراع بذهبي خفيف وتنزل أيقونتها، والزر نفسه لا يتحرك فتبقى الأسماء ثابتة */
+.dp,.act{filter:drop-shadow(0 3px 0 rgba(0,0,0,.3))}
+.dp svg .sep,.act svg .sep{fill:none;stroke:rgba(226,181,79,.45);stroke-width:1.3}
+.dp button,.act button:not(.rc){transition:background .08s,color .08s,padding .08s;border-radius:7px}
+.dp button:active,.dp button.on,.act button:not(.rc):active,.act button:not(.rc).on{background:rgba(226,181,79,.32);color:#fff6d6}
+.dp button:active,.dp button.on{padding-top:4px}
+.act button:not(.rc):active svg,.act button:not(.rc).on svg{transform:translateY(2px)}
+.act .rc:active,.act .rc.on{background:rgba(160,128,50,.95)}
 .kb{font-size:12px;color:var(--mut);text-align:center;margin:6px 0 0;line-height:1.7}
 /* البرنامج */
 .pal{display:flex;flex-wrap:wrap;gap:6px}
@@ -279,11 +288,11 @@ body.trfs .dclose{display:flex;justify-content:space-between;align-items:center;
           <p class="pt">🎮 التحكم المباشر <small>أو المس الخريطة ليمشي</small></p>
           <div class="ctl">
             <div class="dp" role="group" aria-label="أسهم الحركة">
-              <svg viewBox="0 0 150 150" aria-hidden="true"><path d="M58 3 H92 Q98 3 98 9 V52 H141 Q147 52 147 58 V92 Q147 98 141 98 H98 V141 Q98 147 92 147 H58 Q52 147 52 141 V98 H9 Q3 98 3 92 V58 Q3 52 9 52 H52 V9 Q52 3 58 3 Z"/></svg>
+              <svg viewBox="0 0 150 150" aria-hidden="true"><path d="M58 3 H92 Q98 3 98 9 V52 H141 Q147 52 147 58 V92 Q147 98 141 98 H98 V141 Q98 147 92 147 H58 Q52 147 52 141 V98 H9 Q3 98 3 92 V58 Q3 52 9 52 H52 V9 Q52 3 58 3 Z"/><path class="sep" d="M52 52H98M52 98H98M52 52V98M98 52V98"/></svg>
               <button type="button" class="u" data-k="fwd" aria-label="إلى الأمام">▲</button><button type="button" class="l" data-k="left" aria-label="يسار المستكشف">◀</button><span class="m" aria-hidden="true"></span><button type="button" class="r" data-k="right" aria-label="يمين المستكشف">▶</button><button type="button" class="d" data-k="back" aria-label="تراجع إلى الخلف">▼</button>
             </div>
             <div class="act" role="group" aria-label="الأوامر">
-              <svg viewBox="0 0 150 150" aria-hidden="true"><path d="M58 3 H92 Q98 3 98 9 V52 H141 Q147 52 147 58 V92 Q147 98 141 98 H98 V141 Q98 147 92 147 H58 Q52 147 52 141 V98 H9 Q3 98 3 92 V58 Q3 52 9 52 H52 V9 Q52 3 58 3 Z"/></svg>
+              <svg viewBox="0 0 150 150" aria-hidden="true"><path d="M58 3 H92 Q98 3 98 9 V52 H141 Q147 52 147 58 V92 Q147 98 141 98 H98 V141 Q98 147 92 147 H58 Q52 147 52 141 V98 H9 Q3 98 3 92 V58 Q3 52 9 52 H52 V9 Q52 3 58 3 Z"/><path class="sep" d="M52 52H98M52 98H98M52 52V98M98 52V98"/></svg>
               <button type="button" class="u" data-a="push" aria-label="ادفع"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="11" y="7" width="9" height="10" rx="1.5"/><path d="M3 12h6M6 9l3 3-3 3"/></svg><span class="tp">ادفع</span></button><button type="button" class="l" data-a="drop" aria-label="ضع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10M8 10l4 4 4-4"/><path d="M4 18h16"/></svg><span class="tp">ضع</span></button><span class="m" aria-hidden="true"></span><button type="button" class="r" data-a="pick" aria-label="التقط"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14V4M8 8l4-4 4 4"/><path d="M4 16h4l2 2h4l2-2h4"/></svg><span class="tp">التقط</span></button><button type="button" class="d" data-a="dig" aria-label="احفر"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l6 6M17 7l-9 9"/><path d="M4 20l3-1 2-2-2-2-2 2z"/></svg><span class="tp">احفر</span></button>
               <button type="button" class="rc rr" data-a="read" aria-label="اقرأ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7"/><path d="M7 4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2M9 9h6M9 13h6"/></svg><span class="tp">اقرأ</span></button><button type="button" class="rc rl" data-a="open" aria-label="افتح"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></svg><span class="tp">افتح</span></button>
             </div>
@@ -599,13 +608,14 @@ function draw(t){
     if(v === 13){ var opn = W.lockOpen && W.lockOpen[key]; box(gx, gy, 0, .72, .46, "#5b7d96", "#3f5d74", "#34506a"); box(gx, gy, .46, .72, .08, opn ? "#2a3b4a" : "#f3d27a", "#c99a2e", "#b08423"); if(!opn && !small){ var lp = P(gx + .5, gy + .5, .3); x.fillStyle = "#f3d27a"; x.font = "bold " + Math.round(TW * .2) + "px Tahoma"; x.textAlign = "center"; x.fillText("123", lp[0], lp[1] + TW * .1); } }
     if(BR && BR.basket.x === gx && BR.basket.y === gy){ var full = W.stage > BRI, bz = full ? 0 : .5; var ra = P(gx + .5, gy + .5, bz + .5), rb = P(gx + .5, gy + .5, 2.4); x.strokeStyle = "#e9d6a8"; x.lineWidth = 1.5; x.beginPath(); x.moveTo(ra[0], ra[1]); x.lineTo(rb[0], rb[1]); x.stroke(); box(gx, gy, bz, .5, .4, "#c7914f", "#9a6a35", "#86592b"); if(full) box(gx, gy, bz + .4, .26, .12, "#b8c2ca", "#8a959e", "#76818a"); }
     if(BR && W.stage > BRI && gx === BR.x && gy === BR.y) box(gx + .38, gy, 0, .24, 1.6, "#9a6a35", "#7a522a", "#684523", .24);
-    if(W.done && gx === TRS.x && gy === TRS.y){ box(gx, gy, -.1, .7, .42, "#a8662b", "#7a4a1e", "#653d18"); box(gx, gy, .32, .7, .12, "#f3d27a", "#c99a2e", "#b08423"); var cp2 = P(gx + .5, gy + .5, .6); x.fillStyle = "rgba(255,230,150," + (.35 + .25 * Math.sin(t / 200)) + ")"; x.beginPath(); x.arc(cp2[0], cp2[1], TW * .5, 0, 7); x.fill(); }
+    if(W.done && gx === TRS.x && gy === TRS.y){ var ce = CEL ? t - CEL.t0 : 9999, cj = ce < 500 ? Math.sin(ce / 500 * Math.PI) * .3 : 0, cl = CEL ? Math.min(1, Math.max(0, (ce - 300) / 400)) * .4 : 0; /* الصندوق يقفز ثم ينفتح غطاؤه */
+      box(gx, gy, -.1 + cj, .7, .42, "#a8662b", "#7a4a1e", "#653d18"); box(gx, gy, .32 + cj + cl, .7, .12, "#f3d27a", "#c99a2e", "#b08423"); var cp2 = P(gx + .5, gy + .5, .6); x.fillStyle = "rgba(255,230,150," + (.35 + .25 * Math.sin(t / 200)) + ")"; x.beginPath(); x.arc(cp2[0], cp2[1], TW * .5, 0, 7); x.fill(); }
     if(TAP && TAP.x === gx && TAP.y === gy){ var tp = P(gx + .5, gy + .5, 0); x.strokeStyle = "rgba(243,210,122," + Math.max(0, 1 - (t - TAP.t) / 900) + ")"; x.lineWidth = 2.5; x.beginPath(); x.ellipse(tp[0], tp[1], TW * .4, TH * .4, 0, 0, 7); x.stroke(); }
     if(gx === hx && gy === hy) hero();
   }
   northEdge();
   var vn0 = tv(DIRS[W.d][0], DIRS[W.d][1]); if(vn0[0] + vn0[1] > 0) heroArrow();
-  drawMarks(); drawBeacons(t); drawBird(t); drawFx(t); mini(); compass();
+  drawBeacons(t); drawBird(t); drawFx(t); drawCel(t); mini(); compass();
 }
 /* ترتيب رسم الخلايا من الخلف إلى الأمام. في الوضع الثابت يُحفظ، وأثناء الدوران يُرتّب حسب العمق */
 var CO = {k:""};
@@ -821,7 +831,7 @@ function hud(){
 }
 function say(t, k){ var m = $("msg"); m.textContent = t; m.className = "msg" + (k ? " " + k : ""); }
 function showPaper(n){ var p = paperText(n); $("sT").textContent = p.t; $("sB").innerHTML = p.b; $("ov").classList.remove("hidden"); $("sOk").focus(); delete W.unread[n]; persist(); hud(); }
-$("sOk").onclick = function(){ if(codeCb){ var e = $("codeNum"); closeCode(e && e.value !== "" ? +e.value : null); return; } $("ov").classList.add("hidden"); };
+$("sOk").onclick = function(){ if(codeCb){ var e = $("codeNum"); closeCode(e && e.value !== "" ? +e.value : null); return; } $("ov").classList.add("hidden"); $("sOk").textContent = "فهمت"; };
 function addPaper(n){ if(W.papers.indexOf(n) < 0){ W.papers.push(n); W.unread[n] = 1; } }
 /* التبويبات على الجوال والآيباد بالطول */
 [].forEach.call(D.querySelectorAll(".tabs button"), function(b){ b.onclick = function(){ tab(b.getAttribute("data-t")); }; });
@@ -892,7 +902,7 @@ function act(t, prog, done){
         if(got === DT2.length) return complete(W.stage, {x:W.x, y:W.y}, "جمعت كل القطع ووجدت ورقة! اضغط «اقرأ».", done);
         hud(); return done(true, "وجدت قطعة من الخريطة! (" + AR(got) + " من " + AR(DT2.length) + ")", ""); } }
     if(!W.done && s && W.x === s.x && W.y === s.y){
-      if(s.type === "treasure"){ W.stage = G.S.length; W.done = true; stopClock(); sWin(); hud(); persist(); winBox(); return done(false, "🏆 وجدت الكنز!", "ok"); }
+      if(s.type === "treasure"){ W.stage = G.S.length; W.done = true; stopClock(); sWin(); hud(); persist(); celebrate(); return done(false, "🏆 وجدت الكنز!", "ok"); }
       if(s.type === "dig" || s.type === "stairs") return complete(W.stage, {x:W.x, y:W.y}, s.type === "stairs" ? "وصلت الجزيرة ووجدت ورقة! اضغط «اقرأ»." : "وجدت في الحفرة ورقة! اضغط «اقرأ».", done);
     }
     hud(); return done(true, "لا شيء هنا… مجرد رمل.", "hint");
@@ -1100,11 +1110,45 @@ $("bRun").onclick = function(){
     });
   })();
 };
-function winBox(){
-  $("sT").textContent = "🏆 وجدت الكنز!";
-  $("sB").innerHTML = '<div style="font-size:48px">💰</div>أحسنت يا مستكشف!<br>الخطوات: <b>' + W.steps + '</b> · مرات تشغيل البرنامج: <b>' + W.runs + '</b> · الوقت: <b>' + fmt(W.t) + '</b><br><small>رمز خريطتك <b dir="ltr">' + W.code + '</b> — أرسله لصديقك ليجرّب الرحلة نفسها!</small>';
-  $("ov").classList.remove("hidden"); say("🏆 وجدت الكنز! ابدأ رحلة جديدة من زر 🗺️", "ok");
+/* الاحتفال: الصندوق ينفتح ويخرج منه ضوء وعملات، والمستكشف يقفز، وقصاصات ملونة، ثم بطاقة الإنجاز */
+var CEL = null;
+function celebrate(){
+  if(RM){ winBox(); return; }
+  var t0 = performance.now(), cs = [], cols = ["#f3d27a", "#e8554a", "#4aa3df", "#8cc964", "#c77dff", "#ffffff"];
+  for(var k = 0; k < 90; k++) cs.push({x:Math.random() * VW, y:-20 - Math.random() * VH * .6, vx:(Math.random() - .5) * 1.6, vy:1.5 + Math.random() * 2.5, r:Math.random() * 6.3, vr:(Math.random() - .5) * .3, c:cols[k % cols.length], w:5 + Math.random() * 5});
+  var coins = []; for(k = 0; k < 18; k++) coins.push({a:-Math.PI / 2 + (Math.random() - .5) * 1.8, v:3 + Math.random() * 4, d:Math.random() * 300});
+  CEL = {t0:t0, cs:cs, coins:coins};
+  var jumps = 0; (function hop(){ if(jumps++ >= 3) return; tween(320, function(p){ HERO.z = Math.sin(p * Math.PI) * .7; }, function(){ HERO.z = 0; hop(); }); })();
+  [523, 659, 784, 1047].forEach(function(f, i){ setTimeout(function(){ tone(f, .16, "triangle"); }, 150 + i * 140); });
+  setTimeout(function(){ winBox(); }, 2300);
+  setTimeout(function(){ CEL = null; }, 6000);
 }
+function drawCel(t){ if(!CEL) return; var e = t - CEL.t0, T0 = G_last(), C0 = P(T0.x + .5, T0.y + .5, .5);
+  if(e < 2600){ var g = Math.min(1, e / 500) * (e > 1800 ? 1 - (e - 1800) / 800 : 1), R0 = TW * 1.6; var gr = x.createRadialGradient(C0[0], C0[1], 0, C0[0], C0[1], R0); gr.addColorStop(0, "rgba(255,236,160," + .85 * g + ")"); gr.addColorStop(1, "rgba(255,236,160,0)"); x.fillStyle = gr; x.beginPath(); x.arc(C0[0], C0[1], R0, 0, 7); x.fill(); }
+  x.textAlign = "center"; x.textBaseline = "middle"; x.font = Math.round(Math.min(26, Math.max(12, TW * .26))) + "px serif";
+  CEL.coins.forEach(function(c){ var tt = (e - c.d) / 1000; if(tt < 0 || tt > 1.6) return; var px = C0[0] + Math.cos(c.a) * c.v * tt * 60, py = C0[1] + Math.sin(c.a) * c.v * tt * 60 + 200 * tt * tt; x.globalAlpha = Math.max(0, 1 - tt / 1.6); x.fillText("🪙", px, py); });
+  x.globalAlpha = 1;
+  CEL.cs.forEach(function(p){ p.x += p.vx; p.y += p.vy; p.r += p.vr; if(p.y > VH + 20) return; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.w / 2, -p.w / 4, p.w, p.w / 2); x.restore(); });
+}
+function winBox(){
+  var hn = W.hintsN || 0, stars = hn === 0 ? 3 : hn <= 2 ? 2 : 1, md = W.G.mode, nx = {E:"M", M:"H"}[md];
+  $("sT").textContent = "🏆 وجدت الكنز!";
+  $("sB").innerHTML = '<div class="win"><div class="wst" aria-label="' + AR(stars) + ' من ٣ نجوم">' + [1, 2, 3].map(function(i){ return '<span class="' + (i <= stars ? "on" : "") + '">★</span>'; }).join("") + '</div>' +
+    '<p class="wmsg">أحسنت يا مستكشف! أنهيت رحلة <b>' + MODES[md].n + '</b>.</p>' +
+    '<div class="wstat"><span>⏱ <b>' + fmt(W.t) + '</b><small>الوقت</small></span><span>👣 <b>' + AR(W.steps) + '</b><small>الخطوات</small></span><span>💡 <b>' + AR(hn) + '</b><small>تلميحات قوية</small></span></div>' +
+    (stars < 3 ? '<p class="wtip">جرّب الرحلة نفسها مرة أخرى بلا تلميحات قوية لتنال ٣ نجوم ⭐</p>' : '<p class="wtip">٣ نجوم! أنت مستكشف خبير 🌟</p>') +
+    '<div class="wcode">رمز خريطتك <b dir="ltr">' + W.code + '</b> <button type="button" class="pill" id="wCopy">📋 نسخ</button><small>أرسله لصديقك ليلعب الخريطة نفسها، وقارنا النجوم!</small></div>' +
+    '<p class="wnext">ماذا بعد؟</p><div class="wbtns">' + (nx ? '<button type="button" class="pill gold" id="wNext">⬆️ العالم التالي: ' + MODES[nx].n + '</button>' : '') +
+    '<button type="button" class="pill" id="wAgain">🗺️ رحلة جديدة في ' + MODES[md].n + '</button><button type="button" class="pill" id="wSame">🔁 أعد الخريطة نفسها</button><button type="button" class="pill" id="wHome">🚪 الأبواب</button></div></div>';
+  $("sOk").textContent = "العودة إلى الخريطة"; $("ov").classList.remove("hidden"); say("🏆 وجدت الكنز! اختر رحلتك التالية من البطاقة، أو من زر 🗺️", "ok");
+  var go = function(f){ return function(){ $("ov").classList.add("hidden"); $("sOk").textContent = "فهمت"; setFS(false); f(); }; };
+  if(nx) $("wNext").onclick = go(function(){ begin(nx, rndSeed()); });
+  $("wAgain").onclick = go(function(){ begin(md, rndSeed()); });
+  $("wSame").onclick = go(function(){ var pc = parseCode(W.code); begin(pc.mode, pc.seed); });
+  $("wHome").onclick = go(function(){ showStart(); });
+  $("wCopy").onclick = function(){ var b = this; try{ navigator.clipboard.writeText(W.code).then(function(){ b.textContent = "✓ نُسخ"; }, function(){ b.textContent = W.code; }); }catch(er){ b.textContent = W.code; } };
+}
+function rndSeed(){ return Math.floor(Math.random() * 33554432); }
 /* ----- تلميحات المصباح بثلاث درجات: إشارة، ثم تلميح قوي بالأرقام، ثم منارة على الهدف أو الحل نفسه ----- */
 function rel(tx, ty){ var dx = tx - W.x, dy = ty - W.y, p = [];
   if(dy < 0) p.push(AR(-dy) + " نحو الشمال"); if(dy > 0) p.push(AR(dy) + " نحو الجنوب"); if(dx > 0) p.push(AR(dx) + " نحو الشرق"); if(dx < 0) p.push(AR(-dx) + " نحو الغرب");
@@ -1142,7 +1186,7 @@ function hintFor(lv){
 }
 $("bHint").onclick = function(){ if(!W || W.done || $("scrPlay").classList.contains("hidden")) return;
   if(!W.hint || W.hint.st !== W.stage) W.hint = {st:W.stage, lv:0};
-  W.hint.lv = Math.min(3, W.hint.lv + 1); var lv = W.hint.lv, h = hintFor(lv);
+  W.hint.lv = Math.min(3, W.hint.lv + 1); var lv = W.hint.lv, h = hintFor(lv); if(lv >= 2) W.hintsN = (W.hintsN || 0) + 1;
   if(h.beacon){ W.beacon = {st:W.stage, c:h.beacon}; }
   $("sT").textContent = "💡 المصباح · " + ["", "١: إشارة", "٢: تلميح قوي", "٣: الحل"][lv];
   $("sB").innerHTML = '<div style="font-size:15px">' + goalText() + '</div><hr style="border:0;border-top:1px dashed rgba(138,100,32,.5);margin:8px 0">' + h.b + (lv < 3 ? '<div style="margin-top:8px;font-size:13px;color:#7a6a4a">اضغط 💡 مرة أخرى لتلميح أقوى.</div>' : "") + (h.sol ? '<div class="bar"><button class="pill" type="button" id="putSol">🧩 ضع هذا البرنامج</button></div>' : "");
@@ -1176,7 +1220,7 @@ $("bResume").onclick = function(){ if(restore()) showPlay(); };
 $("bCode").onclick = function(){ var p = parseCode($("codeIn").value); if(!p){ $("startMsg").textContent = "الرمز غير صحيح. مثال: KENZ-M1A2B3"; return; } begin(p.mode, p.seed); };
 $("bNew").onclick = function(){ if(busy) return; setFS(false); showStart(); };
 
-window.TR_TEST = {setDT:function(v){ DT = v; }, get ROTA(){ return ROTA; }, get ANG(){ return ANG; }, P:function(i,j,z){ return P(i,j,z); }, rot:function(n){ ROT = n; }, get ROT(){ return ROT; }, screenToWorld:function(k){ return screenToWorld(k); },generate:generate, codeOf:codeOf, MODES:MODES, get W(){ return W; }, get busy(){ return busy; }, setProg:function(a){ prog = a; fix(prog); tgt = null; renderProg(); }, tap:tapTile, manual:manual, setFS:setFS};
+window.TR_TEST = {celebrate:function(){ W.done = true; W.stage = W.G.S.length; var T0 = G_last(); W.x = T0.x; W.y = T0.y; HERO.px = T0.x; HERO.py = T0.y; CAM.follow = true; hud(); celebrate(); }, setDT:function(v){ DT = v; }, get ROTA(){ return ROTA; }, get ANG(){ return ANG; }, P:function(i,j,z){ return P(i,j,z); }, rot:function(n){ ROT = n; }, get ROT(){ return ROT; }, screenToWorld:function(k){ return screenToWorld(k); },generate:generate, codeOf:codeOf, MODES:MODES, get W(){ return W; }, get busy(){ return busy; }, setProg:function(a){ prog = a; fix(prog); tgt = null; renderProg(); }, tap:tapTile, manual:manual, setFS:setFS};
 showStart(); requestAnimationFrame(loop);
 })();
 </script>
