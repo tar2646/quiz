@@ -53,7 +53,7 @@ button{cursor:pointer}
 .pt{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:14px;color:var(--g1);margin:0 0 8px;font-weight:700}
 .pt small{color:var(--mut);font-weight:400}
 /* لوحة التحكم المباشر */
-.ctl{display:flex;align-items:center;justify-content:space-around;gap:10px;flex-wrap:wrap}
+.ctl{display:flex;align-items:flex-end;justify-content:space-around;gap:10px;flex-wrap:wrap}
 /* صليب التحكم مثل يد الألعاب: حدّ واحد يحيط بالشكل كله */
 /* أزرار اللعبة: لا تكبير بالضغط المزدوج ولا تحديد للنص ولا قائمة الضغط المطوّل */
 .dp,.dp button,.act button,.vbtns button,.fsonly,#cv,.ic,.pill{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
@@ -64,9 +64,28 @@ button{cursor:pointer}
 .dp button{position:absolute;width:33.4%;height:33.4%;border:0;padding:0;background:transparent;color:#f3d27a;font-size:22px;display:grid;place-items:center;border-radius:10px}
 .dp .u{left:33.3%;top:0}.dp .d{left:33.3%;bottom:0}.dp .l{left:0;top:33.3%}.dp .r{right:0;top:33.3%}
 .dp .m{position:absolute;left:50%;top:50%;width:18%;height:18%;margin:-9%;border-radius:50%;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(226,181,79,.45);pointer-events:none}
-.dp button:active,.dp button.on{background:rgba(243,210,122,.28);color:#fff3c4}
-.act{display:grid;grid-template-columns:repeat(3,auto);gap:6px}
-.act button{border:0;border-radius:12px;padding:8px 10px;font-size:13px;font-weight:700;color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.22);min-width:78px}
+
+/* صليب الأوامر: بشكل صليب الأسهم ومقاسه، أيقونات مرسومة بخط، والأسماء تلميحات شفافة خارجه */
+.act{position:relative;width:150px;height:150px;flex:0 0 auto;direction:ltr;margin:48px 46px 0}
+.act>svg{position:absolute;inset:0;width:100%;height:100%}
+.act>svg path{fill:rgba(10,53,82,.88);stroke:#e2b54f;stroke-width:2.2;stroke-linejoin:round}
+.act button{position:absolute;width:33.4%;height:33.4%;border:0;padding:0;background:transparent;color:#f3d27a;display:grid;place-items:center;border-radius:10px}
+.act .u{left:33.3%;top:0}.act .d{left:33.3%;bottom:0}.act .l{left:0;top:33.3%}.act .r{right:0;top:33.3%}
+.act .m{position:absolute;left:50%;top:50%;width:18%;height:18%;margin:-9%;border-radius:50%;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(226,181,79,.45);pointer-events:none}
+.act button svg{width:46%;height:46%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;transition:transform .08s}
+.act .rc{width:27%;height:27%;border-radius:50%;background:rgba(10,53,82,.92);box-shadow:inset 0 0 0 2px #e2b54f,0 4px 0 rgba(0,0,0,.28);top:-30%}
+.act .rr{right:-6%}.act .rl{left:-6%}
+.act .rc svg{width:56%;height:56%}
+.tp{position:absolute;font-size:11px;font-weight:700;color:#fff;background:rgba(6,38,60,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:999px;padding:2px 8px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .3s;direction:rtl}
+.act .u .tp{bottom:100%;left:50%;transform:translate(-50%,-4px)}.act .d .tp{top:100%;left:50%;transform:translate(-50%,4px)}
+.act .r .tp{left:100%;top:50%;transform:translate(6px,-50%)}.act .l .tp{right:100%;top:50%;transform:translate(-6px,-50%)}
+.act .rc .tp{bottom:100%;left:50%;transform:translate(-50%,-5px)}
+body.tips .act .tp,.act button.say .tp{opacity:1}
+/* الضغط: الزر ينغمس للأسفل ويختفي ظله */
+.dp,.act{filter:drop-shadow(0 4px 0 rgba(0,0,0,.28))}
+.dp button,.act button:not(.rc){box-shadow:inset 0 -4px 0 rgba(0,0,0,.22);transition:transform .08s,box-shadow .08s,background .08s}
+.dp button:active,.dp button.on,.act button:not(.rc):active,.act button:not(.rc).on{transform:translateY(3px);box-shadow:inset 0 2px 5px rgba(0,0,0,.45);background:rgba(0,0,0,.18);color:#fff3c4}
+.act .rc:active,.act .rc.on{transform:translateY(3px);box-shadow:inset 0 0 0 2px #e2b54f,0 1px 0 rgba(0,0,0,.28)}
 .kb{font-size:12px;color:var(--mut);text-align:center;margin:6px 0 0;line-height:1.7}
 /* البرنامج */
 .pal{display:flex;flex-wrap:wrap;gap:6px}
@@ -145,13 +164,13 @@ body.trfs #msg:empty{display:none}
 body.trfs .goal{left:50%;right:auto;transform:translateX(-50%);bottom:12px;width:max-content;max-width:calc(100vw - 440px);background:rgba(4,26,44,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-color:rgba(255,255,255,.22)}
 body.trfs .mm{opacity:.9}
 body.trfs .vbtns button{background:rgba(4,26,44,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.fsL{position:absolute;left:10px;bottom:10px;z-index:3}
-.fsR{position:absolute;right:10px;bottom:10px;z-index:3}
+.fsL{position:absolute;left:10px;bottom:28px;z-index:3}
+.fsR{position:absolute;right:10px;bottom:28px;z-index:3}
 body.trfs .fsL .dp{width:150px;height:150px}
 body.trfs .fsL .dp svg path{fill:rgba(10,53,82,.45)}
 body.trfs .fsL .dp{-webkit-backdrop-filter:none;backdrop-filter:none}
-body.trfs .fsR .act{grid-template-columns:repeat(3,58px);gap:8px}
-body.trfs .fsR .act button{min-width:0;width:58px;height:58px;border-radius:50%;padding:0;font-size:11px;line-height:1.25;background:rgba(6,38,60,.34)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1.5px rgba(226,181,79,.7)}
+body.trfs .fsR .act{width:150px;height:150px;margin:0 46px 0 0}
+body.trfs .fsR .act>svg path{fill:rgba(10,53,82,.45)}
 body.trfs .side{position:fixed;top:0;bottom:0;right:0;width:min(390px,90vw);z-index:70;padding:10px;overflow:auto;background:rgba(4,26,44,.74);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-left:1px solid rgba(226,181,79,.4);transform:translateX(105%);transition:transform .25s ease}
 body.trfs .side.open{transform:none}
 body.trfs .tabs{display:flex}
@@ -163,10 +182,9 @@ body.trfs .dclose{display:flex;justify-content:space-between;align-items:center;
   body.trfs .hud{max-width:calc(100vw - 200px)}
   body.trfs .hud .chip:nth-child(1),body.trfs .hud .chip:nth-child(5){display:none}
   body.trfs .goal{top:48px;bottom:auto;max-width:calc(100vw - 240px)}
-  body.trfs #msg{top:auto;bottom:178px;max-width:calc(100vw - 24px)}
+  body.trfs #msg{top:auto;bottom:232px;max-width:calc(100vw - 24px)}
   body.trfs .fsL .dp{width:128px;height:128px}
-  body.trfs .fsR .act{grid-template-columns:repeat(2,52px);gap:6px}
-  body.trfs .fsR .act button{width:52px;height:52px}
+  body.trfs .fsR .act{width:128px;height:128px;margin-right:40px}
 }
 @media(max-height:520px){
   body.trfs #zIn,body.trfs #zOut{display:none}
@@ -175,7 +193,7 @@ body.trfs .dclose{display:flex;justify-content:space-between;align-items:center;
   body.trfs .vbtns{top:66px}body.trfs .vbtns button{width:34px;height:34px;font-size:15px}
   body.trfs .hud{max-width:calc(100vw - 260px)}
   body.trfs .hud .chip:nth-child(1),body.trfs .hud .chip:nth-child(5){display:none}
-  body.trfs .fsL .dp{width:124px;height:124px}
+  body.trfs .fsL .dp,body.trfs .fsR .act{width:124px;height:124px}
   body.trfs .goal{max-width:calc(100vw - 420px);font-size:12px}
 }
 @media(max-width:980px){
@@ -185,7 +203,7 @@ body.trfs .dclose{display:flex;justify-content:space-between;align-items:center;
 }
 @media(max-width:560px){
   .ttl small{display:none}.mm{width:96px;height:96px}.cmp{width:52px;height:52px}.vbtns{top:66px}.vbtns button{width:34px;height:34px;font-size:15px}.goal{font-size:12px}.chip{font-size:12px;padding:3px 9px}
-  .dp{width:136px;height:136px}.act button{min-width:70px;padding:8px 6px}
+  .dp,.act{width:136px;height:136px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -256,13 +274,10 @@ body.trfs .dclose{display:flex;justify-content:space-between;align-items:center;
               <svg viewBox="0 0 150 150" aria-hidden="true"><path d="M58 3 H92 Q98 3 98 9 V52 H141 Q147 52 147 58 V92 Q147 98 141 98 H98 V141 Q98 147 92 147 H58 Q52 147 52 141 V98 H9 Q3 98 3 92 V58 Q3 52 9 52 H52 V9 Q52 3 58 3 Z"/></svg>
               <button type="button" class="u" data-k="fwd" aria-label="إلى الأمام">▲</button><button type="button" class="l" data-k="left" aria-label="يسار المستكشف">◀</button><span class="m" aria-hidden="true"></span><button type="button" class="r" data-k="right" aria-label="يمين المستكشف">▶</button><button type="button" class="d" data-k="back" aria-label="تراجع إلى الخلف">▼</button>
             </div>
-            <div class="act">
-              <button type="button" class="b-ac" data-a="push">✋ ادفع</button>
-              <button type="button" class="b-ac" data-a="dig">⛏ احفر</button>
-              <button type="button" class="b-rd" data-a="read">📜 اقرأ</button>
-              <button type="button" class="b-it" data-a="pick">🤲 التقط</button>
-              <button type="button" class="b-it" data-a="drop">📦 ضع</button>
-              <button type="button" class="b-rd" data-a="open">🔢 افتح</button>
+            <div class="act" role="group" aria-label="الأوامر">
+              <svg viewBox="0 0 150 150" aria-hidden="true"><path d="M58 3 H92 Q98 3 98 9 V52 H141 Q147 52 147 58 V92 Q147 98 141 98 H98 V141 Q98 147 92 147 H58 Q52 147 52 141 V98 H9 Q3 98 3 92 V58 Q3 52 9 52 H52 V9 Q52 3 58 3 Z"/></svg>
+              <button type="button" class="u" data-a="push" aria-label="ادفع"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="11" y="7" width="9" height="10" rx="1.5"/><path d="M3 12h6M6 9l3 3-3 3"/></svg><span class="tp">ادفع</span></button><button type="button" class="l" data-a="drop" aria-label="ضع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10M8 10l4 4 4-4"/><path d="M4 18h16"/></svg><span class="tp">ضع</span></button><span class="m" aria-hidden="true"></span><button type="button" class="r" data-a="pick" aria-label="التقط"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14V4M8 8l4-4 4 4"/><path d="M4 16h4l2 2h4l2-2h4"/></svg><span class="tp">التقط</span></button><button type="button" class="d" data-a="dig" aria-label="احفر"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l6 6M17 7l-9 9"/><path d="M4 20l3-1 2-2-2-2-2 2z"/></svg><span class="tp">احفر</span></button>
+              <button type="button" class="rc rr" data-a="read" aria-label="اقرأ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7"/><path d="M7 4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2M9 9h6M9 13h6"/></svg><span class="tp">اقرأ</span></button><button type="button" class="rc rl" data-a="open" aria-label="افتح"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></svg><span class="tp">افتح</span></button>
             </div>
           </div>
           <p class="kb">▲ إلى الأمام · ▶ يمين المستكشف · ◀ يساره · ▼ يتراجع — والعلامات حوله تبيّن أين يذهب · ⟳ يدير الخريطة<br>على الحاسوب: الأسهم للحركة · <b dir="ltr">Space</b> للحفر · <b dir="ltr">Enter</b> لتشغيل البرنامج</p>
@@ -939,7 +954,15 @@ function rotate(n){ if(!W || ROTA) return; if(RM){ applyRot(n); return; }
 function applyRot(n){ ROT = (ROT + n + 4) % 4; save("tr_rot", ROT); say("دارت الخريطة. الشمال الآن نحو " + ["أعلى اليمين","أسفل اليمين","أسفل اليسار","أعلى اليسار"][ROT] + " — انظر البوصلة.", "hint"); }
 ROT = load("tr_rot", 0) | 0;
 $("rotR").onclick = function(){ rotate(1); }; $("rotL").onclick = function(){ rotate(-1); };
-[].forEach.call(D.querySelectorAll(".act button"), function(b){ b.onclick = function(){ manual([b.getAttribute("data-a")]); }; });
+/* أزرار الأوامر: ينغمس الزر عند الضغط، ويظهر اسمه لحظة */
+[].forEach.call(D.querySelectorAll(".act button"), function(b){
+  b.onclick = function(){ manual([b.getAttribute("data-a")]); };
+  b.addEventListener("pointerdown", function(){ b.classList.add("on", "say"); clearTimeout(b._t); });
+  ["pointerup", "pointercancel", "pointerleave"].forEach(function(ev){ b.addEventListener(ev, function(){ b.classList.remove("on"); clearTimeout(b._t); b._t = setTimeout(function(){ b.classList.remove("say"); }, 1100); }); });
+  b.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+});
+/* أسماء الأوامر تظهر أول دقيقة من اللعب ثم تختفي، وتعود لحظة الضغط */
+var TIPT = null; function showTips(){ D.body.classList.add("tips"); clearTimeout(TIPT); TIPT = setTimeout(function(){ D.body.classList.remove("tips"); }, 60000); }
 D.addEventListener("keydown", function(e){
   if($("scrPlay").classList.contains("hidden") || !$("ov").classList.contains("hidden")){ if(e.key === "Escape") $("ov").classList.add("hidden"); return; }
   if(e.key === "Escape" && FS){ if($("side").classList.contains("open")) $("side").classList.remove("open"); else setFS(false); return; }
@@ -1106,7 +1129,7 @@ $("bHint").onclick = function(){ if(!W || W.done || $("scrPlay").classList.conta
 };
 
 /* ----- الشاشات ----- */
-function showPlay(){
+function showPlay(){ if(typeof showTips === "function") showTips();
   $("scrStart").classList.add("hidden"); $("scrPlay").classList.remove("hidden");
   HERO.px = CAM.x = W.x; HERO.py = CAM.y = W.y; CAM.follow = true; cv._w = 0; buildPal(); renderProg(); hud(); fit(); draw();
   say(W.stage === 0 ? "حرّك المستكشف بالأسهم أو المس الخريطة. ابحث عن حجر غريب فيه شقّ وادفعه!" : "أكمل رحلتك من حيث توقفت.", "hint");
