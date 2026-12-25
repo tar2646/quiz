@@ -20,6 +20,7 @@ button{cursor:pointer}
 .bub:after{content:"";position:absolute;bottom:-10px;left:50%;margin-left:-10px;border:10px solid transparent;border-top-color:#fff7e3;border-bottom:0}
 .bub h4{margin:0 0 4px;font-size:14px;color:#8a5a12}.bub .rw{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;background:rgba(226,181,79,.25);font-size:12px}
 .bub .bt{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.bub button{border-radius:999px;padding:5px 12px;font-size:12px;border:0;background:#0a3552;color:#fff;font-weight:700}.bub button.g{background:#e2b54f;color:#062a44}.bub button:disabled{background:#c4462a;opacity:.8}
+.act button.axe{color:#ffd88a}
 .qs{display:block;font-size:12px;color:#f3d27a;margin-top:2px}
 .win{text-align:center}.wst{font-size:40px;letter-spacing:4px;line-height:1}.wst span{color:rgba(138,100,32,.25)}.wst span.on{color:#e2a72e;text-shadow:0 2px 0 #9a6a1e}
 .wmsg{margin:6px 0 10px;font-size:15px}.wstat{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
@@ -302,7 +303,7 @@ body.trfs .dclose{display:flex;justify-content:space-between;align-items:center;
               <button type="button" class="rc rr" data-a="read" aria-label="اقرأ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7"/><path d="M7 4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2M9 9h6M9 13h6"/></svg><span class="tp">اقرأ</span></button><button type="button" class="rc rl" data-a="open" aria-label="افتح"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></svg><span class="tp">افتح</span></button>
             </div>
           </div>
-          <p class="kb">▲ إلى الأمام · ▶ يمين المستكشف · ◀ يساره · ▼ يتراجع · كلّم السكان بزر «اقرأ» وأنت أمامهم<br>على الحاسوب: الأسهم للحركة · <b dir="ltr">Space</b> للحفر · <b dir="ltr">Enter</b> لتشغيل البرنامج</p>
+          <p class="kb">▲ إلى الأمام · ▶ يمين المستكشف · ◀ يساره · ▼ يتراجع · كلّم السكان بزر «اقرأ» · أمام الشجرة يصير «ادفع» فأساً تكسرها بثلاث ضربات<br>على الحاسوب: الأسهم للحركة · <b dir="ltr">Space</b> للحفر · <b dir="ltr">Enter</b> لتشغيل البرنامج</p>
         </section>
         <section class="card pan tab" id="tProg">
           <p class="pt">🧩 الكتل <small>اضغط لتضيفها</small></p>
@@ -338,7 +339,7 @@ var RM = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").
 /* ================= الخريطة =================
    0 رمل · 1 ماء · 2 شجرة · 3 صخرة ثابتة · 4 حجر غريب (يُدفع) · 5 حطب · 6 حجر صغير · 7 جذع قديم
    8 صندوق على الشاطئ · 9 جسر خشبي · 10 غصن معترض · 11 سلّة الثقل · 12 حجر سحري (لا يُعبر إلا ببرنامج) · 13 صندوق الأرقام */
-var N = 40, WALK = {0:1, 9:1}, MAXB = 8;
+var N = 40, WALK = {0:1, 9:1, 17:1}, MAXB = 8; /* 17: جذع شجرة مقطوعة يُمشى فوقه */
 var DIRS = [[0,-1],[1,0],[0,1],[-1,0]], DN = ["الشمال","الشرق","الجنوب","الغرب"], DK = ["north","east","south","west"];
 /* الأنماط: أ) سهل ومتوسط وصعب، ب) الخريطة الكبرى، ج) الجزر الأربع */
 var MODES = {
@@ -634,7 +635,9 @@ function draw(t){
     else { var dug = W.dug[key]; box(gx, gy, -.5, 1, .5, dug ? THM.dug : ((gx + gy) % 2 ? THM.g[0] : THM.g[1]), THM.s[0], THM.s[1]);
       if(dug && !small){ var hp = P(gx + .5, gy + .5, 0); x.fillStyle = "rgba(90,60,25,.55)"; x.beginPath(); x.ellipse(hp[0], hp[1], TW * .18, TH * .18, 0, 0, 7); x.fill(); } }
     if(gy === 0) northSeg(gx); /* الحد الأحمر على الأرض قبل الأشجار والأشياء، فلا يظهر فوقها */
-    if(v === 2) drawTree(gx, gy, small, hx, hy);
+    if(v === 2){ var shk = SHAKE && SHAKE.x === gx && SHAKE.y === gy ? (performance.now() - SHAKE.t0) : -1;
+      if(shk >= 0 && shk < 260){ x.save(); x.translate(Math.sin(shk / 22) * TW * .05 * (1 - shk / 260), 0); drawTree(gx, gy, small, hx, hy); x.restore(); } else drawTree(gx, gy, small, hx, hy); }
+    if(v === 17){ box(gx, gy, 0, .42, .16, "#c7914f", "#8a5a2b", "#74491f"); box(gx, gy, .16, .3, .01, "#e3b06d", "#e3b06d", "#e3b06d"); }
     if(v === 3) box(gx, gy, 0, .76, .55, THM.r[0], THM.r[1], THM.r[2]);
     if(v === 4){ box(gx, gy, 0, .7, .62, "#c8d1d8", "#929da6", "#7b8690"); var q = P(gx + .5, gy + .5, .62); x.strokeStyle = "#3f4a54"; x.lineWidth = 2; x.beginPath(); x.moveTo(q[0] - TW * .13, q[1] - 3); x.lineTo(q[0] - 1, q[1] + 2); x.lineTo(q[0] + TW * .1, q[1] - 3); x.stroke(); }
     if(v === 5){ box(gx, gy, 0, .72, .22, "#c7914f", "#9a6a35", "#86592b", .26); box(gx, gy, 0, .26, .22, "#e3b06d", "#9a6a35", "#86592b", .7); }
@@ -761,7 +764,7 @@ function drawNpc(gx, gy, t, small){ var n = npcAt(gx, gy); if(!n) return; var L 
     x.fillStyle = "#062a44"; x.font = "bold " + Math.round(r * 1.3) + "px Tahoma"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(st ? "…" : "!", p[0], p[1] + 1); }
 }
 /* فقاعة الكلام فوق الشخصية */
-var TALK = null;
+var TALK = null, SHAKE = null;
 function talk(n){ closeTalk(); var L = NPCLOOK[n.id], st = (W.q = W.q || {})[n.id], el = D.createElement("div"); el.className = "bub"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", L.n);
   var RW = {wood:"🗺️ قطعة خريطة تكشف مكان هدفك التالي", water:"💎 جوهرة", riddle:"💡 مصباح مجاني لا يُنقص النجوم"}[n.id], body = "", btns = "";
   if(st === "done"){ body = "شكراً مرة أخرى يا بطل! 😊"; btns = '<button type="button" class="x">إغلاق</button>'; }
@@ -780,6 +783,11 @@ function talk(n){ closeTalk(); var L = NPCLOOK[n.id], st = (W.q = W.q || {})[n.i
 }
 function placeTalk(){ if(!TALK) return; if(TALK.x !== W.x || TALK.y !== W.y){ closeTalk(); return; } var p = P(TALK.n.x + .5, TALK.n.y + .5, 1.55), w = cv.clientWidth;
   var hw = Math.min(125, w * .4); TALK.el.style.left = Math.min(w - hw - 6, Math.max(hw + 6, p[0])) + "px"; TALK.el.style.top = Math.max(TALK.el.offsetHeight + 14, p[1]) + "px"; }
+/* زر «ادفع» يصير فأساً و«اكسر» حين يكون المستكشف أمام شجرة */
+var PB = {tree:null}, PB_PUSH = null, PB_AXE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21l10-10"/><path d="M12 7l3-3c2.5.5 4.5 2.5 5 5l-3 3z" fill="currentColor" fill-opacity=".35"/><path d="M12 7l5 5"/></svg>';
+function pushBtn(){ if(!W || W.done === undefined) return; var f = ahead(), tr = ok(f.x, f.y) && W.M[f.y][f.x] === 2; if(tr === PB.tree) return; PB.tree = tr;
+  var b = D.querySelector('.act button[data-a="push"]'); if(!b) return; var sv = b.querySelector("svg"), tp = b.querySelector(".tp"); if(PB_PUSH === null) PB_PUSH = sv.outerHTML;
+  sv.outerHTML = tr ? PB_AXE : PB_PUSH; tp.textContent = tr ? "اكسر" : "ادفع"; b.setAttribute("aria-label", tr ? "اكسر الشجرة" : "ادفع"); b.classList.toggle("axe", tr); }
 function closeTalk(){ if(TALK){ TALK.el.remove(); TALK = null; } }
 function deliver(n){ closeTalk(); W.q[n.id] = "done";
   if(n.id === "wood") W.bag.wood -= 3; if(n.id === "water") W.bag.water = 0;
@@ -814,7 +822,7 @@ function target(){ if(W.done || W.stage === 0) return null; var s = cur(); retur
 function mini(){
   var s = 160 / N; mx.fillStyle = "#041a2c"; mx.fillRect(0, 0, 160, 160);
   for(var k in W.seen){ var c = k.split(","), a = +c[0], b = +c[1], v = W.M[b][a];
-    var TM2 = TH_(); mx.fillStyle = v === 0 ? TM2.g[0] : v === 1 ? TM2.w[0] : v === 12 ? "#7cc4f5" : v === 9 ? "#b7864a" : v === 2 ? "#3c8f47" : v === 3 || v === 4 || v === 6 ? "#8d98a1" : v === 13 ? "#5b7d96" : v === 14 ? "#c4462a" : v === 15 ? "#4aa3df" : v === 16 ? "#f3d27a" : v === 7 || v === 8 || v === 10 || v === 11 || v === 5 ? "#8a5a2b" : "#e9cf8f"; mx.fillRect(a * s, b * s, s + .4, s + .4); }
+    var TM2 = TH_(); mx.fillStyle = v === 0 ? TM2.g[0] : v === 1 ? TM2.w[0] : v === 12 ? "#7cc4f5" : v === 9 ? "#b7864a" : v === 2 ? "#3c8f47" : v === 3 || v === 4 || v === 6 ? "#8d98a1" : v === 13 ? "#5b7d96" : v === 17 ? "#a8733d" : v === 14 ? "#c4462a" : v === 15 ? "#4aa3df" : v === 16 ? "#f3d27a" : v === 7 || v === 8 || v === 10 || v === 11 || v === 5 ? "#8a5a2b" : "#e9cf8f"; mx.fillRect(a * s, b * s, s + .4, s + .4); }
   var tg = target();
   if(tg){ mx.strokeStyle = "#ff6b5b"; mx.lineWidth = 2; var a2 = tg.x * s + s / 2, b2 = tg.y * s + s / 2; mx.beginPath(); mx.moveTo(a2 - 4, b2 - 4); mx.lineTo(a2 + 4, b2 + 4); mx.moveTo(a2 + 4, b2 - 4); mx.lineTo(a2 - 4, b2 + 4); mx.stroke(); }
   /* إطار ما تعرضه الشاشة الآن */
@@ -850,7 +858,7 @@ function loop(t){ if(W && !$("scrPlay").classList.contains("hidden")){ if(CAM.fo
       if(p >= 1){ var n = ROTA.n; ROTA = null; ANG = 0; applyRot(n); draw(t); }
       else if(ROTA.c) drawSnap(a); else { ANG = a; draw(t); } }
     else { var t0 = performance.now(); draw(t); DT = DT * .9 + (performance.now() - t0) * .1; } }
-  placeTalk(); requestAnimationFrame(loop); }
+  placeTalk(); pushBtn(); requestAnimationFrame(loop); }
 /* الدوران للأجهزة البطيئة: صورة الخريطة تدور كأرض مسطّحة حول المستكشف ثم تستقر */
 function drawSnap(a){
   var d = cv.width / VW, c = Math.cos(a), s = Math.sin(a), A = TW / 2, B = TH / 2, k = 1 / (2 * A * B);
@@ -949,7 +957,7 @@ var busy = false;
 function tween(ms, f, done){ if(RM){ f(1); done(); return; } var t0 = performance.now(); (function s(t){ var p = Math.min(1, (t - t0) / ms); f(p); if(p < 1) requestAnimationFrame(s); else done(); })(t0); }
 function ahead(){ return {x:W.x + DIRS[W.d][0], y:W.y + DIRS[W.d][1]}; }
 function vAt(p){ return ok(p.x, p.y) ? W.M[p.y][p.x] : -1; }
-function blockedMsg(v){ return v < 0 ? "هذه حافة الخريطة!" : v === 1 ? "أمامك ماء!" : v === 12 ? "حجارة سحرية! لا تظهر إلا والبرنامج يعمل… استخدم الكتل في تبويب 🧩." : v === 2 ? "شجرة تسدّ الطريق." : v === 3 ? "صخرة كبيرة ثابتة." : v === 4 ? "حجر غريب فيه شقّ… جرّب «ادفع»!" : v === 5 ? "قطعة حطب أمامك! «التقط»." : v === 6 ? "حجر صغير أمامك! «التقط»." : v === 7 ? "الجذع القديم أمامك." : v === 8 ? "صندوق خشبي على الشاطئ." : v === 10 ? "غصن معترض يسدّ الطريق!" : v === 11 ? "سلّة معلّقة بحبل." : v === 13 ? "صندوق الأرقام أمامك! «افتح»." : "لا يمكنك المرور."; }
+function blockedMsg(v){ return v < 0 ? "هذه حافة الخريطة!" : v === 1 ? "أمامك ماء!" : v === 12 ? "حجارة سحرية! لا تظهر إلا والبرنامج يعمل… استخدم الكتل في تبويب 🧩." : v === 2 ? "شجرة تسدّ الطريق… اضغط «اكسر» ثلاث مرات لتكسرها." : v === 3 ? "صخرة كبيرة ثابتة." : v === 4 ? "حجر غريب فيه شقّ… جرّب «ادفع»!" : v === 5 ? "قطعة حطب أمامك! «التقط»." : v === 6 ? "حجر صغير أمامك! «التقط»." : v === 7 ? "الجذع القديم أمامك." : v === 8 ? "صندوق خشبي على الشاطئ." : v === 10 ? "غصن معترض يسدّ الطريق!" : v === 11 ? "سلّة معلّقة بحبل." : v === 13 ? "صندوق الأرقام أمامك! «افتح»." : "لا يمكنك المرور."; }
 /* إتمام المحطة i: تظهر الورقة التالية، وتُفتح «كرّر» قبل الدرج، ويُبنى جسر إن كانت المحطة التالية في جزيرة أخرى */
 function complete(i, cell, msg, done){
   var G = W.G; W.stage = i + 1; addPaper(W.stage);
@@ -993,7 +1001,11 @@ function act(t, prog, done){
     tween(prog ? 170 : 140, function(p){ HERO.px = ox + (f.x - ox) * p; HERO.py = oy + (f.y - oy) * p; HERO.bob = Math.sin(p * Math.PI) * .1; }, function(){ HERO.bob = 0; reveal(); hud(); done(true); }); return;
   }
   if(t === "push"){
-    if(v !== 4) return done(false, "لا يوجد أمامك حجر يمكن دفعه.");
+    /* تكسير الشجرة: ثلاث ضربات تهتز معها، ثم تسقط ويبقى جذع يُمشى فوقه، ويأخذ المستكشف قطعة حطب */
+    if(v === 2){ var key2 = f.x + "," + f.y, CH = W.chop = W.chop || {}; CH[key2] = (CH[key2] || 0) + 1; SHAKE = {x:f.x, y:f.y, t0:performance.now()}; tone(210 + CH[key2] * 40, .09, "square");
+      if(CH[key2] < 3) return done(true, "🪓 ضربة " + AR(CH[key2]) + " من ٣…", "");
+      delete CH[key2]; W.M[f.y][f.x] = 17; W.bag.wood++; sItem(); FX.push({x:f.x, y:f.y, s:"+🪵", t0:performance.now()}); hud(); persist(); return done(true, "سقطت الشجرة! أخذت قطعة حطب 🪵", "ok"); }
+    if(v !== 4) return done(false, "لا يوجد أمامك حجر يمكن دفعه، ولا شجرة تكسرها.");
     var b = {x:f.x + DIRS[W.d][0], y:f.y + DIRS[W.d][1]};
     if(G.S[0].sides.indexOf(W.d) < 0 || vAt(b) !== 0) return done(false, "الحجر عالق من هذه الجهة! ادفعه من جهة أخرى.");
     W.M[f.y][f.x] = 0; W.M[b.y][b.x] = 3; tone(120, .25, "square");
