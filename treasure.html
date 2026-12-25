@@ -621,6 +621,7 @@ function draw(t){
   x.fillStyle = "#0a3552"; x.fillRect(0, 0, VW, VH);
   var BRI = -1, BR = null, TRS = G_last(); W.G.S.forEach(function(st, ii){ if(st.type === "branch"){ BR = st; BRI = ii; } });
   var THM = TH_(), R = Math.min(60, Math.ceil(Math.max(VW / TW, VH / TH)) + 3), M = W.M, G = W.G, hx = Math.round(HERO.px), hy = Math.round(HERO.py), small = TW < 26;
+  northEdge();
   var cxr = Math.round(CAM.x), cyr = Math.round(CAM.y), LST = cellOrder(R, cxr, cyr);
   for(var li = 0; li < LST.length; li += 2){
     var gx = LST[li], gy = LST[li + 1]; if(!ok(gx, gy)) continue;
@@ -632,6 +633,7 @@ function draw(t){
     else if(v === 9){ box(gx, gy, -.32, 1, .3, "#2a7fb5", "#1b5f8a", "#174f74"); box(gx, gy, -.08, .9, .12, "#b7864a", "#8a6232", "#77552b", .9); }
     else { var dug = W.dug[key]; box(gx, gy, -.5, 1, .5, dug ? THM.dug : ((gx + gy) % 2 ? THM.g[0] : THM.g[1]), THM.s[0], THM.s[1]);
       if(dug && !small){ var hp = P(gx + .5, gy + .5, 0); x.fillStyle = "rgba(90,60,25,.55)"; x.beginPath(); x.ellipse(hp[0], hp[1], TW * .18, TH * .18, 0, 0, 7); x.fill(); } }
+    if(gy === 0) northSeg(gx); /* الحد الأحمر على الأرض قبل الأشجار والأشياء، فلا يظهر فوقها */
     if(v === 2) drawTree(gx, gy, small, hx, hy);
     if(v === 3) box(gx, gy, 0, .76, .55, THM.r[0], THM.r[1], THM.r[2]);
     if(v === 4){ box(gx, gy, 0, .7, .62, "#c8d1d8", "#929da6", "#7b8690"); var q = P(gx + .5, gy + .5, .62); x.strokeStyle = "#3f4a54"; x.lineWidth = 2; x.beginPath(); x.moveTo(q[0] - TW * .13, q[1] - 3); x.lineTo(q[0] - 1, q[1] + 2); x.lineTo(q[0] + TW * .1, q[1] - 3); x.stroke(); }
@@ -649,7 +651,6 @@ function draw(t){
     if(TAP && TAP.x === gx && TAP.y === gy){ var tp = P(gx + .5, gy + .5, 0); x.strokeStyle = "rgba(243,210,122," + Math.max(0, 1 - (t - TAP.t) / 900) + ")"; x.lineWidth = 2.5; x.beginPath(); x.ellipse(tp[0], tp[1], TW * .4, TH * .4, 0, 0, 7); x.stroke(); }
     if(gx === hx && gy === hy) hero();
   }
-  northEdge();
   var vn0 = tv(DIRS[W.d][0], DIRS[W.d][1]); if(vn0[0] + vn0[1] > 0) heroArrow();
   drawGlow(t); drawBeacons(t); drawBird(t); drawFx(t); drawCel(t); mini(); compass();
 }
@@ -790,7 +791,8 @@ function deliver(n){ closeTalk(); W.q[n.id] = "done";
   FX.push({x:n.x, y:n.y, s:ic, t0:performance.now()}); persist(); hud();
   $("sT").textContent = ic + " " + NPCLOOK[n.id].n; $("sB").innerHTML = '<div style="font-size:46px">' + ic + "</div>" + msg; $("ov").classList.remove("hidden");
 }
-function northEdge(){ var a = P(0, 0, 0), b = P(N, 0, 0); x.strokeStyle = "#e8554a"; x.lineWidth = Math.max(2.5, TW * .06); x.lineCap = "round"; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke();
+function northSeg(gx){ var a = P(gx, 0, .005), b = P(gx + 1, 0, .005); x.strokeStyle = "#e8554a"; x.lineWidth = Math.max(2.5, TW * .06); x.lineCap = "round"; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke(); }
+function northEdge(){
   var cx0 = Math.max(1, Math.min(N - 1, CAM.x)), m = P(cx0, -.9, 0), r = Math.max(8, TW * .2); x.fillStyle = "#e8554a"; x.beginPath(); x.arc(m[0], m[1], r, 0, 7); x.fill();
   x.fillStyle = "#fff"; x.font = "bold " + Math.round(r * 1.2) + "px Tahoma"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("ش", m[0], m[1] + 1); }
 function heroArrow(){ if(TW < 26 || RUNPROG || !W) return; var i = HERO.px, j = HERO.py, n = DIRS[W.d], tg = [-n[1], n[0]];
