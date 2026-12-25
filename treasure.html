@@ -16,6 +16,11 @@ body{font-family:Tahoma,"Segoe UI",Arial,sans-serif;color:var(--ink);direction:r
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
+.bub{position:absolute;width:250px;max-width:80%;background:#fff7e3;color:#3a2a10;border-radius:16px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.35),inset 0 0 0 2px #e2b54f;font-size:13px;line-height:1.7;transform:translate(-50%,-100%);z-index:60;direction:rtl;text-align:right}
+.bub:after{content:"";position:absolute;bottom:-10px;left:50%;margin-left:-10px;border:10px solid transparent;border-top-color:#fff7e3;border-bottom:0}
+.bub h4{margin:0 0 4px;font-size:14px;color:#8a5a12}.bub .rw{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;background:rgba(226,181,79,.25);font-size:12px}
+.bub .bt{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.bub button{border-radius:999px;padding:5px 12px;font-size:12px;border:0;background:#0a3552;color:#fff;font-weight:700}.bub button.g{background:#e2b54f;color:#062a44}.bub button:disabled{background:#c4462a;opacity:.8}
+.qs{display:block;font-size:12px;color:#f3d27a;margin-top:2px}
 .win{text-align:center}.wst{font-size:40px;letter-spacing:4px;line-height:1}.wst span{color:rgba(138,100,32,.25)}.wst span.on{color:#e2a72e;text-shadow:0 2px 0 #9a6a1e}
 .wmsg{margin:6px 0 10px;font-size:15px}.wstat{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
 .wstat span{display:flex;flex-direction:column;align-items:center;min-width:76px;padding:6px 8px;border-radius:12px;background:rgba(138,100,32,.1)}.wstat small{font-size:11px;opacity:.75}
@@ -297,7 +302,7 @@ body.trfs .dclose{display:flex;justify-content:space-between;align-items:center;
               <button type="button" class="rc rr" data-a="read" aria-label="اقرأ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7"/><path d="M7 4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2M9 9h6M9 13h6"/></svg><span class="tp">اقرأ</span></button><button type="button" class="rc rl" data-a="open" aria-label="افتح"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></svg><span class="tp">افتح</span></button>
             </div>
           </div>
-          <p class="kb">▲ إلى الأمام · ▶ يمين المستكشف · ◀ يساره · ▼ يتراجع — والعلامات حوله تبيّن أين يذهب · ⟳ يدير الخريطة<br>على الحاسوب: الأسهم للحركة · <b dir="ltr">Space</b> للحفر · <b dir="ltr">Enter</b> لتشغيل البرنامج</p>
+          <p class="kb">▲ إلى الأمام · ▶ يمين المستكشف · ◀ يساره · ▼ يتراجع · كلّم السكان بزر «اقرأ» وأنت أمامهم<br>على الحاسوب: الأسهم للحركة · <b dir="ltr">Space</b> للحفر · <b dir="ltr">Enter</b> لتشغيل البرنامج</p>
         </section>
         <section class="card pan tab" id="tProg">
           <p class="pt">🧩 الكتل <small>اضغط لتضيفها</small></p>
@@ -358,7 +363,37 @@ function near(Dd, x, y){ for(var k = 0; k < 4; k++){ var a = x + DIRS[k][0], b =
 function at(Dd, x, y){ return ok(x, y) && Dd[y * N + x] >= 0; }
 var AR = function(n){ return String(n).replace(/\d/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[d]; }); };
 
-function generate(mode, seed0){ N = MODES[mode].N; for(var t = 0; t < 400; t++){ var g = tryGen(mode, seed0 + t * 7919); if(g) return g; } return null; }
+function generate(mode, seed0){ N = MODES[mode].N; for(var t = 0; t < 400; t++){ var g = tryGen(mode, seed0 + t * 7919); if(g){ addVillage(g, seed0 + t * 7919); return g; } } return null; }
+/* السكان: بيوت متفرّقة، أمام كل بيت شخصية عندها مهمة (الحطّاب، البائعة ومعها بئر، الحكيم). توضع في أماكن مفتوحة بعيدة عن محطات الرحلة فلا تسد طريقاً */
+function addVillage(G, seed){
+  var R = rng(seed ^ 0x5bd1e995), M = G.M, pts = [[G.start.x, G.start.y]], Dd = bfs(M, G.start.x, G.start.y), npcs = [], kinds = ["wood", "water", "riddle"];
+  (function walk(o){ if(!o || typeof o !== "object") return; if(Array.isArray(o)){ if(o.length >= 2 && typeof o[0] === "number" && typeof o[1] === "number") pts.push([o[0], o[1]]); o.forEach(walk); return; } if(typeof o.x === "number" && typeof o.y === "number") pts.push([o.x, o.y]); for(var k in o) walk(o[k]); })(G.S);
+  function open(xx, yy, r){ for(var b = yy - r; b <= yy + r; b++) for(var a = xx - r; a <= xx + r; a++) if(!ok(a, b) || M[b][a] !== 0) return false; return true; }
+  function cnt(D2){ var c = 0; for(var q = 0; q < D2.length; q++) if(D2[q] >= 0) c++; return c; }
+  var base = cnt(Dd);
+  /* يُقبل الموضع فقط إذا بقيت كل الأماكن التي يصلها المستكشف قابلة للوصول بعد وضع البيت */
+  function safe(cells){ var lost = 0; cells.forEach(function(c){ if(at(Dd, c[0], c[1])) lost++; M[c[1]][c[0]] = 99; }); var D2 = bfs(M, G.start.x, G.start.y), okk = cnt(D2) === base - lost; cells.forEach(function(c){ M[c[1]][c[0]] = 0; }); if(okk){ Dd = D2; base -= lost; } return okk; }
+  for(var tr = 0; tr < 1500 && npcs.length < 3; tr++){
+    var cx = 2 + Math.floor(R() * (N - 6)), cy = 2 + Math.floor(R() * (N - 6)), kind = kinds[npcs.length], n = {id:kind, hx:cx + 1, hy:cy + 1, x:cx + 1, y:cy + 2}, cells = [[n.hx, n.hy], [n.x, n.y]];
+    if(kind === "water"){ n.wx = cx + 3; n.wy = cy + 1; cells.push([n.wx, n.wy]); }
+    if(cells.some(function(c){ return !ok(c[0], c[1]) || M[c[1]][c[0]] !== 0 || !at(Dd, c[0], c[1]); })) continue;
+    if(!ok(n.x, n.y + 1) || M[n.y + 1][n.x] !== 0) continue; /* أمام الشخصية مكان للوقوف */
+    if(pts.some(function(q){ return Math.abs(q[0] - n.hx) <= 3 && Math.abs(q[1] - n.hy) <= 3; })) continue;
+    if(npcs.some(function(q){ return Math.abs(q.hx - n.hx) < 9 && Math.abs(q.hy - n.hy) < 9; })) continue;
+    if(!safe(cells)) continue;
+    M[n.hy][n.hx] = 14; M[n.y][n.x] = 16; if(kind === "water") M[n.wy][n.wx] = 15;
+    if(kind === "wood"){ n.logs = []; for(var lt = 0; lt < 300 && n.logs.length < 3; lt++){ var lx = n.hx - 7 + Math.floor(R() * 15), ly = n.hy - 7 + Math.floor(R() * 15);
+      if(Math.abs(lx - n.hx) < 2 && Math.abs(ly - n.hy) < 3) continue; if(!ok(lx, ly) || M[ly][lx] !== 0 || !at(Dd, lx, ly)) continue;
+      if(pts.some(function(q){ return Math.abs(q[0] - lx) <= 2 && Math.abs(q[1] - ly) <= 2; })) continue; if(!safe([[lx, ly]])) continue; M[ly][lx] = 5; n.logs.push([lx, ly]); }
+      if(n.logs.length < 3){ n.logs.forEach(function(c){ M[c[1]][c[0]] = 0; }); M[n.hy][n.hx] = 0; M[n.y][n.x] = 0; Dd = bfs(M, G.start.x, G.start.y); base = cnt(Dd); continue; } }
+    if(kind === "riddle"){ var md = G.mode, a = 2 + Math.floor(R() * 4), b = 2 + Math.floor(R() * 4), ans, q;
+      if(md === "E"){ ans = a + b; q = "في سلّتي <b>" + AR(a) + "</b> تمرات، وأعطاني صديقي <b>" + AR(b) + "</b>. كم تمرة عندي الآن؟"; }
+      else { ans = a * b; q = "عندي <b>" + AR(a) + "</b> صناديق، في كل صندوق <b>" + AR(b) + "</b> جواهر. كم جوهرة عندي؟"; }
+      var ch = [ans, ans + (R() < .5 ? 1 : 2), Math.max(1, ans - (R() < .5 ? 1 : 3))]; if(ch[2] === ch[1] || ch[2] === ch[0]) ch[2] = ans + 3;
+      for(var si = 2; si > 0; si--){ var sj = Math.floor(R() * (si + 1)), tmp = ch[si]; ch[si] = ch[sj]; ch[sj] = tmp; } n.rq = {q:q, ch:ch, ans:ch.indexOf(ans)}; }
+    npcs.push(n); }
+  G.npcs = npcs;
+}
 function tryGen(mode, seed){
   var C = MODES[mode], R = rng(seed), ri = function(a, b){ return a + Math.floor(R() * (b - a + 1)); }, M = [], x, y, i, k;
   N = C.N;
@@ -605,6 +640,7 @@ function draw(t){
     if(v === 7){ box(gx, gy, 0, .62, .34, "#a8733d", "#7a522a", "#684523"); for(var w = 0; w < W.logsIn; w++) box(gx, gy, .34 + w * .12, .5, .1, "#c7914f", "#9a6a35", "#86592b", .18); }
     if(v === 8){ box(gx, gy, 0, .78, .45, "#6e4a24", "#a8733d", "#8c5e31"); box(gx, gy, .38, .62, .07, "#3d2810", "#3d2810", "#3d2810"); }
     if(v === 10){ box(gx, gy, .35, 1, .26, "#9a6a35", "#7a522a", "#684523", .26); box(gx + .3, gy, .55, .22, .3, "#e0a046", "#b97a2c", "#9c6522"); }
+    if(v === 14) drawHouse(gx, gy, THM.t); if(v === 15) drawWell(gx, gy); if(v === 16) drawNpc(gx, gy, t, small);
     if(v === 13){ var opn = W.lockOpen && W.lockOpen[key]; box(gx, gy, 0, .72, .46, "#5b7d96", "#3f5d74", "#34506a"); box(gx, gy, .46, .72, .08, opn ? "#2a3b4a" : "#f3d27a", "#c99a2e", "#b08423"); if(!opn && !small){ var lp = P(gx + .5, gy + .5, .3); x.fillStyle = "#f3d27a"; x.font = "bold " + Math.round(TW * .2) + "px Tahoma"; x.textAlign = "center"; x.fillText("123", lp[0], lp[1] + TW * .1); } }
     if(BR && BR.basket.x === gx && BR.basket.y === gy){ var full = W.stage > BRI, bz = full ? 0 : .5; var ra = P(gx + .5, gy + .5, bz + .5), rb = P(gx + .5, gy + .5, 2.4); x.strokeStyle = "#e9d6a8"; x.lineWidth = 1.5; x.beginPath(); x.moveTo(ra[0], ra[1]); x.lineTo(rb[0], rb[1]); x.stroke(); box(gx, gy, bz, .5, .4, "#c7914f", "#9a6a35", "#86592b"); if(full) box(gx, gy, bz + .4, .26, .12, "#b8c2ca", "#8a959e", "#76818a"); }
     if(BR && W.stage > BRI && gx === BR.x && gy === BR.y) box(gx + .38, gy, 0, .24, 1.6, "#9a6a35", "#7a522a", "#684523", .24);
@@ -615,7 +651,7 @@ function draw(t){
   }
   northEdge();
   var vn0 = tv(DIRS[W.d][0], DIRS[W.d][1]); if(vn0[0] + vn0[1] > 0) heroArrow();
-  drawBeacons(t); drawBird(t); drawFx(t); drawCel(t); mini(); compass();
+  drawGlow(t); drawBeacons(t); drawBird(t); drawFx(t); drawCel(t); mini(); compass();
 }
 /* ترتيب رسم الخلايا من الخلف إلى الأمام. في الوضع الثابت يُحفظ، وأثناء الدوران يُرتّب حسب العمق */
 var CO = {k:""};
@@ -701,6 +737,59 @@ function hero(){
 }
 /* السهم الذهبي على الأرض أمام المستكشف: يُرسم بعد الخلايا إذا كان أمامه نحو الشاشة، وإلا مع المستكشف */
 /* خط أحمر على حافة الخريطة الشمالية وعلامة «ش»، يدوران مع الخريطة */
+var NPCLOOK = {wood:{n:"الحطّاب", b:["#7a9a3a", "#62802c", "#526c24"], h:["#6b3f1d", "#553218", "#472a14"]}, water:{n:"البائع", b:["#a46bd6", "#8a55bb", "#7647a3"], h:["#c4462a", "#a33a22", "#8a311d"]}, riddle:{n:"الحكيم", b:["#2a86bf", "#1f6f9b", "#185a80"], h:["#e2b54f", "#c99a2e", "#b08423"]}};
+function npcAt(a, b){ var L = W.G.npcs || []; for(var i = 0; i < L.length; i++) if(L[i].x === a && L[i].y === b) return L[i]; return null; }
+function drawHouse(gx, gy, th){
+  if(th === "snow"){ box(gx, gy, 0, .96, .42, "#f4f8fb", "#d6e2ea", "#c3d2dc"); box(gx, gy, .42, .74, .24, "#f4f8fb", "#d6e2ea", "#c3d2dc"); box(gx, gy, .66, .46, .14, "#ffffff", "#e6eef4", "#d8e2ea"); box(gx, gy + .4, 0, .3, .3, "#4f6170", "#3e4c57", "#34414b", .2); return; }
+  var desert = th === "desert", w = desert ? ["#e0b878", "#c49456", "#a87c42"] : ["#c79a62", "#9c7140", "#865f34"], rf = desert ? ["#b46a3a", "#94552c", "#7e4824"] : ["#a3442a", "#82351f", "#6d2c1a"];
+  box(gx, gy, 0, .94, .72, w[0], w[1], w[2]);
+  if(desert){ box(gx, gy, .72, 1, .1, rf[0], rf[1], rf[2]); box(gx - .3, gy - .3, .82, .2, .14, rf[0], rf[1], rf[2]); }
+  else { box(gx, gy, .72, 1.04, .14, rf[0], rf[1], rf[2]); box(gx, gy, .86, .74, .14, rf[0], rf[1], rf[2]); box(gx, gy, 1, .44, .14, rf[0], rf[1], rf[2]); box(gx + .25, gy - .2, .9, .14, .4, "#8a8f96", "#6e737a", "#5e6268"); }
+  box(gx, gy + .44, 0, .26, .46, "#4a2e16", "#3d2612", "#33200f", .08); box(gx + .44, gy - .1, .32, .08, .2, "#ffe9a8", "#f3d27a", "#e2b54f", .22);
+}
+function drawWell(gx, gy){ box(gx, gy, 0, .74, .38, "#a9b4bd", "#7d8891", "#68737c"); box(gx, gy, .36, .52, .03, "#4aa3df", "#3d8fc4", "#3d8fc4");
+  box(gx - .3, gy, .38, .08, .62, "#7a5230", "#5e3f24", "#50351f"); box(gx + .3, gy, .38, .08, .62, "#7a5230", "#5e3f24", "#50351f"); box(gx, gy, 1, .84, .08, "#c4462a", "#9e3620", "#8a2f1c"); }
+function drawNpc(gx, gy, t, small){ var n = npcAt(gx, gy); if(!n) return; var L = NPCLOOK[n.id], bob = RM ? 0 : Math.abs(Math.sin(t / 320 + gx)) * .05, arm = RM ? 0 : Math.sin(t / (n.id === "wood" ? 170 : 420) + gy) * .12;
+  box(gx, gy, bob, .4, .4, L.b[0], L.b[1], L.b[2]);
+  box(gx, gy, .4 + bob, .36, .3, "#f1d2ad", "#d9b48c", "#c79f78"); box(gx, gy, .7 + bob, .42, .1, L.h[0], L.h[1], L.h[2]);
+  box(gx + .27, gy + arm, .15 + bob, .1, .22, "#f1d2ad", "#d9b48c", "#c79f78"); box(gx - .27, gy - arm, .15 + bob, .1, .22, "#f1d2ad", "#d9b48c", "#c79f78");
+  if(n.id === "wood") box(gx + .38, gy + .12 + arm, .1, .26, .07, "#9aa3ad", "#7b848e", "#6a727b", .07);
+  var vn = tv(0, 1); if(!small && vn[0] + vn[1] > 0){ x.fillStyle = "#1b2a38"; [.09, -.09].forEach(function(u){ var e = P(gx + .5 + u, gy + .5 + .19, .58 + bob); x.beginPath(); x.arc(e[0], e[1], Math.max(1.3, TW * .03), 0, 7); x.fill(); }); }
+  var st = W.q && W.q[n.id]; if(st !== "done"){ var p = P(gx + .5, gy + .5, 1.3 + (RM ? 0 : Math.sin(t / 260) * .08)), r = Math.max(7, TW * .16);
+    x.fillStyle = st ? "#9fb6c6" : "#e2b54f"; x.beginPath(); x.arc(p[0], p[1], r, 0, 7); x.fill(); x.strokeStyle = "#062a44"; x.lineWidth = 1.5; x.stroke();
+    x.fillStyle = "#062a44"; x.font = "bold " + Math.round(r * 1.3) + "px Tahoma"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(st ? "…" : "!", p[0], p[1] + 1); }
+}
+/* فقاعة الكلام فوق الشخصية */
+var TALK = null;
+function talk(n){ closeTalk(); var L = NPCLOOK[n.id], st = (W.q = W.q || {})[n.id], el = D.createElement("div"); el.className = "bub"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", L.n);
+  var RW = {wood:"🗺️ قطعة خريطة تكشف مكان هدفك التالي", water:"💎 جوهرة", riddle:"💡 مصباح مجاني لا يُنقص النجوم"}[n.id], body = "", btns = "";
+  if(st === "done"){ body = "شكراً مرة أخرى يا بطل! 😊"; btns = '<button type="button" class="x">إغلاق</button>'; }
+  else if(n.id === "riddle"){ body = "عندي لغز: " + n.rq.q + '<br><span class="rw">المكافأة: ' + RW + "</span>"; btns = n.rq.ch.map(function(c, k){ return '<button type="button" class="ch" data-k="' + k + '">' + AR(c) + "</button>"; }).join("") + '<button type="button" class="x">ليس الآن</button>'; }
+  else if(st === "on"){ var have = n.id === "wood" ? W.bag.wood >= 3 : !!W.bag.water;
+    if(have){ deliver(n); return; }
+    body = n.id === "wood" ? "ما زلت أنتظر <b>٣ قطع حطب</b>. معك الآن " + AR(W.bag.wood) + "." : "ما زلت أنتظر <b>دلو الماء</b>. البئر قريب من بيتي، قِف أمامه واضغط «التقط»."; btns = '<button type="button" class="x">حسناً</button>'; }
+  else { body = n.id === "wood" ? "السلام عليكم يا مستكشف! يدي تعبت من الفأس… أحضر لي <b>٣ قطع حطب</b>. تجدها متفرّقة حول بيتي." : "الجو حار اليوم! هل تحضر لي <b>دلو ماء من البئر</b> الذي بجانب بيتي؟";
+    body += '<br><span class="rw">المكافأة: ' + RW + "</span>"; btns = '<button type="button" class="g acc">أقبل المهمة</button><button type="button" class="x">ليس الآن</button>'; }
+  el.innerHTML = "<h4>" + L.n + "</h4>" + body + '<div class="bt">' + btns + "</div>";
+  cv.parentNode.appendChild(el); TALK = {n:n, el:el, x:W.x, y:W.y}; placeTalk(); sItem();
+  [].forEach.call(el.querySelectorAll(".x"), function(b){ b.onclick = closeTalk; });
+  var acc = el.querySelector(".acc"); if(acc) acc.onclick = function(){ W.q[n.id] = "on"; persist(); hud(); closeTalk(); say(n.id === "wood" ? "📋 مهمة: اجمع ٣ قطع حطب للحطّاب." : "📋 مهمة: أحضر دلو ماء من البئر للبائع.", "ok"); };
+  [].forEach.call(el.querySelectorAll(".ch"), function(b){ b.onclick = function(){ if(+b.getAttribute("data-k") === n.rq.ans) deliver(n); else { b.disabled = true; b.textContent += " ✗"; sBad(); } }; });
+  var f0 = el.querySelector("button"); if(f0) f0.focus();
+}
+function placeTalk(){ if(!TALK) return; if(TALK.x !== W.x || TALK.y !== W.y){ closeTalk(); return; } var p = P(TALK.n.x + .5, TALK.n.y + .5, 1.55), w = cv.clientWidth;
+  var hw = Math.min(125, w * .4); TALK.el.style.left = Math.min(w - hw - 6, Math.max(hw + 6, p[0])) + "px"; TALK.el.style.top = Math.max(TALK.el.offsetHeight + 14, p[1]) + "px"; }
+function closeTalk(){ if(TALK){ TALK.el.remove(); TALK = null; } }
+function deliver(n){ closeTalk(); W.q[n.id] = "done";
+  if(n.id === "wood") W.bag.wood -= 3; if(n.id === "water") W.bag.water = 0;
+  var msg, ic;
+  if(n.id === "wood"){ ic = "🗺️"; msg = "شكراً لك! خذ قطعة الخريطة هذه، فهي تكشف مكان هدفك التالي."; if(!W.done){ var s = cur(); for(var b = s.y - 5; b <= s.y + 5; b++) for(var a = s.x - 5; a <= s.x + 5; a++) if(ok(a, b)) W.seen[a + "," + b] = 1; W.glow = W.stage; GLC = {k:""}; } }
+  else if(n.id === "water"){ ic = "💎"; W.gems = (W.gems || 0) + 1; msg = "جزاك الله خيراً! هذه جوهرة لك."; }
+  else { ic = "💡"; W.freeHint = (W.freeHint || 0) + 1; msg = "أحسنت! خذ هذا المصباح المجاني، استعمله متى احتجت ولن ينقص نجومك."; }
+  [659, 880, 1175].forEach(function(f, i){ setTimeout(function(){ tone(f, .14, "triangle"); }, i * 110); });
+  FX.push({x:n.x, y:n.y, s:ic, t0:performance.now()}); persist(); hud();
+  $("sT").textContent = ic + " " + NPCLOOK[n.id].n; $("sB").innerHTML = '<div style="font-size:46px">' + ic + "</div>" + msg; $("ov").classList.remove("hidden");
+}
 function northEdge(){ var a = P(0, 0, 0), b = P(N, 0, 0); x.strokeStyle = "#e8554a"; x.lineWidth = Math.max(2.5, TW * .06); x.lineCap = "round"; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke();
   var cx0 = Math.max(1, Math.min(N - 1, CAM.x)), m = P(cx0, -.9, 0), r = Math.max(8, TW * .2); x.fillStyle = "#e8554a"; x.beginPath(); x.arc(m[0], m[1], r, 0, 7); x.fill();
   x.fillStyle = "#fff"; x.font = "bold " + Math.round(r * 1.2) + "px Tahoma"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("ش", m[0], m[1] + 1); }
@@ -723,7 +812,7 @@ function target(){ if(W.done || W.stage === 0) return null; var s = cur(); retur
 function mini(){
   var s = 160 / N; mx.fillStyle = "#041a2c"; mx.fillRect(0, 0, 160, 160);
   for(var k in W.seen){ var c = k.split(","), a = +c[0], b = +c[1], v = W.M[b][a];
-    var TM2 = TH_(); mx.fillStyle = v === 0 ? TM2.g[0] : v === 1 ? TM2.w[0] : v === 12 ? "#7cc4f5" : v === 9 ? "#b7864a" : v === 2 ? "#3c8f47" : v === 3 || v === 4 || v === 6 ? "#8d98a1" : v === 13 ? "#5b7d96" : v === 7 || v === 8 || v === 10 || v === 11 || v === 5 ? "#8a5a2b" : "#e9cf8f"; mx.fillRect(a * s, b * s, s + .4, s + .4); }
+    var TM2 = TH_(); mx.fillStyle = v === 0 ? TM2.g[0] : v === 1 ? TM2.w[0] : v === 12 ? "#7cc4f5" : v === 9 ? "#b7864a" : v === 2 ? "#3c8f47" : v === 3 || v === 4 || v === 6 ? "#8d98a1" : v === 13 ? "#5b7d96" : v === 14 ? "#c4462a" : v === 15 ? "#4aa3df" : v === 16 ? "#f3d27a" : v === 7 || v === 8 || v === 10 || v === 11 || v === 5 ? "#8a5a2b" : "#e9cf8f"; mx.fillRect(a * s, b * s, s + .4, s + .4); }
   var tg = target();
   if(tg){ mx.strokeStyle = "#ff6b5b"; mx.lineWidth = 2; var a2 = tg.x * s + s / 2, b2 = tg.y * s + s / 2; mx.beginPath(); mx.moveTo(a2 - 4, b2 - 4); mx.lineTo(a2 + 4, b2 + 4); mx.moveTo(a2 + 4, b2 - 4); mx.lineTo(a2 - 4, b2 + 4); mx.stroke(); }
   /* إطار ما تعرضه الشاشة الآن */
@@ -759,7 +848,7 @@ function loop(t){ if(W && !$("scrPlay").classList.contains("hidden")){ if(CAM.fo
       if(p >= 1){ var n = ROTA.n; ROTA = null; ANG = 0; applyRot(n); draw(t); }
       else if(ROTA.c) drawSnap(a); else { ANG = a; draw(t); } }
     else { var t0 = performance.now(); draw(t); DT = DT * .9 + (performance.now() - t0) * .1; } }
-  requestAnimationFrame(loop); }
+  placeTalk(); requestAnimationFrame(loop); }
 /* الدوران للأجهزة البطيئة: صورة الخريطة تدور كأرض مسطّحة حول المستكشف ثم تستقر */
 function drawSnap(a){
   var d = cv.width / VW, c = Math.cos(a), s = Math.sin(a), A = TW / 2, B = TH / 2, k = 1 / (2 * A * B);
@@ -810,7 +899,7 @@ $("bFs").onclick = function(){ setFS(!FS); };
 function moreMenu(open){ $("vmenu").classList.toggle("hidden", !open); $("bMore").setAttribute("aria-expanded", open ? "true" : "false"); }
 $("bMore").onclick = function(e){ e.stopPropagation(); moreMenu($("vmenu").classList.contains("hidden")); };
 $("vmenu").addEventListener("click", function(){ setTimeout(function(){ moreMenu(false); }, 0); });
-cv.addEventListener("pointerdown", function(){ moreMenu(false); });
+cv.addEventListener("pointerdown", function(){ moreMenu(false); closeTalk(); });
 D.addEventListener("keydown", function(e){ if(e.key === "Escape") moreMenu(false); });
 function drawer(id){ var sd = $("side"); if(sd.classList.contains("open") && D.querySelector(".side .tab.on").id === id){ sd.classList.remove("open"); return; } tab(id); sd.classList.add("open"); }
 $("bProgFs").onclick = function(){ drawer("tProg"); }; $("bHintFs").onclick = function(){ $("bHint").onclick(); }; $("bBagFs").onclick = function(){ drawer("tBag"); };
@@ -823,14 +912,30 @@ function startClock(){ if(TT || W.done) return; T0 = Date.now() - W.t * 1000; TT
 function stopClock(){ if(TT){ clearInterval(TT); TT = null; } }
 function hud(){
   $("hCode").textContent = W.code; $("hPos").textContent = "(" + W.x + ", " + W.y + ")"; $("hDir").textContent = DN[W.d]; $("hSteps").textContent = W.steps; $("hTime").textContent = fmt(W.t);
-  $("goal").innerHTML = "🎯 " + goalText();
-  $("bag").innerHTML = "<span>🗺️ " + MODES[W.G.mode].n + " · الدليل <b>" + AR(Math.min(W.stage + 1, W.G.S.length)) + "/" + AR(W.G.S.length) + "</b></span><span>🪵 حطب: <b>" + W.bag.wood + "</b></span><span>🪨 حجارة: <b>" + W.bag.rock + "</b></span>" + (!W.done && cur().type === "wood" ? "<span>في الجذع: <b>" + W.logsIn + "/٣</b></span>" : "") + (W.rep ? "<span>🧩 كتلة «كرّر»</span>" : "");
+  var QS = W.q ? Object.keys(W.q).filter(function(k){ return W.q[k] === "on"; }).map(function(k){ return k === "wood" ? "📋 حطب للحطّاب (" + AR(Math.min(3, W.bag.wood)) + "/٣)" : "📋 دلو ماء للبائع" + (W.bag.water ? " ✓" : ""); }) : [];
+  $("goal").innerHTML = "🎯 " + goalText() + (QS.length ? '<span class="qs">' + QS.join(" · ") + "</span>" : "");
+  $("bag").innerHTML = "<span>🗺️ " + MODES[W.G.mode].n + " · الدليل <b>" + AR(Math.min(W.stage + 1, W.G.S.length)) + "/" + AR(W.G.S.length) + "</b></span><span>🪵 حطب: <b>" + W.bag.wood + "</b></span><span>🪨 حجارة: <b>" + W.bag.rock + "</b></span>" + (!W.done && cur().type === "wood" ? "<span>في الجذع: <b>" + W.logsIn + "/٣</b></span>" : "") + (W.rep ? "<span>🧩 كتلة «كرّر»</span>" : "") + (W.gems ? "<span>💎 جواهر: <b>" + AR(W.gems) + "</b></span>" : "") + (W.bag.water ? "<span>💧 دلو ماء</span>" : "") + (W.freeHint ? "<span>💡 مصباح مجاني: <b>" + AR(W.freeHint) + "</b></span>" : "");
   var pb = $("papers"); pb.innerHTML = "";
   if(!W.papers.length) pb.innerHTML = '<span class="empty">لم تجد أوراقاً بعد.</span>';
   W.papers.forEach(function(n){ var b = D.createElement("button"); b.type = "button"; b.textContent = "📜 " + paperText(n).t; if(W.unread[n]) b.className = "new"; b.onclick = function(){ showPaper(n); }; pb.appendChild(b); });
 }
 function say(t, k){ var m = $("msg"); m.textContent = t; m.className = "msg" + (k ? " " + k : ""); }
-function showPaper(n){ var p = paperText(n); $("sT").textContent = p.t; $("sB").innerHTML = p.b; $("ov").classList.remove("hidden"); $("sOk").focus(); delete W.unread[n]; persist(); hud(); }
+function showPaper(n){ var p = paperText(n); $("sT").textContent = p.t; $("sB").innerHTML = p.b; $("ov").classList.remove("hidden"); $("sOk").focus(); delete W.unread[n]; if(n === W.stage) W.glow = W.stage; persist(); hud(); }
+/* وميض المكان المطلوب بعد قراءة الورقة: حلقة ذهبية تنبض، وعمود ضوء خفيف، وسهم على حافة الشاشة إذا كان المكان خارجها */
+var GLC = {k:""};
+function glowTargets(){ if(!W || W.done || W.glow !== W.stage) return null; var k = W.stage + "," + W.bag.rock + "," + W.bag.wood + "," + (W.logsIn || 0) + "," + Object.keys(W.dug).length;
+  if(GLC.k !== k){ var h = null; try{ h = hintFor(3); }catch(e){} GLC = {k:k, c:h && h.beacon ? h.beacon.filter(function(c){ return !(c[0] === W.x && c[1] === W.y); }) : []}; } return GLC.c; }
+function drawGlow(t){ var L = glowTargets(); if(!L || !L.length) return; var pu = .5 + .5 * Math.sin(t / 420);
+  L.forEach(function(c){ var a = P(c[0] + .5, c[1] + .5, 0), b = P(c[0] + .5, c[1] + .5, 3);
+    var g = x.createLinearGradient(0, a[1], 0, b[1]); g.addColorStop(0, "rgba(255,226,140," + (.28 + .14 * pu) + ")"); g.addColorStop(1, "rgba(255,226,140,0)"); x.fillStyle = g; x.fillRect(a[0] - TW * .12, b[1], TW * .24, a[1] - b[1]);
+    x.strokeStyle = "rgba(255,214,102," + (.45 + .45 * pu) + ")"; x.lineWidth = Math.max(2, TW * .05); x.beginPath(); x.ellipse(a[0], a[1], TW * (.34 + .08 * pu), TH * (.34 + .08 * pu), 0, 0, 7); x.stroke();
+    x.fillStyle = "rgba(255,226,140," + (.12 + .12 * pu) + ")"; x.fill(); });
+  var best = null; L.forEach(function(c){ var q = P(c[0] + .5, c[1] + .5, 0), d = Math.abs(c[0] - W.x) + Math.abs(c[1] - W.y); if(!best || d < best.d) best = {q:q, d:d}; });
+  var q = best.q, L0 = 34, R0 = VW - 78, T0 = 90, B0 = VH - 40; if(q[0] > L0 && q[0] < R0 && q[1] > T0 && q[1] < B0) return;
+  var cx0 = VW / 2, cy0 = VH * .46, dx = q[0] - cx0, dy = q[1] - cy0, sc = Math.min((dx > 0 ? R0 - cx0 : cx0 - L0) / Math.max(1, Math.abs(dx)), (dy > 0 ? B0 - cy0 : cy0 - T0) / Math.max(1, Math.abs(dy)));
+  var ex = cx0 + dx * sc, ey = cy0 + dy * sc, an = Math.atan2(dy, dx);
+  x.save(); x.translate(ex, ey); x.globalAlpha = .7 + .3 * pu; x.fillStyle = "rgba(10,53,82,.85)"; x.beginPath(); x.arc(0, 0, 17, 0, 7); x.fill(); x.strokeStyle = "#e2b54f"; x.lineWidth = 2; x.stroke();
+  x.rotate(an); x.fillStyle = "#f3d27a"; x.beginPath(); x.moveTo(10, 0); x.lineTo(-5, -7); x.lineTo(-2, 0); x.lineTo(-5, 7); x.closePath(); x.fill(); x.restore(); }
 $("sOk").onclick = function(){ if(codeCb){ var e = $("codeNum"); closeCode(e && e.value !== "" ? +e.value : null); return; } $("ov").classList.add("hidden"); $("sOk").textContent = "فهمت"; };
 function addPaper(n){ if(W.papers.indexOf(n) < 0){ W.papers.push(n); W.unread[n] = 1; } }
 /* التبويبات على الجوال والآيباد بالطول */
@@ -909,6 +1014,8 @@ function act(t, prog, done){
   }
   if(t === "pick"){
     if(v === 5){ W.M[f.y][f.x] = 0; W.bag.wood++; sItem(); FX.push({x:f.x, y:f.y, s:"+🪵", t0:performance.now()}); hud(); persist(); return done(true); }
+    if(v === 15){ if(W.bag.water) return done(false, "معك دلو ماء بالفعل.", "hint"); if(!(W.q && W.q.water === "on")) return done(false, "بئر ماء… ربما يحتاج أحد السكان ماءً.", "hint"); W.bag.water = 1; sItem(); FX.push({x:f.x, y:f.y, s:"+💧", t0:performance.now()}); hud(); persist(); return done(true, "ملأت الدلو! أوصله إلى البائع.", "ok"); }
+    if(v === 16) return done(false, "لا يمكنك التقاط أحد السكان! اضغط «اقرأ» لتكلّمه.", "hint");
     if(v === 6){ W.M[f.y][f.x] = 0; W.bag.rock++; sItem(); FX.push({x:f.x, y:f.y, s:"+🪨", t0:performance.now()}); hud(); persist(); return done(true); }
     return done(false, "لا يوجد أمامك شيء يمكن التقاطه.");
   }
@@ -951,6 +1058,7 @@ function act(t, prog, done){
     return;
   }
   if(t === "read"){
+    if(v === 16){ var np = npcAt(f.x, f.y); if(np){ talk(np); return done(true); } }
     var n = 0; for(var q = W.papers.length - 1; q >= 0; q--) if(W.unread[W.papers[q]]){ n = W.papers[q]; break; }
     if(!n && W.papers.length) n = W.papers[W.papers.length - 1];
     if(!n) return done(false, "لا توجد ورقة لتقرأها بعد.", "hint");
@@ -1018,7 +1126,7 @@ function tapTile(t){
     for(var d = 0; d < 4; d++){ var nx = c[0] + DIRS[d][0], ny = c[1] + DIRS[d][1], kk = nx + "," + ny; if(!ok(nx, ny) || kk in prev || !WALK[W.M[ny][nx]]) continue; prev[kk] = [c[0], c[1], d]; q.push([nx, ny]); } }
   if(!found){ say("لا يوجد طريق مشي إلى هناك… ربما تحتاج جسراً أو برنامجاً!", "hint"); return; }
   var ks = [], cur = found[0] + "," + found[1]; while(prev[cur]){ ks.unshift(prev[cur][2]); cur = prev[cur][0] + "," + prev[cur][1]; }
-  var list = []; ks.forEach(function(d){ list.push(DK[d], "move"); }); if(found[2] >= 0) list.push(DK[found[2]]);
+  var list = []; ks.forEach(function(d){ list.push(DK[d], "move"); }); if(found[2] >= 0) list.push(DK[found[2]]); if(v === 16) list.push("read");
   CAM.follow = true; manual(list);
 }
 
@@ -1135,7 +1243,7 @@ function winBox(){
   $("sT").textContent = "🏆 وجدت الكنز!";
   $("sB").innerHTML = '<div class="win"><div class="wst" aria-label="' + AR(stars) + ' من ٣ نجوم">' + [1, 2, 3].map(function(i){ return '<span class="' + (i <= stars ? "on" : "") + '">★</span>'; }).join("") + '</div>' +
     '<p class="wmsg">أحسنت يا مستكشف! أنهيت رحلة <b>' + MODES[md].n + '</b>.</p>' +
-    '<div class="wstat"><span>⏱ <b>' + fmt(W.t) + '</b><small>الوقت</small></span><span>👣 <b>' + AR(W.steps) + '</b><small>الخطوات</small></span><span>💡 <b>' + AR(hn) + '</b><small>تلميحات قوية</small></span></div>' +
+    '<div class="wstat"><span>⏱ <b>' + fmt(W.t) + '</b><small>الوقت</small></span><span>👣 <b>' + AR(W.steps) + '</b><small>الخطوات</small></span><span>💡 <b>' + AR(hn) + '</b><small>تلميحات قوية</small></span>' + (W.gems ? '<span>💎 <b>' + AR(W.gems) + '</b><small>جواهر</small></span>' : '') + '</div>' +
     (stars < 3 ? '<p class="wtip">جرّب الرحلة نفسها مرة أخرى بلا تلميحات قوية لتنال ٣ نجوم ⭐</p>' : '<p class="wtip">٣ نجوم! أنت مستكشف خبير 🌟</p>') +
     '<div class="wcode">رمز خريطتك <b dir="ltr">' + W.code + '</b> <button type="button" class="pill" id="wCopy">📋 نسخ</button><small>أرسله لصديقك ليلعب الخريطة نفسها، وقارنا النجوم!</small></div>' +
     '<p class="wnext">ماذا بعد؟</p><div class="wbtns">' + (nx ? '<button type="button" class="pill gold" id="wNext">⬆️ العالم التالي: ' + MODES[nx].n + '</button>' : '') +
@@ -1186,7 +1294,7 @@ function hintFor(lv){
 }
 $("bHint").onclick = function(){ if(!W || W.done || $("scrPlay").classList.contains("hidden")) return;
   if(!W.hint || W.hint.st !== W.stage) W.hint = {st:W.stage, lv:0};
-  W.hint.lv = Math.min(3, W.hint.lv + 1); var lv = W.hint.lv, h = hintFor(lv); if(lv >= 2) W.hintsN = (W.hintsN || 0) + 1;
+  W.hint.lv = Math.min(3, W.hint.lv + 1); var lv = W.hint.lv, h = hintFor(lv); var freeUsed = false; if(lv >= 2){ if(W.freeHint > 0){ W.freeHint--; freeUsed = true; } else W.hintsN = (W.hintsN || 0) + 1; }
   if(h.beacon){ W.beacon = {st:W.stage, c:h.beacon}; }
   $("sT").textContent = "💡 المصباح · " + ["", "١: إشارة", "٢: تلميح قوي", "٣: الحل"][lv];
   $("sB").innerHTML = '<div style="font-size:15px">' + goalText() + '</div><hr style="border:0;border-top:1px dashed rgba(138,100,32,.5);margin:8px 0">' + h.b + (lv < 3 ? '<div style="margin-top:8px;font-size:13px;color:#7a6a4a">اضغط 💡 مرة أخرى لتلميح أقوى.</div>' : "") + (h.sol ? '<div class="bar"><button class="pill" type="button" id="putSol">🧩 ضع هذا البرنامج</button></div>' : "");
