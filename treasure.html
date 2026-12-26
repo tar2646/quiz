@@ -142,30 +142,21 @@ pre{direction:ltr;text-align:left;margin:8px 0 0;padding:10px;border-radius:12px
 .start input{height:40px;width:170px;text-align:center;border-radius:999px;border:1px solid rgba(226,181,79,.6);background:rgba(255,255,255,.08);color:#fff;direction:ltr;letter-spacing:1px}
 .start{max-width:820px;margin:6px auto;text-align:center;padding:8px 6px 18px}
 .start .lead{margin:2px 0 14px;color:#cfe3f1;font-size:16px}
-.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;perspective:900px}
-.door{position:relative;min-height:250px;border:0;border-radius:110px 110px 14px 14px;padding:0 8px 18px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;color:#fff;overflow:hidden;box-shadow:0 0 0 3px #e2b54f,0 0 0 7px rgba(226,181,79,.25),0 14px 30px rgba(0,0,0,.35);transition:transform .25s}
-.door:hover{transform:translateY(-4px)}
-.door.dA{background:radial-gradient(circle at 50% 30%,#ffe9a8 0,#f3c75a 18%,#1f6f9b 19%,#0a3552 100%)}
-.door.dB{background:radial-gradient(circle at 50% 30%,#ffe9a8 0,#f3c75a 18%,#8a6230 19%,#3d2810 100%)}
-.door.dC{background:radial-gradient(circle at 50% 30%,#ffe9a8 0,#f3c75a 18%,#2f7f8a 19%,#0f4a52 100%)}
-.door .arch{position:absolute;inset:10px 10px auto;height:46%;border-radius:100px 100px 0 0;border:2px solid rgba(255,243,196,.45);pointer-events:none}
-.door .dl,.door .dr{position:absolute;top:0;bottom:0;width:50%;background:inherit;z-index:2;transition:transform .55s ease;box-shadow:inset 0 0 0 2px rgba(226,181,79,.55)}
-.door .dl{left:0;border-radius:110px 0 0 14px;transform-origin:left center}.door .dr{right:0;border-radius:0 110px 14px 0;transform-origin:right center}
-.door.dA .dl,.door.dA .dr{background:linear-gradient(180deg,#1f6f9b,#0a3552)}
-.door.dB .dl,.door.dB .dr{background:linear-gradient(180deg,#8a6230,#3d2810)}
-.door.dC .dl,.door.dC .dr{background:linear-gradient(180deg,#2f7f8a,#0f4a52)}
-.door .dl:after,.door .dr:after{content:"";position:absolute;top:40%;width:10px;height:10px;border-radius:50%;background:#f3d27a;box-shadow:0 0 6px #f3d27a}
-.door .dl:after{right:10px}.door .dr:after{left:10px}
-.door.open .dl{transform:rotateY(75deg)}.door.open .dr{transform:rotateY(-75deg)}
-.door .e{font-size:46px;position:relative;z-index:3}
-.door b{font-size:19px;color:#fff3c4;position:relative;z-index:3}
-.door small{font-size:12.5px;color:#f6e7c1;position:relative;z-index:3}
+/* البوابات الحجرية: العالم ظاهر من خلالها، ويقترب عند الضغط */
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,3vw,34px);max-width:940px;margin:0 auto;align-items:start}
+.door{padding:0;border:0;background:none;color:#fff;display:block;text-align:center;transition:transform .25s}
+.door:hover{transform:translateY(-5px)}
+.door:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:16px}
+.door svg{display:block;width:100%;height:auto;overflow:visible}
+.door .in{transform-origin:150px 200px;transition:transform .5s ease}.door.open .in{transform:scale(1.16)}
+.door b{display:block;font-size:clamp(14px,2.4vw,21px);line-height:1.3;color:#fff3c4;margin-top:8px}
+.door small{display:block;font-size:clamp(12px,1.6vw,15px);line-height:1.4;color:#c3d5e2}
 .lgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
 .lv{border:0;border-radius:18px;padding:14px 8px;background:linear-gradient(180deg,#1b5a82,#0a3552);box-shadow:inset 0 0 0 2px rgba(226,181,79,.7);color:#fff;display:flex;flex-direction:column;align-items:center;gap:3px}
 .lv:hover{box-shadow:inset 0 0 0 3px #f3d27a}
 .lv .e{font-size:34px}.lv b{font-size:17px;color:#f3d27a}.lv .stars{color:#e2b54f;letter-spacing:2px}.lv small{font-size:12px;color:#cfe3f1;line-height:1.6}
 .sbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
-@media(max-width:560px){.doors{gap:8px}.door{min-height:190px;border-radius:80px 80px 12px 12px}.door .dl{border-radius:80px 0 0 12px}.door .dr{border-radius:0 80px 12px 0}.door .e{font-size:34px}.door b{font-size:15px}.door small{font-size:11px}.lgrid{gap:6px}.lv{padding:10px 4px}.lv b{font-size:15px}}
+@media(max-width:560px){.lgrid{gap:6px}.lv{padding:10px 4px}.lv b{font-size:15px}}
 .mgrp{margin:14px 0 6px;font-size:15px;color:var(--g1);font-weight:700;text-align:right;border-bottom:1px solid rgba(226,181,79,.35);padding-bottom:4px}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
 .mcard{border:0;border-radius:16px;padding:12px 8px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(226,181,79,.4);color:#fff;display:flex;flex-direction:column;align-items:center;gap:3px}
@@ -247,9 +238,9 @@ body.trfs .dclose{display:flex;justify-content:space-between;align-items:center;
     <h1>رحلة البحث عن الكنز</h1>
     <p class="lead">اختر بابك إلى الكنز</p>
     <div class="doors" id="doors">
-      <button type="button" class="door dA" data-g="A"><span class="dl"></span><span class="dr"></span><span class="arch"></span><span class="e">🌍</span><b>العوالم الثلاثة</b><small>صحراء · غابة · ثلج</small></button>
-      <button type="button" class="door dB" data-g="B"><span class="dl"></span><span class="dr"></span><span class="arch"></span><span class="e">🗺️</span><b>الخريطة الكبرى</b><small>مغامرة طويلة · ٩ أدلة</small></button>
-      <button type="button" class="door dC" data-g="I"><span class="dl"></span><span class="dr"></span><span class="arch"></span><span class="e">🏝️</span><b>الجزر الأربع</b><small>جزيرة بعد جزيرة</small></button>
+      <button type="button" class="door dA" data-g="A"><svg viewBox="0 0 300 350" aria-hidden="true"><ellipse cx="150" cy="332" rx="138" ry="13" fill="#041d30"></ellipse><clipPath id="gate1"><path d="M62 330V150A88 88 0 0 1 238 150V330Z"></path></clipPath><g clip-path="url(#gate1)"><g class="in"><rect x="40" y="30" width="220" height="300" fill="#8fd0ee"></rect><circle cx="205" cy="92" r="20" fill="#ffe28a"></circle><path d="M40 190L92 108L130 168L160 128L212 205V330H40Z" fill="#a9c3d6"></path><path d="M92 108L72 140L86 134L94 144L104 134L112 139Z" fill="#fff"></path><path d="M160 128L143 151L156 147L166 153L176 151Z" fill="#fff"></path><path d="M40 206Q110 176 180 210T260 206V330H40Z" fill="#5fa84e"></path><g transform="translate(78 216) scale(0.75)"><rect x="-4" y="-10" width="8" height="12" fill="#5a381b"></rect><path d="M-24 -8L0 -42L24 -8Z" fill="#2c7238"></path><path d="M-19 -28L0 -60L19 -28Z" fill="#2c7238"></path></g><g transform="translate(112 212) scale(0.95)"><rect x="-4" y="-10" width="8" height="12" fill="#5a381b"></rect><path d="M-24 -8L0 -42L24 -8Z" fill="#246530"></path><path d="M-19 -28L0 -60L19 -28Z" fill="#246530"></path></g><g transform="translate(147 218) scale(0.7)"><rect x="-4" y="-10" width="8" height="12" fill="#5a381b"></rect><path d="M-24 -8L0 -42L24 -8Z" fill="#2c7238"></path><path d="M-19 -28L0 -60L19 -28Z" fill="#2c7238"></path></g><path d="M40 262Q100 226 170 254T260 240V330H40Z" fill="#ecc97c"></path><path d="M40 296Q130 262 260 290V330H40Z" fill="#d9ad5c"></path><g transform="translate(210 266) scale(1.05)"><path d="M0 0Q5 -24 2 -48" fill="none" stroke="#8a5a2b" stroke-width="7" stroke-linecap="round"></path><path d="M2 -48Q-14 -66 -32 -46Q-14 -54 2 -48Q-22 -48 -26 -28Q-14 -44 2 -48Q18 -68 36 -48Q18 -54 2 -48Q26 -46 30 -28Q16 -44 2 -48" fill="#4f9e44"></path><circle cx="-2" cy="-44" r="4" fill="#c98a34"></circle><circle cx="6" cy="-43" r="4" fill="#c98a34"></circle></g></g></g><path d="M62 330V150A88 88 0 0 1 238 150V330" fill="none" stroke="#2f3a44" stroke-width="5" stroke-linecap="round" opacity=".55"></path><path d="M62.0 150.0A88 88 0 0 1 67.3 119.9L33.5 107.6A124 124 0 0 0 26.0 150.0Z" fill="#a9b4bd" stroke="#4c5a66" stroke-width="2.5"></path><path d="M67.3 119.9A88 88 0 0 1 82.6 93.4L55.0 70.3A124 124 0 0 0 33.5 107.6Z" fill="#97a3ad" stroke="#4c5a66" stroke-width="2.5"></path><path d="M82.6 93.4A88 88 0 0 1 106.0 73.8L88.0 42.6A124 124 0 0 0 55.0 70.3Z" fill="#b9c3ca" stroke="#4c5a66" stroke-width="2.5"></path><path d="M106.0 73.8A88 88 0 0 1 134.7 63.3L128.5 27.9A124 124 0 0 0 88.0 42.6Z" fill="#8b98a3" stroke="#4c5a66" stroke-width="2.5"></path><path d="M134.7 63.3A88 88 0 0 1 165.3 63.3L173.3 18.0A124 124 0 0 0 126.7 18.0Z" fill="#e2b54f" stroke="#4c5a66" stroke-width="2.5"></path><path d="M165.3 63.3A88 88 0 0 1 194.0 73.8L212.0 42.6A124 124 0 0 0 171.5 27.9Z" fill="#97a3ad" stroke="#4c5a66" stroke-width="2.5"></path><path d="M194.0 73.8A88 88 0 0 1 217.4 93.4L245.0 70.3A124 124 0 0 0 212.0 42.6Z" fill="#b9c3ca" stroke="#4c5a66" stroke-width="2.5"></path><path d="M217.4 93.4A88 88 0 0 1 232.7 119.9L266.5 107.6A124 124 0 0 0 245.0 70.3Z" fill="#8b98a3" stroke="#4c5a66" stroke-width="2.5"></path><path d="M232.7 119.9A88 88 0 0 1 238.0 150.0L274.0 150.0A124 124 0 0 0 266.5 107.6Z" fill="#a9b4bd" stroke="#4c5a66" stroke-width="2.5"></path><rect x="26" y="150" width="36" height="45" fill="#97a3ad" stroke="#4c5a66" stroke-width="2.5"></rect><rect x="238" y="150" width="36" height="45" fill="#8b98a3" stroke="#4c5a66" stroke-width="2.5"></rect><rect x="26" y="195" width="36" height="45" fill="#b9c3ca" stroke="#4c5a66" stroke-width="2.5"></rect><rect x="238" y="195" width="36" height="45" fill="#a9b4bd" stroke="#4c5a66" stroke-width="2.5"></rect><rect x="26" y="240" width="36" height="45" fill="#8b98a3" stroke="#4c5a66" stroke-width="2.5"></rect><rect x="238" y="240" width="36" height="45" fill="#97a3ad" stroke="#4c5a66" stroke-width="2.5"></rect><rect x="26" y="285" width="36" height="45" fill="#a9b4bd" stroke="#4c5a66" stroke-width="2.5"></rect><rect x="238" y="285" width="36" height="45" fill="#b9c3ca" stroke="#4c5a66" stroke-width="2.5"></rect><path d="M18 322H70V338H18ZM230 322H282V338H230Z" fill="#74818c"></path><path d="M150 20l6 11 12 2-9 9 2 12-11-6-11 6 2-12-9-9 12-2z" fill="#8a5a12"></path><path d="M34 318q-10-34 4-62M268 318q8-26-2-48" fill="none" stroke="#4f9e44" stroke-width="4" stroke-linecap="round"></path></svg><b>العوالم الثلاثة</b><small>صحراء · غابة · ثلج</small></button>
+      <button type="button" class="door dB" data-g="B"><svg viewBox="0 0 300 350" aria-hidden="true"><ellipse cx="150" cy="332" rx="138" ry="13" fill="#041d30"></ellipse><clipPath id="gate2"><path d="M62 330V150A88 88 0 0 1 238 150V330Z"></path></clipPath><g clip-path="url(#gate2)"><g class="in"><rect x="40" y="30" width="220" height="300" fill="#e9cf95"></rect><path d="M40 30H260V75Q210 100 180 70T110 84T40 66Z" fill="#6fb3c9"></path><path d="M196 330Q180 290 214 262T260 214V330Z" fill="#6fb3c9"></path><path d="M66 158L88 122L104 146L116 130L136 158Z" fill="#b08a50"></path><g transform="translate(212 190) scale(0.5)"><rect x="-4" y="-10" width="8" height="12" fill="#5a381b"></rect><path d="M-24 -8L0 -42L24 -8Z" fill="#6f8a4a"></path><path d="M-19 -28L0 -60L19 -28Z" fill="#6f8a4a"></path></g><g transform="translate(232 200) scale(0.5)"><rect x="-4" y="-10" width="8" height="12" fill="#5a381b"></rect><path d="M-24 -8L0 -42L24 -8Z" fill="#6f8a4a"></path><path d="M-19 -28L0 -60L19 -28Z" fill="#6f8a4a"></path></g><g transform="translate(196 204) scale(0.45)"><rect x="-4" y="-10" width="8" height="12" fill="#5a381b"></rect><path d="M-24 -8L0 -42L24 -8Z" fill="#6f8a4a"></path><path d="M-19 -28L0 -60L19 -28Z" fill="#6f8a4a"></path></g><path d="M84 292Q70 246 112 232T160 190T176 134" fill="none" stroke="#7a3f1d" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 12"></path><path d="M164 104L190 128M190 104L164 128" fill="none" stroke="#c4362a" stroke-width="9" stroke-linecap="round"></path><circle cx="84" cy="292" r="8" fill="#1f6f9b"></circle><g transform="translate(92 196)"><circle cx="0" cy="0" r="17" fill="#f6e7c1"></circle><path d="M0 -14L5 0L0 14L-5 0Z" fill="#7a3f1d"></path><path d="M0 -14L5 0H-5Z" fill="#c4362a"></path></g></g></g><path d="M62 330V150A88 88 0 0 1 238 150V330" fill="none" stroke="#2f3a44" stroke-width="5" stroke-linecap="round" opacity=".55"></path><path d="M62.0 150.0A88 88 0 0 1 67.3 119.9L33.5 107.6A124 124 0 0 0 26.0 150.0Z" fill="#a9b4bd" stroke="#4c5a66" stroke-width="2.5"></path><path d="M67.3 119.9A88 88 0 0 1 82.6 93.4L55.0 70.3A124 124 0 0 0 33.5 107.6Z" fill="#97a3ad" stroke="#4c5a66" stroke-width="2.5"></path><path d="M82.6 93.4A88 88 0 0 1 106.0 73.8L88.0 42.6A124 124 0 0 0 55.0 70.3Z" fill="#b9c3ca" stroke="#4c5a66" stroke-width="2.5"></path><path d="M106.0 73.8A88 88 0 0 1 134.7 63.3L128.5 27.9A124 124 0 0 0 88.0 42.6Z" fill="#8b98a3" stroke="#4c5a66" stroke-width="2.5"></path><path d="M134.7 63.3A88 88 0 0 1 165.3 63.3L173.3 18.0A124 124 0 0 0 126.7 18.0Z" fill="#e2b54f" stroke="#4c5a66" stroke-width="2.5"></path><path d="M165.3 63.3A88 88 0 0 1 194.0 73.8L212.0 42.6A124 124 0 0 0 171.5 27.9Z" fill="#97a3ad" stroke="#4c5a66" stroke-width="2.5"></path><path d="M194.0 73.8A88 88 0 0 1 217.4 93.4L245.0 70.3A124 124 0 0 0 212.0 42.6Z" fill="#b9c3ca" stroke="#4c5a66" stroke-width="2.5"></path><path d="M217.4 93.4A88 88 0 0 1 232.7 119.9L266.5 107.6A124 124 0 0 0 245.0 70.3Z" fill="#8b98a3" stroke="#4c5a66" stroke-width="2.5"></path><path d="M232.7 119.9A88 88 0 0 1 238.0 150.0L274.0 150.0A124 124 0 0 0 266.5 107.6Z" fill="#a9b4bd" stroke="#4c5a66" stroke-width="2.5"></path><rect x="26" y="150" width="36" height="45" fill="#97a3ad" stroke="#4c5a66" stroke-width="2.5"></rect><rect x="238" y="150" width="36" height="45" fill="#8b98a3" stroke="#4c5a66" stroke-width="2.5"></rect><rect x="26" y="195" width="36" height="45" fill="#b9c3ca" stroke="#4c5a66" stroke-width="2.5"></rect><rect x="238" y="195" width="36" height="45" fill="#a9b4bd" stroke="#4c5a66" stroke-width="2.5"></rect><rect x="26" y="240" width="36" height="45" fill="#8b98a3" stroke="#4c5a66" stroke-width="2.5"></rect><rect x="238" y="240" width="36" height="45" fill="#97a3ad" stroke="#4c5a66" stroke-width="2.5"></rect><rect x="26" y="285" width="36" height="45" fill="#a9b4bd" stroke="#4c5a66" stroke-width="2.5"></rect><rect x="238" y="285" width="36" height="45" fill="#b9c3ca" stroke="#4c5a66" stroke-width="2.5"></rect><path d="M18 322H70V338H18ZM230 322H282V338H230Z" fill="#74818c"></path><path d="M150 20l6 11 12 2-9 9 2 12-11-6-11 6 2-12-9-9 12-2z" fill="#8a5a12"></path><path d="M34 318q-10-34 4-62M268 318q8-26-2-48" fill="none" stroke="#4f9e44" stroke-width="4" stroke-linecap="round"></path></svg><b>الخريطة الكبرى</b><small>مغامرة طويلة · ٩ أدلة</small></button>
+      <button type="button" class="door dC" data-g="I"><svg viewBox="0 0 300 350" aria-hidden="true"><ellipse cx="150" cy="332" rx="138" ry="13" fill="#041d30"></ellipse><clipPath id="gate3"><path d="M62 330V150A88 88 0 0 1 238 150V330Z"></path></clipPath><g clip-path="url(#gate3)"><g class="in"><rect x="40" y="30" width="220" height="300" fill="#9adcf0"></rect><circle cx="98" cy="92" r="20" fill="#ffe28a"></circle><rect x="40" y="160" width="220" height="170" fill="#2a94b8"></rect><g transform="translate(196 178) scale(0.6)"><ellipse cx="0" cy="7" rx="42" ry="10" fill="#7fd3e2"></ellipse><ellipse cx="0" cy="2" rx="35" ry="10" fill="#f0d28a"></ellipse></g><g transform="translate(196 179) scale(0.51)"><path d="M0 0Q5 -24 2 -48" fill="none" stroke="#8a5a2b" stroke-width="7" stroke-linecap="round"></path><path d="M2 -48Q-14 -66 -32 -46Q-14 -54 2 -48Q-22 -48 -26 -28Q-14 -44 2 -48Q18 -68 36 -48Q18 -54 2 -48Q26 -46 30 -28Q16 -44 2 -48" fill="#4f9e44"></path><circle cx="-2" cy="-44" r="4" fill="#c98a34"></circle><circle cx="6" cy="-43" r="4" fill="#c98a34"></circle></g><g transform="translate(92 204) scale(0.75)"><ellipse cx="0" cy="7" rx="42" ry="10" fill="#7fd3e2"></ellipse><ellipse cx="0" cy="2" rx="35" ry="10" fill="#f0d28a"></ellipse></g><g transform="translate(92 205) scale(0.6375)"><path d="M0 0Q5 -24 2 -48" fill="none" stroke="#8a5a2b" stroke-width="7" stroke-linecap="round"></path><path d="M2 -48Q-14 -66 -32 -46Q-14 -54 2 -48Q-22 -48 -26 -28Q-14 -44 2 -48Q18 -68 36 -48Q18 -54 2 -48Q26 -46 30 -28Q16 -44 2 -48" fill="#4f9e44"></path><circle cx="-2" cy="-44" r="4" fill="#c98a34"></circle><circle cx="6" cy="-43" r="4" fill="#c98a34"></circle></g><g transform="translate(212 246) scale(0.95)"><ellipse cx="0" cy="7" rx="42" ry="10" fill="#7fd3e2"></ellipse><ellipse cx="0" cy="2" rx="35" ry="10" fill="#f0d28a"></ellipse></g><g transform="translate(212 247) scale(0.8075)"><path d="M0 0Q5 -24 2 -48" fill="none" stroke="#8a5a2b" stroke-width="7" stroke-linecap="round"></path><path d="M2 -48Q-14 -66 -32 -46Q-14 -54 2 -48Q-22 -48 -26 -28Q-14 -44 2 -48Q18 -68 36 -48Q18 -54 2 -48Q26 -46 30 -28Q16 -44 2 -48" fill="#4f9e44"></path><circle cx="-2" cy="-44" r="4" fill="#c98a34"></circle><circle cx="6" cy="-43" r="4" fill="#c98a34"></circle></g><g transform="translate(116 292) scale(1.25)"><ellipse cx="0" cy="7" rx="42" ry="10" fill="#7fd3e2"></ellipse><ellipse cx="0" cy="2" rx="35" ry="10" fill="#f0d28a"></ellipse></g><g transform="translate(116 293) scale(1.0625)"><path d="M0 0Q5 -24 2 -48" fill="none" stroke="#8a5a2b" stroke-width="7" stroke-linecap="round"></path><path d="M2 -48Q-14 -66 -32 -46Q-14 -54 2 -48Q-22 -48 -26 -28Q-14 -44 2 -48Q18 -68 36 -48Q18 -54 2 -48Q26 -46 30 -28Q16 -44 2 -48" fill="#4f9e44"></path><circle cx="-2" cy="-44" r="4" fill="#c98a34"></circle><circle cx="6" cy="-43" r="4" fill="#c98a34"></circle></g><path d="M52 262q9 -7 18 0t18 0M150 216q8 -6 16 0t16 0" fill="none" stroke="#bfe9f2" stroke-width="3" stroke-linecap="round"></path></g></g><path d="M62 330V150A88 88 0 0 1 238 150V330" fill="none" stroke="#2f3a44" stroke-width="5" stroke-linecap="round" opacity=".55"></path><path d="M62.0 150.0A88 88 0 0 1 67.3 119.9L33.5 107.6A124 124 0 0 0 26.0 150.0Z" fill="#a9b4bd" stroke="#4c5a66" stroke-width="2.5"></path><path d="M67.3 119.9A88 88 0 0 1 82.6 93.4L55.0 70.3A124 124 0 0 0 33.5 107.6Z" fill="#97a3ad" stroke="#4c5a66" stroke-width="2.5"></path><path d="M82.6 93.4A88 88 0 0 1 106.0 73.8L88.0 42.6A124 124 0 0 0 55.0 70.3Z" fill="#b9c3ca" stroke="#4c5a66" stroke-width="2.5"></path><path d="M106.0 73.8A88 88 0 0 1 134.7 63.3L128.5 27.9A124 124 0 0 0 88.0 42.6Z" fill="#8b98a3" stroke="#4c5a66" stroke-width="2.5"></path><path d="M134.7 63.3A88 88 0 0 1 165.3 63.3L173.3 18.0A124 124 0 0 0 126.7 18.0Z" fill="#e2b54f" stroke="#4c5a66" stroke-width="2.5"></path><path d="M165.3 63.3A88 88 0 0 1 194.0 73.8L212.0 42.6A124 124 0 0 0 171.5 27.9Z" fill="#97a3ad" stroke="#4c5a66" stroke-width="2.5"></path><path d="M194.0 73.8A88 88 0 0 1 217.4 93.4L245.0 70.3A124 124 0 0 0 212.0 42.6Z" fill="#b9c3ca" stroke="#4c5a66" stroke-width="2.5"></path><path d="M217.4 93.4A88 88 0 0 1 232.7 119.9L266.5 107.6A124 124 0 0 0 245.0 70.3Z" fill="#8b98a3" stroke="#4c5a66" stroke-width="2.5"></path><path d="M232.7 119.9A88 88 0 0 1 238.0 150.0L274.0 150.0A124 124 0 0 0 266.5 107.6Z" fill="#a9b4bd" stroke="#4c5a66" stroke-width="2.5"></path><rect x="26" y="150" width="36" height="45" fill="#97a3ad" stroke="#4c5a66" stroke-width="2.5"></rect><rect x="238" y="150" width="36" height="45" fill="#8b98a3" stroke="#4c5a66" stroke-width="2.5"></rect><rect x="26" y="195" width="36" height="45" fill="#b9c3ca" stroke="#4c5a66" stroke-width="2.5"></rect><rect x="238" y="195" width="36" height="45" fill="#a9b4bd" stroke="#4c5a66" stroke-width="2.5"></rect><rect x="26" y="240" width="36" height="45" fill="#8b98a3" stroke="#4c5a66" stroke-width="2.5"></rect><rect x="238" y="240" width="36" height="45" fill="#97a3ad" stroke="#4c5a66" stroke-width="2.5"></rect><rect x="26" y="285" width="36" height="45" fill="#a9b4bd" stroke="#4c5a66" stroke-width="2.5"></rect><rect x="238" y="285" width="36" height="45" fill="#b9c3ca" stroke="#4c5a66" stroke-width="2.5"></rect><path d="M18 322H70V338H18ZM230 322H282V338H230Z" fill="#74818c"></path><path d="M150 20l6 11 12 2-9 9 2 12-11-6-11 6 2-12-9-9 12-2z" fill="#8a5a12"></path><path d="M34 318q-10-34 4-62M268 318q8-26-2-48" fill="none" stroke="#4f9e44" stroke-width="4" stroke-linecap="round"></path></svg><b>الجزر الأربع</b><small>جزيرة بعد جزيرة</small></button>
     </div>
     <div class="lvls hidden" id="lvls">
       <p class="lead">🌍 اختر عالمك</p>
@@ -393,7 +384,24 @@ function addVillage(G, seed){
       var ch = [ans, ans + (R() < .5 ? 1 : 2), Math.max(1, ans - (R() < .5 ? 1 : 3))]; if(ch[2] === ch[1] || ch[2] === ch[0]) ch[2] = ans + 3;
       for(var si = 2; si > 0; si--){ var sj = Math.floor(R() * (si + 1)), tmp = ch[si]; ch[si] = ch[sj]; ch[sj] = tmp; } n.rq = {q:q, ch:ch, ans:ch.indexOf(ans)}; }
     npcs.push(n); }
+  addHerd();
   G.npcs = npcs;
+  /* الراعي وحيوانه الضائع: بعشوائية مستقلة، فتبقى خرائط الرموز القديمة كما هي */
+  function addHerd(){
+    var Q = rng(seed ^ 0x2f6e2b1), all = pts.slice(); npcs.forEach(function(q){ (q.logs || []).forEach(function(c){ all.push(c); }); });
+    for(var tr = 0; tr < 3000; tr++){
+      var gap = tr < 1500 ? 9 : 6, cx = 2 + Math.floor(Q() * (N - 5)), cy = 2 + Math.floor(Q() * (N - 6)), n = {id:"herd", hx:cx, hy:cy, x:cx, y:cy + 1}, cells = [[n.hx, n.hy], [n.x, n.y]];
+      if(cells.some(function(c){ return M[c[1]][c[0]] !== 0 || !at(Dd, c[0], c[1]); }) || M[n.y + 1][n.x] !== 0) continue;
+      if(all.some(function(q){ return Math.abs(q[0] - n.hx) <= 3 && Math.abs(q[1] - n.hy) <= 3; })) continue;
+      if(npcs.some(function(q){ return Math.abs(q.hx - n.hx) < gap && Math.abs(q.hy - n.hy) < gap; })) continue;
+      if(!safe(cells)) continue;
+      M[n.hy][n.hx] = 14; M[n.y][n.x] = 16;
+      var D3 = bfs(M, n.x, n.y + 1), L = [];
+      for(var b = 1; b < N - 1; b++) for(var a = 1; a < N - 1; a++){ var dd = D3[b * N + a]; if(M[b][a] === 0 && dd >= 9 && dd <= 20 && !all.some(function(q){ return Math.abs(q[0] - a) <= 1 && Math.abs(q[1] - b) <= 1; })) L.push([a, b]); }
+      if(L.length){ n.lost = L[Math.floor(Q() * L.length)]; npcs.push(n); return; }
+      M[n.hy][n.hx] = 0; M[n.y][n.x] = 0; Dd = bfs(M, G.start.x, G.start.y); base = cnt(Dd);
+    }
+  }
 }
 function tryGen(mode, seed){
   var C = MODES[mode], R = rng(seed), ri = function(a, b){ return a + Math.floor(R() * (b - a + 1)); }, M = [], x, y, i, k;
@@ -573,7 +581,11 @@ function persist(){ if(!W) return; var c = {}; for(var k in W) if(k !== "G") c[k
 function restore(){
   var c = load("tr_trip4", null); if(!c || !c.code) return false;
   var p = parseCode(c.code); if(!p) return false; var G = generate(p.mode, p.seed); if(!G) return false; N = G.N;
-  c.G = G; c.M = c.M.map(function(r){ return r.split("").map(function(ch){ return parseInt(ch, 36); }); }); W = c; return true;
+  c.G = G; c.M = c.M.map(function(r){ return r.split("").map(function(ch){ return parseInt(ch, 36); }); }); W = c;
+  /* رحلة محفوظة قبل إضافة الراعي: يوضع بيته إن كان مكانه خالياً */
+  G.npcs = G.npcs.filter(function(n){ if(n.id !== "herd" || c.M[n.y][n.x] === 16) return true;
+    if(c.M[n.hy][n.hx] !== 0 || c.M[n.y][n.x] !== 0 || (c.x === n.hx && (c.y === n.hy || c.y === n.y))) return false; c.M[n.hy][n.hx] = 14; c.M[n.y][n.x] = 16; return true; });
+  return true;
 }
 function reveal(){ for(var a = -5; a <= 5; a++) for(var b = -5; b <= 5; b++) if(a * a + b * b <= 28 && ok(W.x + a, W.y + b)) W.seen[(W.x + a) + "," + (W.y + b)] = 1; }
 
@@ -622,7 +634,7 @@ function draw(t){
   x.fillStyle = "#0a3552"; x.fillRect(0, 0, VW, VH);
   var BRI = -1, BR = null, TRS = G_last(); W.G.S.forEach(function(st, ii){ if(st.type === "branch"){ BR = st; BRI = ii; } });
   var THM = TH_(), R = Math.min(60, Math.ceil(Math.max(VW / TW, VH / TH)) + 3), M = W.M, G = W.G, hx = Math.round(HERO.px), hy = Math.round(HERO.py), small = TW < 26;
-  northEdge();
+  northEdge(); var AT = beastCells(t);
   var cxr = Math.round(CAM.x), cyr = Math.round(CAM.y), LST = cellOrder(R, cxr, cyr);
   for(var li = 0; li < LST.length; li += 2){
     var gx = LST[li], gy = LST[li + 1]; if(!ok(gx, gy)) continue;
@@ -652,8 +664,10 @@ function draw(t){
     if(W.done && gx === TRS.x && gy === TRS.y){ var ce = CEL ? t - CEL.t0 : 9999, cj = ce < 500 ? Math.sin(ce / 500 * Math.PI) * .3 : 0, cl = CEL ? Math.min(1, Math.max(0, (ce - 300) / 400)) * .4 : 0; /* الصندوق يقفز ثم ينفتح غطاؤه */
       box(gx, gy, -.1 + cj, .7, .42, "#a8662b", "#7a4a1e", "#653d18"); box(gx, gy, .32 + cj + cl, .7, .12, "#f3d27a", "#c99a2e", "#b08423"); var cp2 = P(gx + .5, gy + .5, .6); x.fillStyle = "rgba(255,230,150," + (.35 + .25 * Math.sin(t / 200)) + ")"; x.beginPath(); x.arc(cp2[0], cp2[1], TW * .5, 0, 7); x.fill(); }
     if(TAP && TAP.x === gx && TAP.y === gy){ var tp = P(gx + .5, gy + .5, 0); x.strokeStyle = "rgba(243,210,122," + Math.max(0, 1 - (t - TAP.t) / 900) + ")"; x.lineWidth = 2.5; x.beginPath(); x.ellipse(tp[0], tp[1], TW * .4, TH * .4, 0, 0, 7); x.stroke(); }
+    if(AT[key]) AT[key].forEach(function(o){ drawBeast(o, t, small); });
     if(gx === hx && gy === hy) hero();
   }
+  drawMoods(t);
   var vn0 = tv(DIRS[W.d][0], DIRS[W.d][1]); if(vn0[0] + vn0[1] > 0) heroArrow();
   drawGlow(t); drawBeacons(t); drawBird(t); drawFx(t); drawCel(t); mini(); compass();
 }
@@ -741,7 +755,7 @@ function hero(){
 }
 /* السهم الذهبي على الأرض أمام المستكشف: يُرسم بعد الخلايا إذا كان أمامه نحو الشاشة، وإلا مع المستكشف */
 /* خط أحمر على حافة الخريطة الشمالية وعلامة «ش»، يدوران مع الخريطة */
-var NPCLOOK = {wood:{n:"الحطّاب", b:["#7a9a3a", "#62802c", "#526c24"], h:["#6b3f1d", "#553218", "#472a14"]}, water:{n:"البائع", b:["#a46bd6", "#8a55bb", "#7647a3"], h:["#c4462a", "#a33a22", "#8a311d"]}, riddle:{n:"الحكيم", b:["#2a86bf", "#1f6f9b", "#185a80"], h:["#e2b54f", "#c99a2e", "#b08423"]}};
+var NPCLOOK = {wood:{n:"الحطّاب", b:["#7a9a3a", "#62802c", "#526c24"], h:["#6b3f1d", "#553218", "#472a14"]}, water:{n:"البائع", b:["#a46bd6", "#8a55bb", "#7647a3"], h:["#c4462a", "#a33a22", "#8a311d"]}, riddle:{n:"الحكيم", b:["#2a86bf", "#1f6f9b", "#185a80"], h:["#e2b54f", "#c99a2e", "#b08423"]}, herd:{n:"الراعي", b:["#8a6a4a", "#6e553b", "#5b4631"], h:["#f4efe2", "#d6d0c0", "#bfb8a6"]}};
 function npcAt(a, b){ var L = W.G.npcs || []; for(var i = 0; i < L.length; i++) if(L[i].x === a && L[i].y === b) return L[i]; return null; }
 function drawHouse(gx, gy, th){
   if(th === "snow"){ box(gx, gy, 0, .96, .42, "#f4f8fb", "#d6e2ea", "#c3d2dc"); box(gx, gy, .42, .74, .24, "#f4f8fb", "#d6e2ea", "#c3d2dc"); box(gx, gy, .66, .46, .14, "#ffffff", "#e6eef4", "#d8e2ea"); box(gx, gy + .4, 0, .3, .3, "#4f6170", "#3e4c57", "#34414b", .2); return; }
@@ -758,17 +772,85 @@ function drawNpc(gx, gy, t, small){ var n = npcAt(gx, gy); if(!n) return; var L 
   box(gx, gy, .4 + bob, .36, .3, "#f1d2ad", "#d9b48c", "#c79f78"); box(gx, gy, .7 + bob, .42, .1, L.h[0], L.h[1], L.h[2]);
   box(gx + .27, gy + arm, .15 + bob, .1, .22, "#f1d2ad", "#d9b48c", "#c79f78"); box(gx - .27, gy - arm, .15 + bob, .1, .22, "#f1d2ad", "#d9b48c", "#c79f78");
   if(n.id === "wood") box(gx + .38, gy + .12 + arm, .1, .26, .07, "#9aa3ad", "#7b848e", "#6a727b", .07);
+  if(n.id === "herd") box(gx + .36, gy + .1, 0, .06, .95, "#7a522a", "#62421f", "#50351a");
   var vn = tv(0, 1); if(!small && vn[0] + vn[1] > 0){ x.fillStyle = "#1b2a38"; [.09, -.09].forEach(function(u){ var e = P(gx + .5 + u, gy + .5 + .19, .58 + bob); x.beginPath(); x.arc(e[0], e[1], Math.max(1.3, TW * .03), 0, 7); x.fill(); }); }
   var st = W.q && W.q[n.id]; if(st !== "done"){ var p = P(gx + .5, gy + .5, 1.3 + (RM ? 0 : Math.sin(t / 260) * .08)), r = Math.max(7, TW * .16);
     x.fillStyle = st ? "#9fb6c6" : "#e2b54f"; x.beginPath(); x.arc(p[0], p[1], r, 0, 7); x.fill(); x.strokeStyle = "#062a44"; x.lineWidth = 1.5; x.stroke();
     x.fillStyle = "#062a44"; x.font = "bold " + Math.round(r * 1.3) + "px Tahoma"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(st ? "…" : "!", p[0], p[1] + 1); }
 }
+/* ================= الحيوانات =================
+   زينة حيّة لا تسدّ الطريق: تتجول على الرمل، وتلتفت إلى المستكشف بقلب إذا اقترب، وتفسح له إذا مشى نحوها.
+   الجزء: [أمام، جانب، ارتفاع، طول، عرض، سُمك، لون، طور الساق] */
+var LG = function(f, s, h, w, c){ return [[f, s, 0, w, w, h, c, 1], [f, -s, 0, w, w, h, c, -1], [-f, s, 0, w, w, h, c, -1], [-f, -s, 0, w, w, h, c, 1]]; };
+var BEAST = {
+  camel:{top:1.4, neck:[.36, .7, .24], e:[.6, .1, .98], p:LG(.24, .12, .42, .1, "#b98346").concat([[0,0,.42,.68,.36,.32,"#d6a05c"],[-.04,0,.74,.3,.26,.2,"#c48d4b"],[.36,0,.6,.14,.16,.42,"#d6a05c"],[.48,0,.88,.3,.22,.2,"#e0ae6c"],[.38,.09,1.08,.06,.06,.08,"#b98346"],[.38,-.09,1.08,.06,.06,.08,"#b98346"],[-.37,0,.44,.05,.06,.24,"#a87338"]])},
+  deer:{top:1.4, neck:[.27, .68, .2], e:[.46, .09, .92], p:LG(.2, .1, .4, .07, "#8f5a2c").concat([[0,0,.4,.56,.28,.26,"#b87840"],[-.3,0,.52,.08,.1,.12,"#f6ead6"],[.27,0,.56,.12,.13,.28,"#b87840"],[.36,0,.8,.24,.2,.2,"#c98a50"],[.3,.12,.98,.05,.05,.26,"#6e4521"],[.3,-.12,.98,.05,.05,.26,"#6e4521"],[.3,.17,1.14,.05,.14,.05,"#6e4521"],[.3,-.17,1.14,.05,.14,.05,"#6e4521"]])},
+  rabbit:{top:.85, hop:1, e:[.28, .07, .38], p:[[0,0,.04,.36,.26,.24,"#f3ece2"],[-.2,0,.12,.1,.12,.1,"#ffffff"],[.12,.09,0,.12,.07,.06,"#d9cdbd"],[.12,-.09,0,.12,.07,.06,"#d9cdbd"],[.17,0,.24,.22,.22,.2,"#f8f3ea"],[.12,.06,.44,.06,.06,.24,"#f2b8b0"],[.12,-.06,.44,.06,.06,.24,"#f2b8b0"]]},
+  penguin:{top:.95, wad:1, neck:[0, .44, .34], e:[.13, .07, .62], p:[[.06,.08,0,.16,.1,.05,"#f2a33a"],[.06,-.08,0,.16,.1,.05,"#f2a33a"],[0,0,.05,.28,.32,.42,"#26343f"],[.13,0,.08,.05,.24,.34,"#ffffff"],[-.17,0,.06,.1,.12,.06,"#3a4b58"],[0,.18,.14,.16,.05,.26,"#1b2730"],[0,-.18,.14,.16,.05,.26,"#1b2730"],[0,0,.47,.26,.28,.24,"#26343f"],[.12,0,.49,.04,.2,.12,"#ffffff"],[.17,0,.53,.1,.08,.06,"#f2a33a"]]},
+  fox:{top:.9, e:[.36, .08, .5], p:LG(.17, .08, .2, .08, "#8fa7b8").concat([[0,0,.2,.46,.24,.2,"#b4cad9"],[-.32,0,.26,.26,.16,.16,"#c7d8e4"],[-.46,0,.28,.08,.12,.12,"#7e96a8"],[.27,0,.34,.2,.22,.2,"#c3d6e4"],[.4,0,.35,.1,.1,.09,"#c3d6e4"],[.46,0,.38,.03,.05,.04,"#22303a"],[.24,.08,.54,.06,.07,.12,"#7e96a8"],[.24,-.08,.54,.06,.07,.12,"#7e96a8"]])},
+  snake:{top:.5}
+};
+var FAUNA = {E:["camel", "snake", "camel"], M:["rabbit", "deer", "rabbit"], H:["penguin", "fox", "penguin"], B:["camel", "rabbit", "snake"], I:["camel", "rabbit", "snake"]};
+var PET_ = {camel:"الجمل الصغير", deer:"الغزال الصغير", penguin:"البطريق الصغير"}, ANI = null, SHC = {};
+function petKind(){ return {M:"deer", H:"penguin"}[W.G.mode] || "camel"; }
+function herdNpc(){ return (W.G.npcs || []).filter(function(n){ return n.id === "herd"; })[0]; }
+function lostWay(n){ var dx = n.lost[0] - n.x, dy = n.lost[1] - n.y; return Math.abs(dx) >= Math.abs(dy) ? DN[dx > 0 ? 1 : 3] : DN[dy > 0 ? 2 : 0]; }
+function shade(c, f){ var k = c + f; return SHC[k] || (SHC[k] = "#" + [1, 3, 5].map(function(i){ return ("0" + Math.round(parseInt(c.substr(i, 2), 16) * f).toString(16)).slice(-2); }).join("")); }
+function mkBeast(k, a, b){ return {k:k, x:a, y:b, fx:a, fy:b, d:DIRS[2], t0:-1e5, ms:560, next:0, mood:0}; }
+function bGo(o, a, b, ms, t){ var dx = a - o.x, dy = b - o.y; if(dx || dy) o.d = Math.abs(dx) >= Math.abs(dy) ? [Math.sign(dx), 0] : [0, Math.sign(dy)]; o.fx = o.x; o.fy = o.y; o.x = a; o.y = b; o.ms = ms; o.t0 = RM ? -1e5 : t; }
+function bPos(o, t){ var p = Math.max(0, Math.min(1, (t - o.t0) / o.ms)); return [o.fx + (o.x - o.fx) * p, o.fy + (o.y - o.fy) * p, p]; }
+function bFace(o){ var dx = W.x - o.x, dy = W.y - o.y; o.d = Math.abs(dx) >= Math.abs(dy) ? [Math.sign(dx) || 1, 0] : [0, Math.sign(dy)]; }
+function bFree(o){ return DIRS.map(function(d){ return [o.x + d[0], o.y + d[1]]; }).filter(function(c){ return ok(c[0], c[1]) && W.M[c[1]][c[0]] === 0 && !(c[0] === W.x && c[1] === W.y) && !ANI.l.some(function(z){ return z !== o && z.x === c[0] && z.y === c[1]; }); }); }
+function initBeasts(){
+  var R = rng(W.G.seed ^ 0x71c9a3), Dd = bfs(W.M, W.G.start.x, W.G.start.y), kinds = FAUNA[W.G.mode] || FAUNA.E, want = Math.round(N * N / 130), h = herdNpc(); ANI = {g:W.G, l:[], pet:null, hx:W.x, hy:W.y};
+  for(var k = 0; k < 6000 && ANI.l.length < want; k++){ var a = Math.floor(R() * N), b = Math.floor(R() * N); if(W.M[b][a] !== 0 || !at(Dd, a, b) || (a === W.x && b === W.y) || ANI.l.some(function(z){ return z.x === a && z.y === b; })) continue; ANI.l.push(mkBeast(kinds[ANI.l.length % 3], a, b)); }
+  if(h){ var o = ANI.pet = mkBeast(petKind(), h.lost[0], h.lost[1]); o.pet = 1;
+    if(W.pet){ var near2 = W.pet === 2 ? {x:h.x, y:h.y} : {x:W.x, y:W.y}, c = bFree(near2)[0]; o.x = o.fx = c ? c[0] : near2.x; o.y = o.fy = c ? c[1] : near2.y; }
+    ANI.l.push(o); }
+}
+function stepBeasts(t){
+  if(!ANI || ANI.g !== W.G) initBeasts();
+  var o = ANI.pet;
+  if(o && !W.pet && !W.done && !RUNPROG && Math.abs(o.x - W.x) + Math.abs(o.y - W.y) <= 1 && Math.abs(HERO.px - W.x) + Math.abs(HERO.py - W.y) < .05){
+    W.pet = 1; W.q = W.q || {}; W.q.herd = "on"; bFace(o); FX.push({x:o.x, y:o.y, s:"♥", t0:t}); sItem(); persist(); hud(); say("وجدت " + PET_[o.k] + "! سيمشي خلفك. أعده إلى الراعي.", "ok"); }
+  if(W.x !== ANI.hx || W.y !== ANI.hy){
+    if(o && W.pet === 1){ var one = Math.abs(W.x - ANI.hx) + Math.abs(W.y - ANI.hy) === 1, c0 = one ? [ANI.hx, ANI.hy] : bFree({x:W.x, y:W.y})[0]; if(c0) bGo(o, c0[0], c0[1], 200, t); }
+    ANI.hx = W.x; ANI.hy = W.y; }
+  ANI.l.forEach(function(z){
+    var dx = Math.abs(W.x - z.x), dy = Math.abs(W.y - z.y); if(z === o && W.pet !== 2) return; if(t - z.t0 < z.ms) return;
+    if(!dx && !dy){ var c1 = bFree(z)[0]; if(c1) bGo(z, c1[0], c1[1], 220, t); return; }
+    if(dx + dy <= 2){ bFace(z); z.mood = t + 200; z.next = t + 900; return; }
+    if(RM || z === o || dx > 24 || dy > 24 || t < z.next) return;
+    var L = bFree(z); if(z.next && L.length){ var c2 = L[Math.floor(Math.random() * L.length)]; bGo(z, c2[0], c2[1], 560, t); } z.next = t + 900 + Math.random() * 2600; });
+}
+/* الحيوان المتحرك بين خانتين يُرسم مع الأقرب إلى الشاشة، فلا تغطي الأرض أقدامه */
+function beastCells(t){ stepBeasts(t); var A = {}; ANI.l.forEach(function(o){ var a = o.x, b = o.y; if(t - o.t0 < o.ms){ var v = tv(o.fx - o.x, o.fy - o.y); if(v[0] + v[1] > 0){ a = o.fx; b = o.fy; } } var k = a + "," + b; (A[k] = A[k] || []).push(o); }); return A; }
+function drawBeast(o, t, small){
+  var q = bPos(o, t), p = q[2], go = p < 1, i = q[0], j = q[1], d = o.d, s = [-d[1], d[0]], g = o.pet ? .72 : 1, M = BEAST[o.k], L = [], vf = tv(d[0], d[1]), front = vf[0] + vf[1] > 0;
+  var c0 = P(i + .5, j + .5, 0); x.fillStyle = "rgba(6,42,68,.2)"; x.beginPath(); x.ellipse(c0[0], c0[1], TW * .27 * g, TH * .27 * g, 0, 0, 7); x.fill();
+  function add(f, k, z, lf, ls, h, c){ var X = (d[0] * f + s[0] * k) * g, Y = (d[1] * f + s[1] * k) * g, v = tv(X, Y); L.push([X, Y, z * g, (d[0] ? lf : ls) * g, (d[0] ? ls : lf) * g, h * g, c, v[0] + v[1] + z * g * .9]); }
+  var E = M.e;
+  if(o.k === "snake"){ for(var n = 6; n >= 0; n--) add(.36 - n * .12, Math.sin((RM ? 0 : t / 170) + n * .95) * .09, n ? 0 : .1, n ? (n > 4 ? .09 : .13) : .17, n ? (n > 4 ? .09 : .13) : .17, n ? .1 : .13, n % 2 ? "#c96f3a" : "#e8b04c"); E = [.45, .05, .18]; }
+  else { var lift = M.hop && go ? Math.abs(Math.sin(p * Math.PI * 2)) * .22 : 0, tilt = M.wad && go ? Math.sin(p * Math.PI * 4) * .12 : 0, sw = go ? Math.sin(p * Math.PI * 4) * .08 : 0;
+    M.p.forEach(function(v){ add(v[0] + (v[7] ? sw * v[7] : 0), v[1] + tilt * v[2], v[2] + lift, v[3], v[4], v[5], v[6]); }); E = [E[0], E[1], E[2] + lift];
+    if(o.pet) add(M.neck[0], 0, M.neck[1], M.neck[2], M.neck[2], .08, "#d8412f"); }
+  L.sort(function(a, b){ return a[7] - b[7]; }).forEach(function(b){ box(i + b[0], j + b[1], b[2], b[3], b[5], b[6], shade(b[6], .8), shade(b[6], .66), b[4]); });
+  if(front && !small){ var er = Math.max(1.4, TW * .026 * g); [1, -1].forEach(function(u){ var e = P(i + .5 + (d[0] * E[0] + s[0] * E[1] * u) * g, j + .5 + (d[1] * E[0] + s[1] * E[1] * u) * g, E[2] * g); x.fillStyle = "#1b2a38"; x.beginPath(); x.arc(e[0], e[1], er, 0, 7); x.fill(); }); }
+}
+function drawMoods(t){ ANI.l.forEach(function(o){ var lost = o.pet && !W.pet; if(!lost && o.mood <= t) return; var q = bPos(o, t), p = P(q[0] + .5, q[1] + .5, BEAST[o.k].top * (o.pet ? .8 : 1) + .2 + (RM ? 0 : Math.sin(t / 260) * .05)), r = Math.max(7, TW * .15);
+  if(p[0] < -20 || p[0] > VW + 20 || p[1] < -20 || p[1] > VH + 20) return;
+  x.fillStyle = lost ? "#e2b54f" : "#fff"; x.beginPath(); x.arc(p[0], p[1], r, 0, 7); x.fill(); x.strokeStyle = "#062a44"; x.lineWidth = 1.5; x.stroke(); x.fillStyle = lost ? "#062a44" : "#d8412f"; x.font = "bold " + Math.round(r * 1.3) + "px Tahoma"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(lost ? "؟" : "♥", p[0], p[1] + 1); }); }
 /* فقاعة الكلام فوق الشخصية */
 var TALK = null, SHAKE = null;
 function talk(n){ closeTalk(); var L = NPCLOOK[n.id], st = (W.q = W.q || {})[n.id], el = D.createElement("div"); el.className = "bub"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", L.n);
-  var RW = {wood:"🗺️ قطعة خريطة تكشف مكان هدفك التالي", water:"💎 جوهرة", riddle:"💡 مصباح مجاني لا يُنقص النجوم"}[n.id], body = "", btns = "";
+  var RW = {wood:"🗺️ قطعة خريطة تكشف مكان هدفك التالي", water:"💎 جوهرة", herd:"💎 جوهرة", riddle:"💡 مصباح مجاني لا يُنقص النجوم"}[n.id], body = "", btns = "";
   if(st === "done"){ body = "شكراً مرة أخرى يا بطل! 😊"; btns = '<button type="button" class="x">إغلاق</button>'; }
   else if(n.id === "riddle"){ body = "عندي لغز: " + n.rq.q + '<br><span class="rw">المكافأة: ' + RW + "</span>"; btns = n.rq.ch.map(function(c, k){ return '<button type="button" class="ch" data-k="' + k + '">' + AR(c) + "</button>"; }).join("") + '<button type="button" class="x">ليس الآن</button>'; }
+  else if(n.id === "herd"){ var PN = PET_[petKind()];
+    if(W.pet){ deliver(n); return; }
+    var way = "رآه أحدهم جهة <b>" + lostWay(n) + "</b>، وحول رقبته طوق أحمر.";
+    if(st === "on"){ body = "ما زلت أبحث عن <b>" + PN + "</b>. " + way; btns = '<button type="button" class="x">حسناً</button>'; }
+    else { body = "السلام عليكم يا مستكشف! ضاع مني <b>" + PN + "</b>. " + way + " هل تعيده إليّ؟" + '<br><span class="rw">المكافأة: ' + RW + "</span>"; btns = '<button type="button" class="g acc">أقبل المهمة</button><button type="button" class="x">ليس الآن</button>'; } }
   else if(st === "on"){ var have = n.id === "wood" ? W.bag.wood >= 3 : !!W.bag.water;
     if(have){ deliver(n); return; }
     body = n.id === "wood" ? "ما زلت أنتظر <b>٣ قطع حطب</b>. معك الآن " + AR(W.bag.wood) + "." : "ما زلت أنتظر <b>دلو الماء</b>. البئر قريب من بيتي، قِف أمامه واضغط «التقط»."; btns = '<button type="button" class="x">حسناً</button>'; }
@@ -777,7 +859,7 @@ function talk(n){ closeTalk(); var L = NPCLOOK[n.id], st = (W.q = W.q || {})[n.i
   el.innerHTML = "<h4>" + L.n + "</h4>" + body + '<div class="bt">' + btns + "</div>";
   cv.parentNode.appendChild(el); TALK = {n:n, el:el, x:W.x, y:W.y}; placeTalk(); sItem();
   [].forEach.call(el.querySelectorAll(".x"), function(b){ b.onclick = closeTalk; });
-  var acc = el.querySelector(".acc"); if(acc) acc.onclick = function(){ W.q[n.id] = "on"; persist(); hud(); closeTalk(); say(n.id === "wood" ? "📋 مهمة: اجمع ٣ قطع حطب للحطّاب." : "📋 مهمة: أحضر دلو ماء من البئر للبائع.", "ok"); };
+  var acc = el.querySelector(".acc"); if(acc) acc.onclick = function(){ W.q[n.id] = "on"; persist(); hud(); closeTalk(); say(n.id === "herd" ? "📋 مهمة: ابحث عن " + PET_[petKind()] + " جهة " + lostWay(n) + "، واقترب منه ليتبعك." : n.id === "wood" ? "📋 مهمة: اجمع ٣ قطع حطب للحطّاب." : "📋 مهمة: أحضر دلو ماء من البئر للبائع.", "ok"); };
   [].forEach.call(el.querySelectorAll(".ch"), function(b){ b.onclick = function(){ if(+b.getAttribute("data-k") === n.rq.ans) deliver(n); else { b.disabled = true; b.textContent += " ✗"; sBad(); } }; });
   var f0 = el.querySelector("button"); if(f0) f0.focus();
 }
@@ -794,6 +876,7 @@ function deliver(n){ closeTalk(); W.q[n.id] = "done";
   var msg, ic;
   if(n.id === "wood"){ ic = "🗺️"; msg = "شكراً لك! خذ قطعة الخريطة هذه، فهي تكشف مكان هدفك التالي."; if(!W.done){ var s = cur(); for(var b = s.y - 5; b <= s.y + 5; b++) for(var a = s.x - 5; a <= s.x + 5; a++) if(ok(a, b)) W.seen[a + "," + b] = 1; W.glow = W.stage; GLC = {k:""}; } }
   else if(n.id === "water"){ ic = "💎"; W.gems = (W.gems || 0) + 1; msg = "جزاك الله خيراً! هذه جوهرة لك."; }
+  else if(n.id === "herd"){ ic = "💎"; W.gems = (W.gems || 0) + 1; W.pet = 2; msg = "عاد " + PET_[petKind()] + " إلى بيته! جزاك الله خيراً، هذه جوهرة لك."; }
   else { ic = "💡"; W.freeHint = (W.freeHint || 0) + 1; msg = "أحسنت! خذ هذا المصباح المجاني، استعمله متى احتجت ولن ينقص نجومك."; }
   [659, 880, 1175].forEach(function(f, i){ setTimeout(function(){ tone(f, .14, "triangle"); }, i * 110); });
   FX.push({x:n.x, y:n.y, s:ic, t0:performance.now()}); persist(); hud();
@@ -922,7 +1005,7 @@ function startClock(){ if(TT || W.done) return; T0 = Date.now() - W.t * 1000; TT
 function stopClock(){ if(TT){ clearInterval(TT); TT = null; } }
 function hud(){
   $("hCode").textContent = W.code; $("hPos").textContent = "(" + W.x + ", " + W.y + ")"; $("hDir").textContent = DN[W.d]; $("hSteps").textContent = W.steps; $("hTime").textContent = fmt(W.t);
-  var QS = W.q ? Object.keys(W.q).filter(function(k){ return W.q[k] === "on"; }).map(function(k){ return k === "wood" ? "📋 حطب للحطّاب (" + AR(Math.min(3, W.bag.wood)) + "/٣)" : "📋 دلو ماء للبائع" + (W.bag.water ? " ✓" : ""); }) : [];
+  var QS = W.q ? Object.keys(W.q).filter(function(k){ return W.q[k] === "on"; }).map(function(k){ return k === "herd" ? "📋 " + PET_[petKind()] + (W.pet ? " معك، أعده إلى الراعي ✓" : " ضائع") : k === "wood" ? "📋 حطب للحطّاب (" + AR(Math.min(3, W.bag.wood)) + "/٣)" : "📋 دلو ماء للبائع" + (W.bag.water ? " ✓" : ""); }) : [];
   $("goal").innerHTML = "🎯 " + goalText() + (QS.length ? '<span class="qs">' + QS.join(" · ") + "</span>" : "");
   $("bag").innerHTML = "<span>🗺️ " + MODES[W.G.mode].n + " · الدليل <b>" + AR(Math.min(W.stage + 1, W.G.S.length)) + "/" + AR(W.G.S.length) + "</b></span><span>🪵 حطب: <b>" + W.bag.wood + "</b></span><span>🪨 حجارة: <b>" + W.bag.rock + "</b></span>" + (!W.done && cur().type === "wood" ? "<span>في الجذع: <b>" + W.logsIn + "/٣</b></span>" : "") + (W.rep ? "<span>🧩 كتلة «كرّر»</span>" : "") + (W.gems ? "<span>💎 جواهر: <b>" + AR(W.gems) + "</b></span>" : "") + (W.bag.water ? "<span>💧 دلو ماء</span>" : "") + (W.freeHint ? "<span>💡 مصباح مجاني: <b>" + AR(W.freeHint) + "</b></span>" : "");
   var pb = $("papers"); pb.innerHTML = "";
@@ -1342,7 +1425,7 @@ $("bResume").onclick = function(){ if(restore()) showPlay(); };
 $("bCode").onclick = function(){ var p = parseCode($("codeIn").value); if(!p){ $("startMsg").textContent = "الرمز غير صحيح. مثال: KENZ-M1A2B3"; return; } begin(p.mode, p.seed); };
 $("bNew").onclick = function(){ if(busy) return; setFS(false); showStart(); };
 
-window.TR_TEST = {celebrate:function(){ W.done = true; W.stage = W.G.S.length; var T0 = G_last(); W.x = T0.x; W.y = T0.y; HERO.px = T0.x; HERO.py = T0.y; CAM.follow = true; hud(); celebrate(); }, setDT:function(v){ DT = v; }, get ROTA(){ return ROTA; }, get ANG(){ return ANG; }, P:function(i,j,z){ return P(i,j,z); }, rot:function(n){ ROT = n; }, get ROT(){ return ROT; }, screenToWorld:function(k){ return screenToWorld(k); },generate:generate, codeOf:codeOf, MODES:MODES, get W(){ return W; }, get busy(){ return busy; }, setProg:function(a){ prog = a; fix(prog); tgt = null; renderProg(); }, tap:tapTile, manual:manual, setFS:setFS};
+window.TR_TEST = {get ANI(){ return ANI; }, showStart:showStart, celebrate:function(){ W.done = true; W.stage = W.G.S.length; var T0 = G_last(); W.x = T0.x; W.y = T0.y; HERO.px = T0.x; HERO.py = T0.y; CAM.follow = true; hud(); celebrate(); }, setDT:function(v){ DT = v; }, get ROTA(){ return ROTA; }, get ANG(){ return ANG; }, P:function(i,j,z){ return P(i,j,z); }, rot:function(n){ ROT = n; }, get ROT(){ return ROT; }, screenToWorld:function(k){ return screenToWorld(k); },generate:generate, codeOf:codeOf, MODES:MODES, get W(){ return W; }, get busy(){ return busy; }, setProg:function(a){ prog = a; fix(prog); tgt = null; renderProg(); }, tap:tapTile, manual:manual, setFS:setFS};
 showStart(); requestAnimationFrame(loop);
 })();
 </script>
