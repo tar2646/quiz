@@ -100,7 +100,13 @@ button{cursor:pointer}
 body.tips .act .tp,.act button.say .tp{opacity:1}
 /* الضغط: الزر ينغمس للأسفل ويختفي ظله */
 /* الصليب جسم واحد بظل واحد وفواصل رفيعة؛ عند الضغط تضيء الذراع بذهبي خفيف وتنزل أيقونتها، والزر نفسه لا يتحرك فتبقى الأسماء ثابتة */
-.dp,.act{filter:drop-shadow(0 3px 0 rgba(0,0,0,.3))}
+.act{filter:drop-shadow(0 3px 0 rgba(0,0,0,.3))}
+/* صليب الأسهم مائل مع الخريطة: كل سهم يشير إلى جهة المشي على الشاشة، والحروف تبقى معتدلة */
+.dp{--a:45deg;transform:rotate(var(--a));transition:transform .48s ease}
+.dp button span,.dp button small{grid-area:1/1;line-height:1}
+.dp button small{font-size:13px;font-weight:700;color:#fff;width:20px;height:20px;line-height:20px;border-radius:50%;text-align:center;transition:transform .48s ease}
+.dp .u span{transform:translateY(-10px)}.dp .d span{transform:translateY(10px)}.dp .l span{transform:translateX(-10px)}.dp .r span{transform:translateX(10px)}
+.dp .u small{background:#e8554a;transform:translateY(11px) rotate(calc(-1*var(--a)))}.dp .d small{transform:translateY(-11px) rotate(calc(-1*var(--a)))}.dp .l small{transform:translateX(11px) rotate(calc(-1*var(--a)))}.dp .r small{transform:translateX(-11px) rotate(calc(-1*var(--a)))}
 .dp svg .sep,.act svg .sep{fill:none;stroke:rgba(226,181,79,.45);stroke-width:1.3}
 .dp button,.act button:not(.rc){transition:background .08s,color .08s,padding .08s;border-radius:7px}
 .dp button:active,.dp button.on,.act button:not(.rc):active,.act button:not(.rc).on{background:rgba(226,181,79,.32);color:#fff6d6}
@@ -286,7 +292,7 @@ body.trfs .dclose{display:flex;justify-content:space-between;align-items:center;
           <div class="ctl">
             <div class="dp" role="group" aria-label="أسهم الحركة">
               <svg viewBox="0 0 150 150" aria-hidden="true"><path d="M58 3 H92 Q98 3 98 9 V52 H141 Q147 52 147 58 V92 Q147 98 141 98 H98 V141 Q98 147 92 147 H58 Q52 147 52 141 V98 H9 Q3 98 3 92 V58 Q3 52 9 52 H52 V9 Q52 3 58 3 Z"/><path class="sep" d="M52 52H98M52 98H98M52 52V98M98 52V98"/></svg>
-              <button type="button" class="u" data-k="fwd" aria-label="إلى الأمام">▲</button><button type="button" class="l" data-k="left" aria-label="يسار المستكشف">◀</button><span class="m" aria-hidden="true"></span><button type="button" class="r" data-k="right" aria-label="يمين المستكشف">▶</button><button type="button" class="d" data-k="back" aria-label="تراجع إلى الخلف">▼</button>
+              <button type="button" class="u" data-k="north" aria-label="شمال"><span>▲</span><small aria-hidden="true">ش</small></button><button type="button" class="l" data-k="west" aria-label="غرب"><span>◀</span><small aria-hidden="true">غ</small></button><span class="m" aria-hidden="true"></span><button type="button" class="r" data-k="east" aria-label="شرق"><span>▶</span><small aria-hidden="true">ق</small></button><button type="button" class="d" data-k="south" aria-label="جنوب"><span>▼</span><small aria-hidden="true">ج</small></button>
             </div>
             <div class="act" role="group" aria-label="الأوامر">
               <svg viewBox="0 0 150 150" aria-hidden="true"><path d="M58 3 H92 Q98 3 98 9 V52 H141 Q147 52 147 58 V92 Q147 98 141 98 H98 V141 Q98 147 92 147 H58 Q52 147 52 141 V98 H9 Q3 98 3 92 V58 Q3 52 9 52 H52 V9 Q52 3 58 3 Z"/><path class="sep" d="M52 52H98M52 98H98M52 52V98M98 52V98"/></svg>
@@ -294,7 +300,7 @@ body.trfs .dclose{display:flex;justify-content:space-between;align-items:center;
               <button type="button" class="rc rr" data-a="read" aria-label="اقرأ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7"/><path d="M7 4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2M9 9h6M9 13h6"/></svg><span class="tp">اقرأ</span></button><button type="button" class="rc rl" data-a="open" aria-label="افتح"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></svg><span class="tp">افتح</span></button>
             </div>
           </div>
-          <p class="kb">▲ إلى الأمام · ▶ يمين المستكشف · ◀ يساره · ▼ يتراجع · كلّم السكان بزر «اقرأ» · أمام الشجرة يصير «ادفع» فأساً تكسرها بثلاث ضربات<br>على الحاسوب: الأسهم للحركة · <b dir="ltr">Space</b> للحفر · <b dir="ltr">Enter</b> لتشغيل البرنامج</p>
+          <p class="kb">كل سهم يشير إلى جهة المشي على الخريطة · كلّم السكان بزر «اقرأ» · أمام الشجرة يصير «ادفع» فأساً تكسرها بثلاث ضربات<br>على الحاسوب: ▲ شمال · ▶ شرق · ▼ جنوب · ◀ غرب · <b dir="ltr">Space</b> للحفر · <b dir="ltr">Enter</b> لتشغيل البرنامج</p>
         </section>
         <section class="card pan tab" id="tProg">
           <p class="pt">🧩 الكتل <small>اضغط لتضيفها</small></p>
@@ -788,11 +794,11 @@ var BEAST = {
   rabbit:{top:.85, hop:1, e:[.28, .07, .38], p:[[0,0,.04,.36,.26,.24,"#f3ece2"],[-.2,0,.12,.1,.12,.1,"#ffffff"],[.12,.09,0,.12,.07,.06,"#d9cdbd"],[.12,-.09,0,.12,.07,.06,"#d9cdbd"],[.17,0,.24,.22,.22,.2,"#f8f3ea"],[.12,.06,.44,.06,.06,.24,"#f2b8b0"],[.12,-.06,.44,.06,.06,.24,"#f2b8b0"]]},
   penguin:{top:.95, wad:1, neck:[0, .44, .34], e:[.13, .07, .62], p:[[.06,.08,0,.16,.1,.05,"#f2a33a"],[.06,-.08,0,.16,.1,.05,"#f2a33a"],[0,0,.05,.28,.32,.42,"#26343f"],[.13,0,.08,.05,.24,.34,"#ffffff"],[-.17,0,.06,.1,.12,.06,"#3a4b58"],[0,.18,.14,.16,.05,.26,"#1b2730"],[0,-.18,.14,.16,.05,.26,"#1b2730"],[0,0,.47,.26,.28,.24,"#26343f"],[.12,0,.49,.04,.2,.12,"#ffffff"],[.17,0,.53,.1,.08,.06,"#f2a33a"]]},
   fox:{top:.9, e:[.36, .08, .5], p:LG(.17, .08, .2, .08, "#8fa7b8").concat([[0,0,.2,.46,.24,.2,"#b4cad9"],[-.32,0,.26,.26,.16,.16,"#c7d8e4"],[-.46,0,.28,.08,.12,.12,"#7e96a8"],[.27,0,.34,.2,.22,.2,"#c3d6e4"],[.4,0,.35,.1,.1,.09,"#c3d6e4"],[.46,0,.38,.03,.05,.04,"#22303a"],[.24,.08,.54,.06,.07,.12,"#7e96a8"],[.24,-.08,.54,.06,.07,.12,"#7e96a8"]])},
-  snake:{top:.5}
+  sheep:{top:1, neck:[.25, .36, .39], e:[.45, .08, .52], p:LG(.16, .1, .2, .08, "#4a3a2e").concat([[0,0,.18,.52,.36,.28,"#f6efdf"],[-.02,0,.46,.4,.26,.07,"#fffaf0"],[-.28,0,.28,.08,.14,.14,"#fffaf0"],[.34,0,.36,.2,.18,.22,"#5a4636"],[.29,0,.56,.16,.22,.08,"#fffaf0"],[.31,.13,.46,.07,.09,.06,"#4a3a2e"],[.31,-.13,.46,.07,.09,.06,"#4a3a2e"]])}
 };
-var FAUNA = {E:["camel", "snake", "camel"], M:["rabbit", "deer", "rabbit"], H:["penguin", "fox", "penguin"], B:["camel", "rabbit", "snake"], I:["camel", "rabbit", "snake"]};
-var PET_ = {camel:"الجمل الصغير", deer:"الغزال الصغير", penguin:"البطريق الصغير"}, ANI = null, SHC = {};
-function petKind(){ return {M:"deer", H:"penguin"}[W.G.mode] || "camel"; }
+var FAUNA = {E:["camel", "sheep", "camel"], M:["rabbit", "deer", "rabbit"], H:["penguin", "fox", "penguin"], B:["camel", "rabbit", "sheep"], I:["camel", "rabbit", "sheep"]};
+var PET_ = {sheep:"الخروف الصغير", deer:"الغزال الصغير", penguin:"البطريق الصغير"}, ANI = null, SHC = {};
+function petKind(){ return {M:"deer", H:"penguin"}[W.G.mode] || "sheep"; }
 function herdNpc(){ return (W.G.npcs || []).filter(function(n){ return n.id === "herd"; })[0]; }
 function lostWay(n){ var dx = n.lost[0] - n.x, dy = n.lost[1] - n.y; return Math.abs(dx) >= Math.abs(dy) ? DN[dx > 0 ? 1 : 3] : DN[dy > 0 ? 2 : 0]; }
 function shade(c, f){ var k = c + f; return SHC[k] || (SHC[k] = "#" + [1, 3, 5].map(function(i){ return ("0" + Math.round(parseInt(c.substr(i, 2), 16) * f).toString(16)).slice(-2); }).join("")); }
@@ -830,10 +836,9 @@ function drawBeast(o, t, small){
   var c0 = P(i + .5, j + .5, 0); x.fillStyle = "rgba(6,42,68,.2)"; x.beginPath(); x.ellipse(c0[0], c0[1], TW * .27 * g, TH * .27 * g, 0, 0, 7); x.fill();
   function add(f, k, z, lf, ls, h, c){ var X = (d[0] * f + s[0] * k) * g, Y = (d[1] * f + s[1] * k) * g, v = tv(X, Y); L.push([X, Y, z * g, (d[0] ? lf : ls) * g, (d[0] ? ls : lf) * g, h * g, c, v[0] + v[1] + z * g * .9]); }
   var E = M.e;
-  if(o.k === "snake"){ for(var n = 6; n >= 0; n--) add(.36 - n * .12, Math.sin((RM ? 0 : t / 170) + n * .95) * .09, n ? 0 : .1, n ? (n > 4 ? .09 : .13) : .17, n ? (n > 4 ? .09 : .13) : .17, n ? .1 : .13, n % 2 ? "#c96f3a" : "#e8b04c"); E = [.45, .05, .18]; }
-  else { var lift = M.hop && go ? Math.abs(Math.sin(p * Math.PI * 2)) * .22 : 0, tilt = M.wad && go ? Math.sin(p * Math.PI * 4) * .12 : 0, sw = go ? Math.sin(p * Math.PI * 4) * .08 : 0;
+  var lift = M.hop && go ? Math.abs(Math.sin(p * Math.PI * 2)) * .22 : 0, tilt = M.wad && go ? Math.sin(p * Math.PI * 4) * .12 : 0, sw = go ? Math.sin(p * Math.PI * 4) * .08 : 0;
     M.p.forEach(function(v){ add(v[0] + (v[7] ? sw * v[7] : 0), v[1] + tilt * v[2], v[2] + lift, v[3], v[4], v[5], v[6]); }); E = [E[0], E[1], E[2] + lift];
-    if(o.pet) add(M.neck[0], 0, M.neck[1], M.neck[2], M.neck[2], .08, "#d8412f"); }
+    if(o.pet) add(M.neck[0], 0, M.neck[1], M.neck[2], M.neck[2], .08, "#d8412f");
   L.sort(function(a, b){ return a[7] - b[7]; }).forEach(function(b){ box(i + b[0], j + b[1], b[2], b[3], b[5], b[6], shade(b[6], .8), shade(b[6], .66), b[4]); });
   if(front && !small){ var er = Math.max(1.4, TW * .026 * g); [1, -1].forEach(function(u){ var e = P(i + .5 + (d[0] * E[0] + s[0] * E[1] * u) * g, j + .5 + (d[1] * E[0] + s[1] * E[1] * u) * g, E[2] * g); x.fillStyle = "#1b2a38"; x.beginPath(); x.arc(e[0], e[1], er, 0, 7); x.fill(); }); }
 }
@@ -1071,12 +1076,6 @@ function act(t, prog, done){
   if(t === "turnR" || t === "turnL" || DK.indexOf(t) >= 0){
     W.d = t === "turnR" ? (W.d + 1) % 4 : t === "turnL" ? (W.d + 3) % 4 : DK.indexOf(t); hud(); tween(110, function(p){ HERO.bob = Math.sin(p * Math.PI) * .05; }, function(){ HERO.bob = 0; done(true); }); return; }
   var f = ahead(), v = vAt(f), G = W.G;
-  if(t === "back"){
-    var bk = {x:W.x - DIRS[W.d][0], y:W.y - DIRS[W.d][1]}, bv = vAt(bk);
-    if(!WALK[bv]) return done(false, "لا يمكن التراجع: " + blockedMsg(bv).replace("أمامك", "خلفك"), bv === 12 ? "hint" : "bad");
-    var ox2 = W.x, oy2 = W.y; W.x = bk.x; W.y = bk.y; W.steps++; sStep(); CAM.follow = true;
-    tween(160, function(p){ HERO.px = ox2 + (bk.x - ox2) * p; HERO.py = oy2 + (bk.y - oy2) * p; HERO.bob = Math.sin(p * Math.PI) * .06; }, function(){ HERO.bob = 0; reveal(); hud(); done(true); }); return;
-  }
   if(t === "move"){
     if(!(WALK[v] || (prog && v === 12))) return done(false, blockedMsg(v), v === 12 ? "hint" : "bad");
     var ox = W.x, oy = W.y; W.x = f.x; W.y = f.y; W.steps++; sStep(); if(v === 12) tone(900, .05, "sine");
@@ -1170,23 +1169,25 @@ function manual(list){
   (function nx(){ if(i >= list.length){ busy = false; persist(); return; } var t = list[i++];
     act(t, false, function(okk, m, k){ if(m) say(m, k || (okk ? "" : "bad")); if(!okk){ if(k !== "hint" && k !== "ok") sBad(); busy = false; persist(); return; } nx(); }); })();
 }
-/* الأسهم نسبةً إلى المستكشف: ▲ أمام، ▶ يستدير يميناً ويمشي، ◀ يستدير يساراً ويمشي، ▼ يتراجع دون أن يدور */
-function relMove(k){ if(k === "fwd") manual(["move"]); else if(k === "right") manual(["turnR", "move"]); else if(k === "left") manual(["turnL", "move"]); else if(k === "back") manual(["back"]); }
-/* الضغط المطوّل على السهم: خطوة فوراً، ثم يتكرر المشي حتى يُرفع الإصبع. مع اليمين واليسار يستدير مرة ثم يكمل للأمام */
+/* الأسهم جهات ثابتة مهما كان اتجاه المستكشف: ▲ شمال، ▶ شرق، ▼ جنوب، ◀ غرب. يستدير نحو الجهة ثم يمشي خطوة */
+function goDir(k){ if(!W) return; manual(DK[W.d] === k ? ["move"] : [k, "move"]); }
+/* الضغط المطوّل على السهم: خطوة فوراً، ثم يتكرر المشي في الجهة نفسها حتى يُرفع الإصبع */
 var HOLD = null;
 function holdStop(){ if(!HOLD) return; clearTimeout(HOLD.t); clearInterval(HOLD.iv); if(HOLD.b) HOLD.b.classList.remove("on"); HOLD = null; }
 [].forEach.call(D.querySelectorAll(".dp button[data-k]"), function(b){
   var k = b.getAttribute("data-k");
-  b.addEventListener("pointerdown", function(e){ e.preventDefault(); holdStop(); try{ b.setPointerCapture(e.pointerId); }catch(er){} b.classList.add("on"); relMove(k);
-    HOLD = {b:b, t:setTimeout(function(){ if(!HOLD) return; HOLD.iv = setInterval(function(){ if(!busy) relMove(k === "back" ? "back" : "fwd"); }, 60); }, 380)}; });
+  b.addEventListener("pointerdown", function(e){ e.preventDefault(); holdStop(); try{ b.setPointerCapture(e.pointerId); }catch(er){} b.classList.add("on"); goDir(k);
+    HOLD = {b:b, t:setTimeout(function(){ if(!HOLD) return; HOLD.iv = setInterval(function(){ if(!busy) goDir(k); }, 60); }, 380)}; });
   ["pointerup", "pointercancel", "lostpointercapture"].forEach(function(ev){ b.addEventListener(ev, holdStop); });
-  b.addEventListener("click", function(e){ if(e.detail === 0) relMove(k); }); /* لوحة المفاتيح وقارئ الشاشة */
+  b.addEventListener("click", function(e){ if(e.detail === 0) goDir(k); }); /* لوحة المفاتيح وقارئ الشاشة */
   b.addEventListener("contextmenu", function(e){ e.preventDefault(); });
 });
 D.querySelector(".dp").addEventListener("dblclick", function(e){ e.preventDefault(); });
 window.addEventListener("blur", holdStop);
 /* الدوران الناعم: حقيقي في نصف ثانية، أو دوران الصورة إذا كان الجهاز بطيئاً (رسم الإطار أبطأ من ٢٥ جزءاً من الألف) */
-function rotate(n){ if(!W || ROTA) return; if(RM){ applyRot(n); return; }
+var PADA = 45;
+function padTilt(a){ PADA = a; D.querySelector(".dp").style.setProperty("--a", a + "deg"); }
+function rotate(n){ if(!W || ROTA) return; padTilt(PADA + 90 * n); if(RM){ applyRot(n); return; }
   ROTA = {n:n, t0:performance.now(), c:DT > 25};
   if(ROTA.c){ var im = document.createElement("canvas"); im.width = cv.width; im.height = cv.height; im.getContext("2d").drawImage(cv, 0, 0); ROTA.img = im; } }
 function applyRot(n){ ROT = (ROT + n + 4) % 4; save("tr_rot", ROT); say("دارت الخريطة. الشمال الآن نحو " + ["أعلى اليمين","أسفل اليمين","أسفل اليسار","أعلى اليسار"][ROT] + " — انظر البوصلة.", "hint"); }
@@ -1206,7 +1207,7 @@ D.addEventListener("keydown", function(e){
   if(e.key === "Escape" && FS){ if($("side").classList.contains("open")) $("side").classList.remove("open"); else setFS(false); return; }
   if(e.target && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
   var m = {ArrowUp:0, ArrowRight:1, ArrowDown:2, ArrowLeft:3}[e.key];
-  if(m !== undefined){ e.preventDefault(); relMove(["fwd", "right", "back", "left"][m]); return; }
+  if(m !== undefined){ e.preventDefault(); goDir(DK[m]); return; }
   if(e.key === " "){ e.preventDefault(); manual(["dig"]); }
   if(e.key === "Enter"){ e.preventDefault(); $("bRun").click(); }
 });
@@ -1404,6 +1405,7 @@ $("bHint").onclick = function(){ if(!W || W.done || $("scrPlay").classList.conta
 function showPlay(){ if(typeof showTips === "function") showTips();
   $("scrStart").classList.add("hidden"); $("scrPlay").classList.remove("hidden");
   HERO.px = CAM.x = W.x; HERO.py = CAM.y = W.y; CAM.follow = true; cv._w = 0; buildPal(); renderProg(); hud(); fit(); draw();
+  if(((PADA - 45 - 90 * ROT) % 360 + 360) % 360) padTilt(45 + 90 * ROT);
   say(W.stage === 0 ? "حرّك المستكشف بالأسهم أو المس الخريطة. ابحث عن حجر غريب فيه شقّ وادفعه!" : "أكمل رحلتك من حيث توقفت.", "hint");
 }
 function showStart(){ stopClock(); $("lvls").classList.add("hidden"); $("doors").classList.remove("hidden"); var ld = D.querySelector("#scrStart > .lead"); if(ld) ld.classList.remove("hidden"); $("scrPlay").classList.add("hidden"); $("scrStart").classList.remove("hidden"); var c = load("tr_trip4", null); $("bResume").classList.toggle("hidden", !(c && !c.done)); if(c && !c.done){ var pc = parseCode(c.code); if(pc) $("bResume").textContent = "▶ أكمل رحلتي (" + MODES[pc.mode].n + ")"; } }
